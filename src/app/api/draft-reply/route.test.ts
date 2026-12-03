@@ -54,6 +54,16 @@ describe('POST /api/draft-reply', () => {
     expect(body.draft.fullReplyText).toContain('DRAFT — requires factual review')
   })
 
+  it('retains a reported deadline without claiming it is verified', async () => {
+    const req = new NextRequest('http://localhost:3000/api/draft-reply', {
+      method: 'POST',
+      body: JSON.stringify({ notice: sampleNotice }),
+    })
+    const response = await POST(req)
+    const { draft } = await response.json()
+    expect(draft.fullReplyText).toContain('uncertain; reported date: 2024-12-15')
+  })
+
   it('flags CA escalation warning when high demand or fraud allegations exist', async () => {
     const highDemandNotice: ExtractedNotice = {
       ...sampleNotice,

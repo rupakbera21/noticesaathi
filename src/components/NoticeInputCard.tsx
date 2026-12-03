@@ -17,15 +17,19 @@ function UploadSuccessBanner({
       className="mb-3 flex items-center justify-between rounded-xl border border-indigo-200 bg-indigo-50/70 dark:border-indigo-800/60 dark:bg-indigo-950/40 px-3.5 py-2 text-xs text-indigo-900 dark:text-indigo-200 shadow-xs transition-all duration-200"
       data-testid="upload-success-pill"
     >
-      <div className="flex items-center gap-2 font-medium truncate">
-        <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white text-[10px] font-bold">
-          ✓
-        </span>
-        <span className="truncate">
-          Extracted from <strong className="font-semibold">{uploadedFile.name}</strong> (
-          {uploadedFile.chars.toLocaleString('en-IN')} chars). Check every page; partial text or
-          images may be missing.
-        </span>
+      <div className="min-w-0 flex-1">
+        <div className="flex items-center gap-2 font-medium">
+          <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white text-[10px] font-bold">
+            ✓
+          </span>
+          <span className="truncate">
+            Extracted from <strong className="font-semibold">{uploadedFile.name}</strong>
+          </span>
+          <span className="shrink-0">({uploadedFile.chars.toLocaleString('en-IN')} chars)</span>
+        </div>
+        <p data-testid="extraction-warning" className="mt-1 whitespace-normal">
+          Check every page; partial text or images may be missing.
+        </p>
       </div>
       <div className="flex items-center gap-3 shrink-0 ml-2">
         {onReplaceUpload && (

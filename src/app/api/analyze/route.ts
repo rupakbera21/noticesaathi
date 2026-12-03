@@ -68,10 +68,22 @@ export async function POST(req: NextRequest) {
 
 async function analysisResponse(orchResult: OrchestrationResult, language: string) {
   const n = orchResult.notice
-  const issueAnchor = /from (?:the )?(?:date of (?:this |the )?notice|issue date)/i.test(
-    n.deadlinePhrase ?? ''
+  const phrase = n.deadlinePhrase ?? ''
+  const issueAnchor =
+    /\b(?:from|of)\s+(?:the\s+)?(?:date of (?:this |the )?notice|issue date|date of issue)\b/i.test(
+      phrase
+    )
+  const receiptAnchor = /\b(?:from|of)\s+(?:the\s+)?(?:date of\s+)?(?:receipt|service)\b/i.test(
+    phrase
   )
-  const deadline = resolveNoticeDeadline({ ...n, noticeDate: issueAnchor ? n.noticeDate : null })
+  // Keep the explanation and draft aligned with the window actually being resolved.
+  n.isReceiptBased = receiptAnchor && !issueAnchor
+  const deadline = resolveNoticeDeadline({
+    ...n,
+    noticeDate: issueAnchor && !receiptAnchor ? n.noticeDate : null,
+    serviceDate: receiptAnchor && !issueAnchor ? n.serviceDate : null,
+    isReceiptBased: receiptAnchor,
+  })
 
   orchResult.notice.resolvedDeadline = { status: deadline.status, date: deadline.formattedDate }
   const escalation = evaluateEscalation(orchResult.notice)

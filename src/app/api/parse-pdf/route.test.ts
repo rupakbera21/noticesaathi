@@ -2,6 +2,7 @@
 import fs from 'node:fs'
 import { NextRequest } from 'next/server'
 import { POST } from './route'
+import { extractWithRules } from '@/services/extract/ruleBasedExtract'
 const request = (file?: File | string) => {
   const data = new FormData()
   if (file) data.append('file', file)
@@ -41,5 +42,16 @@ describe('PDF intake with actual parser worker', () => {
     expect(
       (await POST(request(new File([text], 'bad.pdf', { type: 'application/pdf' })))).status
     ).toBe(status)
+  })
+  it('preserves a synthetic GSTIN split across adjacent PDF text items', async () => {
+    const bytes = fs.readFileSync('__tests__/fixtures/split-gstin.pdf')
+    const res = await POST(
+      request(new File([new Uint8Array(bytes)], 'notice.pdf', { type: 'application/pdf' }))
+    )
+    expect(res.status).toBe(200)
+    const { text } = await res.json()
+    expect(text).toContain('00AAAAA0000A1Z0 Tax: 12.5')
+    expect(text).toContain('\nReference: SYNTHETIC')
+    expect(extractWithRules(text).detectedGstin).toBe('00AAAAA0000A1Z0')
   })
 })

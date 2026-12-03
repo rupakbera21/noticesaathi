@@ -3,6 +3,15 @@ import { NextRequest } from 'next/server'
 import { POST } from './route'
 import { GeminiProvider } from '@/services/ai/geminiProvider'
 import { GroqProvider } from '@/services/ai/groqProvider'
+// Tests must never contact Redis or allow a paid request.
+jest.mock('@/services/rateLimit', () => ({
+  checkRateLimit: jest.fn(async (_identifier: string, paid = false) => ({
+    success: !paid,
+    limit: 10,
+    remaining: 9,
+    reset: Date.now() + 60000,
+  })),
+}))
 const analyze = (noticeText: string, processing = 'rules') =>
   POST(
     new NextRequest('http://localhost/api/analyze', {
@@ -58,8 +67,12 @@ it.each([
     for (const exp of Object.values(explanations)) expect(exp).toContain(deadline.formattedDate)
 })
 it('runs rules only and refuses paid work without distributed quota', async () => {
-  const g = jest.spyOn(GeminiProvider.prototype, 'extractNotice'),
-    q = jest.spyOn(GroqProvider.prototype, 'extractNotice')
+  const g = jest
+      .spyOn(GeminiProvider.prototype, 'extractNotice')
+      .mockRejectedValue(new Error('Unexpected provider call')),
+    q = jest
+      .spyOn(GroqProvider.prototype, 'extractNotice')
+      .mockRejectedValue(new Error('Unexpected provider call'))
   expect((await analyze('A synthetic generic request for review')).status).toBe(200)
   expect((await analyze('A synthetic generic request for review', 'providers')).status).toBe(429)
   expect(g).not.toHaveBeenCalled()
@@ -74,4 +87,58 @@ it('requires review when two source amounts conflict', async () => {
   expect(notice.taxDemand).toBeNull()
   expect(notice.amountSources.taxDemand.status).toBe('uncertain')
   expect(escalation.shouldEscalate).toBe(true)
+})
+
+it.each([
+  [
+    'Date: 01/01/2026\nServed on: 05/01/2026\nReply within 15 days from date of notice.',
+    'derived',
+    '16 Jan 2026',
+  ],
+  ['Served on: 05/01/2026\nReply within 15 days from date of notice.', 'uncertain', null],
+  [
+    'Date: 01/01/2026\nServed on: 05/01/2026\nReply within 15 days of service.',
+    'derived',
+    '20 Jan 2026',
+  ],
+  [
+    'Date: 01/01/2026\nServed on: 05/01/2026\nReply within 15 days of issue date.',
+    'derived',
+    '16 Jan 2026',
+  ],
+  ['Date: 01/01/2026\nServed on: 05/01/2026\nReply within 15 days.', 'uncertain', null],
+  ['Reply due date: 2026-12-31.', 'explicit', '31 Dec 2026'],
+  ['Served on: 2026-02-01\nReply within 15 days of service.', 'derived', '16 Feb 2026'],
+  ['Reply due date: 2026-02-30.', 'uncertain', null],
+])('preserves the stated anchor and supports year-first dates', async (text, status, date) => {
+  const { notice, deadline, explanations } = await (
+    await analyze('FORM GST ASMT-10\n' + text)
+  ).json()
+  expect(deadline.status).toBe(status)
+  expect(deadline.formattedDate).toBe(date)
+  expect(notice.deadlinePhrase).toBeTruthy()
+  if (date)
+    for (const explanation of Object.values(explanations)) expect(explanation).toContain(date)
+})
+
+it('does not turn section numbers into monetary demands', async () => {
+  const { notice, totals } = await (
+    await analyze(
+      'FORM GST ASMT-10. Interest under Section 50 is payable. Penalty under Section 74 is applicable.'
+    )
+  ).json()
+  expect(notice.interestDemand).toBeNull()
+  expect(notice.penaltyDemand).toBeNull()
+  expect(totals.computedTotal).toBeNull()
+})
+
+it('does not describe an issue-anchored deadline as receipt-based', async () => {
+  const { notice, deadline, explanations } = await (
+    await analyze(
+      'FORM GST ASMT-10\nDate: 01/01/2026\nReply within 15 days from date of notice.\nReceipt of this notice is acknowledged.'
+    )
+  ).json()
+  expect(deadline.formattedDate).toBe('16 Jan 2026')
+  expect(notice.isReceiptBased).toBe(false)
+  for (const explanation of Object.values(explanations)) expect(explanation).not.toMatch(/receipt/i)
 })
