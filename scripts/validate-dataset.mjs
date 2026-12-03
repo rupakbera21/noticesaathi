@@ -11,6 +11,7 @@ import { z } from 'zod'
 const NoticeTypeSchema = z.enum([
   'ASMT_10_SCRUTINY',
   'DRC_01_DEMAND_NON_FRAUD',
+  'DRC_01A',
   'DRC_01_DEMAND_FRAUD',
   'GSTR_3A_NON_FILER',
   'REG_17_REGISTRATION_CANCEL',

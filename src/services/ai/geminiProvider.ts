@@ -26,13 +26,17 @@ export class GeminiProvider implements AiProvider {
     const model = this.client.getGenerativeModel({
       model: this.modelId,
       generationConfig: {
+        maxOutputTokens: 2048,
         temperature: options?.temperature ?? 0.1,
         responseMimeType: 'application/json',
       },
       systemInstruction: EXTRACTION_SYSTEM_PROMPT,
     })
 
-    const result = await model.generateContent(`Analyze this Indian GST Notice:\n\n${noticeText}`)
+    const result = await model.generateContent(`Analyze this Indian GST Notice:\n\n${noticeText}`, {
+      timeout: 6000,
+      ...(options?.signal ? { signal: options.signal } : {}),
+    })
     const text = result.response.text()
 
     const parseResult = cleanAndParseJson(text, ExtractedNoticeSchema)
@@ -51,9 +55,7 @@ export class GeminiProvider implements AiProvider {
   ): Promise<string> {
     const model = this.client.getGenerativeModel({
       model: this.modelId,
-      generationConfig: {
-        temperature: options?.temperature ?? 0.2,
-      },
+      generationConfig: { maxOutputTokens: 2048, temperature: options?.temperature ?? 0.2 },
     })
 
     const prompt = buildExplanationPrompt(notice, citationsSummary, language)
@@ -70,6 +72,7 @@ export class GeminiProvider implements AiProvider {
     const model = this.client.getGenerativeModel({
       model: this.modelId,
       generationConfig: {
+        maxOutputTokens: 2048,
         temperature: options?.temperature ?? 0.2,
         responseMimeType: 'application/json',
       },

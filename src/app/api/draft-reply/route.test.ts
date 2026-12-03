@@ -49,9 +49,9 @@ describe('POST /api/draft-reply', () => {
     expect(body.draft.noticeReference).toBe('ASMT10/2024/8891')
     expect(body.draft.taxpayerGstin).toBe('27AABCU9603R1ZN')
     expect(body.draft.subject).toContain('Reply to Notice')
-    expect(body.draft.statutoryGrounds.length).toBeGreaterThan(0)
-    expect(body.draft.enclosedDocuments.length).toBeGreaterThan(0)
-    expect(body.draft.fullReplyText).toContain('Section 75(4)')
+    expect(body.draft.statutoryGrounds).toEqual([])
+    expect(body.draft.enclosedDocuments).toEqual([])
+    expect(body.draft.fullReplyText).toContain('DRAFT — requires factual review')
   })
 
   it('flags CA escalation warning when high demand or fraud allegations exist', async () => {

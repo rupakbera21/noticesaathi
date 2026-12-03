@@ -16,7 +16,8 @@ function getRatelimit(): Ratelimit | null {
     ratelimitInstance = new Ratelimit({
       redis,
       limiter: Ratelimit.slidingWindow(10, '60 s'),
-      analytics: true,
+      analytics: false,
+      timeout: 1500,
       prefix: 'noticesaathi:ratelimit',
     })
     return ratelimitInstance
@@ -33,25 +34,42 @@ export interface RateLimitResult {
 }
 
 /**
- * Checks rate limits per client identifier (IP or taxpayer GSTIN).
- * Gracefully permits request if Upstash is unconfigured or unreachable.
+ * Checks route/client budgets and a shared paid-work budget.
+ * Without Redis, only bounded rules-only work is allowed.
  */
-export async function checkRateLimit(identifier: string): Promise<RateLimitResult> {
+export async function checkRateLimit(identifier: string, paid = false): Promise<RateLimitResult> {
   const limiter = getRatelimit()
   if (!limiter) {
-    return { success: true, limit: 10, remaining: 10, reset: Date.now() + 60000 }
+    return offline(paid)
   }
 
   try {
     const res = await limiter.limit(identifier)
+    const budget = paid && res.success ? await limiter.limit('provider-global') : res
     return {
-      success: res.success,
+      success:
+        res.reason !== 'timeout' && budget.reason !== 'timeout' && res.success && budget.success,
       limit: res.limit,
       remaining: res.remaining,
       reset: res.reset,
     }
   } catch {
-    // Fail-open for high availability if Redis connection times out
-    return { success: true, limit: 10, remaining: 10, reset: Date.now() + 60000 }
+    // No distributed quota means no provider call.
+    return offline(paid)
+  }
+}
+
+let windowEnd = 0,
+  used = 0
+function offline(paid: boolean): RateLimitResult {
+  if (Date.now() >= windowEnd) {
+    windowEnd = Date.now() + 60000
+    used = 0
+  }
+  return {
+    success: !paid && ++used <= 60,
+    limit: 60,
+    remaining: Math.max(0, 60 - used),
+    reset: windowEnd,
   }
 }

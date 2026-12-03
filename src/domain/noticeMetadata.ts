@@ -1,20 +1,21 @@
 import { NoticeType } from '@/schemas/notice'
 
 const NOTICE_TYPE_LABELS: Record<string, { en: string; hi?: string; bn?: string }> = {
+  DRC_01A: { en: 'Pre-notice intimation (DRC-01A)' },
   ASMT_10_SCRUTINY: {
     en: 'Scrutiny of Returns (ASMT-10)',
     hi: 'रिटर्न की जांच में विसंगति की सूचना (ASMT-10)',
     bn: 'রিটার্ন স্ক্রুটিনি সংক্রান্ত অসঙ্গতির নোটিশ (ASMT-10)',
   },
   DRC_01_DEMAND_FRAUD: {
-    en: 'Demand Show Cause Notice (Section 74 - Fraud / Wilful Misstatement)',
-    hi: 'मांग और कारण बताओ नोटिस - धारा 74 (धोखाधड़ी/गलत बयानी)',
-    bn: 'ডিমান্ড ও কারণ দর্শানোর নোটিশ - ধারা ৭৪',
+    en: 'Demand Show Cause Notice (fraud allegation)',
+    hi: 'मांग और कारण बताओ नोटिस - (धोखाधड़ी/गलत बयानी)',
+    bn: 'ডিমান্ড ও কারণ দর্শানোর নোটিশ - প্রতারণার অভিযোগ',
   },
   DRC_01_DEMAND_NON_FRAUD: {
-    en: 'Demand Show Cause Notice (Section 73)',
-    hi: 'मांग और कारण बताओ नोटिस (धारा 73)',
-    bn: 'ডিমান্ড ও কারণ দর্শানোর নোটিশ (ধারা ৭৩)',
+    en: 'Demand Show Cause Notice (DRC-01)',
+    hi: 'मांग और कारण बताओ नोटिस (DRC-01)',
+    bn: 'ডিমান্ড ও কারণ দর্শানোর নোটিশ (DRC-01)',
   },
   GSTR_3A_NON_FILER: {
     en: 'Notice to Return Defaulter (GSTR-3A)',

@@ -36,9 +36,9 @@ describe('Security & Adversarial Hardening Suite', () => {
     })
 
     const res = await analyzePost(req)
-    expect(res.status).toBe(500)
+    expect(res.status).toBe(400)
     const body = await res.json()
-    expect(body.error).toBe('Failed to analyze notice')
+    expect(body.error).toBe('Invalid JSON')
   })
 
   it('safely handles prompt injection attempts in notice text without leaking prompt or altering type', async () => {

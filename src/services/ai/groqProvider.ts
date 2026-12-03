@@ -17,22 +17,26 @@ export class GroqProvider implements AiProvider {
 
   constructor(apiKey: string, modelId: string = 'openai/gpt-oss-120b') {
     this.modelId = modelId
-    this.client = new Groq({ apiKey })
+    this.client = new Groq({ apiKey, timeout: 6000, maxRetries: 0 })
   }
 
   public async extractNotice(
     noticeText: string,
     options?: ProviderCallOptions
   ): Promise<ExtractedNotice> {
-    const completion = await this.client.chat.completions.create({
-      model: this.modelId,
-      messages: [
-        { role: 'system', content: EXTRACTION_SYSTEM_PROMPT },
-        { role: 'user', content: `Analyze this Indian GST Notice:\n\n${noticeText}` },
-      ],
-      temperature: options?.temperature ?? 0.1,
-      response_format: { type: 'json_object' },
-    })
+    const completion = await this.client.chat.completions.create(
+      {
+        model: this.modelId,
+        max_tokens: 2048,
+        messages: [
+          { role: 'system', content: EXTRACTION_SYSTEM_PROMPT },
+          { role: 'user', content: `Analyze this Indian GST Notice:\n\n${noticeText}` },
+        ],
+        temperature: options?.temperature ?? 0.1,
+        response_format: { type: 'json_object' },
+      },
+      { signal: options?.signal ?? null }
+    )
 
     const content = completion.choices[0]?.message?.content ?? ''
     const parseResult = cleanAndParseJson(content, ExtractedNoticeSchema)
@@ -52,6 +56,7 @@ export class GroqProvider implements AiProvider {
     const prompt = buildExplanationPrompt(notice, citationsSummary, language)
     const completion = await this.client.chat.completions.create({
       model: this.modelId,
+      max_tokens: 2048,
       messages: [{ role: 'user', content: prompt }],
       temperature: options?.temperature ?? 0.2,
     })
@@ -66,12 +71,16 @@ export class GroqProvider implements AiProvider {
     options?: ProviderCallOptions
   ): Promise<DraftReply> {
     const prompt = buildReplyDraftPrompt(notice, citationsSummary, userNotes)
-    const completion = await this.client.chat.completions.create({
-      model: this.modelId,
-      messages: [{ role: 'user', content: prompt }],
-      temperature: options?.temperature ?? 0.2,
-      response_format: { type: 'json_object' },
-    })
+    const completion = await this.client.chat.completions.create(
+      {
+        model: this.modelId,
+        max_tokens: 2048,
+        messages: [{ role: 'user', content: prompt }],
+        temperature: options?.temperature ?? 0.2,
+        response_format: { type: 'json_object' },
+      },
+      { signal: options?.signal ?? null }
+    )
 
     const content = completion.choices[0]?.message?.content ?? ''
     const parseResult = cleanAndParseJson(content, DraftReplySchema)

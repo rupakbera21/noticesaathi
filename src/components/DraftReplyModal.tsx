@@ -23,13 +23,18 @@ function DraftReplyEditor({
   return (
     <div className="space-y-4">
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-gray-300">
-          Taxpayer Notes &amp; Payment/Invoice Details (Optional)
+        <label
+          htmlFor="draft-facts"
+          className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-gray-300"
+        >
+          Confirmed taxpayer facts (optional)
         </label>
         <textarea
+          id="draft-facts"
+          maxLength={2000}
           className="mt-2 w-full rounded-lg border bg-slate-50 border-slate-300 p-3 text-xs text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:bg-black/40 dark:text-white dark:border-[#252542]"
           rows={4}
-          placeholder="e.g. All tax invoices were paid via Bank RTGS on 15/04/2023. GSTR-2B reconciliation is annexed showing bona fide outward tax compliance."
+          placeholder="Include only facts you can confirm."
           value={userNotes}
           onChange={e => setUserNotes(e.target.value)}
           data-testid="user-notes-input"
@@ -119,7 +124,7 @@ function DraftModalHeader({ onClose }: { onClose: () => void }) {
           Formal GST Portal Reply Drafter
         </h3>
         <p className="text-xs text-slate-600 dark:text-gray-400">
-          Grounded legal submission under Section 75(4) of the CGST Act, 2017.
+          Review the notice and confirm your facts before filing.
         </p>
       </div>
       <button
@@ -133,24 +138,77 @@ function DraftModalHeader({ onClose }: { onClose: () => void }) {
   )
 }
 
+function useDialogFocus(
+  isOpen: boolean,
+  onClose: () => void,
+  dialog: React.RefObject<HTMLDivElement | null>
+) {
+  useEffect(() => {
+    if (!isOpen) return
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const controls = () =>
+      Array.from(
+        dialog.current?.querySelectorAll<HTMLElement>('button:not(:disabled),textarea') ?? []
+      )
+    controls()[0]?.focus()
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Tab') {
+        const nodes = controls(),
+          first = nodes[0],
+          last = nodes.at(-1)
+        if (!dialog.current?.contains(document.activeElement)) {
+          e.preventDefault()
+          first?.focus()
+          return
+        }
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault()
+          last?.focus()
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault()
+          first?.focus()
+        }
+      }
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      previous?.focus()
+    }
+  }, [isOpen, onClose, dialog])
+}
+function useDraftCopy(draft: DraftReply | null, setError: (value: string) => void) {
+  const [copied, setCopied] = useState(false)
+  async function handleCopy() {
+    if (!draft) return
+    setCopied(false)
+    setError('')
+    try {
+      await navigator.clipboard.writeText(draft.fullReplyText)
+    } catch {
+      setError('Copy failed. Select and copy the draft text instead.')
+      return
+    }
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
+  }
+
+  return { copied, handleCopy }
+}
 export function DraftReplyModal({ notice, isOpen, onClose }: DraftReplyModalProps) {
   const [userNotes, setUserNotes] = useState('')
   const [loading, setLoading] = useState(false)
   const [draft, setDraft] = useState<DraftReply | null>(null)
-  const [copied, setCopied] = useState(false)
+  const dialog = React.useRef<HTMLDivElement>(null)
+  const [error, setError] = useState('')
+  const { copied, handleCopy } = useDraftCopy(draft, setError)
 
-  useEffect(() => {
-    if (!isOpen) return
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
-    }
-    window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isOpen, onClose])
-
+  useDialogFocus(isOpen, onClose, dialog)
   if (!isOpen) return null
 
   async function handleGenerateDraft() {
+    setError('')
     setLoading(true)
     try {
       const res = await fetch('/api/draft-reply', {
@@ -159,23 +217,20 @@ export function DraftReplyModal({ notice, isOpen, onClose }: DraftReplyModalProp
         body: JSON.stringify({ notice, userNotes }),
       })
       const data = await res.json()
+      if (!res.ok || !data.success) throw new Error('Draft generation failed. Please try again.')
       if (data.success) {
         setDraft(data.draft)
       }
+    } catch {
+      setError('Draft generation failed. Please try again.')
     } finally {
       setLoading(false)
     }
   }
 
-  function handleCopy() {
-    if (!draft) return
-    navigator.clipboard.writeText(draft.fullReplyText)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
-  }
-
   return (
     <div
+      ref={dialog}
       role="dialog"
       aria-modal="true"
       aria-label="Formal GST Reply Generator"
@@ -183,6 +238,7 @@ export function DraftReplyModal({ notice, isOpen, onClose }: DraftReplyModalProp
       data-testid="draft-reply-modal"
     >
       <div className="relative flex max-h-[90vh] w-full max-w-3xl flex-col rounded-2xl border p-6 shadow-2xl bg-white border-slate-200 dark:bg-[#0F0F1E] dark:border-[#252542]">
+        {error && <p role="alert">{error}</p>}
         <DraftModalHeader onClose={onClose} />
         <div className="flex-1 overflow-y-auto py-4">
           {!draft ? (

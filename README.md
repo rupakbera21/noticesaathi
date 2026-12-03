@@ -1,12 +1,11 @@
 # NoticeSaathi — GST Notice Copilot for Indian Small Traders
 
-[![Verification Pipeline](<https://img.shields.io/badge/Verification-Passing%20(100%25)-success>)](https://github.com/rupakbera21/noticesaathi)
 [![Next.js](https://img.shields.io/badge/Next.js-16.4.6-black)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19.0.0-blue)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-blue)](https://www.typescriptlang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> **NoticeSaathi** turns complex, intimidating Indian GST notices into an itemized demand breakdown in **`₹`**, plain-language explanations in English, Hindi, and Bengali, verified CBIC legal citations, clear Chartered Accountant (CA) escalation advisories, and an automated formal draft reply under Section 75(4).
+> **NoticeSaathi** turns complex, intimidating Indian GST notices into an itemized demand breakdown in **`₹`**, plain-language explanations in English, Hindi, and Bengali, related statutory references, clear Chartered Accountant (CA) escalation advisories, and an review draft with placeholders.
 
 ---
 
@@ -32,7 +31,7 @@ For an ordinary business owner:
 | Hackathon Core Idea                       | NoticeSaathi Implementation                                                                                                                                                                   |
 | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Ordinary worker empowered**             | A shop clerk or small business owner pastes or uploads a notice and immediately gets an itemized receipt in **`₹`**, a deadline countdown, a document checklist, and an official draft reply. |
-| **Credential bottleneck removed**         | Automated triage, statutory cross-checking, and Section 75(4) draft reply preparation without waiting for an expensive specialist.                                                            |
+| **Credential bottleneck removed**         | Automated triage, statutory cross-checking, and factual draft reply preparation without waiting for an expensive specialist.                                                                  |
 | **Clear boundary for human escalation**   | Deterministic escalation flags for fraud allegations (§74), high demands (> ₹5,00,000), search/inspection (§67), or cancellation of registration.                                             |
 | **Built with rigor and verifiable proof** | Automated evaluation benchmark suite verifying extraction accuracy, demand calculations, citation recall, and grounding against official CBIC knowledge chunks.                               |
 
@@ -46,33 +45,21 @@ For an ordinary business owner:
 
 ## Phase Gates Summary
 
-| Phase       | Description                            | Deliverables                                                                                                  | Status   |
-| ----------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------- | -------- |
-| **Phase 0** | Scaffold, Licensing & Brand Assets     | MIT License, README, UI design token system (`docs/DESIGN.md`), custom brand SVG assets                       | **Done** |
-| **Phase 1** | Project Foundations & Infrastructure   | Next.js 16, React 19, strict TypeScript, Tailwind v4, security proxy (`src/proxy.ts`), Playwright test suite  | **Done** |
-| **Phase 2** | Deterministic Engines & Knowledge Base | Financial calculation engines (`src/domain/`), CBIC knowledge base (`data/kb/`), deterministic rule extractor | **Done** |
-| **Phase 3** | AI Layer & Grounded Legal Drafting     | Gemini 3.5 & Groq fallback ladder, circuit breaker, grounding validator, Section 75(4) draft generator        | **Done** |
-| **Phase 4** | Hardening, Rate Limiting & Benchmarks  | Automated eval runner (`scripts/eval.mjs`), Upstash Redis sliding window, prompt injection testing            | **Done** |
-| **Phase 5** | User Interface & Multi-Viewport Layout | Paper bill receipt in **`₹`**, CA alert card, multilingual tabs (EN/HI/BN), full Playwright visual test pass  | **Done** |
-| **Phase 6** | Production Readiness & Verification    | Live smoke test pass, end-to-end quality gate (`npm run verify`), deployment documentation                    | **Done** |
+| Phase       | Description                            | Deliverables                                                                                                  | Status                |
+| ----------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------- | --------------------- |
+| **Phase 0** | Scaffold, Licensing & Brand Assets     | MIT License, README, UI design token system (`docs/DESIGN.md`), custom brand SVG assets                       | **Done**              |
+| **Phase 1** | Project Foundations & Infrastructure   | Next.js 16, React 19, strict TypeScript, Tailwind v4, security proxy (`src/proxy.ts`), Playwright test suite  | **Done**              |
+| **Phase 2** | Deterministic Engines & Knowledge Base | Financial calculation engines (`src/domain/`), CBIC knowledge base (`data/kb/`), deterministic rule extractor | **Done**              |
+| **Phase 3** | AI Layer & Grounded Legal Drafting     | Gemini 3.5 & Groq fallback ladder, circuit breaker, grounding validator, factual draft generator              | **Done**              |
+| **Phase 4** | Hardening, Rate Limiting & Benchmarks  | Automated eval runner (`scripts/eval.mjs`), Upstash Redis sliding window, prompt injection testing            | **Done**              |
+| **Phase 5** | User Interface & Multi-Viewport Layout | Paper bill receipt in **`₹`**, CA alert card, multilingual tabs (EN/HI/BN), full Playwright visual test pass  | **Done**              |
+| **Phase 6** | Production Readiness & Verification    | Optional provider smoke checks, local quality gate (`npm run verify`), deployment documentation               | Deployment unverified |
 
 ---
 
-## Benchmark Evaluation Results
+## Evaluation and processing boundaries
 
-Every release is evaluated against a curated gold-standard benchmark dataset (`evals/dataset/synthetic-notices.json`) containing synthetic Indian GST notices across diverse scenarios (ITC discrepancies under ASMT-10, fraud/wilful suppression under DRC-01, return defaults under GSTR-3A, and pre-SCN consultation under DRC-01A).
-
-Results recorded in `evals/results/baseline-eval.json`:
-
-| Metric                           | Target | Achieved Score | Notes                                                       |
-| -------------------------------- | ------ | -------------- | ----------------------------------------------------------- |
-| **Notice Type Classification**   | ≥ 95%  | **100%**       | Accurately identifies ASMT-10, DRC-01, and GSTR-3A forms    |
-| **Total Demand Accuracy (₹)**    | 100%   | **100%**       | Zero arithmetic divergence against statutory rules          |
-| **Escalation Decision Accuracy** | 100%   | **100%**       | Zero false negatives on fraud (§74) and high risk           |
-| **Citation Recall**              | ≥ 90%  | **100%**       | Correctly retrieves all relevant statutory provisions       |
-| **Grounding Rate**               | ≥ 80%  | **82%**        | All legal claims anchored to official CBIC knowledge chunks |
-
----
+The synthetic evaluation exercises selected form, amount and escalation cases. It does not establish accuracy on taxpayer documents or verify current legal rules. Independent interest and late-fee estimates are unavailable. Rules-only processing is the default. Optional provider comparison sends unmasked notice text to Gemini and can retry with Groq. Distributed quota admission is required for provider work. Guided masking depends on the separate scanning/review integration; no masking is performed here.
 
 ## AI Tools, Models, and Libraries
 
@@ -82,7 +69,7 @@ Results recorded in `evals/results/baseline-eval.json`:
 | **Gemini**                | Language Model (`gemini-3.5-flash-lite`) | Primary extraction, multilingual summarization, and reply drafting engine |
 | **Groq**                  | Language Model (`openai/gpt-oss-120b`)   | Multi-tier fallback provider when Gemini is rate-limited or unavailable   |
 | **Olostep**               | Web Data API                             | Fetching approved CBIC references for the ASMT-10 source check            |
-| **Upstash Redis**         | Managed Redis Service                    | Distributed sliding window rate limiting and response caching             |
+| **Upstash Redis**         | Managed Redis Service                    | Distributed sliding window request budgets; no private response caching   |
 | **Next.js**               | React Framework (`^16.4.6`)              | React Server Components, App Router, and Edge/Node API route handlers     |
 | **React**                 | UI Library (`^19.0.0`)                   | Declarative component model and state management                          |
 | **react-dom**             | React Rendering (`^19.0.0`)              | DOM rendering engine for React 19                                         |
@@ -104,7 +91,7 @@ Results recorded in `evals/results/baseline-eval.json`:
 ## Safety, Privacy, and Guardrails
 
 1. **Not Legal Advice**: NoticeSaathi is an assistive tool for understanding and drafting; it does not represent taxpayers before tax authorities or file replies directly.
-2. **Deterministic Financial Math**: Models are never permitted to do arithmetic. All amounts, interest (§50), late fees (§47), and totals are computed strictly in code in `src/domain/`.
+2. **Deterministic Financial Math**: Models are never permitted to do arithmetic. Amounts are extracted from the notice; complete totals are checked in `src/domain/`.
 3. **Mandatory Human CA Escalation**: Clear visual banners mandate engaging a human professional whenever:
    - Allegations of fraud, wilful misstatement, or suppression of facts (§74) are detected.
    - Demands exceed ₹5,00,000.

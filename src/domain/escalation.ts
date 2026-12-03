@@ -16,16 +16,14 @@ export interface EscalationResult {
 
 function checkFraudTrigger(notice: ExtractedNotice): string | null {
   const isFraud =
-    notice.allegationsOfFraudOrWilfulSuppression ||
-    notice.noticeType === 'DRC_01_DEMAND_FRAUD' ||
-    notice.sectionsCited.some(s => s.includes('74'))
+    notice.allegationsOfFraudOrWilfulSuppression || notice.noticeType === 'DRC_01_DEMAND_FRAUD'
   return isFraud
     ? 'Allegation of fraud, wilful misstatement, or suppression of facts under Section 74. Carries heavy penalties and requires professional legal defence.'
     : null
 }
 
 function checkSectionTriggers(notice: ExtractedNotice): { reason: string; risk: RiskLevel } | null {
-  if (notice.sectionsCited.some(s => s.includes('67'))) {
+  if (notice.sectionsCited.some(s => /^Section 67(?:$|\()/i.test(s))) {
     return {
       reason: 'Notice relates to inspection, search, or seizure proceedings under Section 67.',
       risk: 'CRITICAL',
@@ -33,7 +31,7 @@ function checkSectionTriggers(notice: ExtractedNotice): { reason: string; risk: 
   }
   const isCancel =
     notice.noticeType === 'REG_17_REGISTRATION_CANCEL' ||
-    notice.sectionsCited.some(s => s.includes('29'))
+    notice.sectionsCited.some(s => /^Section 29(?:$|\()/i.test(s))
   if (isCancel) {
     return {
       reason:
@@ -50,17 +48,22 @@ function checkFinancialAndConfidenceTriggers(
   minConfidence: number
 ): string[] {
   const reasons: string[] = []
-  const total = Math.max(notice.totalStatedDemand, notice.taxDemand)
+  const total = Math.max(notice.totalStatedDemand ?? -1, notice.taxDemand ?? -1)
   if (total >= threshold) {
     reasons.push(
       `Total demand (₹${total.toLocaleString('en-IN')}) exceeds the ₹${threshold.toLocaleString('en-IN')} small-business risk threshold.`
     )
   }
-  if (notice.extractionConfidence < minConfidence) {
+  if (notice.extractionConfidence !== null && notice.extractionConfidence < minConfidence) {
     reasons.push(
       `Notice extraction confidence (${Math.round(notice.extractionConfidence * 100)}%) is below standard safety threshold. Manual verification by a professional is advised.`
     )
   }
+  if (
+    Object.values(notice.amountSources ?? {}).some(x => x.status === 'uncertain') ||
+    notice.noticeType === 'OTHER_GST_NOTICE'
+  )
+    reasons.push('Uncertain extraction: review the original notice.')
   return reasons
 }
 

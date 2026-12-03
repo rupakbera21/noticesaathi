@@ -16,7 +16,7 @@ export function HowItWorksSection() {
     {
       num: '03',
       title: 'Prepare your response',
-      desc: 'Generate a structured Section 75(4) formal draft reply with personal hearing prayer.',
+      desc: 'Prepare a review draft using only your confirmed facts.',
     },
   ]
 
@@ -127,8 +127,8 @@ const FEATURES = [
         />
       </svg>
     ),
-    title: 'Section 75(4) Draft Reply',
-    desc: 'Generates a structured reply framework, explicitly requesting a personal hearing before any adverse tax decision is finalized.',
+    title: 'Draft Reply for Review',
+    desc: 'Separates the notice allegations from your response and marks missing details for review.',
   },
   {
     icon: (
@@ -215,26 +215,9 @@ export function MeasurementSection() {
               How We Measured Accuracy
             </h2>
             <p className="text-xs text-[var(--text-secondary)] max-w-2xl leading-relaxed">
-              Every build of NoticeSaathi is tested against a gold-standard dataset of synthetic
-              Indian GST notices (ASMT-10, DRC-01, GSTR-3A, and DRC-01A). In automated tests, our
-              extraction and triage pipeline achieves 100% classification accuracy, 100% arithmetic
-              demand consistency, and 100% recall on high-risk CA escalations.
+              Synthetic tests check selected extraction and arithmetic cases. Confirm results
+              against the original notice.
             </p>
-            <div className="flex flex-wrap gap-4 pt-1 text-[11px] font-mono text-[var(--text-secondary)]">
-              <div>
-                <span className="font-bold text-[var(--text-primary)]">4</span> Synthetic Notices
-              </div>
-              <div>•</div>
-              <div>
-                <span className="font-bold text-emerald-700 dark:text-emerald-400">100%</span>{' '}
-                Demand Accuracy
-              </div>
-              <div>•</div>
-              <div>
-                <span className="font-bold text-emerald-700 dark:text-emerald-400">100%</span> CA
-                Escalation Recall
-              </div>
-            </div>
           </div>
           <Link
             href="/trust"

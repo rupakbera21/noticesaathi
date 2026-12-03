@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React from 'react'
 import { FormattedExplanation } from './FormattedExplanation'
 
 interface ExplanationTabsProps {
@@ -29,6 +29,18 @@ function LanguageTabButtons({
         <button
           key={tab.id}
           role="tab"
+          id={'explain-' + tab.id}
+          aria-controls="explain-panel"
+          tabIndex={activeTab === tab.id ? 0 : -1}
+          onKeyDown={e => {
+            const i = tabs.indexOf(tab)
+            const next = { ArrowRight: (i + 1) % 3, ArrowLeft: (i + 2) % 3, Home: 0, End: 2 }[e.key]
+            if (next === undefined) return
+            e.preventDefault()
+            const id = tabs[next]!.id
+            onTabClick(id)
+            document.getElementById('explain-' + id)?.focus()
+          }}
           aria-selected={activeTab === tab.id}
           className={`rounded-md px-3 py-1 text-xs font-semibold transition-all ${
             activeTab === tab.id
@@ -51,13 +63,6 @@ export function ExplanationTabs({
   currentLanguage,
   loading,
 }: ExplanationTabsProps) {
-  const [activeTab, setActiveTab] = useState<'en' | 'hi' | 'bn'>(currentLanguage)
-
-  function handleTabClick(lang: 'en' | 'hi' | 'bn') {
-    setActiveTab(lang)
-    onLanguageChange(lang)
-  }
-
   return (
     <div
       className="w-full rounded-2xl border p-5 backdrop-blur-md shadow-xs"
@@ -74,11 +79,15 @@ export function ExplanationTabs({
         <h3 className="text-sm font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
           Plain-Language Legal Explanation
         </h3>
-        <LanguageTabButtons activeTab={activeTab} onTabClick={handleTabClick} />
+        <LanguageTabButtons activeTab={currentLanguage} onTabClick={onLanguageChange} />
       </div>
 
       <div
         className="mt-4 min-h-[120px] text-sm leading-relaxed text-slate-800 dark:text-gray-200"
+        role="tabpanel"
+        id="explain-panel"
+        aria-labelledby={'explain-' + currentLanguage}
+        lang={currentLanguage}
         data-testid="explanation-content"
       >
         {loading ? (

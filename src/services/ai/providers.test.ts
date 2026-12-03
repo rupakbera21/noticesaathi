@@ -242,7 +242,7 @@ describe('AI Providers: Gemini & Groq implementations', () => {
 
     const res = await orchestrator.extractNoticeFacts('Sample notice text')
     expect(res.providerUsed).toBe('GEMINI')
-    expect(res.notice.noticeType).toBe('ASMT_10_SCRUTINY')
+    expect(res.notice.noticeType).toBe('OTHER_GST_NOTICE')
 
     const exp = await orchestrator.generateExplanation(res.notice, 'Context', 'en')
     expect(exp).toContain('Gemini')
@@ -262,6 +262,6 @@ describe('AI Providers: Gemini & Groq implementations', () => {
 
     const res = await orchestrator.extractNoticeFacts('Sample notice text')
     expect(res.providerUsed).toBe('GROQ')
-    expect(res.notice.noticeType).toBe('DRC_01_DEMAND_NON_FRAUD')
+    expect(res.notice.noticeType).toBe('OTHER_GST_NOTICE')
   })
 })

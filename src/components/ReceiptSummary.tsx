@@ -63,6 +63,11 @@ function ReceiptHeader({
             }`}
             data-testid="deadline-badge"
           >
+            {deadline.status === 'derived'
+              ? 'Calculated: '
+              : deadline.status === 'explicit'
+                ? 'Stated: '
+                : ''}
             {deadline.isExpired
               ? `Response Expired (${deadline.formattedDate})`
               : `${deadline.remainingDays} Days Left (${deadline.formattedDate})`}
@@ -91,7 +96,7 @@ function NoticeMetaGrid({ notice }: { notice: ExtractedNotice }) {
           className="font-mono font-semibold text-slate-800 dark:text-gray-200"
           data-testid="notice-reference"
         >
-          {notice.noticeReferenceNumber || 'Pending DIN'}
+          {notice.noticeReferenceNumber || 'Not established'}
         </span>
       </div>
       <div>
@@ -103,7 +108,7 @@ function NoticeMetaGrid({ notice }: { notice: ExtractedNotice }) {
       <div>
         <span className="block text-slate-500 dark:text-gray-400">Tax Period</span>
         <span className="font-semibold text-slate-800 dark:text-gray-200">
-          {notice.taxPeriod || 'Specified Period'}
+          {notice.taxPeriod || 'Not established'}
         </span>
       </div>
     </div>
@@ -121,7 +126,7 @@ function DemandRowWithExcerpt({
   onToggle,
 }: {
   label: string
-  amount: number
+  amount: number | null
   testId: string
   btnTestId: string
   panelId: string
@@ -152,7 +157,7 @@ function DemandRowWithExcerpt({
           className="font-semibold tabular-nums text-[var(--text-primary)]"
           data-testid={testId}
         >
-          ₹{amount.toLocaleString('en-IN')}
+          {amount === null ? 'Not established' : '₹' + amount.toLocaleString('en-IN')}
         </span>
       </div>
       {isOpen && excerpt && <SourceExcerptView excerpt={excerpt} id={panelId} />}
@@ -179,7 +184,7 @@ function FinancialBreakdown({ notice }: { notice: ExtractedNotice }) {
       />
 
       <DemandRowWithExcerpt
-        label="Interest (Section 50 CGST)"
+        label="Interest stated in notice"
         amount={notice.interestDemand}
         testId="amount-interest"
         btnTestId="show-interest-excerpt-btn"
@@ -190,19 +195,23 @@ function FinancialBreakdown({ notice }: { notice: ExtractedNotice }) {
       />
 
       <div className="flex justify-between py-1.5 text-[var(--text-secondary)] border-b border-[var(--border-subtle)]">
-        <span>Penalty (Section 73 / Section 74)</span>
+        <span>Penalty stated in notice</span>
         <span
           className="font-semibold tabular-nums text-[var(--text-primary)]"
           data-testid="amount-penalty"
         >
-          ₹{notice.penaltyDemand.toLocaleString('en-IN')}
+          {notice.penaltyDemand === null
+            ? 'Not established'
+            : '₹' + notice.penaltyDemand.toLocaleString('en-IN')}
         </span>
       </div>
-      {notice.otherDemand > 0 && (
+      {notice.otherDemand !== null && notice.otherDemand > 0 && (
         <div className="flex justify-between py-1.5 text-[var(--text-secondary)] border-b border-[var(--border-subtle)]">
           <span>Other Late Fee / Fees</span>
           <span className="font-semibold tabular-nums text-[var(--text-primary)]">
-            ₹{notice.otherDemand.toLocaleString('en-IN')}
+            {notice.otherDemand === null
+              ? 'Not established'
+              : '₹' + notice.otherDemand.toLocaleString('en-IN')}
           </span>
         </div>
       )}
@@ -213,7 +222,9 @@ function FinancialBreakdown({ notice }: { notice: ExtractedNotice }) {
           className="text-base text-[var(--color-primary)] font-black tabular-nums"
           data-testid="amount-total"
         >
-          ₹{notice.totalStatedDemand.toLocaleString('en-IN')}
+          {notice.totalStatedDemand === null
+            ? 'Not established'
+            : '₹' + notice.totalStatedDemand.toLocaleString('en-IN')}
         </span>
       </div>
     </div>
@@ -247,7 +258,7 @@ export function ReceiptSummary({ notice, totals, deadline }: ReceiptSummaryProps
                 clipRule="evenodd"
               />
             </svg>
-            Line items match total stated demand exactly.
+            Line items agree within ₹1 rounding tolerance.
           </span>
         ) : (
           <span

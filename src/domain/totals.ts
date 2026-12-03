@@ -1,15 +1,15 @@
 export interface TotalsBreakdown {
-  taxDemand: number
-  interestDemand: number
-  penaltyDemand: number
-  otherDemand?: number
-  statedTotal: number
+  taxDemand: number | null
+  interestDemand: number | null
+  penaltyDemand: number | null
+  otherDemand?: number | null
+  statedTotal: number | null
 }
 
 export interface TotalsConsistencyResult {
-  computedTotal: number
-  statedTotal: number
-  difference: number
+  computedTotal: number | null
+  statedTotal: number | null
+  difference: number | null
   isConsistent: boolean
   hasDiscrepancy: boolean
   discrepancyMessage: string | null
@@ -20,14 +20,23 @@ export interface TotalsConsistencyResult {
  * Pure function. Uses ₹1 tolerance for minor rounding differences.
  */
 export function checkTotalsConsistency(breakdown: TotalsBreakdown): TotalsConsistencyResult {
-  const {
-    taxDemand = 0,
-    interestDemand = 0,
-    penaltyDemand = 0,
-    otherDemand = 0,
-    statedTotal = 0,
-  } = breakdown
+  const { taxDemand, interestDemand, penaltyDemand, otherDemand = 0, statedTotal } = breakdown
 
+  if (
+    taxDemand == null ||
+    interestDemand == null ||
+    penaltyDemand == null ||
+    otherDemand == null ||
+    statedTotal == null
+  )
+    return {
+      computedTotal: null,
+      statedTotal,
+      difference: null,
+      isConsistent: false,
+      hasDiscrepancy: false,
+      discrepancyMessage: 'Incomplete breakdown — total cannot be verified.',
+    }
   const computedTotal =
     Math.round((taxDemand + interestDemand + penaltyDemand + otherDemand) * 100) / 100
   const normalizedStated = Math.round(statedTotal * 100) / 100
@@ -38,7 +47,7 @@ export function checkTotalsConsistency(breakdown: TotalsBreakdown): TotalsConsis
 
   const discrepancyMessage = isConsistent
     ? null
-    : `Total mismatch: Sum of tax (₹${taxDemand}) + interest (₹${interestDemand}) + penalty (₹${penaltyDemand}) = ₹${computedTotal}, but notice states ₹${statedTotal}.`
+    : `Total mismatch: Sum of tax (₹${taxDemand}) + interest (₹${interestDemand}) + penalty (₹${penaltyDemand}) + other fees (₹${otherDemand}) = ₹${computedTotal}, but notice states ₹${statedTotal}.`
 
   return {
     computedTotal,

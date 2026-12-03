@@ -58,7 +58,7 @@ export function TrustArchitectureSection() {
                 <td className="py-2.5 pr-4 font-mono font-medium">Browser Client</td>
                 <td className="py-2.5 pr-4">File selection, text editing, receipt display</td>
                 <td className="py-2.5 pr-4">
-                  Notice text is stored strictly in client-side component state during your active
+                  The browser keeps its copy of the notice in component state during your active
                   session.
                 </td>
               </tr>
@@ -74,7 +74,7 @@ export function TrustArchitectureSection() {
               </tr>
               <tr>
                 <td className="py-2.5 pr-4 font-mono font-medium">AI Providers (Gemini / Groq)</td>
-                <td className="py-2.5 pr-4">Fallback extraction and regional translation</td>
+                <td className="py-2.5 pr-4">Optional comparison of extracted facts</td>
                 <td className="py-2.5 pr-4">
                   Processed via HTTPS per provider API terms. Upstream cloud provider logging, data
                   retention, and system-level retention policies are unverified.
@@ -82,11 +82,10 @@ export function TrustArchitectureSection() {
               </tr>
               <tr>
                 <td className="py-2.5 pr-4 font-mono font-medium">Upstash Redis</td>
-                <td className="py-2.5 pr-4">IP rate limiting and SHA-256 hashed cache</td>
                 <td className="py-2.5 pr-4">
-                  Only cryptographic hashes and transient rate counts are retained with automatic
-                  24-hour TTL expiration.
+                  Request budget counters; private response caching disabled
                 </td>
+                <td className="py-2.5 pr-4">Notice content is not stored in the rate limiter.</td>
               </tr>
             </tbody>
           </table>
@@ -158,8 +157,8 @@ export function TrustEscalationSection() {
             1. Fraud &amp; Wilful Misstatement
           </div>
           <p className="text-slate-600 dark:text-gray-400">
-            Notices citing Section 74 carry severe 100% penalties and potential prosecution.
-            Professional legal defense is essential.
+            Review allegations and the applicable period with a qualified adviser. Professional
+            legal defense is essential.
           </p>
         </div>
         <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 dark:bg-black/30 dark:border-white/10">
@@ -207,66 +206,9 @@ export function TrustBenchmarkSection() {
       </div>
 
       <p className="text-xs text-slate-600 dark:text-gray-400 leading-relaxed">
-        Every build of NoticeSaathi is verified against a curated gold-standard benchmark dataset (
-        <code className="font-mono text-indigo-600 dark:text-indigo-400">
-          evals/dataset/synthetic-notices.json
-        </code>
-        ) composed of synthetic notices that mirror real-world Indian departmental notices without
-        containing any confidential taxpayer data.
+        Synthetic examples exercise selected software behavior. They do not establish accuracy on
+        your notice or verify current law.
       </p>
-
-      <div className="overflow-x-auto">
-        <table className="w-full text-left text-xs border-collapse">
-          <thead>
-            <tr className="border-b border-slate-200 dark:border-[#252542] text-slate-500 dark:text-gray-400">
-              <th className="py-2 pr-4 font-semibold">Evaluation Metric</th>
-              <th className="py-2 pr-4 font-semibold">Pass Target</th>
-              <th className="py-2 pr-4 font-semibold">Measured Score</th>
-              <th className="py-2 pr-4 font-semibold">Scope &amp; Coverage</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-slate-100 dark:divide-[#1e1e38] text-slate-700 dark:text-gray-300">
-            <tr>
-              <td className="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white">
-                Notice Type Classification
-              </td>
-              <td className="py-2.5 pr-4">≥ 90%</td>
-              <td className="py-2.5 pr-4 font-bold text-emerald-600 dark:text-emerald-400">100%</td>
-              <td className="py-2.5 pr-4">Tested on ASMT-10, DRC-01, GSTR-3A, and DRC-01A.</td>
-            </tr>
-            <tr>
-              <td className="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white">
-                Demand Amount Accuracy
-              </td>
-              <td className="py-2.5 pr-4">≥ 95%</td>
-              <td className="py-2.5 pr-4 font-bold text-emerald-600 dark:text-emerald-400">100%</td>
-              <td className="py-2.5 pr-4">
-                Zero divergence across tax, interest, penalty, and total sum.
-              </td>
-            </tr>
-            <tr>
-              <td className="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white">
-                CA Escalation Decision
-              </td>
-              <td className="py-2.5 pr-4">100%</td>
-              <td className="py-2.5 pr-4 font-bold text-emerald-600 dark:text-emerald-400">100%</td>
-              <td className="py-2.5 pr-4">
-                Zero false negatives on fraud allegations and ₹5,00,000 threshold.
-              </td>
-            </tr>
-            <tr>
-              <td className="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white">
-                Citation Recall
-              </td>
-              <td className="py-2.5 pr-4">≥ 80%</td>
-              <td className="py-2.5 pr-4 font-bold text-emerald-600 dark:text-emerald-400">100%</td>
-              <td className="py-2.5 pr-4">
-                Statutory sections (61, 73, 74, 46, 50) correctly identified.
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
     </section>
   )
 }

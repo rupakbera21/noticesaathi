@@ -134,7 +134,7 @@ export function usePrinterAnimation({
             frameId = requestAnimationFrame(step)
           } else {
             setPhase('settled')
-            if (!hasAutoScrolled.current && onScrollToResult) {
+            if (!prefersReduced && !hasAutoScrolled.current && onScrollToResult) {
               hasAutoScrolled.current = true
               onScrollToResult()
             }

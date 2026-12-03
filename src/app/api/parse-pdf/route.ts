@@ -1,73 +1,89 @@
 import { NextRequest, NextResponse } from 'next/server'
-import pdfParse from 'pdf-parse'
-
-export const dynamic = 'force-dynamic'
-
-interface ParsePdfResult {
-  text: string
-  numPages: number
-  charCount: number
-  filename: string
+import { Worker } from 'node:worker_threads'
+import path from 'node:path'
+import { admit, readBytes, safeError, InputError } from '@/services/admission'
+export const runtime = 'nodejs'
+const fileLimit = 4 * 1024 * 1024
+let active = 0
+type Parsed = { text: string; numPages: number }
+function parsePdf(bytes: Buffer): Promise<Parsed> {
+  return new Promise((resolve, reject) => {
+    const worker = new Worker(path.join(process.cwd(), 'scripts/parse-pdf-worker.mjs'), {
+      workerData: { bytes },
+      resourceLimits: { maxOldGenerationSizeMb: 96 },
+    })
+    const timer = setTimeout(() => {
+      void worker.terminate()
+      reject(new InputError(422, 'PDF took too long to process'))
+    }, 8000)
+    worker.once('message', (msg: Parsed | { error: string; status: number }) => {
+      clearTimeout(timer)
+      void worker.terminate()
+      if ('error' in msg) reject(new InputError(msg.status, msg.error))
+      else resolve(msg)
+    })
+    worker.once('error', () => {
+      clearTimeout(timer)
+      reject(new InputError(422, 'Cannot process PDF'))
+    })
+    worker.once('exit', () => {
+      clearTimeout(timer)
+      reject(new InputError(422, 'PDF processing stopped'))
+    })
+  })
 }
-
-async function extractTextFromBuffer(buffer: Buffer, filename: string): Promise<ParsePdfResult> {
-  const isTxt = filename.toLowerCase().endsWith('.txt')
-  if (isTxt) {
-    const text = buffer.toString('utf-8')
-    return {
-      text,
-      numPages: 1,
-      charCount: text.length,
-      filename,
-    }
-  }
-
-  const parsed = await pdfParse(buffer)
-  const cleanedText = parsed.text.trim()
-  return {
-    text: cleanedText,
-    numPages: parsed.numpages || 1,
-    charCount: cleanedText.length,
-    filename,
-  }
-}
-
-export async function POST(req: NextRequest) {
+async function extract(file: File) {
+  if (file.size > fileLimit) throw new InputError(413, 'File exceeds maximum size of 4 MiB')
+  const bytes = Buffer.from(await file.arrayBuffer())
+  if (
+    /\.pdf$/i.test(file.name) &&
+    ['application/pdf', 'application/octet-stream', ''].includes(file.type) &&
+    bytes.subarray(0, 5).toString() === '%PDF-'
+  )
+    return parsePdf(bytes)
+  if (
+    !/\.txt$/i.test(file.name) ||
+    !['text/plain', 'application/octet-stream', ''].includes(file.type) ||
+    bytes.includes(0)
+  )
+    throw new InputError(415, 'Expected a PDF or UTF-8 text file')
   try {
-    const formData = await req.formData()
-    const file = formData.get('file') as File | null
-
-    if (!file) {
-      return NextResponse.json({ error: 'No file provided in form-data' }, { status: 400 })
+    return { text: new TextDecoder('utf-8', { fatal: true }).decode(bytes).trim(), numPages: 1 }
+  } catch {
+    throw new InputError(415, 'Invalid UTF-8 text')
+  }
+}
+export async function POST(req: NextRequest) {
+  const denied = await admit(req, 'parse-pdf')
+  if (denied) return denied
+  if (active >= 2)
+    return NextResponse.json(
+      { error: 'Parser busy' },
+      { status: 429, headers: { 'Retry-After': '5' } }
+    )
+  active++
+  try {
+    const bytes = await readBytes(req, fileLimit + 65536)
+    let form: FormData
+    try {
+      form = await new Response(new Uint8Array(bytes), { headers: req.headers }).formData()
+    } catch {
+      throw new InputError(400, 'Invalid multipart data')
     }
-
-    if (file.size > 10 * 1024 * 1024) {
-      return NextResponse.json({ error: 'File exceeds maximum size of 10MB' }, { status: 400 })
-    }
-
-    const arrayBuffer = await file.arrayBuffer()
-    const buffer = Buffer.from(arrayBuffer)
-    const result = await extractTextFromBuffer(buffer, file.name)
-
-    if (!result.text || result.text.length < 10) {
-      return NextResponse.json(
-        {
-          error:
-            'Could not extract text from this PDF. Please ensure the PDF contains digital text rather than scanned images without OCR.',
-        },
-        { status: 422 }
-      )
-    }
-
+    const file = form.get('file')
+    if (!file || typeof file === 'string') throw new InputError(400, 'No file provided')
+    const result = await extract(file)
+    if (result.text.length > 25000) throw new InputError(413, 'Text exceeds 25,000 characters')
+    if (result.text.length < 20) throw new InputError(422, 'Insufficient readable text')
     return NextResponse.json({
       success: true,
-      text: result.text,
-      numPages: result.numPages,
-      charCount: result.charCount,
-      filename: result.filename,
+      ...result,
+      filename: file.name,
+      charCount: result.text.length,
     })
-  } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : 'Failed to parse file'
-    return NextResponse.json({ error: message }, { status: 500 })
+  } catch (e) {
+    return safeError(e)
+  } finally {
+    active--
   }
 }

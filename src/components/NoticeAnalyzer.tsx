@@ -46,7 +46,24 @@ function scrollToResults() {
   }
 }
 
+function useSampleSelection(load: (key: SampleKey, text: string) => void) {
+  useEffect(() => {
+    const handleLoadSample = (e: Event) => {
+      const customEvent = e as CustomEvent<SampleKey>
+      const key = customEvent.detail
+      const sampleText = getSampleNoticeText(key)
+      if (sampleText) {
+        load(key, sampleText)
+        scrollToNoticeInput()
+      }
+    }
+    window.addEventListener('noticesaathi:load-sample', handleLoadSample)
+    return () => window.removeEventListener('noticesaathi:load-sample', handleLoadSample)
+  }, [load])
+}
 function useNoticeState() {
+  const current = React.useRef<AbortController | null>(null)
+  const [processing, setProcessing] = useState<'rules' | 'providers'>('rules')
   const [noticeText, setNoticeText] = useState('')
   const [selectedSample, setSelectedSample] = useState<SampleKey | null>(null)
   const [uploadedFile, setUploadedFile] = useState<{ name: string; chars: number } | null>(null)
@@ -56,49 +73,55 @@ function useNoticeState() {
   const [analysis, setAnalysis] = useState<AnalysisResponse | null>(null)
   const [isDraftModalOpen, setIsDraftModalOpen] = useState(false)
 
-  useEffect(() => {
-    const handleLoadSample = (e: Event) => {
-      const customEvent = e as CustomEvent<SampleKey>
-      const key = customEvent.detail
-      const sampleText = getSampleNoticeText(key)
-      if (sampleText) {
-        setSelectedSample(key)
-        setNoticeText(sampleText)
-        setUploadedFile(null)
-        setAnalysis(null)
-        setError(null)
-        scrollToNoticeInput()
-      }
-    }
-    window.addEventListener('noticesaathi:load-sample', handleLoadSample)
-    return () => window.removeEventListener('noticesaathi:load-sample', handleLoadSample)
+  const invalidate = React.useCallback(() => {
+    current.current?.abort()
+    setAnalysis(null)
+    setLoading(false)
+    setIsDraftModalOpen(false)
+    setError(null)
   }, [])
-
-  const handleAnalyze = async (selectedLang: 'en' | 'hi' | 'bn' = language) => {
+  useSampleSelection(
+    React.useCallback(
+      (key, t) => {
+        setSelectedSample(key)
+        setNoticeText(t)
+        setUploadedFile(null)
+        invalidate()
+      },
+      [invalidate]
+    )
+  )
+  const handleAnalyze = async () => {
     if (noticeText.trim().length < 20) {
       setError('Please enter at least 20 characters of the notice text.')
       return
     }
+    invalidate()
+    const request = new AbortController()
+    current.current = request
     setLoading(true)
-    setError(null)
     try {
       const res = await fetch('/api/analyze', {
         method: 'POST',
+        signal: request.signal,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ noticeText, language: selectedLang }),
+        body: JSON.stringify({ noticeText, processing, language }),
       })
       const data = await res.json()
       if (!res.ok) throw new Error(data.error || 'Failed to analyze notice')
-      setAnalysis(data)
+      if (!request.signal.aborted) setAnalysis(data)
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Analysis failed')
+      if (!request.signal.aborted) setError(err instanceof Error ? err.message : 'Analysis failed')
     } finally {
-      setLoading(false)
+      if (!request.signal.aborted) setLoading(false)
     }
   }
 
   return {
     noticeText,
+    processing,
+    setProcessing,
+    invalidate,
     setNoticeText,
     selectedSample,
     setSelectedSample,
@@ -110,7 +133,6 @@ function useNoticeState() {
     error,
     setError,
     analysis,
-    setAnalysis,
     isDraftModalOpen,
     setIsDraftModalOpen,
     handleAnalyze,
@@ -126,34 +148,45 @@ export function NoticeAnalyzer() {
         selectedSample={state.selectedSample}
         onSelect={(key, t) => {
           state.setSelectedSample(key)
+          state.invalidate()
           state.setNoticeText(t)
           state.setUploadedFile(null)
-          state.setAnalysis(null)
         }}
       />
+      <label className="block text-sm">
+        <input
+          type="checkbox"
+          checked={state.processing === 'providers'}
+          onChange={e => {
+            state.invalidate()
+            state.setProcessing(e.target.checked ? 'providers' : 'rules')
+          }}
+        />{' '}
+        Allow Gemini and, if unavailable, Groq to check the original unmasked text. Leave unchecked
+        for server-side rules only.
+      </label>
       <NoticeInputCard
         noticeText={state.noticeText}
         setNoticeText={t => {
+          state.invalidate()
           state.setNoticeText(t)
+          state.setUploadedFile(null)
           state.setSelectedSample(null)
         }}
         uploadedFile={state.uploadedFile}
         onClearUpload={() => {
           state.setUploadedFile(null)
+          state.invalidate()
           state.setNoticeText('')
         }}
         onTextExtracted={(txt, fn, count) => {
           state.setNoticeText(txt)
           state.setUploadedFile({ name: fn, chars: count })
           state.setSelectedSample(null)
-          state.setAnalysis(null)
-          state.setError(null)
+          state.invalidate()
         }}
         language={state.language}
-        onLanguageChange={l => {
-          state.setLanguage(l)
-          if (state.analysis) state.handleAnalyze(l)
-        }}
+        onLanguageChange={state.setLanguage}
         onAnalyze={() => state.handleAnalyze()}
         loading={state.loading}
         error={state.error}
@@ -180,10 +213,7 @@ export function NoticeAnalyzer() {
         language={state.language}
         loading={state.loading}
         isDraftModalOpen={state.isDraftModalOpen}
-        onLanguageChange={l => {
-          state.setLanguage(l)
-          state.handleAnalyze(l)
-        }}
+        onLanguageChange={state.setLanguage}
         onOpenDraftModal={() => state.setIsDraftModalOpen(true)}
         onCloseDraftModal={() => state.setIsDraftModalOpen(false)}
       />

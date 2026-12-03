@@ -7,7 +7,7 @@ const FAQS = [
   },
   {
     q: 'Can I copy the generated draft reply directly to the GST portal without review?',
-    a: 'No. You must review the draft before submitting. NoticeSaathi generates an editable working reply template with statutory grounds and a Section 75(4) personal hearing prayer. You should verify dates and invoice numbers, attach reconciliation statements, and consult a Chartered Accountant on high-risk matters.',
+    a: 'No. You must review the draft before submitting. NoticeSaathi generates an editable working reply template with placeholders for your confirmed facts. You should verify dates and invoice numbers, attach reconciliation statements, and consult a Chartered Accountant on high-risk matters.',
   },
   {
     q: 'When should I escalate my notice to a human Chartered Accountant (CA)?',
@@ -15,7 +15,7 @@ const FAQS = [
   },
   {
     q: 'How does NoticeSaathi verify interest and demand amounts?',
-    a: 'NoticeSaathi parses the amounts stated on the notice and checks their mathematical consistency in pure code logic. It does not guess missing delay periods. Independent interest estimates are calculated only when the required delay inputs and statutory rates are established from notice facts.',
+    a: 'NoticeSaathi parses the amounts stated on the notice and checks their mathematical consistency in pure code logic. It does not guess missing delay periods. Independent interest and late-fee estimates are unavailable.',
   },
   {
     q: 'Is NoticeSaathi legally binding or considered formal legal advice?',

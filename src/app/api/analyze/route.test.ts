@@ -36,7 +36,8 @@ describe('POST /api/analyze', () => {
     expect(body.notice.noticeType).toBe('ASMT_10_SCRUTINY')
     expect(body.notice.taxDemand).toBe(50000)
     expect(body.notice.totalStatedDemand).toBe(54500)
-    expect(body.totals.isConsistent).toBe(true)
+    expect(body.totals.isConsistent).toBe(false)
+    expect(body.totals.computedTotal).toBeNull()
     expect(body.escalation.shouldEscalate).toBe(false)
     expect(body.citations.length).toBeGreaterThan(0)
     expect(body.explanation).toContain('Scrutiny of Returns')
@@ -110,7 +111,8 @@ describe('POST /api/analyze', () => {
     const res = await POST(req)
     const body = await res.json()
     expect(body.notice.noticeType).toBe('GSTR_3A_NON_FILER')
-    expect(body.notice.documentsRequested).toContain('Filed GSTR-3B return copy and ARN receipt')
+    expect(body.notice.documentsRequested).toEqual([])
+    expect(body.notice.suggestedDocuments).toContain('Filed GSTR-3B return copy and ARN receipt')
   })
 
   it('preserves deadline uncertainty when notice lacks date and reply period', async () => {

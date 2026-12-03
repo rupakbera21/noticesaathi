@@ -23,7 +23,8 @@ function UploadSuccessBanner({
         </span>
         <span className="truncate">
           Extracted from <strong className="font-semibold">{uploadedFile.name}</strong> (
-          {uploadedFile.chars.toLocaleString('en-IN')} chars)
+          {uploadedFile.chars.toLocaleString('en-IN')} chars). Check every page; partial text or
+          images may be missing.
         </span>
       </div>
       <div className="flex items-center gap-3 shrink-0 ml-2">
@@ -195,6 +196,20 @@ function NoticeCardHeader({
   )
 }
 
+type InputProps = {
+  noticeText: string
+  setNoticeText: (v: string) => void
+  uploadedFile: { name: string; chars: number } | null
+  onClearUpload: () => void
+  onTextExtracted: (text: string, filename: string, charCount: number) => void
+  language: 'en' | 'hi' | 'bn'
+  onLanguageChange: (v: 'en' | 'hi' | 'bn') => void
+  onAnalyze: () => void
+  loading: boolean
+  error: string | null
+  onError: (err: string) => void
+}
+
 export function NoticeInputCard({
   noticeText,
   setNoticeText,
@@ -207,19 +222,7 @@ export function NoticeInputCard({
   loading,
   error,
   onError,
-}: {
-  noticeText: string
-  setNoticeText: (v: string) => void
-  uploadedFile: { name: string; chars: number } | null
-  onClearUpload: () => void
-  onTextExtracted: (text: string, filename: string, charCount: number) => void
-  language: 'en' | 'hi' | 'bn'
-  onLanguageChange: (v: 'en' | 'hi' | 'bn') => void
-  onAnalyze: () => void
-  loading: boolean
-  error: string | null
-  onError: (err: string) => void
-}) {
+}: InputProps) {
   const { isDragging, handleDragOver, handleDragLeave, handleDrop } = useNoticeDragDrop(
     onTextExtracted,
     onError
@@ -263,6 +266,7 @@ export function NoticeInputCard({
       {error && (
         <div
           className="mt-3 rounded-lg border border-red-300 bg-red-50 p-3 text-xs text-red-800 dark:border-red-800 dark:bg-red-950/50 dark:text-red-300"
+          role="alert"
           data-testid="error-banner"
         >
           {error}
