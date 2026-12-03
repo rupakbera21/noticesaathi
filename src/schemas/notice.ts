@@ -13,6 +13,11 @@ export const NoticeTypeSchema = z.enum([
 
 export type NoticeType = z.infer<typeof NoticeTypeSchema>
 
+// A 25,000-character notice can contain more than 32 distinct citations.
+// Even the shortest recognized citation (e.g. Sec1) needs at least four
+// characters plus a separator, so this cap covers the analyzer's input.
+const MAX_CITATIONS = 5000
+
 export const ExtractedNoticeSchema = z.object({
   noticeType: NoticeTypeSchema,
   noticeTypeDescription: z.string().max(500),
@@ -23,8 +28,8 @@ export const ExtractedNoticeSchema = z.object({
   noticeDate: z.string().max(500).nullable().default(null), // ISO YYYY-MM-DD or raw
   serviceDate: z.string().max(500).nullable().optional(), // Date of service if specified
   taxPeriod: z.string().max(500).nullable().default(null), // e.g. "April 2024 to June 2024"
-  sectionsCited: z.array(z.string().max(500)).max(32).default([]), // e.g. ["Section 61", "Section 50"]
-  rulesCited: z.array(z.string().max(500)).max(32).default([]), // e.g. ["Rule 99"]
+  sectionsCited: z.array(z.string().max(500)).max(MAX_CITATIONS).default([]), // e.g. ["Section 61", "Section 50"]
+  rulesCited: z.array(z.string().max(500)).max(MAX_CITATIONS).default([]), // e.g. ["Rule 99"]
   formsCited: z.array(z.string().max(500)).max(32).default([]), // e.g. ["ASMT-10", "GSTR-3B"]
 
   // Financial amounts in INR

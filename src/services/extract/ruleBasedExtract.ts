@@ -40,7 +40,11 @@ const RULE_REGEX = /\bRule\s*(\d{1,3}[A-Za-z]?(?:\([0-9a-zA-Z]+\))*)/gi
 const FORM_REGEX =
   /\b(?:FORM\s+)?(ASMT[- ]?10|DRC[- ]?01[A-Za-z]?|GSTR[- ]?3A|REG[- ]?17|RFD[- ]?08|GSTR[- ]?3B|GSTR[- ]?1|GSTR[- ]?9)\b/gi
 const DIN_REGEX = /\b(?:DIN|Document Identification Number)[\s:-]*([0-9A-Z]{10,25})\b/i
-const REPLY_DAYS_REGEX = /\b(?:within|period of)\s+(\d{1,2})\s+days\b/i
+const REPLY_WINDOW_REGEX =
+  /\b(?:within(?:\s+(?:a|the)\s+period\s+of)?|period\s+of)\s+(\d{1,2}|thirty|fifteen)\s+days\b/gi
+const RESPONSE_ACTION =
+  /\b(?:reply|respond|show\s+cause|(?:furnish|submit|file|provide)\s+(?:(?:an?|the|your|said|such|written|formal)\s+)*(?:explanation|response|reply|submission|return))\b/i
+const WINDOW_END = /[;!?\r\n]|\.(?=\s|$)/
 
 const FRAUD_KEYWORDS = [
   'fraud',
@@ -70,7 +74,7 @@ function detectCitations(text: string): { sections: string[]; rules: string[]; f
   const fRegex = new RegExp(FORM_REGEX)
   while ((fMatch = fRegex.exec(text)) !== null) {
     if (fMatch[1]) {
-      const normalizedForm = fMatch[1].replace(/\s+/g, '-').toUpperCase()
+      const normalizedForm = fMatch[1].toUpperCase().replace(/^([A-Z]+)[ -]?(\d+[A-Z]?)$/, '$1-$2')
       if (!forms.includes(normalizedForm)) {
         forms.push(normalizedForm)
       }
@@ -153,15 +157,43 @@ function detectNoticeType(
   return { noticeType: 'OTHER_GST_NOTICE', hasFraud }
 }
 
-function replyDays(text: string) {
-  const n = text.match(REPLY_DAYS_REGEX)?.[1]
-  if (n) return Number(n)
-  return /within thirty days/i.test(text) ? 30 : /within fifteen days/i.test(text) ? 15 : null
+function selectReplyWindow(text: string) {
+  const matches = Array.from(text.matchAll(REPLY_WINDOW_REGEX))
+  const windows = matches.map((match, index) => {
+    const start = match.index!
+    const end = start + match[0].length
+    const previous = matches[index - 1]
+    const contextStart = previous ? previous.index! + previous[0].length : 0
+    const clause = text.slice(contextStart, start).split(WINDOW_END).at(-1) ?? ''
+    const nextStart = matches[index + 1]?.index ?? text.length
+    // Keep the day count and its anchor in the same clause.
+    const suffix = text.slice(end, Math.min(end + 120, nextStart)).split(WINDOW_END)[0]!
+    const anchor = suffix.match(
+      /^\s+(?:of|from)\s+(?:the\s+)?(?:date\s+of\s+(?:(?:this|the)\s+)?notice|issue date|date of issue|(?:date\s+of\s+)?(?:receipt|service))\b/i
+    )
+    const count = match[1]!.toLowerCase()
+    return {
+      days: count === 'thirty' ? 30 : count === 'fifteen' ? 15 : Number(count),
+      phrase: (match[0] + (anchor?.[0] ?? '')).trim(),
+      response: RESPONSE_ACTION.test(clause),
+    }
+  })
+  const responses = windows.filter(window => window.response)
+  if (responses.length === 1) return responses[0]
+  if (responses.length === 0 && windows.length === 1) return windows[0]
+  return undefined
 }
 function detectIdentifiers(text: string) {
   const gstinMatch = text.match(GSTIN_REGEX)
   const dinMatch = text.match(DIN_REGEX)
+  return {
+    detectedGstin: gstinMatch ? gstinMatch[0].toUpperCase() : null,
+    detectedDinOrRef: dinMatch?.[1] ?? null,
+    ...detectDates(text),
+  }
+}
 
+function detectDates(text: string) {
   const detectedDates = Array.from(
     text.matchAll(/\b(?:\d{4}[/-]\d{1,2}[/-]\d{1,2}|\d{1,2}[/-]\d{1,2}[/-]\d{4})\b/g)
   ).map(m => m[0])
@@ -171,37 +203,23 @@ function detectIdentifiers(text: string) {
   const explicitDeadlineMatch = text.match(
     /(?:reply (?:on or )?before|reply deadline|reply due date|furnish reply by)[\s:]+((?:\d{4}[/-]\d{1,2}[/-]\d{1,2}|\d{1,2}[/-]\d{1,2}[/-]\d{4}))(?!\d)/i
   )
-  const isReceiptBased = receiptBased(text)
+  const window = selectReplyWindow(text)
+  const deadlinePhrase = explicitDeadlineMatch?.[0] ?? window?.phrase ?? null
   return {
-    detectedGstin: gstinMatch ? gstinMatch[0].toUpperCase() : null,
-    detectedDinOrRef: dinMatch?.[1] ?? null,
-    replyDaysAllowed: replyDays(text),
-    ...sourceDates(text, explicitDeadlineMatch),
+    replyDaysAllowed: window?.days ?? null,
+    deadlinePhrase,
+    issueDate: extractIssueDate(text),
     detectedDates,
     detectedServiceDate: serviceDateMatch?.[1] ?? null,
     detectedExplicitDeadline: explicitDeadlineMatch?.[1] ?? null,
-    isReceiptBased,
+    isReceiptBased: /\b(?:receipt|service)\b/i.test(deadlinePhrase ?? ''),
   }
 }
-function sourceDates(text: string, explicitDeadlineMatch: RegExpMatchArray | null) {
-  return {
-    issueDate:
-      text.match(
-        /(?:^|\n)\s*(?:notice date|date of issue|date)\s*:\s*(\d{1,4}[/-]\d{1,2}[/-]\d{1,4})/i
-      )?.[1] ?? null,
-    deadlinePhrase:
-      explicitDeadlineMatch?.[0] ??
-      text.match(/(?:within|period of)\s+[^.\n]{1,120}/i)?.[0] ??
-      null,
-  }
-}
-function receiptBased(text: string) {
+function extractIssueDate(text: string) {
   return (
-    /\b(?:within|period of)\s+(?:\d{1,2}|thirty|fifteen)\s+days\s+(?:of|from)(?:\s+the)?\s+(?:date\s+of\s+)?(?:receipt|service)\b/i.test(
-      text
-    ) ||
-    /\bwithin\s+\d{1,2}\s+days\s+of\s+receipt\b/i.test(text) ||
-    /\b(?:receipt|service)\s+of\s+this\s+notice\b/i.test(text)
+    text.match(
+      /(?:^|\n)\s*(?:notice date|date of issue|date)\s*:\s*(\d{1,4}[/-]\d{1,2}[/-]\d{1,4})/i
+    )?.[1] ?? null
   )
 }
 
@@ -227,17 +245,6 @@ export function extractWithRules(rawNoticeText: string): RuleBasedExtractionResu
     detectedSections: citations.sections,
     detectedRules: citations.rules,
     detectedForms: citations.forms,
-    detectedGstin: identifiers.detectedGstin,
-    detectedDinOrRef: identifiers.detectedDinOrRef,
-    detectedDates: identifiers.detectedDates,
-    detectedServiceDate: identifiers.detectedServiceDate,
-    detectedExplicitDeadline: identifiers.detectedExplicitDeadline,
-    replyDaysAllowed: identifiers.replyDaysAllowed,
-    isReceiptBased: identifiers.isReceiptBased,
-    detectedTaxAmount: amounts.detectedTaxAmount,
-    detectedInterestAmount: amounts.detectedInterestAmount,
-    detectedPenaltyAmount: amounts.detectedPenaltyAmount,
-    detectedTotalAmount: amounts.detectedTotalAmount,
     hasFraudAllegations: typeResult.hasFraud,
   }
 }
