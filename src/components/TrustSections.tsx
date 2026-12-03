@@ -35,11 +35,11 @@ export function TrustArchitectureSection() {
       </div>
 
       <div className="rounded-xl border border-indigo-100 bg-indigo-50/60 p-4 text-xs text-indigo-950 dark:border-indigo-900/40 dark:bg-indigo-950/30 dark:text-indigo-200 leading-relaxed">
-        <strong>Transparent Processing Disclosure:</strong> When you paste text or upload a PDF
-        notice, the content is transmitted securely via HTTPS to our application server. To provide
-        accurate statutory extraction and explanations, text may be processed in-memory by cloud AI
-        providers (Google Gemini or Groq Cloud). We do not store persistent taxpayer profiles, track
-        your identity, or sell data.
+        <strong>Transparent Processing Disclosure:</strong> The upload screen reads PDFs and photos
+        on your device. OCR may download language files from NoticeSaathi, but it does not send the
+        document. This build does not send scanned or corrected notices for analysis. When you
+        analyze pasted text or unedited digital PDF text, that text is sent to our server and may be
+        processed by Gemini or Groq. The upload screen no longer uses the older server PDF API.
       </div>
 
       <div className="space-y-3">
@@ -56,15 +56,15 @@ export function TrustArchitectureSection() {
             <tbody className="divide-y divide-slate-100 dark:divide-[#1e1e38] text-slate-700 dark:text-gray-300">
               <tr>
                 <td className="py-2.5 pr-4 font-mono font-medium">Browser Client</td>
-                <td className="py-2.5 pr-4">File selection, text editing, receipt display</td>
+                <td className="py-2.5 pr-4">File reading, OCR, text review, receipt display</td>
                 <td className="py-2.5 pr-4">
-                  Notice text is stored strictly in client-side component state during your active
-                  session.
+                  Original pages and review edits stay in browser memory. No new storage for
+                  customer files or OCR output.
                 </td>
               </tr>
               <tr>
                 <td className="py-2.5 pr-4 font-mono font-medium">App Server (/api/analyze)</td>
-                <td className="py-2.5 pr-4">PDF parsing, regex rules, statutory retrieval</td>
+                <td className="py-2.5 pr-4">Regex rules, statutory retrieval</td>
                 <td className="py-2.5 pr-4">
                   Transient in-memory execution inside serverless functions. Notice text is sent to
                   our server for analysis and may be processed by Google Gemini or Groq. No

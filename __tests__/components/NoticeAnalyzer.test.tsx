@@ -1,6 +1,22 @@
 import React from 'react'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { NoticeAnalyzer } from '@/components/NoticeAnalyzer'
+import { extractNotice } from '@/features/scan/extract'
+import type { ScanDocument } from '@/features/scan/model'
+
+jest.mock('@/features/scan/extract', () => ({ extractNotice: jest.fn() }))
+const mockExtract = jest.mocked(extractNotice)
+const syntheticDoc: ScanDocument = {
+  name: 'synthetic.pdf',
+  kind: 'pdf',
+  pages: [
+    {
+      number: 1,
+      mode: 'digital',
+      lines: [{ text: 'FORM GST ASMT-10 Discrepancy Notice extracted from file' }],
+    },
+  ],
+}
 
 // Mock fetch globally
 const mockAnalysisData = {
@@ -69,18 +85,6 @@ describe('NoticeAnalyzer Component', () => {
           json: () => Promise.resolve(mockAnalysisData),
         })
       }
-      if (url.includes('/api/parse-pdf')) {
-        return Promise.resolve({
-          ok: true,
-          json: () =>
-            Promise.resolve({
-              success: true,
-              text: 'FORM GST ASMT-10 Discrepancy Notice extracted from file',
-              filename: 'test_notice.pdf',
-              charCount: 56,
-            }),
-        })
-      }
       if (url.includes('/api/draft-reply')) {
         return Promise.resolve({
           ok: true,
@@ -137,12 +141,16 @@ describe('NoticeAnalyzer Component', () => {
   })
 
   it('uploads a PDF/TXT notice file and populates notice text and success pill', async () => {
+    mockExtract.mockResolvedValueOnce({ ...syntheticDoc, name: 'test_notice.pdf' })
     render(<NoticeAnalyzer />)
     const fileInput = screen.getByTestId('pdf-file-input')
     const sampleFile = new File(['sample content'], 'test_notice.pdf', { type: 'application/pdf' })
 
     fireEvent.change(fileInput, { target: { files: [sampleFile] } })
 
+    const continueButton = await screen.findByRole('button', { name: 'Use digital PDF text' })
+    expect(fetch).not.toHaveBeenCalled()
+    fireEvent.click(continueButton)
     await waitFor(() => {
       expect(screen.getByTestId('upload-success-pill')).toBeInTheDocument()
     })
@@ -150,6 +158,56 @@ describe('NoticeAnalyzer Component', () => {
     const textarea = screen.getByTestId('notice-input-textarea') as HTMLTextAreaElement
     expect(textarea.value).toContain('FORM GST ASMT-10 Discrepancy Notice extracted from file')
     expect(screen.getByTestId('upload-success-pill')).toHaveTextContent('test_notice.pdf')
+  })
+
+  it('never starts analysis for an edited scan and updates the authoritative full text', async () => {
+    mockExtract.mockResolvedValueOnce({
+      ...syntheticDoc,
+      name: 'synthetic.png',
+      kind: 'png',
+      pages: [
+        {
+          number: 1,
+          mode: 'ocr',
+          lines: [{ text: 'FORM GST ASMT-10' }, { text: 'Tax demand: Rs 42,000' }],
+        },
+      ],
+    })
+    render(<NoticeAnalyzer />)
+    fireEvent.change(screen.getByTestId('pdf-file-input'), {
+      target: { files: [new File(['fake'], 'synthetic.png', { type: 'image/png' })] },
+    })
+    const amount = await screen.findByLabelText('Tax demand')
+    fireEvent.change(amount, { target: { value: 'Rs 45,000' } })
+    fireEvent.click(screen.getByText('View or edit all extracted text'))
+    expect(screen.getByRole('textbox', { name: 'Page 1' })).toHaveValue(
+      'FORM GST ASMT-10\nTax demand: Rs 45,000'
+    )
+    expect(screen.getByTestId('scan-analysis-blocked')).toBeInTheDocument()
+    expect(screen.queryByTestId('analyze-notice-btn')).not.toBeInTheDocument()
+    expect(fetch).not.toHaveBeenCalled()
+  })
+
+  it('aborts a replaced job and ignores its late results', async () => {
+    let endFirst!: (doc: ScanDocument) => void
+    mockExtract.mockImplementationOnce(
+      () =>
+        new Promise(resolve => {
+          endFirst = resolve
+        })
+    )
+    mockExtract.mockResolvedValueOnce(syntheticDoc)
+    render(<NoticeAnalyzer />)
+    const picker = screen.getByTestId('pdf-file-input')
+    fireEvent.change(picker, { target: { files: [new File(['one'], 'first.pdf')] } })
+    await waitFor(() => expect(mockExtract).toHaveBeenCalledTimes(1))
+    const firstSignal = mockExtract.mock.calls[0]?.[1].signal
+    fireEvent.change(picker, { target: { files: [new File(['two'], 'second.pdf')] } })
+    expect(firstSignal?.aborted).toBe(true)
+    await screen.findByRole('button', { name: 'Use digital PDF text' })
+    endFirst({ ...syntheticDoc, name: 'stale.pdf' })
+    expect(screen.getByText('second.pdf')).toBeInTheDocument()
+    expect(screen.queryByText('stale.pdf')).not.toBeInTheDocument()
   })
 
   it('highlights selected sample button border and toggles selection between samples', () => {

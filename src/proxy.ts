@@ -14,6 +14,7 @@ const CSP = [
   "script-src 'self' 'unsafe-inline'", // Next.js inline scripts; no eval
   "style-src 'self' 'unsafe-inline'", // Next.js critical CSS
   "img-src 'self' data: blob:",
+  "worker-src 'self'",
   "font-src 'self' https://fonts.gstatic.com",
   "connect-src 'self'", // expanded per-provider in Phase 3
   "frame-ancestors 'none'",
@@ -21,10 +22,19 @@ const CSP = [
   "form-action 'self'",
 ].join('; ')
 
-export function proxy(_request: NextRequest): NextResponse {
+export function proxy(request: NextRequest): NextResponse {
   const response = NextResponse.next()
 
-  response.headers.set('Content-Security-Policy', CSP)
+  const isOcrWorker = [
+    '/ocr-v1/ocr-controller.js',
+    '/ocr-v1/assets/tesseract-worker.min.js',
+    '/ocr-v1/assets/pdf.worker.min.mjs',
+  ].includes(request.nextUrl.pathname)
+  // Permit WebAssembly in these same-origin workers only, never in document script policy.
+  const policy = isOcrWorker
+    ? CSP.replace("script-src 'self' 'unsafe-inline'", "script-src 'self' 'wasm-unsafe-eval'")
+    : CSP
+  response.headers.set('Content-Security-Policy', policy)
   response.headers.set('X-Frame-Options', 'DENY')
   response.headers.set('X-Content-Type-Options', 'nosniff')
   response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin')

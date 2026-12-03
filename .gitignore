@@ -48,3 +48,6 @@ Thumbs.db
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+
+# Reproduced from lockfile before development/build; no customer data
+/public/ocr-v1/assets/

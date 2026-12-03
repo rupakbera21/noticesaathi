@@ -76,28 +76,31 @@ Results recorded in `evals/results/baseline-eval.json`:
 
 ## AI Tools, Models, and Libraries
 
-| Name                      | Type                                     | Purpose                                                                     |
-| ------------------------- | ---------------------------------------- | --------------------------------------------------------------------------- |
-| **Antigravity**           | AI Coding Assistant                      | Primary tool for architecting, building, and verifying the application      |
-| **Gemini**                | Language Model (`gemini-3.5-flash-lite`) | Primary extraction, multilingual summarization, and reply drafting engine   |
-| **Groq**                  | Language Model (`openai/gpt-oss-120b`)   | Multi-tier fallback provider when Gemini is rate-limited or unavailable     |
-| **Olostep**               | Web Data API                             | Ingesting official GST rules and circulars into structured knowledge chunks |
-| **Upstash Redis**         | Managed Redis Service                    | Distributed sliding window rate limiting and response caching               |
-| **Next.js**               | React Framework (`^16.4.6`)              | React Server Components, App Router, and Edge/Node API route handlers       |
-| **React**                 | UI Library (`^19.0.0`)                   | Declarative component model and state management                            |
-| **react-dom**             | React Rendering (`^19.0.0`)              | DOM rendering engine for React 19                                           |
-| **@google/generative-ai** | Google Gen AI SDK (`^0.21.0`)            | Official client SDK for Google Gemini models                                |
-| **groq-sdk**              | Groq SDK (`^0.9.1`)                      | High-performance inference client for fallback models                       |
-| **Zod**                   | Schema Validation (`^4.6.7`)             | Strict schema validation for API inputs, outputs, and notice models         |
-| **Zustand**               | State Management (`^5.0.2`)              | In-browser state for notice history and user preferences                    |
-| **MiniSearch**            | Full-Text Search Engine (`^7.1.1`)       | In-memory lexical search across CBIC knowledge base chunks                  |
-| **pdf-parse**             | Document Extraction (`^1.1.1`)           | Text extraction from uploaded official GST notice PDFs                      |
-| **@upstash/ratelimit**    | Rate Limiting (`^2.0.5`)                 | Distributed per-IP and per-route rate limiting                              |
-| **@upstash/redis**        | Redis Client (`^1.34.3`)                 | Serverless HTTP Redis client for edge environments                          |
-| **fast-check**            | Property Testing (`^3.23.2`)             | Property-based testing for interest and late fee calculation engines        |
-| **jest-axe**              | Accessibility Testing (`^9.0.0`)         | Automated WCAG AA accessibility compliance verification                     |
-| **@playwright/test**      | End-to-End Testing (`^1.49.1`)           | Multi-viewport visual and interaction testing across 4 viewports            |
-| **patch-package**         | Package Patch Tool (`^8.0.1`)            | Post-install patch support for npm dependencies                             |
+| Name                                                                               | Type                                     | Purpose                                                                     |
+| ---------------------------------------------------------------------------------- | ---------------------------------------- | --------------------------------------------------------------------------- |
+| **Antigravity**                                                                    | AI Coding Assistant                      | Primary tool for architecting, building, and verifying the application      |
+| **Gemini**                                                                         | Language Model (`gemini-3.5-flash-lite`) | Primary extraction, multilingual summarization, and reply drafting engine   |
+| **Groq**                                                                           | Language Model (`openai/gpt-oss-120b`)   | Multi-tier fallback provider when Gemini is rate-limited or unavailable     |
+| **Olostep**                                                                        | Web Data API                             | Ingesting official GST rules and circulars into structured knowledge chunks |
+| **Upstash Redis**                                                                  | Managed Redis Service                    | Distributed sliding window rate limiting and response caching               |
+| **Next.js**                                                                        | React Framework (`^16.4.6`)              | React Server Components, App Router, and Edge/Node API route handlers       |
+| **React**                                                                          | UI Library (`^19.0.0`)                   | Declarative component model and state management                            |
+| **react-dom**                                                                      | React Rendering (`^19.0.0`)              | DOM rendering engine for React 19                                           |
+| **@google/generative-ai**                                                          | Google Gen AI SDK (`^0.21.0`)            | Official client SDK for Google Gemini models                                |
+| **groq-sdk**                                                                       | Groq SDK (`^0.9.1`)                      | High-performance inference client for fallback models                       |
+| **Zod**                                                                            | Schema Validation (`^4.6.7`)             | Strict schema validation for API inputs, outputs, and notice models         |
+| **Zustand**                                                                        | State Management (`^5.0.2`)              | In-browser state for notice history and user preferences                    |
+| **MiniSearch**                                                                     | Full-Text Search Engine (`^7.1.1`)       | In-memory lexical search across CBIC knowledge base chunks                  |
+| **pdf-parse**                                                                      | Document Extraction (`^1.1.1`)           | Legacy server PDF API; current upload screen does not call it               |
+| **pdfjs-dist**                                                                     | Browser PDF engine (`6.5.438`)           | Page-by-page digital text extraction and local rendering                    |
+| **tesseract.js**                                                                   | Browser OCR (`7.0.0`)                    | Worker-based local text recognition and source boxes                        |
+| **@tesseract.js-data/eng**, **@tesseract.js-data/hin**, **@tesseract.js-data/ben** | OCR language data                        | Same-origin English, Hindi, and Bengali language packs                      |
+| **@upstash/ratelimit**                                                             | Rate Limiting (`^2.0.5`)                 | Distributed per-IP and per-route rate limiting                              |
+| **@upstash/redis**                                                                 | Redis Client (`^1.34.3`)                 | Serverless HTTP Redis client for edge environments                          |
+| **fast-check**                                                                     | Property Testing (`^3.23.2`)             | Property-based testing for interest and late fee calculation engines        |
+| **jest-axe**                                                                       | Accessibility Testing (`^9.0.0`)         | Automated WCAG AA accessibility compliance verification                     |
+| **@playwright/test**                                                               | End-to-End Testing (`^1.49.1`)           | Multi-viewport visual and interaction testing across 4 viewports            |
+| **patch-package**                                                                  | Package Patch Tool (`^8.0.1`)            | Post-install patch support for npm dependencies                             |
 
 ---
 
@@ -114,11 +117,21 @@ Results recorded in `evals/results/baseline-eval.json`:
 
 ---
 
+## Scanned notices and photos
+
+The upload screen reads digital PDFs, scanned and mixed PDFs, JPEG, PNG, WebP, and UTF-8 TXT locally. Limits: 10 MiB per file, 10 PDF pages, and at most 32 megapixels (or 12,000 pixels along either axis) for photos. OCR uses English, Hindi + English, or Bengali + English, and may download the chosen language files from NoticeSaathi. Whole-app offline use is not supported.
+
+Check important fields against the local page or its excerpt. Correct individual values, mark them not stated, or edit the full text. OCR can misread punctuation and columns; extracted dates and amounts are not verified legal facts. **Scanned or edited notices cannot be sent for analysis until guided privacy masking is connected.** Unedited digital PDF text and TXT can still continue to the existing analysis form.
+
+See [OCR and local review](docs/SCANNED-NOTICES.md) for development, verification, and limitations.
+
+---
+
 ## Local Development & Setup
 
 ### Prerequisites
 
-- Node.js 20.x or higher
+- Node.js 22.13+ (22.x LTS) or 24+
 - npm 10.x or higher
 
 ### Installation

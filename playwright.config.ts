@@ -1,5 +1,10 @@
 import { defineConfig, devices } from '@playwright/test'
 
+const executablePath = process.env['PLAYWRIGHT_CHROME_PATH']
+const browser = executablePath
+  ? { launchOptions: { executablePath } }
+  : { channel: 'chrome' as const }
+
 export default defineConfig({
   testDir: './__tests__/e2e',
   fullyParallel: true,
@@ -8,16 +13,15 @@ export default defineConfig({
   workers: process.env['CI'] ? 1 : undefined,
   reporter: 'html',
   use: {
-    baseURL: 'http://localhost:3000',
+    baseURL: 'http://127.0.0.1:3000',
     trace: 'on-first-retry',
-    // Use the installed Chrome (not Playwright's bundled Chromium)
-    channel: 'chrome',
+    ...browser,
   },
   projects: [
     {
       name: 'layout',
       testMatch: '**/*.layout.spec.ts',
-      use: { ...devices['Desktop Chrome'], channel: 'chrome' },
+      use: { ...devices['Desktop Chrome'] },
     },
     {
       name: 'layout-mobile-360',
@@ -37,12 +41,12 @@ export default defineConfig({
     {
       name: 'e2e',
       testMatch: '**/*.e2e.spec.ts',
-      use: { ...devices['Desktop Chrome'], channel: 'chrome' },
+      use: { ...devices['Desktop Chrome'] },
     },
   ],
   webServer: {
-    command: 'npm run start',
-    url: 'http://localhost:3000',
+    command: 'npm run start -- --hostname 127.0.0.1',
+    url: 'http://127.0.0.1:3000',
     reuseExistingServer: !process.env['CI'],
     timeout: 120000,
   },

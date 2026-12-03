@@ -21,4 +21,17 @@ describe('Security proxy middleware', () => {
     // Critical security check: unsafe-eval must NEVER be in CSP
     expect(csp).not.toContain("'unsafe-eval'")
   })
+
+  it('limits the WebAssembly permission to same-origin OCR worker scripts', () => {
+    const cspAt = (pathname: string) =>
+      proxy(new NextRequest('http://localhost:3000' + pathname)).headers.get(
+        'Content-Security-Policy'
+      )
+    expect(cspAt('/')).toContain("worker-src 'self'")
+    expect(cspAt('/')).not.toContain("'wasm-unsafe-eval'")
+    expect(cspAt('/api/analyze')).not.toContain("'wasm-unsafe-eval'")
+    expect(cspAt('/ocr-v1/assets/tesseract-worker.min.js')).toContain("'wasm-unsafe-eval'")
+    expect(cspAt('/ocr-v1/assets/pdf.worker.min.mjs')).toContain("'wasm-unsafe-eval'")
+    expect(cspAt('/ocr-v1/assets/tesseract-worker.min.js')).not.toContain("'unsafe-eval'")
+  })
 })

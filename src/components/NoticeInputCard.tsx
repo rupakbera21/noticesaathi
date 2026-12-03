@@ -1,16 +1,16 @@
 'use client'
 
 import React from 'react'
-import { NoticeUploadZone } from './NoticeUploadZone'
+import { NoticeFilePicker } from '@/features/scan/NoticeFilePicker'
+import { NoticeReview } from '@/features/scan/NoticeReview'
+import type { ScanUpload } from '@/features/scan/useScanUpload'
 
 function UploadSuccessBanner({
   uploadedFile,
   onClearUpload,
-  onReplaceUpload,
 }: {
   uploadedFile: { name: string; chars: number }
   onClearUpload: () => void
-  onReplaceUpload?: () => void
 }) {
   return (
     <div
@@ -27,16 +27,6 @@ function UploadSuccessBanner({
         </span>
       </div>
       <div className="flex items-center gap-3 shrink-0 ml-2">
-        {onReplaceUpload && (
-          <button
-            type="button"
-            onClick={onReplaceUpload}
-            className="text-indigo-700 dark:text-indigo-300 hover:underline font-semibold text-xs cursor-pointer"
-            data-testid="replace-file-btn"
-          >
-            Replace
-          </button>
-        )}
         <button
           type="button"
           onClick={onClearUpload}
@@ -128,108 +118,62 @@ function PrivacyNoticeFooter() {
   )
 }
 
-function useNoticeDragDrop(
-  onTextExtracted: (text: string, filename: string, charCount: number) => void,
-  onError: (err: string) => void
-) {
-  const [isDragging, setIsDragging] = React.useState(false)
-
-  const handleDragOver = (e: React.DragEvent) => {
-    e.preventDefault()
-    setIsDragging(true)
-  }
-
-  const handleDragLeave = (e: React.DragEvent) => {
-    e.preventDefault()
-    setIsDragging(false)
-  }
-
-  const handleDrop = async (e: React.DragEvent) => {
-    e.preventDefault()
-    setIsDragging(false)
-    const file = e.dataTransfer.files?.[0]
-    if (!file) return
-    if (!file.name.match(/\.(pdf|txt)$/i)) {
-      onError('Unsupported file type. Please upload a .pdf or .txt notice file.')
-      return
-    }
-    const formData = new FormData()
-    formData.append('file', file)
-    try {
-      const res = await fetch('/api/parse-pdf', { method: 'POST', body: formData })
-      const data = await res.json()
-      if (!res.ok) throw new Error(data.error || 'Failed to parse file')
-      onTextExtracted(data.text, file.name, data.charCount)
-    } catch (err: unknown) {
-      onError(err instanceof Error ? err.message : 'Upload failed')
-    }
-  }
-
-  return { isDragging, handleDragOver, handleDragLeave, handleDrop }
-}
-
 function NoticeCardHeader({
   noticeLength,
-  onTextExtracted,
-  onError,
+  scan,
+  language,
+  loading,
 }: {
   noticeLength: number
-  onTextExtracted: (text: string, filename: string, charCount: number) => void
-  onError: (err: string) => void
+  scan: ScanUpload
+  language: 'en' | 'hi' | 'bn'
+  loading: boolean
 }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
-      <label
-        htmlFor="notice-input"
-        className="text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]"
-      >
-        Paste Notice Text or Upload File
-      </label>
-      <div className="flex items-center gap-3">
-        <NoticeUploadZone onTextExtracted={onTextExtracted} onError={onError} />
+    <div className="space-y-3 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <label
+          htmlFor="notice-input"
+          className="text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]"
+        >
+          Paste Notice Text or Upload File
+        </label>
         <span className="text-xs font-medium tabular-nums text-[var(--text-secondary)]">
           {noticeLength.toLocaleString('en-IN')} / 25,000 chars
         </span>
       </div>
+      <NoticeFilePicker locale={language} upload={scan} disabled={loading} />
     </div>
   )
 }
 
-export function NoticeInputCard({
-  noticeText,
-  setNoticeText,
-  uploadedFile,
-  onClearUpload,
-  onTextExtracted,
-  language,
-  onLanguageChange,
-  onAnalyze,
+function IntakeDropZone({
+  children,
   loading,
-  error,
-  onError,
+  onFile,
 }: {
-  noticeText: string
-  setNoticeText: (v: string) => void
-  uploadedFile: { name: string; chars: number } | null
-  onClearUpload: () => void
-  onTextExtracted: (text: string, filename: string, charCount: number) => void
-  language: 'en' | 'hi' | 'bn'
-  onLanguageChange: (v: 'en' | 'hi' | 'bn') => void
-  onAnalyze: () => void
+  children: React.ReactNode
   loading: boolean
-  error: string | null
-  onError: (err: string) => void
+  onFile: (file: File) => void
 }) {
-  const { isDragging, handleDragOver, handleDragLeave, handleDrop } = useNoticeDragDrop(
-    onTextExtracted,
-    onError
-  )
-
+  const [isDragging, setIsDragging] = React.useState(false)
   return (
     <div
-      onDragOver={handleDragOver}
-      onDragLeave={handleDragLeave}
-      onDrop={handleDrop}
+      onDragOver={e => {
+        if (!e.dataTransfer.types.includes('Files')) return
+        e.preventDefault()
+        setIsDragging(true)
+      }}
+      onDragLeave={e => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node)) setIsDragging(false)
+      }}
+      onDrop={e => {
+        const file = e.dataTransfer.files.item(0)
+        if (!file) return
+        e.preventDefault()
+        setIsDragging(false)
+        if (!loading) onFile(file)
+      }}
       className={`relative overflow-hidden rounded-2xl border bg-[var(--surface)] p-5 transition-all ${
         isDragging
           ? 'ring-2 ring-violet-500/80 bg-violet-50/20 dark:bg-violet-950/20 border-violet-400'
@@ -240,25 +184,65 @@ export function NoticeInputCard({
         boxShadow: 'var(--receipt-shadow)',
       }}
     >
+      {children}
+    </div>
+  )
+}
+
+export function NoticeInputCard({
+  noticeText,
+  setNoticeText,
+  uploadedFile,
+  onClearUpload,
+  scan,
+  language,
+  onLanguageChange,
+  onAnalyze,
+  loading,
+  error,
+}: {
+  noticeText: string
+  setNoticeText: (v: string) => void
+  uploadedFile: { name: string; chars: number } | null
+  onClearUpload: () => void
+  scan: ScanUpload
+  language: 'en' | 'hi' | 'bn'
+  onLanguageChange: (v: 'en' | 'hi' | 'bn') => void
+  onAnalyze: () => void
+  loading: boolean
+  error: string | null
+}) {
+  return (
+    <IntakeDropZone loading={loading} onFile={scan.start}>
       <NoticeCardHeader
         noticeLength={noticeText.length}
-        onTextExtracted={onTextExtracted}
-        onError={onError}
+        scan={scan}
+        language={language}
+        loading={loading}
       />
 
       {uploadedFile && (
         <UploadSuccessBanner uploadedFile={uploadedFile} onClearUpload={onClearUpload} />
       )}
 
-      <textarea
-        id="notice-input"
-        rows={7}
-        className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-raised)] p-4 font-mono text-xs text-[var(--text-primary)] placeholder-[var(--text-subtle)] focus:bg-[var(--surface)] focus:border-[var(--primary-action)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-subtle)]"
-        placeholder="Paste notice text (e.g. FORM GST ASMT-10, DRC-01, GSTR-3A) or upload a PDF above..."
-        value={noticeText}
-        onChange={e => setNoticeText(e.target.value)}
-        data-testid="notice-input-textarea"
-      />
+      {scan.document && (
+        <NoticeReview
+          key={scan.filename}
+          upload={{ ...scan, document: scan.document }}
+          locale={language}
+        />
+      )}
+      {!scan.filename && (
+        <textarea
+          id="notice-input"
+          rows={7}
+          className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-raised)] p-4 font-mono text-xs text-[var(--text-primary)] placeholder-[var(--text-subtle)] focus:bg-[var(--surface)] focus:border-[var(--primary-action)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-subtle)]"
+          placeholder="Paste notice text (e.g. FORM GST ASMT-10, DRC-01, GSTR-3A) or upload a PDF or photo above..."
+          value={noticeText}
+          onChange={e => setNoticeText(e.target.value)}
+          data-testid="notice-input-textarea"
+        />
+      )}
 
       {error && (
         <div
@@ -269,15 +253,17 @@ export function NoticeInputCard({
         </div>
       )}
 
-      <NoticeActionBar
-        language={language}
-        onLanguageChange={onLanguageChange}
-        onAnalyze={onAnalyze}
-        loading={loading}
-        disabled={loading || noticeText.trim().length === 0}
-      />
+      {!scan.filename && (
+        <NoticeActionBar
+          language={language}
+          onLanguageChange={onLanguageChange}
+          onAnalyze={onAnalyze}
+          loading={loading}
+          disabled={loading || noticeText.trim().length === 0}
+        />
+      )}
 
       <PrivacyNoticeFooter />
-    </div>
+    </IntakeDropZone>
   )
 }

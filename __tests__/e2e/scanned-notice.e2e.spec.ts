@@ -1,0 +1,160 @@
+import { test, expect, type Page, type TestInfo } from '@playwright/test'
+
+async function syntheticPng(page: Page, blank = false) {
+  const base64 = await page.evaluate(blank => {
+    const canvas = document.createElement('canvas')
+    canvas.width = 1250
+    canvas.height = 880
+    const ctx = canvas.getContext('2d')!
+    ctx.fillStyle = 'white'
+    ctx.fillRect(0, 0, canvas.width, canvas.height)
+    if (!blank) {
+      ctx.fillStyle = 'black'
+      ctx.font = '46px Arial, sans-serif'
+      const lines = [
+        'FORM GST ASMT-10',
+        'Notice date: 18/08/2025',
+        'Tax demand: Rs 42,000.50',
+        'Interest: Rs 300.00',
+        'Total stated demand: Rs 42,300.50',
+        'Section 61 and Rule 99',
+        'Reply within 30 days of receipt.',
+        'Documents required: synthetic purchase ledger.',
+      ]
+      lines.forEach((line, i) => ctx.fillText(line, 55, 70 + 78 * i))
+    }
+    return canvas.toDataURL('image/png').split(',')[1]!
+  }, blank)
+  return {
+    name: blank ? 'synthetic-blank.png' : 'synthetic-scan.png',
+    mimeType: 'image/png',
+    buffer: Buffer.from(base64, 'base64'),
+  }
+}
+
+async function evidence(page: Page, info: TestInfo, name: string, selector?: string) {
+  const path = info.outputPath(name + '.png')
+  if (selector)
+    await page.locator(selector).screenshot({ path, animations: 'disabled', timeout: 10000 })
+  else await page.screenshot({ path, animations: 'disabled' })
+  await info.attach(name, { path, contentType: 'image/png' })
+}
+
+for (const theme of ['light', 'dark'] as const) {
+  for (const width of [390, 1280]) {
+    test(`on-device OCR, correction and network guard at ${width}px in ${theme}`, async ({
+      page,
+    }, info) => {
+      test.setTimeout(90000)
+      await page.setViewportSize({ width, height: 950 })
+      await page.addInitScript(theme => {
+        localStorage.setItem('theme', theme)
+      }, theme)
+      const post: string[] = []
+      page.on('request', request => {
+        if (request.method() === 'POST') post.push(request.url())
+      })
+      await page.goto('/')
+      const upload = page.getByRole('button', { name: 'Upload a PDF or photo' })
+      await upload.focus()
+      await expect(upload).toBeFocused()
+      if (width === 1280 && theme === 'light') {
+        await evidence(page, info, '01-upload', '[data-testid=upload-pdf-btn]')
+      }
+      const chooser = page.waitForEvent('filechooser')
+      await upload.press('Enter')
+      await (await chooser).setFiles(await syntheticPng(page))
+      await expect(
+        page.getByRole('heading', { name: 'Check these important details' })
+      ).toBeVisible({ timeout: 60000 })
+      await expect(page.locator('html')).toHaveClass(
+        theme === 'dark' ? /\bdark\b/ : /^(?!.*\bdark\b).*$/
+      )
+      const amount = page.getByRole('textbox', { name: 'Tax demand', exact: true })
+      await expect(amount).toHaveValue('Rs 42,000.50')
+      await amount.fill('Rs 42,001.50')
+      await expect(page.getByTestId('scan-review-alerts')).toContainText(
+        'Itemized amounts do not add up'
+      )
+      const field = amount.locator('..')
+      await field.getByRole('button', { name: 'View on page' }).click()
+      await expect(page.getByTestId('scan-source-highlight')).toBeVisible()
+      await expect(page.locator('#scan-source-preview')).toBeFocused()
+      await evidence(page, info, '02-source-highlight', '#scan-source-preview')
+      const details = page.getByText('View or edit all extracted text', { exact: true })
+      await details.click()
+      const text = page.locator('#scan-full-1')
+      await expect(text).toHaveValue(/Tax demand: Rs 42,001\.50/)
+      await expect(text).not.toHaveValue(/Tax demand: Rs 42,000\.50/)
+      await expect(page.getByTestId('scan-analysis-blocked')).toBeVisible()
+      await expect(page.getByTestId('analyze-notice-btn')).toHaveCount(0)
+      await details.click()
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth
+      )
+      expect(overflow).toBe(false)
+      await field.scrollIntoViewIfNeeded()
+      await evidence(page, info, '03-corrections')
+      expect(post).toEqual([])
+    })
+  }
+}
+
+test('empty image is flagged and never sent for analysis; removing it restores paste', async ({
+  page,
+}, info) => {
+  test.setTimeout(90000)
+  const post: string[] = []
+  page.on('request', request => {
+    if (request.method() === 'POST') post.push(request.url())
+  })
+  await page.goto('/')
+  await page.getByTestId('pdf-file-input').setInputFiles(await syntheticPng(page, true))
+  await expect(page.getByTestId('scan-review-alerts')).toContainText('couldn’t read enough', {
+    timeout: 60000,
+  })
+  await expect(page.getByTestId('analyze-notice-btn')).toHaveCount(0)
+  await evidence(page, info, '04-unreadable', '[data-testid=scan-review-alerts]')
+  await page.getByRole('button', { name: 'Remove file' }).click()
+  await expect(page.getByTestId('notice-input-textarea')).toBeVisible()
+  expect(post).toEqual([])
+})
+
+test('shows progress and cancels a pending worker before replacement', async ({ page }, info) => {
+  await page.goto('/')
+  const sample = await syntheticPng(page)
+  let unblock!: () => void
+  const gate = new Promise<void>(resolve => {
+    unblock = resolve
+  })
+  await page.route('**/ocr-v1/ocr-controller.js', async route => {
+    await gate
+    await route.continue().catch(() => {})
+  })
+  try {
+    await page.getByTestId('pdf-file-input').setInputFiles(sample)
+    await expect(
+      page.getByRole('status').filter({ hasText: 'Preparing OCR language files' })
+    ).toBeVisible()
+    await evidence(
+      page,
+      info,
+      '05-progress',
+      '[role=status]:has-text("Preparing OCR language files")'
+    )
+    await page.getByRole('button', { name: 'Cancel', exact: true }).click()
+    await expect(page.getByTestId('notice-input-textarea')).toBeVisible()
+    await page.getByTestId('pdf-file-input').setInputFiles({
+      name: 'synthetic-replacement.txt',
+      mimeType: 'text/plain',
+      buffer: Buffer.from('FORM GST ASMT-10\nSynthetic replacement notice.'),
+    })
+    await expect(page.getByTestId('notice-input-textarea')).toHaveValue(
+      /Synthetic replacement notice/
+    )
+    await expect(page.getByTestId('upload-success-pill')).toContainText('synthetic-replacement.txt')
+    await expect(page.getByTestId('scan-review')).toHaveCount(0)
+  } finally {
+    unblock()
+  }
+})

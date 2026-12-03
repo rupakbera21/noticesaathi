@@ -16,6 +16,19 @@ const IGNORE_FILES = new Set(['package-lock.json', '.env.example', 'secret-scan.
 
 let foundSecrets = false
 
+function isUnmodifiedOcrCore(filePath) {
+  const relative = path.relative(process.cwd(), filePath).split(path.sep).join('/')
+  const core =
+    /^public\/ocr-v1\/assets\/core\/(tesseract-core(?:-simd|-relaxedsimd)?-lstm\.wasm\.js)$/.exec(
+      relative
+    )
+  if (!core) return false
+  // These copies contain embedded WASM that can coincidentally match the token patterns.
+  // Exempt only byte-for-byte copies of the installed, lockfile-pinned dependency.
+  const dependency = path.join(process.cwd(), 'node_modules/tesseract.js-core', core[1])
+  return fs.existsSync(dependency) && fs.readFileSync(filePath).equals(fs.readFileSync(dependency))
+}
+
 function scanFile(filePath) {
   const fileName = path.basename(filePath)
   if (
@@ -23,7 +36,8 @@ function scanFile(filePath) {
     fileName.startsWith('.env.') ||
     fileName === '.env' ||
     fileName.endsWith('.png') ||
-    fileName.endsWith('.ico')
+    fileName.endsWith('.ico') ||
+    isUnmodifiedOcrCore(filePath)
   ) {
     return
   }

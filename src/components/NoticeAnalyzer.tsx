@@ -5,6 +5,7 @@ import { SampleNoticeButtons, SampleKey, getSampleNoticeText } from './SampleNot
 import { NoticeInputCard } from './NoticeInputCard'
 import { NoticeModalsAndResults, AnalysisResponse } from './NoticeModalsAndResults'
 import { DocumentPrinterScene } from './DocumentPrinterScene'
+import { useScanUpload } from '@/features/scan/useScanUpload'
 
 export type { AnalysisResponse }
 
@@ -45,6 +46,21 @@ function scrollToResults() {
   }
 }
 
+function useSampleEvent(resetScan: () => void, load: (key: SampleKey, text: string) => void) {
+  useEffect(() => {
+    const handleLoadSample = (e: Event) => {
+      const { detail: key } = e as CustomEvent<SampleKey>
+      const text = getSampleNoticeText(key)
+      if (!text) return
+      resetScan()
+      load(key, text)
+      requestAnimationFrame(scrollToNoticeInput)
+    }
+    window.addEventListener('noticesaathi:load-sample', handleLoadSample)
+    return () => window.removeEventListener('noticesaathi:load-sample', handleLoadSample)
+  }, [resetScan, load])
+}
+
 function useNoticeState() {
   const [noticeText, setNoticeText] = useState('')
   const [selectedSample, setSelectedSample] = useState<SampleKey | null>(null)
@@ -55,25 +71,33 @@ function useNoticeState() {
   const [analysis, setAnalysis] = useState<AnalysisResponse | null>(null)
   const [isDraftModalOpen, setIsDraftModalOpen] = useState(false)
 
-  useEffect(() => {
-    const handleLoadSample = (e: Event) => {
-      const customEvent = e as CustomEvent<SampleKey>
-      const key = customEvent.detail
-      const sampleText = getSampleNoticeText(key)
-      if (sampleText) {
-        setSelectedSample(key)
-        setNoticeText(sampleText)
-        setUploadedFile(null)
-        setAnalysis(null)
-        setError(null)
-        scrollToNoticeInput()
-      }
-    }
-    window.addEventListener('noticesaathi:load-sample', handleLoadSample)
-    return () => window.removeEventListener('noticesaathi:load-sample', handleLoadSample)
-  }, [])
+  const scan = useScanUpload(language, {
+    onStart: () => {
+      setUploadedFile(null)
+      setNoticeText('')
+      setSelectedSample(null)
+      setAnalysis(null)
+      setIsDraftModalOpen(false)
+      setError(null)
+    },
+    onText: (text, filename) => {
+      setNoticeText(text)
+      setUploadedFile({ name: filename, chars: text.length })
+    },
+  })
+  const resetScan = scan.reset
+
+  useSampleEvent(resetScan, (key, sampleText) => {
+    setSelectedSample(key)
+    setNoticeText(sampleText)
+    setUploadedFile(null)
+    setAnalysis(null)
+    setIsDraftModalOpen(false)
+    setError(null)
+  })
 
   const handleAnalyze = async (selectedLang: 'en' | 'hi' | 'bn' = language) => {
+    if (scan.filename) return
     if (noticeText.trim().length < 20) {
       setError('Please enter at least 20 characters of the notice text.')
       return
@@ -97,6 +121,7 @@ function useNoticeState() {
   }
 
   return {
+    scan,
     noticeText,
     setNoticeText,
     selectedSample,
@@ -124,6 +149,7 @@ export function NoticeAnalyzer() {
       <SampleNoticeButtons
         selectedSample={state.selectedSample}
         onSelect={(key, t) => {
+          state.scan.reset()
           state.setSelectedSample(key)
           state.setNoticeText(t)
           state.setUploadedFile(null)
@@ -141,13 +167,7 @@ export function NoticeAnalyzer() {
           state.setUploadedFile(null)
           state.setNoticeText('')
         }}
-        onTextExtracted={(txt, fn, count) => {
-          state.setNoticeText(txt)
-          state.setUploadedFile({ name: fn, chars: count })
-          state.setSelectedSample(null)
-          state.setAnalysis(null)
-          state.setError(null)
-        }}
+        scan={state.scan}
         language={state.language}
         onLanguageChange={l => {
           state.setLanguage(l)
@@ -156,7 +176,6 @@ export function NoticeAnalyzer() {
         onAnalyze={() => state.handleAnalyze()}
         loading={state.loading}
         error={state.error}
-        onError={msg => state.setError(msg)}
       />
       <DocumentPrinterScene
         loading={state.loading}
