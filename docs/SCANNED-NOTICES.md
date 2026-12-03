@@ -41,3 +41,5 @@ OCR_BASE_URL=http://127.0.0.1:3000 node scripts/evaluate-notice-ocr.mjs /tmp/not
 ```
 
 The evaluator records the browser version, raw snippets from synthetic fixtures only, elapsed time, observed requests, and exact matches for the notice form, issue date, tax demand, and total stated demand. For scripts in a local environment without installed Google Chrome, point `OCR_BROWSER_PATH` (evaluation) and `PLAYWRIGHT_CHROME_PATH` (Playwright tests) at a compatible Chromium executable. Use fresh and shared browser contexts to compare startup only; this is not a throughput benchmark.
+
+PDF pages with a large raster image are reviewed as scans even if the PDF also has selectable text. This avoids treating a digital letterhead above a scanned notice body as the entire notice. A small logo does not trigger OCR by itself.

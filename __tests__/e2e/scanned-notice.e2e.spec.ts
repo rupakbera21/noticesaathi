@@ -1,33 +1,36 @@
 import { test, expect, type Page, type TestInfo } from '@playwright/test'
 
-async function syntheticPng(page: Page, blank = false) {
-  const base64 = await page.evaluate(blank => {
-    const canvas = document.createElement('canvas')
-    canvas.width = 1250
-    canvas.height = 880
-    const ctx = canvas.getContext('2d')!
-    ctx.fillStyle = 'white'
-    ctx.fillRect(0, 0, canvas.width, canvas.height)
-    if (!blank) {
-      ctx.fillStyle = 'black'
-      ctx.font = '46px Arial, sans-serif'
-      const lines = [
-        'FORM GST ASMT-10',
-        'Notice date: 18/08/2025',
-        'Tax demand: Rs 42,000.50',
-        'Interest: Rs 300.00',
-        'Total stated demand: Rs 42,300.50',
-        'Section 61 and Rule 99',
-        'Reply within 30 days of receipt.',
-        'Documents required: synthetic purchase ledger.',
-      ]
-      lines.forEach((line, i) => ctx.fillText(line, 55, 70 + 78 * i))
-    }
-    return canvas.toDataURL('image/png').split(',')[1]!
-  }, blank)
+async function syntheticPhoto(page: Page, blank = false, format = 'png') {
+  const base64 = await page.evaluate(
+    ({ blank, format }) => {
+      const canvas = document.createElement('canvas')
+      canvas.width = 1250
+      canvas.height = 880
+      const ctx = canvas.getContext('2d')!
+      ctx.fillStyle = 'white'
+      ctx.fillRect(0, 0, canvas.width, canvas.height)
+      if (!blank) {
+        ctx.fillStyle = 'black'
+        ctx.font = '46px Arial, sans-serif'
+        const lines = [
+          'FORM GST ASMT-10',
+          'Notice date: 18/08/2025',
+          'Tax demand: Rs 42,000.50',
+          'Interest: Rs 300.00',
+          'Total stated demand: Rs 42,300.50',
+          'Section 61 and Rule 99',
+          'Reply within 30 days of receipt.',
+          'Documents required: synthetic purchase ledger.',
+        ]
+        lines.forEach((line, i) => ctx.fillText(line, 55, 70 + 78 * i))
+      }
+      return canvas.toDataURL('image/' + format).split(',')[1]!
+    },
+    { blank, format }
+  )
   return {
-    name: blank ? 'synthetic-blank.png' : 'synthetic-scan.png',
-    mimeType: 'image/png',
+    name: `synthetic-${blank ? 'blank' : 'scan'}.${format}`,
+    mimeType: 'image/' + format,
     buffer: Buffer.from(base64, 'base64'),
   }
 }
@@ -63,7 +66,7 @@ for (const theme of ['light', 'dark'] as const) {
       }
       const chooser = page.waitForEvent('filechooser')
       await upload.press('Enter')
-      await (await chooser).setFiles(await syntheticPng(page))
+      await (await chooser).setFiles(await syntheticPhoto(page))
       await expect(
         page.getByRole('heading', { name: 'Check these important details' })
       ).toBeVisible({ timeout: 60000 })
@@ -109,7 +112,7 @@ test('empty image is flagged and never sent for analysis; removing it restores p
     if (request.method() === 'POST') post.push(request.url())
   })
   await page.goto('/')
-  await page.getByTestId('pdf-file-input').setInputFiles(await syntheticPng(page, true))
+  await page.getByTestId('pdf-file-input').setInputFiles(await syntheticPhoto(page, true))
   await expect(page.getByTestId('scan-review-alerts')).toContainText('couldn’t read enough', {
     timeout: 60000,
   })
@@ -122,7 +125,7 @@ test('empty image is flagged and never sent for analysis; removing it restores p
 
 test('shows progress and cancels a pending worker before replacement', async ({ page }, info) => {
   await page.goto('/')
-  const sample = await syntheticPng(page)
+  const sample = await syntheticPhoto(page)
   let unblock!: () => void
   const gate = new Promise<void>(resolve => {
     unblock = resolve
@@ -157,4 +160,84 @@ test('shows progress and cancels a pending worker before replacement', async ({ 
   } finally {
     unblock()
   }
+})
+
+async function layeredPdf(page: Page, imageSize: 'body' | 'logo') {
+  const { buffer: jpg } = await syntheticPhoto(page, false, 'jpeg')
+  const text =
+    imageSize === 'body'
+      ? '(This is a synthetic PDF document) Tj 0 -25 Td (Header text only, see image below) Tj'
+      : '(FORM GST ASMT-10) Tj 0 -25 Td (Notice date: 18/08/2025) Tj 0 -25 Td (Tax demand: Rs 42,000.50) Tj'
+  const matrix = imageSize === 'body' ? '540 0 0 380 32 300' : '55 0 0 39 525 708'
+  const stream = Buffer.from(`BT /F1 18 Tf 40 770 Td ${text} ET\nq ${matrix} cm /Img Do Q\n`)
+  const pdfStream = (dict: string, data: Buffer) =>
+    Buffer.concat([
+      Buffer.from(`<< ${dict} /Length ${data.length} >>\nstream\n`),
+      data,
+      Buffer.from('\nendstream'),
+    ])
+  const objects = [
+    Buffer.from('<< /Type /Catalog /Pages 2 0 R >>'),
+    Buffer.from('<< /Type /Pages /Count 1 /Kids [3 0 R] >>'),
+    Buffer.from(
+      '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> /XObject << /Img 6 0 R >> >> >>'
+    ),
+    pdfStream('', stream),
+    Buffer.from('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'),
+    pdfStream(
+      '/Type /XObject /Subtype /Image /Width 1250 /Height 880 /BitsPerComponent 8 /ColorSpace /DeviceRGB /Filter /DCTDecode',
+      jpg
+    ),
+  ]
+  const parts = [Buffer.from('%PDF-1.4\n')]
+  const offsets = objects.map((obj, i) => {
+    const offset = parts.reduce((sum, part) => sum + part.length, 0)
+    parts.push(Buffer.from(`${i + 1} 0 obj\n`), obj, Buffer.from('\nendobj\n'))
+    return offset.toString().padStart(10, '0') + ' 00000 n \n'
+  })
+  const xref = parts.reduce((sum, part) => sum + part.length, 0)
+  parts.push(
+    Buffer.from(
+      `xref\n0 7\n0000000000 65535 f \n${offsets.join('')}trailer\n<< /Size 7 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`
+    )
+  )
+  return {
+    name: `synthetic-${imageSize}.pdf`,
+    mimeType: 'application/pdf',
+    buffer: Buffer.concat(parts),
+  }
+}
+
+test('a selectable header does not bypass OCR for a scanned PDF body', async ({ page }) => {
+  test.setTimeout(90000)
+  await page.goto('/')
+  const fixture = await layeredPdf(page, 'body')
+  const outbound: string[] = []
+  const origin = new URL(page.url()).origin
+  page.on('request', request => {
+    const target = new URL(request.url())
+    if (target.protocol === 'blob:') return
+    if (request.method() !== 'GET' || target.origin !== origin) outbound.push(request.url())
+  })
+  await page.getByTestId('pdf-file-input').setInputFiles(fixture)
+  await expect(page.getByTestId('scan-review')).toBeVisible({ timeout: 60000 })
+  await expect(page.getByTestId('scan-analysis-blocked')).toBeVisible({ timeout: 5000 })
+  await expect(page.getByRole('textbox', { name: 'Tax demand', exact: true })).toHaveValue(
+    'Rs 42,000.50'
+  )
+  expect(outbound).toEqual([])
+})
+
+test('a digital PDF with a small logo retains review, but edits require masking', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await page.getByTestId('pdf-file-input').setInputFiles(await layeredPdf(page, 'logo'))
+  await expect(page.getByTestId('scan-review')).toBeVisible()
+  await expect(page.getByTestId('scan-analysis-blocked')).toHaveCount(0)
+  const amount = page.getByRole('textbox', { name: 'Tax demand', exact: true })
+  await expect(amount).toHaveValue('Rs 42,000.50')
+  await amount.fill('Rs 42,001.50')
+  await expect(page.getByTestId('scan-analysis-blocked')).toBeVisible()
+  await expect(page.getByTestId('analyze-notice-btn')).toHaveCount(0)
 })

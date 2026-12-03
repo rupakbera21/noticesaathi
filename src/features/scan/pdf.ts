@@ -11,6 +11,57 @@ import { untilAborted, boundedScale, newCanvas } from './canvas'
 
 const ASSETS = '/ocr-v1/assets'
 const MAX_EMBEDDED_PIXELS = 32_000_000
+// A large image can contain the actual notice even when a header/footer is selectable.
+const SCAN_IMAGE_AREA_RATIO = 0.25
+
+type PdfOperators = typeof import('pdfjs-dist').OPS
+
+function areaScale(matrix?: number[]) {
+  return matrix ? Math.abs(matrix[0]! * matrix[3]! - matrix[1]! * matrix[2]!) : 1
+}
+
+function paintedRasterArea(op: number, args: unknown[], ops: PdfOperators) {
+  if (
+    op === ops.paintImageXObject ||
+    op === ops.paintInlineImageXObject ||
+    op === ops.paintImageMaskXObject
+  ) {
+    return 1
+  }
+  if (op === ops.paintImageXObjectRepeat) {
+    const [, x, y, positions] = args as [string, number, number, ArrayLike<number>]
+    return Math.abs(x * y) * (positions.length / 2)
+  }
+  if (op === ops.paintInlineImageXObjectGroup) {
+    const [, items] = args as [unknown, { transform: number[] }[]]
+    return items.reduce((area, item) => area + areaScale(item.transform), 0)
+  }
+  return 0
+}
+
+async function hasLargeRaster(page: PDFPageProxy, ops: PdfOperators, signal: AbortSignal) {
+  const { width, height } = page.getViewport({ scale: 1 })
+  const threshold = width * height * SCAN_IMAGE_AREA_RATIO
+  const { fnArray, argsArray } = await untilAborted(page.getOperatorList(), signal)
+  const scales: number[] = []
+  let scale = 1
+  let rasterArea = 0
+  for (const [i, op] of fnArray.entries()) {
+    const args = argsArray[i]
+    if (op === ops.save || op === ops.paintFormXObjectBegin) {
+      scales.push(scale)
+      if (op === ops.paintFormXObjectBegin) scale *= areaScale(args?.[0])
+    } else if (op === ops.restore || op === ops.paintFormXObjectEnd) {
+      scale = scales.pop() ?? 1
+    } else if (op === ops.transform) {
+      scale *= areaScale(args)
+    } else {
+      rasterArea += scale * paintedRasterArea(op, args ?? [], ops)
+    }
+    if (rasterArea >= threshold) return true
+  }
+  return false
+}
 
 async function renderPdf(page: PDFPageProxy, signal: AbortSignal, scale: number) {
   const base = page.getViewport({ scale: 1 })
@@ -56,7 +107,12 @@ async function digitalLines(page: PDFPageProxy, signal: AbortSignal) {
   return lines
 }
 
-async function readPages(pdf: PDFDocumentProxy, options: ScanOptions, scanCanvas: ReadCanvas) {
+async function readPages(
+  pdf: PDFDocumentProxy,
+  options: ScanOptions,
+  scanCanvas: ReadCanvas,
+  ops: PdfOperators
+) {
   const { signal, progress, forcePage, existing } = options
   const results: SourcePage[] = []
   if (pdf.numPages > MAX_PAGES) throw new ScanError('pages')
@@ -71,8 +127,11 @@ async function readPages(pdf: PDFDocumentProxy, options: ScanOptions, scanCanvas
     const page = await untilAborted(pdf.getPage(i), signal)
     try {
       const lines = forcePage === i ? [] : await digitalLines(page, signal)
-      if (hasUsefulDigitalText(lines)) results.push({ number: i, mode: 'digital', lines })
-      else results.push(await scanCanvas(await renderPdf(page, signal, 2.7), i, pdf.numPages))
+      if (hasUsefulDigitalText(lines) && !(await hasLargeRaster(page, ops, signal))) {
+        results.push({ number: i, mode: 'digital', lines })
+      } else {
+        results.push(await scanCanvas(await renderPdf(page, signal, 2.7), i, pdf.numPages))
+      }
     } finally {
       page.cleanup()
     }
@@ -102,7 +161,7 @@ export async function readPdf(
   })
   try {
     const pdf = await untilAborted(task.promise, signal)
-    return await readPages(pdf, options, scanCanvas)
+    return await readPages(pdf, options, scanCanvas, pdfjs.OPS)
   } catch (error) {
     if (error instanceof Error && error.name === 'PasswordException')
       throw new ScanError('password')
