@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-03T12:40:09.528Z",
+  "sources": {
+    "drc01a-sec73-5": {
+      "status": "unmatched",
+      "fetchedAt": "2026-12-03T12:38:50.028Z"
+    },
+    "drc01a-rule142-2": {
+      "status": "unavailable"
+    },
+    "drc01a-sec74-5": {
+      "status": "unmatched",
+      "fetchedAt": "2026-12-03T12:38:50.028Z"
+    }
+  }
+}

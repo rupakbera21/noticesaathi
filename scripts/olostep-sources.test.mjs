@@ -81,3 +81,33 @@ test('rejects unapproved hosts before contacting Olostep; handles unparsable con
   const unavailable = await refreshSources(catalog, 'test-value', () => response('No passage'))
   assert.ok(Object.values(unavailable.sources).every(x => x.status === 'unmatched' && !x.excerpt))
 })
+
+test('extracts DRC-01, GSTR-3A, and DRC-01A passages and deduplicates shared URLs', async () => {
+  const actMd = `
+    46. Notice to return defaulters.— Where a registered person fails to furnish a return under section 39, a notice shall be issued within fifteen days.
+    73. Determination of tax not paid or short paid for any reason other than fraud.— (5) The person chargeable with tax may, before service of notice under sub-section (1), pay tax.
+    74. Determination of tax not paid or short paid by reason of fraud.— (5) The person chargeable with tax may, before service of notice under sub-section (1), pay tax with fifteen per cent penalty.
+  `
+  assert.ok(
+    extractEvidence('gstr3a-sec46', actMd)?.excerpt.includes('46. Notice to return defaulters')
+  )
+  assert.ok(extractEvidence('drc01-sec73', actMd)?.excerpt.includes('73. Determination of tax'))
+  assert.ok(extractEvidence('drc01-sec74', actMd)?.excerpt.includes('74. Determination of tax'))
+  assert.ok(extractEvidence('drc01a-sec73-5', actMd)?.excerpt.includes('(5) The person chargeable'))
+  assert.ok(extractEvidence('drc01a-sec74-5', actMd)?.excerpt.includes('fifteen per cent'))
+
+  const sharedCatalog = [
+    { id: 'drc01-sec74', url: 'https://cbic-gst.gov.in/pdf/CGST-Act-Updated-30092020.pdf' },
+    { id: 'drc01-sec73', url: 'https://cbic-gst.gov.in/pdf/CGST-Act-Updated-30092020.pdf' },
+    { id: 'gstr3a-sec46', url: 'https://cbic-gst.gov.in/pdf/CGST-Act-Updated-30092020.pdf' },
+  ]
+  let calls = 0
+  const result = await refreshSources(sharedCatalog, 'test-value', () => {
+    calls++
+    return response(actMd)
+  })
+  assert.equal(calls, 1)
+  assert.equal(result.sources['drc01-sec74'].status, 'matched')
+  assert.equal(result.sources['drc01-sec73'].status, 'matched')
+  assert.equal(result.sources['gstr3a-sec46'].status, 'matched')
+})
