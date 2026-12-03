@@ -30,7 +30,7 @@ export function StatutoryCitations({ citations }: StatutoryCitationsProps) {
       data-testid="statutory-citations"
     >
       <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-        Verified CBIC Statutory Provisions &amp; Citations
+        Related statutory references — check applicability
       </h3>
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         {citations.map((c, idx) => (

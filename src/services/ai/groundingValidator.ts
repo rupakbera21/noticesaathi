@@ -49,10 +49,10 @@ export class GroundingValidator {
 
     if (allCitations.length === 0) {
       return {
-        isFullyGrounded: true,
+        isFullyGrounded: false,
         groundedCitations: [],
         unverifiedCitations: [],
-        groundingScore: 1.0,
+        groundingScore: 0,
         notes: ['No statutory provisions cited in notice'],
       }
     }
@@ -62,9 +62,7 @@ export class GroundingValidator {
 
     for (const cite of allCitations) {
       const norm = this.normalize(cite)
-      const hasMatch = Array.from(this.validIdentifiers).some(
-        valid => valid.includes(norm) || norm.includes(valid)
-      )
+      const hasMatch = this.validIdentifiers.has(norm)
       if (hasMatch) {
         groundedCitations.push(cite)
       } else {

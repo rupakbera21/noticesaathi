@@ -82,13 +82,6 @@ jobs:
     name: Browser layout and source evidence
     runs-on: ubuntu-latest
     needs: build
-    env:
-      # Stub values for build — no real secrets in CI env
-      GEMINI_API_KEY: stub
-      GROQ_API_KEY: stub
-      OLOSTEP_API_KEY: stub
-      UPSTASH_REDIS_REST_URL: https://stub.upstash.io
-      UPSTASH_REDIS_REST_TOKEN: stub
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -98,8 +91,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chrome
       - run: npm run build
-      - run: npm run test:layout
-      - run: npm run test:e2e -- official-sources
+      - run: npx playwright test --workers=2
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -284,3 +284,38 @@ describe('NoticeAnalyzer Component', () => {
     global.fetch = originalFetch
   })
 })
+
+it('ignores an older completion even when the transport ignores abort', async () => {
+  const { act } = await import('@testing-library/react')
+  let release!: () => void
+  const pending = new Promise<void>(r => {
+    release = r
+  })
+  let calls = 0
+  global.fetch = jest.fn(async () => {
+    const first = ++calls === 1
+    if (first) await pending
+    return {
+      ok: true,
+      json: async () => ({
+        ...mockAnalysisData,
+        notice: { ...mockAnalysisData.notice, noticeReferenceNumber: first ? 'OLD' : 'NEW' },
+      }),
+    }
+  }) as unknown as typeof fetch
+  render(<NoticeAnalyzer />)
+  const input = screen.getByTestId('notice-input-textarea'),
+    submit = screen.getByTestId('analyze-notice-btn')
+  for (const id of ['OLD', 'NEW']) {
+    fireEvent.change(input, { target: { value: 'Synthetic notice for reference ' + id } })
+    fireEvent.click(submit)
+  }
+  await screen.findByText('NEW')
+  await act(async () => {
+    release()
+    await pending
+  })
+  expect(screen.queryByText('OLD')).not.toBeInTheDocument()
+  fireEvent.click(screen.getByTestId('tab-bn'))
+  expect(calls).toBe(2)
+})

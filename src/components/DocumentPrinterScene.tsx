@@ -148,20 +148,26 @@ function OutgoingReceiptSheet({
           <div className="flex justify-between">
             <span>Tax Demand</span>
             <span className="font-semibold text-[var(--text-primary)]">
-              ₹{analysis.notice.taxDemand.toLocaleString('en-IN')}
+              {analysis.notice.taxDemand === null
+                ? 'Not established'
+                : '₹' + analysis.notice.taxDemand.toLocaleString('en-IN')}
             </span>
           </div>
           <div className="flex justify-between">
             <span>Interest (Sec 50)</span>
             <span className="font-semibold text-[var(--text-primary)]">
-              ₹{analysis.notice.interestDemand.toLocaleString('en-IN')}
+              {analysis.notice.interestDemand === null
+                ? 'Not established'
+                : '₹' + analysis.notice.interestDemand.toLocaleString('en-IN')}
             </span>
           </div>
           <div className="receipt-perforation my-1.5 opacity-60" />
           <div className="flex justify-between font-bold text-xs text-[var(--text-primary)] pt-0.5">
             <span>TOTAL DUE</span>
             <span className="text-[var(--color-primary)] font-black">
-              ₹{analysis.notice.totalStatedDemand.toLocaleString('en-IN')}
+              {analysis.notice.totalStatedDemand === null
+                ? 'Not established'
+                : '₹' + analysis.notice.totalStatedDemand.toLocaleString('en-IN')}
             </span>
           </div>
         </div>

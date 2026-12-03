@@ -17,33 +17,27 @@ export function nowInIST(clock: () => Date = () => new Date()): Date {
  * Parses an ISO date string (YYYY-MM-DD) or DD/MM/YYYY into an IST Date object.
  */
 export function parseDateIST(dateStr: string): Date {
-  if (!dateStr || typeof dateStr !== 'string') {
-    throw new Error('Invalid date string provided to parseDateIST')
-  }
-
-  // Handle DD/MM/YYYY or DD-MM-YYYY
-  const ddmmyyyyMatch = dateStr.trim().match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/)
-  if (ddmmyyyyMatch && ddmmyyyyMatch[1] && ddmmyyyyMatch[2] && ddmmyyyyMatch[3]) {
-    const day = parseInt(ddmmyyyyMatch[1], 10)
-    const month = parseInt(ddmmyyyyMatch[2], 10) - 1
-    const year = parseInt(ddmmyyyyMatch[3], 10)
-    return new Date(Date.UTC(year, month, day, 0, 0, 0, 0))
-  }
-
-  // Handle YYYY-MM-DD
-  const yyyymmddMatch = dateStr.trim().match(/^(\d{4})[/-](\d{1,2})[/-](\d{1,2})$/)
-  if (yyyymmddMatch && yyyymmddMatch[1] && yyyymmddMatch[2] && yyyymmddMatch[3]) {
-    const year = parseInt(yyyymmddMatch[1], 10)
-    const month = parseInt(yyyymmddMatch[2], 10) - 1
-    const day = parseInt(yyyymmddMatch[3], 10)
-    return new Date(Date.UTC(year, month, day, 0, 0, 0, 0))
-  }
-
-  const parsed = new Date(dateStr)
-  if (isNaN(parsed.getTime())) {
-    throw new Error(`Unable to parse date string: "${dateStr}"`)
-  }
-  return parsed
+  const value = dateStr?.trim()
+  const local = /^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/.exec(value)
+  if (local) return calendar(Number(local[3]), Number(local[2]), Number(local[1]))
+  const iso = /^(\d{4})[/-](\d{1,2})[/-](\d{1,2})$/.exec(value)
+  if (iso) return calendar(Number(iso[1]), Number(iso[2]), Number(iso[3]))
+  const named = /^(\d{1,2}) ([A-Za-z]{3}) (\d{4})$/.exec(value)
+  if (named)
+    return calendar(
+      Number(named[3]),
+      'jan feb mar apr may jun jul aug sep oct nov dec'
+        .split(' ')
+        .indexOf(named[2]!.toLowerCase()) + 1,
+      Number(named[1])
+    )
+  throw new Error('Unable to parse date string')
+}
+function calendar(year: number, month: number, day: number) {
+  const date = new Date(Date.UTC(year, month - 1, day))
+  if (date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day)
+    throw new Error('Invalid calendar date')
+  return date
 }
 
 /**

@@ -1,3 +1,4 @@
+import { detectAmounts } from './amounts'
 import { ExtractedNotice, NoticeType } from '../../schemas/notice'
 
 export interface DiscrepancyFlag {
@@ -14,6 +15,12 @@ export interface RuleBasedExtractionResult {
   detectedForms: string[]
   detectedGstin: string | null
   detectedDinOrRef: string | null
+  details: ReturnType<typeof labelledDetails>
+  issueDate: string | null
+  deadlinePhrase: string | null
+  deniedFraud: boolean
+  sources: Record<string, { status: 'stated' | 'absent' | 'uncertain'; phrase: string }>
+  detectedOtherAmount: number | null
   detectedDates: string[]
   detectedServiceDate: string | null
   detectedExplicitDeadline: string | null
@@ -28,21 +35,12 @@ export interface RuleBasedExtractionResult {
 
 // Regex patterns for GST notices
 const GSTIN_REGEX = /\b\d{2}[A-Z]{5}\d{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}\b/i
-const SECTION_REGEX = /\b(?:Section|Sec\.?)\s*(\d{1,3}(?:\([0-9a-zA-Z]+\))*)/gi
-const RULE_REGEX = /\bRule\s*(\d{1,3}(?:\([0-9a-zA-Z]+\))*)/gi
+const SECTION_REGEX = /\b(?:Section|Sec\.?)\s*(\d{1,3}[A-Za-z]?(?:\([0-9a-zA-Z]+\))*)/gi
+const RULE_REGEX = /\bRule\s*(\d{1,3}[A-Za-z]?(?:\([0-9a-zA-Z]+\))*)/gi
 const FORM_REGEX =
   /\b(?:FORM\s+)?(ASMT[- ]?10|DRC[- ]?01[A-Za-z]?|GSTR[- ]?3A|REG[- ]?17|RFD[- ]?08|GSTR[- ]?3B|GSTR[- ]?1|GSTR[- ]?9)\b/gi
 const DIN_REGEX = /\b(?:DIN|Document Identification Number)[\s:-]*([0-9A-Z]{10,25})\b/i
 const REPLY_DAYS_REGEX = /\b(?:within|period of)\s+(\d{1,2})\s+days\b/i
-
-const TAX_AMOUNT_REGEX =
-  /(?:Tax\s*(?:Demand|Due|Amount|Payable)?|Demand|CGST\s*\+\s*SGST)(?!\s*period)\s*[:=]?\s*₹?[\s]*(?:Rs\.?[\s]*)?([\d,]+(?:\.\d{2})?)/i
-const INTEREST_AMOUNT_REGEX =
-  /Interest(?:\s*(?:under\s+Sec(?:tion)?\s*\d{1,3}|Demand|Due|Amount))*\s*[:=]?\s*₹?[\s]*(?:Rs\.?[\s]*)?([\d,]+(?:\.\d{2})?)/i
-const PENALTY_AMOUNT_REGEX =
-  /Penalty(?:\s*(?:under\s+Sec(?:tion)?\s*\d{1,3}|Demand|Due|Amount))*\s*[:=]?\s*₹?[\s]*(?:Rs\.?[\s]*)?([\d,]+(?:\.\d{2})?)/i
-const TOTAL_AMOUNT_REGEX =
-  /(?:Total\s*(?:Stated\s*)?(?:Demand|Amount|Due|Payable)?|Grand\s*Total)\s*[:=]?\s*₹?[\s]*(?:Rs\.?[\s]*)?([\d,]+(?:\.\d{2})?)/i
 
 const FRAUD_KEYWORDS = [
   'fraud',
@@ -51,13 +49,6 @@ const FRAUD_KEYWORDS = [
   'suppression of facts',
   'intent to evade',
 ]
-
-function parseAmount(matchStr: string | undefined): number | null {
-  if (!matchStr) return null
-  const clean = matchStr.replace(/,/g, '').trim()
-  const val = parseFloat(clean)
-  return isNaN(val) ? null : val
-}
 
 function detectCitations(text: string): { sections: string[]; rules: string[]; forms: string[] } {
   const sections: string[] = []
@@ -122,7 +113,12 @@ function matchesPattern(
   if (p.keyword && lower.includes(p.keyword)) return true
   if (p.section) {
     const targetSection = p.section
-    if (sections.some(s => s.includes(targetSection))) return true
+    if (
+      sections.some(
+        s => s === 'Section ' + targetSection || s.startsWith('Section ' + targetSection + '(')
+      )
+    )
+      return true
   }
   return false
 }
@@ -132,8 +128,12 @@ function detectNoticeType(
   forms: string[],
   sections: string[]
 ): { noticeType: NoticeType; hasFraud: boolean } {
-  const hasFraud =
-    FRAUD_KEYWORDS.some(kw => lower.includes(kw)) || sections.some(s => s.includes('74'))
+  const assertions = lower.replace(
+    /\b(?:no|without|not involving)\s+(?:allegation of\s+)?fraud\b/g,
+    ''
+  )
+  const hasFraud = FRAUD_KEYWORDS.some(kw => assertions.includes(kw))
+  if (forms.includes('DRC-01A')) return { noticeType: 'DRC_01A', hasFraud }
 
   for (const pattern of NOTICE_PATTERNS) {
     if (matchesPattern(pattern, lower, forms, sections)) {
@@ -153,48 +153,54 @@ function detectNoticeType(
   return { noticeType: 'OTHER_GST_NOTICE', hasFraud }
 }
 
-function detectAmounts(text: string) {
-  const taxMatch = text.match(TAX_AMOUNT_REGEX)
-  const interestMatch = text.match(INTEREST_AMOUNT_REGEX)
-  const penaltyMatch = text.match(PENALTY_AMOUNT_REGEX)
-  const totalMatch = text.match(TOTAL_AMOUNT_REGEX)
-
-  return {
-    detectedTaxAmount: parseAmount(taxMatch?.[1]),
-    detectedInterestAmount: parseAmount(interestMatch?.[1]),
-    detectedPenaltyAmount: parseAmount(penaltyMatch?.[1]),
-    detectedTotalAmount: parseAmount(totalMatch?.[1]),
-  }
+function replyDays(text: string) {
+  const n = text.match(REPLY_DAYS_REGEX)?.[1]
+  if (n) return Number(n)
+  return /within thirty days/i.test(text) ? 30 : /within fifteen days/i.test(text) ? 15 : null
 }
-
 function detectIdentifiers(text: string) {
   const gstinMatch = text.match(GSTIN_REGEX)
   const dinMatch = text.match(DIN_REGEX)
-  const daysMatch = text.match(REPLY_DAYS_REGEX)
+
   const detectedDates = Array.from(text.matchAll(/\b\d{1,2}[/-]\d{1,2}[/-]\d{4}\b/g)).map(m => m[0])
   const serviceDateMatch = text.match(
     /(?:served on|date of service|service date)[\s:]+(\d{1,2}[/-]\d{1,2}[/-]\d{4})/i
   )
   const explicitDeadlineMatch = text.match(
-    /(?:reply (?:on or )?before|reply deadline|due date|furnish reply by)[\s:]+(\d{1,2}[/-]\d{1,2}[/-]\d{4})/i
+    /(?:reply (?:on or )?before|reply deadline|reply due date|furnish reply by)[\s:]+(\d{1,2}[/-]\d{1,2}[/-]\d{4})/i
   )
-  const isReceiptBased =
+  const isReceiptBased = receiptBased(text)
+  return {
+    detectedGstin: gstinMatch ? gstinMatch[0].toUpperCase() : null,
+    detectedDinOrRef: dinMatch?.[1] ?? null,
+    replyDaysAllowed: replyDays(text),
+    ...sourceDates(text, explicitDeadlineMatch),
+    detectedDates,
+    detectedServiceDate: serviceDateMatch?.[1] ?? null,
+    detectedExplicitDeadline: explicitDeadlineMatch?.[1] ?? null,
+    isReceiptBased,
+  }
+}
+function sourceDates(text: string, explicitDeadlineMatch: RegExpMatchArray | null) {
+  return {
+    issueDate:
+      text.match(
+        /(?:^|\n)\s*(?:notice date|date of issue|date)\s*:\s*(\d{1,4}[/-]\d{1,2}[/-]\d{1,4})/i
+      )?.[1] ?? null,
+    deadlinePhrase:
+      explicitDeadlineMatch?.[0] ??
+      text.match(/(?:within|period of)\s+[^.\n]{1,120}/i)?.[0] ??
+      null,
+  }
+}
+function receiptBased(text: string) {
+  return (
     /\b(?:within|period of)\s+(?:\d{1,2}|thirty|fifteen)\s+days\s+(?:of|from)(?:\s+the)?\s+(?:date\s+of\s+)?(?:receipt|service)\b/i.test(
       text
     ) ||
     /\bwithin\s+\d{1,2}\s+days\s+of\s+receipt\b/i.test(text) ||
     /\b(?:receipt|service)\s+of\s+this\s+notice\b/i.test(text)
-
-  return {
-    detectedGstin: gstinMatch ? gstinMatch[0].toUpperCase() : null,
-    detectedDinOrRef: dinMatch && dinMatch[1] ? dinMatch[1] : null,
-    replyDaysAllowed: daysMatch && daysMatch[1] ? parseInt(daysMatch[1], 10) : null,
-    detectedDates,
-    detectedServiceDate: serviceDateMatch && serviceDateMatch[1] ? serviceDateMatch[1] : null,
-    detectedExplicitDeadline:
-      explicitDeadlineMatch && explicitDeadlineMatch[1] ? explicitDeadlineMatch[1] : null,
-    isReceiptBased,
-  }
+  )
 }
 
 /**
@@ -211,6 +217,10 @@ export function extractWithRules(rawNoticeText: string): RuleBasedExtractionResu
   const identifiers = detectIdentifiers(text)
 
   return {
+    details: labelledDetails(text),
+    ...identifiers,
+    ...amounts,
+    deniedFraud: /\b(?:no|without) fraud\b/i.test(text),
     detectedNoticeType: typeResult.noticeType,
     detectedSections: citations.sections,
     detectedRules: citations.rules,
@@ -280,7 +290,7 @@ export function crossCheckExtractions(
 
   if (
     rules.detectedTaxAmount !== null &&
-    model.taxDemand > 0 &&
+    typeof model.taxDemand === 'number' &&
     Math.abs(rules.detectedTaxAmount - model.taxDemand) > 10
   ) {
     flags.push({
@@ -292,4 +302,19 @@ export function crossCheckExtractions(
   }
 
   return flags
+}
+
+function labelledDetails(text: string) {
+  const field = (label: string) =>
+    text
+      .match(new RegExp('(?:^|\\n)\\s*(?:' + label + '):[ \\t]*([^\\n]{1,500})', 'i'))?.[1]
+      ?.trim() || null
+  return {
+    authority: field('issuing authority|issued by'),
+    name: field('legal name|trade name'),
+    period: field('tax period'),
+    reference: field('reference no\\.?|reference number'),
+    grounds: field('stated grounds|allegation'),
+    documents: field('documents requested'),
+  }
 }

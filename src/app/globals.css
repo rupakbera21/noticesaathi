@@ -369,3 +369,8 @@ html.dark {
   background-repeat: repeat-x;
   height: 3px;
 }
+
+html.custom-cursor-active textarea,
+html.custom-cursor-active input[type='text'] {
+  cursor: text !important;
+}

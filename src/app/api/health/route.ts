@@ -4,6 +4,7 @@ import { z } from 'zod'
 /** Health check response schema */
 const healthSchema = z.object({
   ok: z.boolean(),
+  readiness: z.literal('not probed'),
   timestamp: z.string(),
   providers: z.object({
     gemini: z.boolean(),
@@ -15,12 +16,12 @@ const healthSchema = z.object({
 export type HealthResponse = z.infer<typeof healthSchema>
 
 /** GET /api/health
- * Returns connectivity booleans only — never echoes key values.
- * Rate limiting is applied in middleware for the full /api/* prefix.
+ * Returns liveness and configuration presence; it does not probe providers.
  */
 export async function GET(): Promise<NextResponse<HealthResponse>> {
   const raw = {
     ok: true,
+    readiness: 'not probed',
     timestamp: new Date().toISOString(),
     providers: {
       gemini: Boolean(process.env['GEMINI_API_KEY']),

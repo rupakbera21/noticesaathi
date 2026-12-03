@@ -62,9 +62,9 @@ export class RetrievalEngine {
     const seenIds = new Set<string>()
 
     // 1. Try exact identifier matches for sections/rules cited in query
-    const sectionMatches = query.match(/\b(?:Section|Sec\.?)\s*(\d{1,3})/gi) || []
+    const sectionMatches = query.match(/\b(?:Section|Sec\.?)\s*(\d{1,3}[a-z]?)/gi) || []
     for (const s of sectionMatches) {
-      const num = s.replace(/[^0-9]/g, '')
+      const num = s.replace(/^.*?(?=\d)/, '').toLowerCase()
       const exact = this.getByIdentifier(`sec-${num}`)
       if (exact && !seenIds.has(exact.id)) {
         seenIds.add(exact.id)

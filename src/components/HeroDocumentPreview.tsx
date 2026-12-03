@@ -117,7 +117,7 @@ function ReceiptLayer({
               clipRule="evenodd"
             />
           </svg>
-          <span>100% Deterministic Line-Item Arithmetic Match</span>
+          <span>Illustrative line-item reconciliation</span>
         </div>
       </div>
 

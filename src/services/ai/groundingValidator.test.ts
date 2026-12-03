@@ -80,7 +80,7 @@ describe('Grounding Validator Engine', () => {
     expect(res.notes[0]).toContain('Unverified provisions')
   })
 
-  it('treats notices without citations as grounded with note', () => {
+  it('treats notices without citations as unverified', () => {
     const emptyNotice: ExtractedNotice = {
       ...baseNotice,
       sectionsCited: [],
@@ -88,7 +88,17 @@ describe('Grounding Validator Engine', () => {
       formsCited: [],
     }
     const res = validator.validateNoticeGrounding(emptyNotice)
-    expect(res.isFullyGrounded).toBe(true)
-    expect(res.groundingScore).toBe(1.0)
+    expect(res.isFullyGrounded).toBe(false)
+    expect(res.groundingScore).toBe(0)
   })
+})
+
+it('rejects a partial identifier', () => {
+  const v = new GroundingValidator([])
+  const result = v.validateNoticeGrounding({
+    sectionsCited: [],
+    rulesCited: [],
+    formsCited: ['ASMT-1'],
+  } as unknown as ExtractedNotice)
+  expect(result.isFullyGrounded).toBe(false)
 })

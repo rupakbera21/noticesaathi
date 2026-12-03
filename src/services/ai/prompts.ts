@@ -5,7 +5,7 @@ Extract all relevant facts from the provided official GST notice into strict JSO
 
 CRITICAL RULES:
 1. All monetary values MUST be in Indian Rupees (₹). Strip out currency symbols and return pure non-negative numbers.
-2. If tax demand is not broken down, set taxDemand to total and interest/penalty to 0.
+2. If tax demand is not broken down, leave each unallocated component null.
 3. Identify the exact Notice Type from:
    - ASMT_10_SCRUTINY (Section 61, Rule 99)
    - DRC_01_DEMAND_NON_FRAUD (Section 73)
@@ -57,7 +57,7 @@ export function buildExplanationPrompt(
     : notice.serviceDate && notice.replyDaysAllowed
       ? `Reply deadline is derived from date of service (${notice.serviceDate}) plus ${notice.replyDaysAllowed} days.`
       : notice.isReceiptBased
-        ? `Reply period is ${notice.replyDaysAllowed ?? 30} days from the date of receipt of the notice. The date of receipt is unrecorded on the notice. DO NOT calculate or state a fixed deadline based on the notice issue date (${notice.noticeDate}). State that the deadline runs from when the taxpayer received the notice and advise checking the actual date of receipt.`
+        ? `Reply period is ${notice.replyDaysAllowed ?? '?'} days from the date of receipt of the notice. The date of receipt is unrecorded on the notice. DO NOT calculate or state a fixed deadline based on the notice issue date (${notice.noticeDate}). State that the deadline runs from when the taxpayer received the notice and advise checking the actual date of receipt.`
         : `Reply deadline is uncertain. Advise taxpayer to verify the specific reply deadline directly on their notice.`
 
   return `Explain this GST notice to the taxpayer in 3 clear paragraphs:
@@ -71,7 +71,7 @@ Statutory Deadline Rule: If the reply window is from receipt, do NOT convert it 
 
 Notice Summary:
 - Type: ${notice.noticeTypeDescription} (${notice.noticeType})
-- Total Demand: ₹${notice.totalStatedDemand.toLocaleString('en-IN')} (Tax: ₹${notice.taxDemand.toLocaleString('en-IN')})
+- Total Demand: ₹${notice.totalStatedDemand?.toLocaleString('en-IN')} (Tax: ₹${notice.taxDemand?.toLocaleString('en-IN')})
 - Reply Window: ${deadlineContext}
 - Cited Provisions: ${[...notice.sectionsCited, ...notice.rulesCited].join(', ')}
 - Official CBIC Authority References: ${citationsSummary}
@@ -108,7 +108,7 @@ Return JSON with this schema:
   "statutoryGrounds": [{"provision": "e.g. Section 16(2) / Circular 183", "explanation": "Legal justification"}],
   "enclosedDocuments": ["Annexure 1: Invoice copies", "Annexure 2: GSTR-2B reconciliation"],
   "prayerOrReliefSought": "Respectful prayer requesting dropping of demand or personal hearing",
-  "caEscalationWarning": ${notice.allegationsOfFraudOrWilfulSuppression || notice.totalStatedDemand > 500000 ? '"Recommended to be reviewed by a Chartered Accountant due to substantial value/allegations."' : 'null'},
+  "caEscalationWarning": ${notice.allegationsOfFraudOrWilfulSuppression ? '"Recommended to be reviewed by a Chartered Accountant due to substantial value/allegations."' : 'null'},
   "fullReplyText": "Complete ready-to-print or paste reply letter"
 }`
 }

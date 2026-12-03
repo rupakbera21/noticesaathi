@@ -14,6 +14,7 @@ import type { OfficialSourceKey } from '@/features/official-sources/catalogs'
 
 function getOfficialSourceKey(analysis: AnalysisResponse): OfficialSourceKey | null {
   const { noticeType, rawNoticeSnippet } = analysis.notice
+  if (noticeType === 'DRC_01A') return 'drc01a'
   if (noticeType === 'ASMT_10_SCRUTINY') return 'asmt10'
   if (noticeType === 'GSTR_3A_NON_FILER') return 'gstr3a'
   if (noticeType === 'DRC_01_DEMAND_FRAUD' || noticeType === 'DRC_01_DEMAND_NON_FRAUD') {
@@ -28,6 +29,12 @@ export interface AnalysisResponse {
   totals: TotalsConsistencyResult
   escalation: EscalationResult
   citations: CitationItem[]
+  explanations?: Record<string, string>
+  orchestration?: {
+    providerUsed: string
+    discrepancyFlags: { message: string }[]
+    grounding: { unverifiedCitations: string[] }
+  }
   explanation: string
   deadline: {
     status?: 'explicit' | 'derived' | 'uncertain'
@@ -133,6 +140,21 @@ export function NoticeModalsAndResults({
         className="space-y-6 animate-fade-in scroll-mt-24"
         data-testid="analysis-results"
       >
+        <p role="status">
+          Processing: {analysis.orchestration?.providerUsed ?? 'Rules'}. Independent interest and
+          late-fee estimates unavailable. Verify the transcript against every page.
+        </p>
+        {analysis.orchestration?.discrepancyFlags.map((f, i) => (
+          <p key={i}>{f.message}</p>
+        ))}
+        {analysis.orchestration?.grounding.unverifiedCitations.map(c => (
+          <p key={c}>Unverified reference: {c}</p>
+        ))}
+        {Object.entries(analysis.notice.amountSources ?? {})
+          .filter(([, v]) => v.status === 'uncertain')
+          .map(([k]) => (
+            <p key={k}>Unclear amount: {k}. Check the original.</p>
+          ))}
         <ActiveNoticeBanner label={noticeContextLabel} onEditNotice={onEditNotice} />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -143,7 +165,7 @@ export function NoticeModalsAndResults({
               deadline={analysis.deadline}
             />
             <ExplanationTabs
-              initialExplanation={analysis.explanation}
+              initialExplanation={analysis.explanations?.[language] ?? analysis.explanation}
               onLanguageChange={onLanguageChange}
               currentLanguage={language}
               loading={loading}

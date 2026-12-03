@@ -249,7 +249,8 @@ export function useInteractiveDotsCanvas(
   useEffect(() => {
     const canvas = canvasRef.current
     const container = containerRef.current
-    if (!canvas || !container) return
+    if (!canvas || !container || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
+      return
     const ctx = canvas.getContext('2d')
     if (!ctx) return
 
@@ -281,7 +282,7 @@ export function useInteractiveDotsCanvas(
         restingAlpha,
         maxAlpha
       )
-      if (hasTransitions || state.isPointerInside) {
+      if (hasTransitions) {
         state.rafId = requestAnimationFrame(renderLoop)
       } else {
         state.isAnimating = false

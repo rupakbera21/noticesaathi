@@ -3,6 +3,7 @@ import { ExtractedNotice, DraftReply } from '@/schemas/notice'
 export type ModelProviderName = 'GEMINI' | 'GROQ' | 'RULE_BASED_FALLBACK'
 
 export interface ProviderCallOptions {
+  signal?: AbortSignal
   temperature?: number
   maxTokens?: number
   timeoutMs?: number

@@ -1,0 +1,77 @@
+/** @jest-environment node */
+import { NextRequest } from 'next/server'
+import { POST } from './route'
+import { GeminiProvider } from '@/services/ai/geminiProvider'
+import { GroqProvider } from '@/services/ai/groqProvider'
+const analyze = (noticeText: string, processing = 'rules') =>
+  POST(
+    new NextRequest('http://localhost/api/analyze', {
+      method: 'POST',
+      body: JSON.stringify({ noticeText, processing }),
+    })
+  )
+it('retains exact form, section, decimal, negation and explicit nil, with submitted source spans', async () => {
+  const { notice, escalation, totals } = await (
+    await analyze(
+      'FORM DRC-01A. Section 74A. No fraud alleged. Tax: Rs 12.5\nInterest: Nil\nPenalty: 0\nLate fee: 25\nTotal: 38'
+    )
+  ).json()
+  expect(notice).toMatchObject({
+    noticeType: 'DRC_01A',
+    taxDemand: 12.5,
+    interestDemand: 0,
+    otherDemand: 25,
+    fraudStatus: 'denied',
+    sectionsCited: ['Section 74A'],
+  })
+  expect(notice.amountSources.taxDemand.phrase).toBe('Tax: Rs 12.5')
+  expect(escalation.shouldEscalate).toBe(false)
+  expect(totals).toMatchObject({ isConsistent: true, computedTotal: 37.5, difference: 0.5 })
+})
+it('does not allocate a total, infer a date or hide unreadable interest', async () => {
+  const { notice, deadline, totals } = await (
+    await analyze(
+      'Period: 01/01/2024. Total Demand: Rs 900\nInterest: illegible\nReply within thirty days of receipt.'
+    )
+  ).json()
+  expect(notice).toMatchObject({
+    totalStatedDemand: 900,
+    taxDemand: null,
+    interestDemand: null,
+    noticeDate: null,
+    replyDaysAllowed: 30,
+  })
+  expect(notice.amountSources.taxDemand.status).toBe('absent')
+  expect(notice.amountSources.interestDemand.status).toBe('uncertain')
+  expect(deadline.status).toBe('uncertain')
+  expect(totals.computedTotal).toBeNull()
+})
+it.each([
+  ['Reply deadline: 31/02/2024', 'uncertain'],
+  ['Reply deadline: 29/02/2024', 'explicit'],
+  ['Served on: 01/02/2024. Reply within 15 days of service', 'derived'],
+])('preserves deadline provenance', async (text, status) => {
+  const { notice, deadline, explanations } = await (await analyze(text!)).json()
+  expect(deadline.status).toBe(status)
+  expect(notice.resolvedDeadline.status).toBe(status)
+  if (deadline.formattedDate)
+    for (const exp of Object.values(explanations)) expect(exp).toContain(deadline.formattedDate)
+})
+it('runs rules only and refuses paid work without distributed quota', async () => {
+  const g = jest.spyOn(GeminiProvider.prototype, 'extractNotice'),
+    q = jest.spyOn(GroqProvider.prototype, 'extractNotice')
+  expect((await analyze('A synthetic generic request for review')).status).toBe(200)
+  expect((await analyze('A synthetic generic request for review', 'providers')).status).toBe(429)
+  expect(g).not.toHaveBeenCalled()
+  expect(q).not.toHaveBeenCalled()
+  jest.restoreAllMocks()
+})
+
+it('requires review when two source amounts conflict', async () => {
+  const { notice, escalation } = await (
+    await analyze('Tax: Rs 12.5.\nTax: Rs 17.5.\nDuplicate labels')
+  ).json()
+  expect(notice.taxDemand).toBeNull()
+  expect(notice.amountSources.taxDemand.status).toBe('uncertain')
+  expect(escalation.shouldEscalate).toBe(true)
+})

@@ -14,7 +14,12 @@ export function useInteractiveCursor(overlayRef: RefObject<HTMLDivElement | null
     }
 
     const onPointerMove = (event: PointerEvent) => {
-      if (event.pointerType === 'touch' || event.pointerType === 'pen') {
+      if (
+        event.pointerType === 'touch' ||
+        event.pointerType === 'pen' ||
+        (event.target instanceof Element &&
+          event.target.closest('textarea,input,[contenteditable=true]'))
+      ) {
         deactivate()
         return
       }

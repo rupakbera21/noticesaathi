@@ -1,3 +1,4 @@
+import { admit, readJson, safeError } from '@/services/admission'
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { ExtractedNoticeSchema } from '@/schemas/notice'
@@ -16,7 +17,9 @@ const drafter = new ReplyDrafter()
 
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json()
+    const denial = await admit(req, 'draft-reply')
+    if (denial) return denial
+    const body = await readJson(req)
     const parsed = requestSchema.safeParse(body)
     if (!parsed.success) {
       return NextResponse.json(
@@ -46,7 +49,6 @@ export async function POST(req: NextRequest) {
       citationsCount: citations.length,
     })
   } catch (err: unknown) {
-    const details = err instanceof Error ? err.message : 'Unknown error'
-    return NextResponse.json({ error: 'Failed to draft reply', details }, { status: 500 })
+    return safeError(err)
   }
 }

@@ -1,0 +1,50 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 6 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 300] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<<  /Length 63 >>
+stream
+BT /F1 12 Tf 20 200 Td (Synthetic cover sheet for review) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 300] /Resources << /XObject << /Im0 8 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<<  /Length 32 >>
+stream
+q 100 0 0 100 20 20 cm /Im0 Do Q
+endstream
+endobj
+8 0 obj
+<< /Type /XObject /Subtype /Image /Width 2 /Height 2 /ColorSpace /DeviceGray /BitsPerComponent 8 /Length 4 >>
+stream
+ª3î
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000247 00000 n 
+0000000361 00000 n 
+0000000431 00000 n 
+0000000561 00000 n 
+0000000644 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+791
+%%EOF

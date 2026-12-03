@@ -1,28 +1,29 @@
+import { admit, readJson, safeError } from '@/services/admission'
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
-import { AiOrchestrator } from '@/services/ai/orchestrator'
+import { AiOrchestrator, type OrchestrationResult } from '@/services/ai/orchestrator'
 import { RetrievalEngine } from '@/services/retrieval/retrievalEngine'
 import { evaluateEscalation } from '@/domain/escalation'
 import { checkTotalsConsistency } from '@/domain/totals'
 import { resolveNoticeDeadline } from '@/domain/dates'
-import { calculateInterest } from '@/domain/interest'
-import { InterestRule } from '@/schemas/rule'
 import { KbChunk } from '@/schemas/kb'
 import chunksData from '../../../../data/kb/chunks.json'
-import interestRuleData from '../../../../data/rules/interest-sec50.json'
 
 const requestSchema = z.object({
   noticeText: z
     .string()
+    .trim()
     .min(20, 'Notice text is too short')
     .max(25000, 'Notice text exceeds 25,000 characters'),
+  processing: z.enum(['rules', 'providers']).default('rules'),
   language: z.enum(['en', 'hi', 'bn']).default('en'),
 })
 
 const kbChunks = chunksData as unknown as KbChunk[]
 const retrievalEngine = new RetrievalEngine(kbChunks)
-const interestRule = interestRuleData as unknown as InterestRule
 
+const rules = new AiOrchestrator({ kbChunks })
+let active = 0
 const orchestrator = new AiOrchestrator({
   geminiApiKey: process.env.GEMINI_API_KEY,
   groqApiKey: process.env.GROQ_API_KEY,
@@ -31,7 +32,9 @@ const orchestrator = new AiOrchestrator({
 
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json()
+    const denial = await admit(req, 'analyze')
+    if (denial) return denial
+    const body = await readJson(req)
     const parsed = requestSchema.safeParse(body)
     if (!parsed.success) {
       return NextResponse.json(
@@ -41,75 +44,91 @@ export async function POST(req: NextRequest) {
     }
 
     const { noticeText, language } = parsed.data
-    const orchResult = await orchestrator.extractNoticeFacts(noticeText)
-    const deadline = resolveNoticeDeadline(orchResult.notice)
-
-    const escalation = evaluateEscalation(orchResult.notice)
-    const totals = checkTotalsConsistency({
-      taxDemand: orchResult.notice.taxDemand,
-      interestDemand: orchResult.notice.interestDemand,
-      penaltyDemand: orchResult.notice.penaltyDemand,
-      statedTotal: orchResult.notice.totalStatedDemand,
-    })
-
-    // Calculate an independent interest estimate only if the delay period is established from notice facts; otherwise unavailable
-    const delayDays =
-      (orchResult.notice as { delayDaysEstablished?: number }).delayDaysEstablished ?? null
-    const interestCalc =
-      orchResult.notice.taxDemand > 0 && delayDays !== null && delayDays > 0
-        ? calculateInterest({
-            taxAmount: orchResult.notice.taxDemand,
-            daysDelayed: delayDays,
-            rule: interestRule,
-          })
-        : null
-
-    const query = [
-      ...orchResult.notice.sectionsCited,
-      ...orchResult.notice.formsCited,
-      orchResult.notice.noticeTypeDescription,
-    ].join(' ')
-    const citations = retrievalEngine.search(query, 3).map(r => ({
-      id: r.chunk.id,
-      identifier: r.chunk.identifier,
-      title: r.chunk.title,
-      contentSnippet: r.chunk.content.slice(0, 180) + '...',
-      sourceUrl: r.chunk.sourceUrl,
-      authority: r.chunk.authority,
-    }))
-
-    const citationsSummary = citations.map(c => `[${c.identifier}] ${c.title}`).join('; ')
-    const explanation = await orchestrator.generateExplanation(
-      orchResult.notice,
-      citationsSummary,
-      language
-    )
-
-    return NextResponse.json({
-      success: true,
-      notice: orchResult.notice,
-      orchestration: {
-        providerUsed: orchResult.providerUsed,
-        modelName: orchResult.modelName,
-        latencyMs: orchResult.latencyMs,
-        discrepancyFlags: orchResult.discrepancyFlags,
-        grounding: orchResult.grounding,
-      },
-      deadline: {
-        status: deadline.status,
-        formattedDate: deadline.formattedDate,
-        remainingDays: deadline.remainingDays,
-        isExpired: deadline.isExpired,
-        message: deadline.message,
-      },
-      totals,
-      interestCalc,
-      escalation,
-      citations,
-      explanation,
-    })
+    const paid = parsed.data.processing === 'providers'
+    if (paid) {
+      const denied = await admit(req, 'provider', true)
+      if (denied) return denied
+    }
+    if (paid && active >= 2)
+      return NextResponse.json(
+        { error: 'Providers busy' },
+        { status: 429, headers: { 'Retry-After': '10' } }
+      )
+    if (paid) active++
+    const orchResult = await (paid ? orchestrator : rules)
+      .extractNoticeFacts(noticeText, req.signal)
+      .finally(() => {
+        if (paid) active--
+      })
+    return await analysisResponse(orchResult, language)
   } catch (err: unknown) {
-    const details = err instanceof Error ? err.message : 'Unknown error'
-    return NextResponse.json({ error: 'Failed to analyze notice', details }, { status: 500 })
+    return safeError(err)
   }
+}
+
+async function analysisResponse(orchResult: OrchestrationResult, language: string) {
+  const n = orchResult.notice
+  const issueAnchor = /from (?:the )?(?:date of (?:this |the )?notice|issue date)/i.test(
+    n.deadlinePhrase ?? ''
+  )
+  const deadline = resolveNoticeDeadline({ ...n, noticeDate: issueAnchor ? n.noticeDate : null })
+
+  orchResult.notice.resolvedDeadline = { status: deadline.status, date: deadline.formattedDate }
+  const escalation = evaluateEscalation(orchResult.notice)
+  const totals = checkTotalsConsistency({
+    taxDemand: orchResult.notice.taxDemand,
+    interestDemand: orchResult.notice.interestDemand,
+    penaltyDemand: orchResult.notice.penaltyDemand,
+    otherDemand: orchResult.notice.otherDemand,
+    statedTotal: orchResult.notice.totalStatedDemand,
+  })
+
+  const query = [
+    ...orchResult.notice.sectionsCited,
+    ...orchResult.notice.formsCited,
+    orchResult.notice.noticeTypeDescription,
+  ].join(' ')
+  const citations = retrievalEngine.search(query, 3).map(r => ({
+    id: r.chunk.id,
+    identifier: r.chunk.identifier,
+    title: r.chunk.title,
+    contentSnippet: r.chunk.content.slice(0, 180) + '...',
+    sourceUrl: r.chunk.sourceUrl,
+    authority: r.chunk.authority,
+  }))
+
+  const citationsSummary = citations.map(c => `[${c.identifier}] ${c.title}`).join('; ')
+  const explanations = Object.fromEntries(
+    await Promise.all(
+      (['en', 'hi', 'bn'] as const).map(async lang => [
+        lang,
+        await rules.generateExplanation(orchResult.notice, citationsSummary, lang),
+      ])
+    )
+  )
+  const explanation = explanations[language]
+  return NextResponse.json({
+    success: true,
+    notice: orchResult.notice,
+    orchestration: {
+      providerUsed: orchResult.providerUsed,
+      modelName: orchResult.modelName,
+      latencyMs: orchResult.latencyMs,
+      discrepancyFlags: orchResult.discrepancyFlags,
+      grounding: orchResult.grounding,
+    },
+    deadline: {
+      status: deadline.status,
+      formattedDate: deadline.formattedDate,
+      remainingDays: deadline.remainingDays,
+      isExpired: deadline.isExpired,
+      message: deadline.message,
+    },
+    totals,
+    interestCalc: null,
+    explanations,
+    escalation,
+    citations,
+    explanation,
+  })
 }
