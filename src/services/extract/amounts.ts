@@ -8,13 +8,6 @@ const LABELS = {
   otherDemand: /\b(?:other[ \t]+(?:demand|fees?)|late[ \t]+fee)\b/gi,
   totalStatedDemand: /\b(?:total|grand[ \t]+total)\b/gi,
 }
-const UNCLEAR_LABELS = {
-  taxDemand: /\btax(?: demand)?\s*:/i,
-  interestDemand: /\binterest\s*:/i,
-  penaltyDemand: /\bpenalty\s*:/i,
-  otherDemand: /\b(?:late fee|other demand)\s*:/i,
-  totalStatedDemand: /\btotal(?: stated demand)?\s*:/i,
-}
 type AmountKey = keyof typeof LABELS
 
 function skipWhitespace(text: string, start: number) {
@@ -51,7 +44,7 @@ function readAmount(text: string, index: number) {
   const end = index + match[0].length
   const followedByDigits =
     /\d/.test(text[end] ?? '') || (/[.,]/.test(text[end] ?? '') && /\d/.test(text[end + 1] ?? ''))
-  if (followedByDigits) return null
+  if (followedByDigits || /^\s*(?:%|per\s+cent\b|percent\b)/i.test(text.slice(end))) return null
   const value = /^(?:nil|zero)$/i.test(match[0]) ? 0 : Number.parseFloat(match[0].replace(/,/g, ''))
   return Number.isFinite(value) && value <= Number.MAX_SAFE_INTEGER / 100 ? { value, end } : null
 }
@@ -59,26 +52,41 @@ function readAmount(text: string, index: number) {
 function valueAfterLabel(text: string, start: number, key: AmountKey) {
   let index = afterQualifier(text, start, key)
   if (index === null) return null
-  if (text[index] === ':' || text[index] === '=') index = skipWhitespace(text, index + 1)
-  if (text[index] === '₹') index = skipWhitespace(text, index + 1)
-  const currencyEnd = consumeWord(text, index, /^rs\.?/i)
+  const explicit = text[index] === ':' || text[index] === '='
+  if (explicit) index = skipWhitespace(text, index + 1)
+  const hasSymbol = text[index] === '₹'
+  if (hasSymbol) index = skipWhitespace(text, index + 1)
+  const currencyEnd = consumeWord(text, index, /^rs(?:\.|\b)/i)
+  const hasCurrency = hasSymbol || currencyEnd !== index
   if (currencyEnd !== index) index = skipWhitespace(text, currencyEnd)
-  return readAmount(text, index)
+  return { amount: readAmount(text, index), explicit: explicit || hasCurrency }
+}
+
+function collectAmounts(text: string, key: AmountKey) {
+  const found: Array<{ value: number; phrase: string }> = []
+  let unreadable: string | undefined
+  for (const match of text.matchAll(LABELS[key])) {
+    const parsed = valueAfterLabel(text, match.index! + match[0].length, key)
+    if (parsed?.amount) {
+      const { value, end } = parsed.amount
+      found.push({ value, phrase: text.slice(match.index!, end) })
+    } else if (parsed?.explicit && unreadable === undefined) {
+      unreadable = text.slice(match.index!, match.index! + 256).split(/\r?\n/, 1)[0]
+    }
+  }
+  return { found, unreadable }
 }
 
 export function detectAmounts(text: string) {
   const sources: RuleBasedExtractionResult['sources'] = {}
   function read(key: AmountKey) {
-    const found: Array<{ value: number; phrase: string }> = []
-    for (const match of text.matchAll(LABELS[key])) {
-      const parsed = valueAfterLabel(text, match.index! + match[0].length, key)
-      if (parsed) found.push({ value: parsed.value, phrase: text.slice(match.index!, parsed.end) })
-    }
+    const { found, unreadable } = collectAmounts(text, key)
     const first = found[0]
-    const certain = first && found.every(item => item.value === first.value)
+    const certain =
+      first && unreadable === undefined && found.every(item => item.value === first.value)
     sources[key] = {
-      status: certain ? 'stated' : first || UNCLEAR_LABELS[key].test(text) ? 'uncertain' : 'absent',
-      phrase: first?.phrase.slice(0, 256) ?? '',
+      status: certain ? 'stated' : first || unreadable !== undefined ? 'uncertain' : 'absent',
+      phrase: unreadable ?? first?.phrase.slice(0, 256) ?? '',
     }
     return certain ? first.value : null
   }
