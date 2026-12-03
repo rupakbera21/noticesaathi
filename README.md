@@ -76,28 +76,28 @@ Results recorded in `evals/results/baseline-eval.json`:
 
 ## AI Tools, Models, and Libraries
 
-| Name                      | Type                                     | Purpose                                                                     |
-| ------------------------- | ---------------------------------------- | --------------------------------------------------------------------------- |
-| **Antigravity**           | AI Coding Assistant                      | Primary tool for architecting, building, and verifying the application      |
-| **Gemini**                | Language Model (`gemini-3.5-flash-lite`) | Primary extraction, multilingual summarization, and reply drafting engine   |
-| **Groq**                  | Language Model (`openai/gpt-oss-120b`)   | Multi-tier fallback provider when Gemini is rate-limited or unavailable     |
-| **Olostep**               | Web Data API                             | Ingesting official GST rules and circulars into structured knowledge chunks |
-| **Upstash Redis**         | Managed Redis Service                    | Distributed sliding window rate limiting and response caching               |
-| **Next.js**               | React Framework (`^16.4.6`)              | React Server Components, App Router, and Edge/Node API route handlers       |
-| **React**                 | UI Library (`^19.0.0`)                   | Declarative component model and state management                            |
-| **react-dom**             | React Rendering (`^19.0.0`)              | DOM rendering engine for React 19                                           |
-| **@google/generative-ai** | Google Gen AI SDK (`^0.21.0`)            | Official client SDK for Google Gemini models                                |
-| **groq-sdk**              | Groq SDK (`^0.9.1`)                      | High-performance inference client for fallback models                       |
-| **Zod**                   | Schema Validation (`^4.6.7`)             | Strict schema validation for API inputs, outputs, and notice models         |
-| **Zustand**               | State Management (`^5.0.2`)              | In-browser state for notice history and user preferences                    |
-| **MiniSearch**            | Full-Text Search Engine (`^7.1.1`)       | In-memory lexical search across CBIC knowledge base chunks                  |
-| **pdf-parse**             | Document Extraction (`^1.1.1`)           | Text extraction from uploaded official GST notice PDFs                      |
-| **@upstash/ratelimit**    | Rate Limiting (`^2.0.5`)                 | Distributed per-IP and per-route rate limiting                              |
-| **@upstash/redis**        | Redis Client (`^1.34.3`)                 | Serverless HTTP Redis client for edge environments                          |
-| **fast-check**            | Property Testing (`^3.23.2`)             | Property-based testing for interest and late fee calculation engines        |
-| **jest-axe**              | Accessibility Testing (`^9.0.0`)         | Automated WCAG AA accessibility compliance verification                     |
-| **@playwright/test**      | End-to-End Testing (`^1.49.1`)           | Multi-viewport visual and interaction testing across 4 viewports            |
-| **patch-package**         | Package Patch Tool (`^8.0.1`)            | Post-install patch support for npm dependencies                             |
+| Name                      | Type                                     | Purpose                                                                   |
+| ------------------------- | ---------------------------------------- | ------------------------------------------------------------------------- |
+| **Antigravity**           | AI Coding Assistant                      | Primary tool for architecting, building, and verifying the application    |
+| **Gemini**                | Language Model (`gemini-3.5-flash-lite`) | Primary extraction, multilingual summarization, and reply drafting engine |
+| **Groq**                  | Language Model (`openai/gpt-oss-120b`)   | Multi-tier fallback provider when Gemini is rate-limited or unavailable   |
+| **Olostep**               | Web Data API                             | Fetching approved CBIC references for the ASMT-10 source check            |
+| **Upstash Redis**         | Managed Redis Service                    | Distributed sliding window rate limiting and response caching             |
+| **Next.js**               | React Framework (`^16.4.6`)              | React Server Components, App Router, and Edge/Node API route handlers     |
+| **React**                 | UI Library (`^19.0.0`)                   | Declarative component model and state management                          |
+| **react-dom**             | React Rendering (`^19.0.0`)              | DOM rendering engine for React 19                                         |
+| **@google/generative-ai** | Google Gen AI SDK (`^0.21.0`)            | Official client SDK for Google Gemini models                              |
+| **groq-sdk**              | Groq SDK (`^0.9.1`)                      | High-performance inference client for fallback models                     |
+| **Zod**                   | Schema Validation (`^4.6.7`)             | Strict schema validation for API inputs, outputs, and notice models       |
+| **Zustand**               | State Management (`^5.0.2`)              | In-browser state for notice history and user preferences                  |
+| **MiniSearch**            | Full-Text Search Engine (`^7.1.1`)       | In-memory lexical search across CBIC knowledge base chunks                |
+| **pdf-parse**             | Document Extraction (`^1.1.1`)           | Text extraction from uploaded official GST notice PDFs                    |
+| **@upstash/ratelimit**    | Rate Limiting (`^2.0.5`)                 | Distributed per-IP and per-route rate limiting                            |
+| **@upstash/redis**        | Redis Client (`^1.34.3`)                 | Serverless HTTP Redis client for edge environments                        |
+| **fast-check**            | Property Testing (`^3.23.2`)             | Property-based testing for interest and late fee calculation engines      |
+| **jest-axe**              | Accessibility Testing (`^9.0.0`)         | Automated WCAG AA accessibility compliance verification                   |
+| **@playwright/test**      | End-to-End Testing (`^1.49.1`)           | Multi-viewport visual and interaction testing across 4 viewports          |
+| **patch-package**         | Package Patch Tool (`^8.0.1`)            | Post-install patch support for npm dependencies                           |
 
 ---
 
@@ -142,17 +142,21 @@ Visit `http://localhost:3000` to interact with NoticeSaathi.
 
 ### Environment Variables
 
-| Variable                   | Required | Description                                | Default                 |
-| -------------------------- | -------- | ------------------------------------------ | ----------------------- |
-| `GEMINI_API_KEY`           | **Yes**  | Google AI Studio API key                   | —                       |
-| `GROQ_API_KEY`             | **Yes**  | Groq Cloud API key                         | —                       |
-| `UPSTASH_REDIS_REST_URL`   | **Yes**  | Upstash Redis REST URL                     | —                       |
-| `UPSTASH_REDIS_REST_TOKEN` | **Yes**  | Upstash Redis REST Token                   | —                       |
-| `OLOSTEP_API_KEY`          | Optional | Olostep API key for web document ingestion | —                       |
-| `GEMINI_MODEL`             | Optional | Custom Gemini model                        | `gemini-3.5-flash-lite` |
-| `GROQ_MODEL`               | Optional | Custom Groq model                          | `openai/gpt-oss-120b`   |
+| Variable                   | Required | Description                                      | Default                 |
+| -------------------------- | -------- | ------------------------------------------------ | ----------------------- |
+| `GEMINI_API_KEY`           | **Yes**  | Google AI Studio API key                         | —                       |
+| `GROQ_API_KEY`             | **Yes**  | Groq Cloud API key                               | —                       |
+| `UPSTASH_REDIS_REST_URL`   | **Yes**  | Upstash Redis REST URL                           | —                       |
+| `UPSTASH_REDIS_REST_TOKEN` | **Yes**  | Upstash Redis REST Token                         | —                       |
+| `OLOSTEP_API_KEY`          | Optional | Olostep API key for the owner-run source refresh | —                       |
+| `GEMINI_MODEL`             | Optional | Custom Gemini model                              | `gemini-3.5-flash-lite` |
+| `GROQ_MODEL`               | Optional | Custom Groq model                                | `openai/gpt-oss-120b`   |
 
 ---
+
+## ASMT-10 official-source check
+
+Open the synthetic ASMT-10 sample and expand **Verify ASMT-10 against official GST sources**. The panel distinguishes saved references from passages fetched via Olostep, and flags differences without choosing a legal deadline. No notice text is sent to Olostep. See [refresh and demo instructions](docs/OLOSTEP-SOURCE-CHECK.md).
 
 ## Verification & Quality Gates
 

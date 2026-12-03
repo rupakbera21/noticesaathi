@@ -48,3 +48,7 @@ Thumbs.db
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+
+# Transient files from the owner-only source refresh
+/public/asmt10-sources.json.tmp
+/public/asmt10-sources.json.refresh-lock

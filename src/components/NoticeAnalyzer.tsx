@@ -5,6 +5,7 @@ import { SampleNoticeButtons, SampleKey, getSampleNoticeText } from './SampleNot
 import { NoticeInputCard } from './NoticeInputCard'
 import { NoticeModalsAndResults, AnalysisResponse } from './NoticeModalsAndResults'
 import { DocumentPrinterScene } from './DocumentPrinterScene'
+import { OfficialSourceCheck } from '@/features/official-sources/OfficialSourceCheck'
 
 export type { AnalysisResponse }
 
@@ -158,6 +159,7 @@ export function NoticeAnalyzer() {
         error={state.error}
         onError={msg => state.setError(msg)}
       />
+      {state.selectedSample === 'asmt10' && !state.analysis && <OfficialSourceCheck />}
       <DocumentPrinterScene
         loading={state.loading}
         analysis={state.analysis}
