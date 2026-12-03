@@ -1,6 +1,6 @@
 # ASMT-10 official-source check
 
-The feature displays three CBIC public references: the ASMT-10 to ASMT-11 reply workflow and two public versions of scrutiny-of-returns wording. The web copy is undated and the other is an April 2019 compilation. Their differences do not establish which provision, amendment, or service date applies. The feature does not modify notice analysis, tax calculations, or deadline computation. It currently covers ASMT-10 only and displays the sources in English.
+The feature displays three CBIC public references: the ASMT-10 to ASMT-11 reply workflow and two public versions of scrutiny-of-returns wording. The web copy is undated and the other is an April 2019 compilation. The panel also links the original notification separately so readers can distinguish it from the undated web copy. These references do not establish which provision, amendment, or service date applies. The feature does not modify notice analysis, tax calculations, or deadline computation. It currently covers ASMT-10 only and displays the sources in English.
 
 ## Owner refresh and demo
 
