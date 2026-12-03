@@ -1,0 +1,71 @@
+{
+  "drc01": [
+    {
+      "id": "drc01-sec74",
+      "title": "CBIC: CGST Act (Section 74 — Fraud / Suppression)",
+      "kind": "Statutory provision · updated 30 Sep 2020",
+      "url": "https://cbic-gst.gov.in/pdf/CGST-Act-Updated-30092020.pdf",
+      "summary": "Section 74 governs show cause notices where tax is not paid or ITC is wrongly availed by reason of fraud, wilful misstatement, or suppression of facts."
+    },
+    {
+      "id": "drc01-rule142",
+      "title": "CBIC: CGST Rules (Rule 142 — FORM GST DRC-01)",
+      "kind": "Notified rules · 1 July 2017",
+      "url": "https://cbic-gst.gov.in/pdf/cgst-rules-01july2017.pdf",
+      "summary": "Rule 142(1) requires the proper officer to serve a summary of the show cause notice electronically in FORM GST DRC-01."
+    },
+    {
+      "id": "drc01-sec73",
+      "title": "CBIC: CGST Act (Section 73 — Non-fraud determination)",
+      "kind": "Statutory provision · updated 30 Sep 2020",
+      "url": "https://cbic-gst.gov.in/pdf/CGST-Act-Updated-30092020.pdf",
+      "summary": "Section 73 covers determination of tax not paid or short paid for reasons other than fraud or wilful misstatement."
+    }
+  ],
+  "gstr3a": [
+    {
+      "id": "gstr3a-rule68",
+      "title": "CBIC: Return Rules (Notice to non-filers — FORM GSTR-3A)",
+      "kind": "Notified return rules · 3 June 2017",
+      "url": "https://cbic-gst.gov.in/pdf/03062017-return-rules.pdf",
+      "summary": "Prescribes that a notice in FORM GSTR-3A shall be issued electronically to a registered person who fails to furnish a return under sections 39, 44, 45, or 52."
+    },
+    {
+      "id": "gstr3a-sec46",
+      "title": "CBIC: CGST Act (Section 46 — Notice to return defaulters)",
+      "kind": "Statutory provision · updated 30 Sep 2020",
+      "url": "https://cbic-gst.gov.in/pdf/CGST-Act-Updated-30092020.pdf",
+      "summary": "Requires issuing a notice to a return defaulter to furnish the pending return within fifteen days in the prescribed form and manner."
+    },
+    {
+      "id": "gstr3a-format",
+      "title": "CBIC: Return Formats (FORM GSTR-3A u/s 46)",
+      "kind": "Official return formats · 3 June 2017",
+      "url": "https://cbic-gst.gov.in/pdf/03062017-return-formats.pdf",
+      "summary": "Lists FORM GSTR-3A as the official notice format issued to return defaulters under Section 46."
+    }
+  ],
+  "drc01a": [
+    {
+      "id": "drc01a-sec73-5",
+      "title": "CBIC: CGST Act (Section 73(5) — Pre-SCN voluntary payment)",
+      "kind": "Statutory provision · updated 30 Sep 2020",
+      "url": "https://cbic-gst.gov.in/pdf/CGST-Act-Updated-30092020.pdf",
+      "summary": "Allows a person chargeable with tax to pay tax along with interest before service of a show cause notice under Section 73(1)."
+    },
+    {
+      "id": "drc01a-rule142-2",
+      "title": "CBIC: CGST Rules (Rule 142 — Pre-notice payment & DRC-03)",
+      "kind": "Notified rules · 1 July 2017",
+      "url": "https://cbic-gst.gov.in/pdf/cgst-rules-01july2017.pdf",
+      "summary": "Sets out the electronic intimation and pre-notice payment workflow under Rule 142 prior to formal SCN proceedings."
+    },
+    {
+      "id": "drc01a-sec74-5",
+      "title": "CBIC: CGST Act (Section 74(5) — Pre-SCN payment in fraud cases)",
+      "kind": "Statutory provision · updated 30 Sep 2020",
+      "url": "https://cbic-gst.gov.in/pdf/CGST-Act-Updated-30092020.pdf",
+      "summary": "Allows voluntary payment of tax, interest, and 15% penalty before service of notice in cases involving Section 74."
+    }
+  ]
+}

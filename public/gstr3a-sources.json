@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-03T12:40:09.414Z",
+  "sources": {
+    "gstr3a-rule68": {
+      "status": "unavailable"
+    },
+    "gstr3a-sec46": {
+      "status": "matched",
+      "fetchedAt": "2026-12-03T12:38:50.028Z",
+      "excerpt": "46. Notice to return defaulters. — Where a registered person fails to furnish a return under section 39 or section 44 or section 45, a notice shall be issued requiring him to furnish such return within fifteen days in such form and manner as may be prescribed. 47. Levy of late fee. — (1) Any registered person who fails to furnish the details of outward or in"
+    },
+    "gstr3a-format": {
+      "status": "unmatched",
+      "fetchedAt": "2026-12-03T12:40:09.406Z"
+    }
+  }
+}

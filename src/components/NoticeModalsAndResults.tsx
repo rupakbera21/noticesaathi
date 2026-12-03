@@ -10,6 +10,18 @@ import { ExplanationTabs } from './ExplanationTabs'
 import { StatutoryCitations, CitationItem } from './StatutoryCitations'
 import { DraftReplyModal } from './DraftReplyModal'
 import { OfficialSourceCheck } from '@/features/official-sources/OfficialSourceCheck'
+import type { OfficialSourceKey } from '@/features/official-sources/catalogs'
+
+function getOfficialSourceKey(analysis: AnalysisResponse): OfficialSourceKey | null {
+  const { noticeType, rawNoticeSnippet } = analysis.notice
+  if (noticeType === 'ASMT_10_SCRUTINY') return 'asmt10'
+  if (noticeType === 'GSTR_3A_NON_FILER') return 'gstr3a'
+  if (noticeType === 'DRC_01_DEMAND_FRAUD' || noticeType === 'DRC_01_DEMAND_NON_FRAUD') {
+    if (rawNoticeSnippet && /\bDRC[-\s]?01A\b|142\(1A\)/i.test(rawNoticeSnippet)) return 'drc01a'
+    return 'drc01'
+  }
+  return null
+}
 
 export interface AnalysisResponse {
   notice: ExtractedNotice
@@ -137,7 +149,12 @@ export function NoticeModalsAndResults({
               loading={loading}
             />
             <StatutoryCitations citations={analysis.citations} />
-            {analysis.notice.noticeType === 'ASMT_10_SCRUTINY' && <OfficialSourceCheck />}
+            {(() => {
+              const sourceKey = getOfficialSourceKey(analysis)
+              return sourceKey ? (
+                <OfficialSourceCheck key={sourceKey} noticeKey={sourceKey} />
+              ) : null
+            })()}
           </div>
 
           <NoticeSidebar escalation={analysis.escalation} onOpenDraftModal={onOpenDraftModal} />

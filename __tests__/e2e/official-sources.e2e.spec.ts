@@ -153,9 +153,14 @@ test('shows stale, missing and unavailable data honestly and keeps the synthetic
   await expect(panel.getByText(/Older Olostep snapshot/)).toBeVisible()
   await expect(panel.getByText(/No matching passage/)).toBeVisible()
   await expect(panel.getByText(/Fetch unavailable/)).toBeVisible()
-  // Switching to an unrelated form removes the ASMT-10 panel.
+  // Switching to another form swaps to that form's official source check.
   await page.getByRole('button', { name: /Fraud demand/ }).click()
-  await expect(panel).toHaveCount(0)
+  await expect(panel).toHaveCount(1)
+  await expect(panel.getByText('Verify DRC-01 against official GST sources')).toBeVisible()
+  await page.getByRole('button', { name: /Non-filer notice/ }).click()
+  await expect(panel.getByText('Verify GSTR-3A against official GST sources')).toBeVisible()
+  await page.getByRole('button', { name: /Pre-SCN intimation/ }).click()
+  await expect(panel.getByText('Verify DRC-01A against official GST sources')).toBeVisible()
 })
 
 test('shows only one panel after ASMT-10 analysis and does not change its deadline', async ({

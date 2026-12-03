@@ -159,7 +159,9 @@ export function NoticeAnalyzer() {
         error={state.error}
         onError={msg => state.setError(msg)}
       />
-      {state.selectedSample === 'asmt10' && !state.analysis && <OfficialSourceCheck />}
+      {state.selectedSample && !state.analysis && (
+        <OfficialSourceCheck key={state.selectedSample} noticeKey={state.selectedSample} />
+      )}
       <DocumentPrinterScene
         loading={state.loading}
         analysis={state.analysis}

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-03T12:39:20.121Z",
+  "sources": {
+    "drc01-sec74": {
+      "status": "matched",
+      "fetchedAt": "2026-12-03T12:38:50.028Z",
+      "excerpt": "74. Determination of tax not paid or short paid or erroneously refunded or input tax credit wrongly availed or utilised by reason of fraud or any willful- misstatement or suppression of facts. — (1) Where it appears to the proper officer that any tax has not been paid or short paid or erroneously refunded or where input tax credit has been wrongly availed or"
+    },
+    "drc01-rule142": {
+      "status": "unavailable"
+    },
+    "drc01-sec73": {
+      "status": "matched",
+      "fetchedAt": "2026-12-03T12:38:50.028Z",
+      "excerpt": "73. Determination of tax not paid or short paid or erroneously refunded or input tax credit wrongly availed or utilised for any reason other than fraud or any willful-misstatement or suppression of facts. — ( 1 ) Where it appears to the proper officer that any tax has not been paid or short paid or erroneously refunded, or where input tax credit has been wro"
+    }
+  }
+}
