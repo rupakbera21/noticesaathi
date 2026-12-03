@@ -162,12 +162,14 @@ function detectIdentifiers(text: string) {
   const gstinMatch = text.match(GSTIN_REGEX)
   const dinMatch = text.match(DIN_REGEX)
 
-  const detectedDates = Array.from(text.matchAll(/\b\d{1,2}[/-]\d{1,2}[/-]\d{4}\b/g)).map(m => m[0])
+  const detectedDates = Array.from(
+    text.matchAll(/\b(?:\d{4}[/-]\d{1,2}[/-]\d{1,2}|\d{1,2}[/-]\d{1,2}[/-]\d{4})\b/g)
+  ).map(m => m[0])
   const serviceDateMatch = text.match(
-    /(?:served on|date of service|service date)[\s:]+(\d{1,2}[/-]\d{1,2}[/-]\d{4})/i
+    /(?:served on|date of service|service date)[\s:]+((?:\d{4}[/-]\d{1,2}[/-]\d{1,2}|\d{1,2}[/-]\d{1,2}[/-]\d{4}))(?!\d)/i
   )
   const explicitDeadlineMatch = text.match(
-    /(?:reply (?:on or )?before|reply deadline|reply due date|furnish reply by)[\s:]+(\d{1,2}[/-]\d{1,2}[/-]\d{4})/i
+    /(?:reply (?:on or )?before|reply deadline|reply due date|furnish reply by)[\s:]+((?:\d{4}[/-]\d{1,2}[/-]\d{1,2}|\d{1,2}[/-]\d{1,2}[/-]\d{4}))(?!\d)/i
   )
   const isReceiptBased = receiptBased(text)
   return {

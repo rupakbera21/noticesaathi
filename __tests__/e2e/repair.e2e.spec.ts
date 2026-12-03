@@ -79,3 +79,28 @@ test('production parser worker accepts a digital page and refuses the mixed docu
     else expect((await res.json()).error).toContain('Incomplete')
   }
 })
+
+test('mobile upload shows the complete extraction warning with a long filename', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 800 })
+  await page.goto('/')
+  await page.getByTestId('pdf-file-input').setInputFiles({
+    name: 'synthetic-notice-with-a-long-name-to-exercise-the-warning-layout.pdf',
+    mimeType: 'application/pdf',
+    buffer: await fs.readFile('__tests__/fixtures/digital.pdf'),
+  })
+  const warning = page.getByTestId('extraction-warning')
+  await expect(warning).toBeVisible()
+  await expect(warning).toHaveText('Check every page; partial text or images may be missing.')
+  const fits = await warning.evaluate(el => {
+    const rect = el.getBoundingClientRect()
+    return (
+      rect.left >= 0 &&
+      rect.right <= window.innerWidth &&
+      el.scrollHeight <= el.clientHeight &&
+      getComputedStyle(el).whiteSpace === 'normal'
+    )
+  })
+  expect(fits).toBe(true)
+})

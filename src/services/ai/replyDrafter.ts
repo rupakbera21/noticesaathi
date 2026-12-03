@@ -49,6 +49,8 @@ export class ReplyDrafter {
 
 function deadlineLine(notice: ExtractedNotice) {
   const deadline = notice.resolvedDeadline
+  if (!deadline && notice.replyDeadlineDate)
+    return 'Reply deadline: uncertain; reported date: ' + notice.replyDeadlineDate
   return (
     'Reply deadline: ' +
     (deadline?.status ?? 'uncertain') +

@@ -9,6 +9,7 @@ import {
 } from '@/schemas/notice'
 import { EXTRACTION_SYSTEM_PROMPT, buildExplanationPrompt, buildReplyDraftPrompt } from './prompts'
 import { cleanAndParseJson } from './responseCleaner'
+import { withProviderDeadline } from './providerDeadline'
 
 export class GroqProvider implements AiProvider {
   public readonly name: ModelProviderName = 'GROQ'
@@ -24,18 +25,22 @@ export class GroqProvider implements AiProvider {
     noticeText: string,
     options?: ProviderCallOptions
   ): Promise<ExtractedNotice> {
-    const completion = await this.client.chat.completions.create(
-      {
-        model: this.modelId,
-        max_tokens: 2048,
-        messages: [
-          { role: 'system', content: EXTRACTION_SYSTEM_PROMPT },
-          { role: 'user', content: `Analyze this Indian GST Notice:\n\n${noticeText}` },
-        ],
-        temperature: options?.temperature ?? 0.1,
-        response_format: { type: 'json_object' },
-      },
-      { signal: options?.signal ?? null }
+    const completion = await withProviderDeadline(
+      signal =>
+        this.client.chat.completions.create(
+          {
+            model: this.modelId,
+            max_tokens: 2048,
+            messages: [
+              { role: 'system', content: EXTRACTION_SYSTEM_PROMPT },
+              { role: 'user', content: `Analyze this Indian GST Notice:\n\n${noticeText}` },
+            ],
+            temperature: options?.temperature ?? 0.1,
+            response_format: { type: 'json_object' },
+          },
+          { signal }
+        ),
+      options
     )
 
     const content = completion.choices[0]?.message?.content ?? ''
@@ -54,12 +59,19 @@ export class GroqProvider implements AiProvider {
     options?: ProviderCallOptions
   ): Promise<string> {
     const prompt = buildExplanationPrompt(notice, citationsSummary, language)
-    const completion = await this.client.chat.completions.create({
-      model: this.modelId,
-      max_tokens: 2048,
-      messages: [{ role: 'user', content: prompt }],
-      temperature: options?.temperature ?? 0.2,
-    })
+    const completion = await withProviderDeadline(
+      signal =>
+        this.client.chat.completions.create(
+          {
+            model: this.modelId,
+            max_tokens: 2048,
+            messages: [{ role: 'user', content: prompt }],
+            temperature: options?.temperature ?? 0.2,
+          },
+          { signal }
+        ),
+      options
+    )
 
     return completion.choices[0]?.message?.content ?? ''
   }
@@ -71,15 +83,19 @@ export class GroqProvider implements AiProvider {
     options?: ProviderCallOptions
   ): Promise<DraftReply> {
     const prompt = buildReplyDraftPrompt(notice, citationsSummary, userNotes)
-    const completion = await this.client.chat.completions.create(
-      {
-        model: this.modelId,
-        max_tokens: 2048,
-        messages: [{ role: 'user', content: prompt }],
-        temperature: options?.temperature ?? 0.2,
-        response_format: { type: 'json_object' },
-      },
-      { signal: options?.signal ?? null }
+    const completion = await withProviderDeadline(
+      signal =>
+        this.client.chat.completions.create(
+          {
+            model: this.modelId,
+            max_tokens: 2048,
+            messages: [{ role: 'user', content: prompt }],
+            temperature: options?.temperature ?? 0.2,
+            response_format: { type: 'json_object' },
+          },
+          { signal }
+        ),
+      options
     )
 
     const content = completion.choices[0]?.message?.content ?? ''

@@ -28,25 +28,44 @@ export class InputError extends Error {
     super(message)
   }
 }
-export async function readBytes(req: Request, max: number) {
+export async function readBytes(req: Request, max: number, timeoutMs = 10000) {
   if (Number(req.headers.get('content-length')) > max)
     throw new InputError(413, 'Request too large')
   const reader = req.body?.getReader()
   if (!reader) throw new InputError(400, 'Missing request body')
   const chunks: Uint8Array[] = []
   let size = 0
+  let cancellation: InputError | undefined
+  const cancel = () => {
+    void reader.cancel().catch(() => {})
+  }
+  const onAbort = () => {
+    cancellation = new InputError(400, 'Request cancelled')
+    cancel()
+  }
+  const timer = setTimeout(() => {
+    cancellation = new InputError(408, 'Request body timed out')
+    cancel()
+  }, timeoutMs)
+  if (req.signal.aborted) onAbort()
+  else req.signal.addEventListener('abort', onAbort, { once: true })
   try {
     while (true) {
       const { done, value } = await reader.read()
+      if (cancellation) throw cancellation
       if (done) break
       size += value.byteLength
       if (size > max) {
-        await reader.cancel()
+        cancel()
         throw new InputError(413, 'Request too large')
       }
       chunks.push(value)
     }
+  } catch (error) {
+    throw cancellation ?? error
   } finally {
+    clearTimeout(timer)
+    req.signal.removeEventListener('abort', onAbort)
     reader.releaseLock()
   }
   return Buffer.concat(chunks)
