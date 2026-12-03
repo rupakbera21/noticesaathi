@@ -1,5 +1,20 @@
 {
   "version": 1,
-  "checkedAt": null,
-  "sources": {}
+  "checkedAt": "2026-12-03T04:53:28.550Z",
+  "sources": {
+    "reply-workflow": {
+      "status": "matched",
+      "fetchedAt": "2026-12-03T04:52:51.561Z",
+      "excerpt": "e GSTN Common Portal for communication of discrepancies noticed under FORM ASMT-10, receipt of taxpayer’s reply in FORM ASMT-11 and subsequent action in form of either issuance of an order of acceptance of reply in FORM ASMT-12 or issuance of show cause notice or initiation of audit / investigation. Implementation of this Automated Return Scru"
+    },
+    "cbic-web-copy": {
+      "status": "matched",
+      "fetchedAt": "2026-12-03T04:52:58.541Z",
+      "excerpt": "ASMT-10, informing him of such discrepancy and seeking his explanation thereto within such time, not exceeding fifteen days from the date of service of the notice, as may be specified in the notice and also quantifying the amount of tax, interest and any other amount payable in relation to such discrepancy. 2. The registered person may accept the discrepancy mentioned in the notice issued under sub-rule (1)",
+      "daysMentioned": 15
+    },
+    "cbic-2019-copy": {
+      "status": "unavailable"
+    }
+  }
 }
