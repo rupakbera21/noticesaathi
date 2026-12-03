@@ -1,0 +1,23 @@
+[
+  {
+    "id": "reply-workflow",
+    "title": "CBIC: Return scrutiny workflow",
+    "kind": "Official press note · 11 May 2023",
+    "url": "https://cbic-gst.gov.in/pdf/press-note-cbic-110523-scrutiny-module.pdf",
+    "summary": "The CBIC press note identifies ASMT-10 as the notice and ASMT-11 as the taxpayer’s reply."
+  },
+  {
+    "id": "cbic-web-copy",
+    "title": "CBIC: Assessment and audit rules",
+    "kind": "Undated web copy · not a current-law determination",
+    "url": "https://cbic-gst.gov.in/assessment-audit-rules.html",
+    "summary": "The scrutiny-of-returns section on this public webpage mentions fifteen days from service."
+  },
+  {
+    "id": "cbic-2019-copy",
+    "title": "CBIC: CGST Rules compilation",
+    "kind": "Historical compilation · 23 April 2019",
+    "url": "https://cbic-gst.gov.in/pdf/23042019-CGST-Rules-2017-Part-A-Rules.pdf",
+    "summary": "The Rule 99 wording in this dated compilation mentions thirty days from service."
+  }
+]

@@ -46,6 +46,7 @@ jobs:
           node-version: '22'
           cache: 'npm'
       - run: npm ci
+      - run: npm run test:source-refresh
       - run: npm run test:coverage
       - uses: actions/upload-artifact@v4
         if: always()
@@ -78,7 +79,7 @@ jobs:
           path: .next/
 
   browser-test:
-    name: Browser layout tests
+    name: Browser layout and source evidence
     runs-on: ubuntu-latest
     needs: build
     env:
@@ -98,3 +99,9 @@ jobs:
       - run: npx playwright install --with-deps chrome
       - run: npm run build
       - run: npm run test:layout
+      - run: npm run test:e2e -- official-sources
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: olostep-source-evidence
+          path: test-results/**/saved-source-evidence.png

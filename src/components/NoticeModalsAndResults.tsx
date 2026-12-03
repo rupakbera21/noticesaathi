@@ -9,6 +9,7 @@ import { EscalationCard } from './EscalationCard'
 import { ExplanationTabs } from './ExplanationTabs'
 import { StatutoryCitations, CitationItem } from './StatutoryCitations'
 import { DraftReplyModal } from './DraftReplyModal'
+import { OfficialSourceCheck } from '@/features/official-sources/OfficialSourceCheck'
 
 export interface AnalysisResponse {
   notice: ExtractedNotice
@@ -136,6 +137,7 @@ export function NoticeModalsAndResults({
               loading={loading}
             />
             <StatutoryCitations citations={analysis.citations} />
+            {analysis.notice.noticeType === 'ASMT_10_SCRUTINY' && <OfficialSourceCheck />}
           </div>
 
           <NoticeSidebar escalation={analysis.escalation} onOpenDraftModal={onOpenDraftModal} />
