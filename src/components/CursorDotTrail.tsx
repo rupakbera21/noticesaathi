@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom'
 import {
   CursorDotTrailProps,
   CursorRuntimeState,
+  recordDirectPointerMove,
   renderCursorFrame,
   ResolvedTrailConfig,
   shouldYieldToNativeCursor,
@@ -57,13 +58,7 @@ function bindControllerEvents(
       resize()
       needsScaleReset = false
     }
-    if (!state.initialized) {
-      state.ball.x = e.clientX
-      state.ball.y = e.clientY
-      state.initialized = true
-    }
-    state.target.x = e.clientX
-    state.target.y = e.clientY
+    recordDirectPointerMove(state, e.clientX, e.clientY)
     state.active = true
     root.classList.add('custom-cursor-active')
     startLoop()

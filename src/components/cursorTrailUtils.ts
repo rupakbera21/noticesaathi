@@ -166,21 +166,30 @@ export function drawCursorShape(
   }
 }
 
+export function recordDirectPointerMove(state: CursorRuntimeState, x: number, y: number): void {
+  const moved = !state.initialized || state.target.x !== x || state.target.y !== y
+  state.initialized = true
+  state.ball.x = x
+  state.ball.y = y
+  state.target.x = x
+  state.target.y = y
+  if (!moved) return
+  state.points.push({ x, y, age: 0 })
+  if (state.points.length > MAX_TRAIL_POINTS) {
+    state.points.splice(0, state.points.length - MAX_TRAIL_POINTS)
+  }
+}
+
 export function stepCursorPhysics(
   state: CursorRuntimeState,
   cfg: ResolvedTrailConfig,
   dt: number
 ): void {
-  const dx = state.target.x - state.ball.x
-  const dy = state.target.y - state.ball.y
-  state.velocity.x = (state.velocity.x + dx * cfg.spring) * cfg.friction
-  state.velocity.y = (state.velocity.y + dy * cfg.spring) * cfg.friction
-  state.ball.x += state.velocity.x
-  state.ball.y += state.velocity.y
+  state.ball.x = state.target.x
+  state.ball.y = state.target.y
+  state.velocity.x = 0
+  state.velocity.y = 0
 
-  if (Math.abs(state.velocity.x) > 0.05 || Math.abs(state.velocity.y) > 0.05) {
-    state.points.push({ x: state.ball.x, y: state.ball.y, age: 0 })
-  }
   for (let i = state.points.length - 1; i >= 0; i--) {
     state.points[i]!.age += dt
     if (state.points[i]!.age >= cfg.trailDuration) state.points.splice(i, 1)
@@ -251,8 +260,6 @@ export function renderCursorFrame(
 
   if (hit.isLink && hit.linkEl) {
     const rect = hit.linkEl.getBoundingClientRect()
-    state.ball.x = rect.left + rect.width / 2
-    state.ball.y = rect.bottom
     state.lineTargetWidth = rect.width
   } else {
     state.lineTargetWidth = 0

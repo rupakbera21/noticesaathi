@@ -177,6 +177,8 @@ describe('CursorDotTrail Component', () => {
   })
 
   it('draws hover ring over buttons and stops requesting frames once settled', () => {
+    let now = 1000
+    jest.spyOn(performance, 'now').mockImplementation(() => now)
     const rafCallbacks: FrameRequestCallback[] = []
     jest.spyOn(window, 'requestAnimationFrame').mockImplementation(cb => {
       rafCallbacks.push(cb)
@@ -197,11 +199,12 @@ describe('CursorDotTrail Component', () => {
     })
 
     expect(rafCallbacks.length).toBeGreaterThan(0)
-    // Run a few frames so the hover ring interpolates and settles
+    // Run frames advancing time by 16ms so the hover ring interpolates and trail expires
     for (let i = 0; i < 60 && rafCallbacks.length > 0; i++) {
+      now += 16
       const cb = rafCallbacks.shift()!
       act(() => {
-        cb(performance.now() + i * 16)
+        cb(now)
       })
     }
 
@@ -417,5 +420,34 @@ describe('CursorDotTrail Component', () => {
 
     expect(mockCtx.strokeStyle).toContain('rgba(255,255,255,')
     darkBtn.remove()
+  })
+
+  it('tracks pointer coordinates directly on quick moves and direction changes without spring lag', () => {
+    const rafCallbacks: FrameRequestCallback[] = []
+    jest.spyOn(window, 'requestAnimationFrame').mockImplementation(cb => {
+      rafCallbacks.push(cb)
+      return rafCallbacks.length
+    })
+
+    render(<CursorDotTrail />)
+
+    act(() => {
+      window.dispatchEvent(
+        new PointerEvent('pointermove', { clientX: 40, clientY: 60, pointerType: 'mouse' })
+      )
+      window.dispatchEvent(
+        new PointerEvent('pointermove', { clientX: 310, clientY: 220, pointerType: 'mouse' })
+      )
+      window.dispatchEvent(
+        new PointerEvent('pointermove', { clientX: 125, clientY: 95, pointerType: 'mouse' })
+      )
+    })
+
+    mockCtx.arc.mockClear()
+    const cb = rafCallbacks.shift()!
+    act(() => cb(performance.now() + 16))
+
+    // First rendered frame after rapid direction change draws the dot at exact pointer coordinates (125, 95)
+    expect(mockCtx.arc).toHaveBeenCalledWith(125, 95, expect.any(Number), 0, Math.PI * 2)
   })
 })
