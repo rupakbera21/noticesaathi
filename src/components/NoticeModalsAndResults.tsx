@@ -10,6 +10,7 @@ import { EscalationCard } from './EscalationCard'
 import { ExplanationTabs } from './ExplanationTabs'
 import { StatutoryCitations, CitationItem } from './StatutoryCitations'
 import { DraftReplyModal } from './DraftReplyModal'
+import { ExportSummaryModal } from './ExportSummaryModal'
 import { OfficialSourceCheck } from '@/features/official-sources/OfficialSourceCheck'
 import type { OfficialSourceKey } from '@/features/official-sources/catalogs'
 
@@ -78,9 +79,11 @@ function ActiveNoticeBanner({
 function NoticeSidebar({
   escalation,
   onOpenDraftModal,
+  onOpenExportModal,
 }: {
   escalation: EscalationResult
   onOpenDraftModal: () => void
+  onOpenExportModal?: () => void
 }) {
   return (
     <div className="lg:col-span-4 space-y-5">
@@ -106,10 +109,60 @@ function NoticeSidebar({
         >
           Prepare a draft reply →
         </button>
+        {onOpenExportModal && (
+          <button
+            type="button"
+            onClick={onOpenExportModal}
+            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-raised)] hover:border-[var(--border-strong)] text-[var(--text-primary)] font-semibold text-xs px-4 py-2.5 transition-all text-center"
+            data-testid="open-export-modal-btn"
+          >
+            Export summary &amp; CA package →
+          </button>
+        )}
       </div>
       <EscalationCard escalation={escalation} />
     </div>
   )
+}
+
+function AnalysisStatusAlerts({ analysis }: { analysis: AnalysisResponse }) {
+  return (
+    <>
+      <p role="status">
+        Processing: {analysis.orchestration?.providerUsed ?? 'Rules'}. Independent interest and
+        late-fee estimates unavailable. Verify the transcript against every page.
+      </p>
+      {analysis.orchestration?.discrepancyFlags.map((f, i) => (
+        <p key={i}>{f.message}</p>
+      ))}
+      {analysis.orchestration?.grounding.unverifiedCitations.map(c => (
+        <p key={c}>Unverified reference: {c}</p>
+      ))}
+      {Object.entries(analysis.notice.amountSources ?? {})
+        .filter(([, v]) => v.status === 'uncertain')
+        .map(([k]) => (
+          <p key={k}>Unclear amount: {k}. Check the original.</p>
+        ))}
+    </>
+  )
+}
+
+interface NoticeModalsAndResultsProps {
+  speechProvider: SpeechProvider
+  analysis: AnalysisResponse | null
+  noticeContextLabel?: string
+  onEditNotice?: () => void
+  language: 'en' | 'hi' | 'bn'
+  loading: boolean
+  isDraftModalOpen: boolean
+  isExportModalOpen?: boolean
+  draftReplyText?: string
+  onLanguageChange: (l: 'en' | 'hi' | 'bn') => void
+  onOpenDraftModal: () => void
+  onCloseDraftModal: () => void
+  onOpenExportModal?: () => void
+  onCloseExportModal?: () => void
+  onDraftReplyTextChange?: (next: string) => void
 }
 
 export function NoticeModalsAndResults({
@@ -120,22 +173,17 @@ export function NoticeModalsAndResults({
   language,
   loading,
   isDraftModalOpen,
+  isExportModalOpen = false,
+  draftReplyText = '',
   onLanguageChange,
   onOpenDraftModal,
   onCloseDraftModal,
-}: {
-  speechProvider: SpeechProvider
-  analysis: AnalysisResponse | null
-  noticeContextLabel?: string
-  onEditNotice?: () => void
-  language: 'en' | 'hi' | 'bn'
-  loading: boolean
-  isDraftModalOpen: boolean
-  onLanguageChange: (l: 'en' | 'hi' | 'bn') => void
-  onOpenDraftModal: () => void
-  onCloseDraftModal: () => void
-}) {
+  onOpenExportModal,
+  onCloseExportModal,
+  onDraftReplyTextChange,
+}: NoticeModalsAndResultsProps) {
   if (!analysis) return null
+  const sourceKey = getOfficialSourceKey(analysis)
   return (
     <>
       <div
@@ -143,23 +191,8 @@ export function NoticeModalsAndResults({
         className="space-y-6 animate-fade-in scroll-mt-24"
         data-testid="analysis-results"
       >
-        <p role="status">
-          Processing: {analysis.orchestration?.providerUsed ?? 'Rules'}. Independent interest and
-          late-fee estimates unavailable. Verify the transcript against every page.
-        </p>
-        {analysis.orchestration?.discrepancyFlags.map((f, i) => (
-          <p key={i}>{f.message}</p>
-        ))}
-        {analysis.orchestration?.grounding.unverifiedCitations.map(c => (
-          <p key={c}>Unverified reference: {c}</p>
-        ))}
-        {Object.entries(analysis.notice.amountSources ?? {})
-          .filter(([, v]) => v.status === 'uncertain')
-          .map(([k]) => (
-            <p key={k}>Unclear amount: {k}. Check the original.</p>
-          ))}
+        <AnalysisStatusAlerts analysis={analysis} />
         <ActiveNoticeBanner label={noticeContextLabel} onEditNotice={onEditNotice} />
-
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div className="lg:col-span-8 space-y-6">
             <ReceiptSummary
@@ -175,22 +208,30 @@ export function NoticeModalsAndResults({
               loading={loading}
             />
             <StatutoryCitations citations={analysis.citations} />
-            {(() => {
-              const sourceKey = getOfficialSourceKey(analysis)
-              return sourceKey ? (
-                <OfficialSourceCheck key={sourceKey} noticeKey={sourceKey} />
-              ) : null
-            })()}
+            {sourceKey ? <OfficialSourceCheck key={sourceKey} noticeKey={sourceKey} /> : null}
           </div>
-
-          <NoticeSidebar escalation={analysis.escalation} onOpenDraftModal={onOpenDraftModal} />
+          <NoticeSidebar
+            escalation={analysis.escalation}
+            onOpenDraftModal={onOpenDraftModal}
+            onOpenExportModal={onOpenExportModal}
+          />
         </div>
       </div>
       <DraftReplyModal
         notice={analysis.notice}
         isOpen={isDraftModalOpen}
         onClose={onCloseDraftModal}
+        onDraftGenerated={onDraftReplyTextChange}
       />
+      {onCloseExportModal && (
+        <ExportSummaryModal
+          analysis={analysis}
+          initialDraftText={draftReplyText}
+          onDraftTextChange={onDraftReplyTextChange}
+          isOpen={isExportModalOpen}
+          onClose={onCloseExportModal}
+        />
+      )}
     </>
   )
 }

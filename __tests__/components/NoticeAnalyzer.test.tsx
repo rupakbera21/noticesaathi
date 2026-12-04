@@ -209,6 +209,32 @@ describe('NoticeAnalyzer Component', () => {
     expect(screen.getByTestId('draft-reply-text')).toHaveTextContent('To the Proper Officer')
   })
 
+  it('opens export summary modal and carries over generated draft reply', async () => {
+    render(<NoticeAnalyzer speechProvider="elevenlabs" />)
+    fireEvent.click(screen.getByTestId('sample-asmt10-btn'))
+    fireEvent.click(screen.getByTestId('analyze-notice-btn'))
+
+    await waitFor(() => {
+      expect(screen.getByTestId('open-draft-modal-btn')).toBeInTheDocument()
+    })
+
+    fireEvent.click(screen.getByTestId('open-draft-modal-btn'))
+    fireEvent.click(screen.getByTestId('generate-draft-btn'))
+
+    await waitFor(() => {
+      expect(screen.getByTestId('draft-reply-text')).toBeInTheDocument()
+    })
+
+    fireEvent.click(screen.getByTestId('close-modal-btn'))
+    fireEvent.click(screen.getByTestId('open-export-modal-btn'))
+
+    expect(screen.getByTestId('export-summary-modal')).toBeInTheDocument()
+    expect(screen.getByTestId('export-draft-reply-textarea')).toHaveValue(
+      'To the Proper Officer...'
+    )
+    expect(screen.getByTestId('download-md-btn')).toBeDisabled()
+  })
+
   it('renders uncertain deadline badge when deadline info is missing or uncertain', async () => {
     const uncertainMock = {
       ...mockAnalysisData,

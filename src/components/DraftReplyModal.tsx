@@ -1,12 +1,14 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import { ExtractedNotice, DraftReply } from '@/schemas/notice'
+import { useDialogFocus } from './useDialogFocus'
 
 interface DraftReplyModalProps {
   notice: ExtractedNotice
   isOpen: boolean
   onClose: () => void
+  onDraftGenerated?: (fullReplyText: string) => void
 }
 
 function DraftReplyEditor({
@@ -138,46 +140,6 @@ function DraftModalHeader({ onClose }: { onClose: () => void }) {
   )
 }
 
-function useDialogFocus(
-  isOpen: boolean,
-  onClose: () => void,
-  dialog: React.RefObject<HTMLDivElement | null>
-) {
-  useEffect(() => {
-    if (!isOpen) return
-    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null
-    const controls = () =>
-      Array.from(
-        dialog.current?.querySelectorAll<HTMLElement>('button:not(:disabled),textarea') ?? []
-      )
-    controls()[0]?.focus()
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Tab') {
-        const nodes = controls(),
-          first = nodes[0],
-          last = nodes.at(-1)
-        if (!dialog.current?.contains(document.activeElement)) {
-          e.preventDefault()
-          first?.focus()
-          return
-        }
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault()
-          last?.focus()
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault()
-          first?.focus()
-        }
-      }
-      if (e.key === 'Escape') onClose()
-    }
-    window.addEventListener('keydown', handleKeyDown)
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown)
-      previous?.focus()
-    }
-  }, [isOpen, onClose, dialog])
-}
 function useDraftCopy(draft: DraftReply | null, setError: (value: string) => void) {
   const [copied, setCopied] = useState(false)
   async function handleCopy() {
@@ -196,7 +158,12 @@ function useDraftCopy(draft: DraftReply | null, setError: (value: string) => voi
 
   return { copied, handleCopy }
 }
-export function DraftReplyModal({ notice, isOpen, onClose }: DraftReplyModalProps) {
+export function DraftReplyModal({
+  notice,
+  isOpen,
+  onClose,
+  onDraftGenerated,
+}: DraftReplyModalProps) {
   const [userNotes, setUserNotes] = useState('')
   const [loading, setLoading] = useState(false)
   const [draft, setDraft] = useState<DraftReply | null>(null)
@@ -220,6 +187,7 @@ export function DraftReplyModal({ notice, isOpen, onClose }: DraftReplyModalProp
       if (!res.ok || !data.success) throw new Error('Draft generation failed. Please try again.')
       if (data.success) {
         setDraft(data.draft)
+        onDraftGenerated?.(data.draft.fullReplyText)
       }
     } catch {
       setError('Draft generation failed. Please try again.')
