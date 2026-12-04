@@ -106,11 +106,11 @@ describe('POST /api/tts', () => {
       synthesize: synthesizeSpy,
     })
 
-    const secretMarker = 'UNIQUE_SENSITIVE_MARKER_9911'
+    const canaryPhrase = 'canary-narration-phrase'
     const req = new NextRequest('http://localhost:3000/api/tts', {
       method: 'POST',
       body: JSON.stringify({
-        text: `Notice for [GSTIN_1] demand ₹50,000 ${secretMarker}`,
+        text: `Notice for [GSTIN_1] demand ₹50,000 ${canaryPhrase}`,
         language: 'en',
       }),
     })
@@ -124,7 +124,7 @@ describe('POST /api/tts', () => {
     expect(res.headers.get('X-TTS-Provider')).toBe('google-cloud-tts')
 
     const loggedText = JSON.stringify(infoSpy.mock.calls)
-    expect(loggedText).not.toContain(secretMarker)
+    expect(loggedText).not.toContain(canaryPhrase)
     expect(loggedText).not.toContain('GSTIN')
   })
 
