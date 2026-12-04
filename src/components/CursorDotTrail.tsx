@@ -35,6 +35,8 @@ function createRuntimeState(size: number): CursorRuntimeState {
 }
 
 function bindControllerEvents(
+  canvas: HTMLCanvasElement,
+  ctx: CanvasRenderingContext2D,
   state: CursorRuntimeState,
   root: HTMLElement,
   reducedMotionQuery: MediaQueryList | undefined,
@@ -47,6 +49,7 @@ function bindControllerEvents(
       e.pointerType === 'touch' ||
       e.pointerType === 'pen' ||
       reducedMotionQuery?.matches ||
+      ctx.isContextLost?.() ||
       shouldYieldToNativeCursor(e.target)
     ) {
       return deactivate()
@@ -66,6 +69,15 @@ function bindControllerEvents(
   const onPointerDown = (e: PointerEvent) => {
     if (e.pointerType === 'touch' || e.pointerType === 'pen') deactivate()
   }
+  const onScroll = () => {
+    if (!state.active || !state.initialized) return
+    const el =
+      typeof document.elementFromPoint === 'function'
+        ? document.elementFromPoint(state.target.x, state.target.y)
+        : null
+    if (shouldYieldToNativeCursor(el)) return deactivate()
+    startLoop()
+  }
   const onVisibilityChange = () => document.hidden && deactivate()
   const onReducedMotionChange = () => reducedMotionQuery?.matches && deactivate()
   const onResize = () => {
@@ -79,8 +91,9 @@ function bindControllerEvents(
   window.addEventListener('pointermove', onPointerMove, { passive: true })
   window.addEventListener('pointerdown', onPointerDown, { passive: true })
   window.addEventListener('resize', onResize, { passive: true })
-  window.addEventListener('scroll', startLoop, { passive: true })
+  window.addEventListener('scroll', onScroll, { passive: true })
   window.addEventListener('blur', deactivate)
+  canvas.addEventListener('contextlost', deactivate)
   document.addEventListener('mouseleave', deactivate)
   document.addEventListener('visibilitychange', onVisibilityChange)
   reducedMotionQuery?.addEventListener?.('change', onReducedMotionChange)
@@ -90,8 +103,9 @@ function bindControllerEvents(
     window.removeEventListener('pointermove', onPointerMove)
     window.removeEventListener('pointerdown', onPointerDown)
     window.removeEventListener('resize', onResize)
-    window.removeEventListener('scroll', startLoop)
+    window.removeEventListener('scroll', onScroll)
     window.removeEventListener('blur', deactivate)
+    canvas.removeEventListener('contextlost', deactivate)
     document.removeEventListener('mouseleave', deactivate)
     document.removeEventListener('visibilitychange', onVisibilityChange)
     reducedMotionQuery?.removeEventListener?.('change', onReducedMotionChange)
@@ -135,6 +149,7 @@ function setupCursorController(
 
   const tick = () => {
     state.animId = 0
+    if (ctx.isContextLost?.()) return deactivate()
     if (!state.active || !state.initialized || reducedMotionQuery?.matches) {
       ctx.clearRect(0, 0, state.viewportW, state.viewportH)
       return
@@ -151,7 +166,16 @@ function setupCursorController(
   }
 
   resize()
-  return bindControllerEvents(state, root, reducedMotionQuery, deactivate, startLoop, resize)
+  return bindControllerEvents(
+    canvas,
+    ctx,
+    state,
+    root,
+    reducedMotionQuery,
+    deactivate,
+    startLoop,
+    resize
+  )
 }
 
 export function CursorDotTrail(props: CursorDotTrailProps) {

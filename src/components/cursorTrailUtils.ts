@@ -199,15 +199,11 @@ export function stepCursorPhysics(
   const dx = state.target.x - state.ball.x
   const dy = state.target.y - state.ball.y
   state.velocity.x = (state.velocity.x + dx * cfg.spring) * cfg.friction
-  state.velocity.y = (state.velocity.y + dy * cfg.friction) * cfg.friction
+  state.velocity.y = (state.velocity.y + dy * cfg.spring) * cfg.friction
   state.ball.x += state.velocity.x
   state.ball.y += state.velocity.y
 
-  if (
-    Math.abs(state.velocity.x) > 0.05 ||
-    Math.abs(state.velocity.y) > 0.05 ||
-    state.points.length > 0
-  ) {
+  if (Math.abs(state.velocity.x) > 0.05 || Math.abs(state.velocity.y) > 0.05) {
     state.points.push({ x: state.ball.x, y: state.ball.y, age: 0 })
   }
   for (let i = state.points.length - 1; i >= 0; i--) {
