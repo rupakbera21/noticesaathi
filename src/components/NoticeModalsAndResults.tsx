@@ -1,5 +1,6 @@
 'use client'
 
+import type { SpeechProvider } from '@/services/tts/providerDisclosure'
 import React from 'react'
 import { ExtractedNotice } from '@/schemas/notice'
 import { TotalsConsistencyResult } from '@/domain/totals'
@@ -112,6 +113,7 @@ function NoticeSidebar({
 }
 
 export function NoticeModalsAndResults({
+  speechProvider,
   analysis,
   noticeContextLabel,
   onEditNotice,
@@ -122,6 +124,7 @@ export function NoticeModalsAndResults({
   onOpenDraftModal,
   onCloseDraftModal,
 }: {
+  speechProvider: SpeechProvider
   analysis: AnalysisResponse | null
   noticeContextLabel?: string
   onEditNotice?: () => void
@@ -165,6 +168,7 @@ export function NoticeModalsAndResults({
               deadline={analysis.deadline}
             />
             <ExplanationTabs
+              speechProvider={speechProvider}
               initialExplanation={analysis.explanations?.[language] ?? analysis.explanation}
               onLanguageChange={onLanguageChange}
               currentLanguage={language}

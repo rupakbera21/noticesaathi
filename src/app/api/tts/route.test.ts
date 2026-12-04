@@ -41,11 +41,16 @@ describe('POST /api/tts', () => {
 
   it('rejects invalid language, empty text, oversized text, and extra provider options', async () => {
     const cases = [
-      { text: '', language: 'en' },
-      { text: 'Hello', language: 'fr' },
-      { text: 'A'.repeat(8001), language: 'en' },
-      { text: 'Hello', language: 'en', voiceId: 'custom-voice' },
-      { text: 'Hello', language: 'en', providerUrl: 'https://evil.example' },
+      { text: '', language: 'en', speechProvider: 'elevenlabs' },
+      { text: 'Hello', language: 'fr', speechProvider: 'elevenlabs' },
+      { text: 'A'.repeat(8001), language: 'en', speechProvider: 'elevenlabs' },
+      { text: 'Hello', language: 'en', speechProvider: 'elevenlabs', voiceId: 'custom-voice' },
+      {
+        text: 'Hello',
+        language: 'en',
+        speechProvider: 'elevenlabs',
+        providerUrl: 'https://evil.example',
+      },
     ]
 
     for (const payload of cases) {
@@ -58,11 +63,11 @@ describe('POST /api/tts', () => {
     }
   })
 
-  it('rejects text that exceeds the synthesis limit after speech normalization', async () => {
+  it('rejects requests that omit speechProvider before provider selection or synthesis', async () => {
     const synthesize = jest.fn()
     _setTtsProviderForTesting({
-      id: 'mock',
-      name: 'Mock',
+      id: 'elevenlabs',
+      name: 'ElevenLabs',
       isConfigured: () => true,
       getVoiceConfig: jest.fn(),
       synthesize,
@@ -70,7 +75,31 @@ describe('POST /api/tts', () => {
 
     const req = new NextRequest('http://localhost:3000/api/tts', {
       method: 'POST',
-      body: JSON.stringify({ text: 'GST '.repeat(1400), language: 'en' }),
+      body: JSON.stringify({ text: 'Notice explanation.', language: 'en' }),
+    })
+    const res = await POST(req)
+    expect(res.status).toBe(400)
+    expect(mockAdmit).toHaveBeenCalledTimes(1)
+    expect(synthesize).not.toHaveBeenCalled()
+  })
+
+  it('rejects text that exceeds the synthesis limit after speech normalization', async () => {
+    const synthesize = jest.fn()
+    _setTtsProviderForTesting({
+      id: 'google-cloud-tts',
+      name: 'Google Cloud Text-to-Speech',
+      isConfigured: () => true,
+      getVoiceConfig: jest.fn(),
+      synthesize,
+    })
+
+    const req = new NextRequest('http://localhost:3000/api/tts', {
+      method: 'POST',
+      body: JSON.stringify({
+        text: 'GST '.repeat(1400),
+        language: 'en',
+        speechProvider: 'google-cloud-tts',
+      }),
     })
     const res = await POST(req)
 
@@ -80,10 +109,33 @@ describe('POST /api/tts', () => {
     expect(mockAdmit).toHaveBeenCalledTimes(1)
   })
 
+  it('rejects stale provider consent before quota admission or upstream synthesis', async () => {
+    const synthesize = jest.fn()
+    _setTtsProviderForTesting({
+      id: 'google-cloud-tts',
+      name: 'Google Cloud Text-to-Speech',
+      isConfigured: () => true,
+      getVoiceConfig: jest.fn(),
+      synthesize,
+    })
+    const req = new NextRequest('http://localhost:3000/api/tts', {
+      method: 'POST',
+      body: JSON.stringify({ text: 'Sample.', language: 'en', speechProvider: 'elevenlabs' }),
+    })
+    const res = await POST(req)
+    expect(res.status).toBe(409)
+    expect(await res.json()).toMatchObject({
+      code: 'TTS_PROVIDER_CHANGED',
+      speechProvider: 'google-cloud-tts',
+    })
+    expect(mockAdmit).toHaveBeenCalledTimes(1)
+    expect(synthesize).not.toHaveBeenCalled()
+  })
+
   it('returns 503 TTS_UNAVAILABLE when provider is not configured', async () => {
     const unconfigured: TtsProvider = {
-      id: 'mock',
-      name: 'Mock',
+      id: 'google-cloud-tts',
+      name: 'Google Cloud Text-to-Speech',
       isConfigured: () => false,
       getVoiceConfig: () => ({
         languageCode: 'en-IN',
@@ -96,7 +148,11 @@ describe('POST /api/tts', () => {
 
     const req = new NextRequest('http://localhost:3000/api/tts', {
       method: 'POST',
-      body: JSON.stringify({ text: 'Notice explanation.', language: 'en' }),
+      body: JSON.stringify({
+        text: 'Notice explanation.',
+        language: 'en',
+        speechProvider: 'google-cloud-tts',
+      }),
     })
     const res = await POST(req)
     expect(res.status).toBe(503)
@@ -105,11 +161,32 @@ describe('POST /api/tts', () => {
     expect(mockAdmit).toHaveBeenCalledTimes(1)
   })
 
+  it('returns 503 TTS_UNAVAILABLE when TTS_PROVIDER is unsupported even if speechProvider differs', async () => {
+    const prevProvider = process.env['TTS_PROVIDER']
+    process.env['TTS_PROVIDER'] = 'azure'
+    try {
+      const req = new NextRequest('http://localhost:3000/api/tts', {
+        method: 'POST',
+        body: JSON.stringify({
+          text: 'Notice explanation.',
+          language: 'en',
+          speechProvider: 'elevenlabs',
+        }),
+      })
+      const res = await POST(req)
+      expect(res.status).toBe(503)
+      expect(await res.json()).toMatchObject({ code: 'TTS_UNAVAILABLE' })
+    } finally {
+      if (prevProvider === undefined) delete process.env['TTS_PROVIDER']
+      else process.env['TTS_PROVIDER'] = prevProvider
+    }
+  })
+
   it('fails closed when the narration synthesis budget is unavailable', async () => {
     const synthesize = jest.fn()
     _setTtsProviderForTesting({
-      id: 'mock',
-      name: 'Mock',
+      id: 'google-cloud-tts',
+      name: 'Google Cloud Text-to-Speech',
       isConfigured: () => true,
       getVoiceConfig: jest.fn(),
       synthesize,
@@ -121,7 +198,7 @@ describe('POST /api/tts', () => {
 
     const req = new NextRequest('http://localhost:3000/api/tts', {
       method: 'POST',
-      body: JSON.stringify({ text: 'Hello', language: 'en' }),
+      body: JSON.stringify({ text: 'Hello', language: 'en', speechProvider: 'google-cloud-tts' }),
     })
     expect((await POST(req)).status).toBe(429)
     expect(mockAdmit).toHaveBeenNthCalledWith(2, req, 'tts-provider', 'tts')
@@ -158,6 +235,7 @@ describe('POST /api/tts', () => {
       body: JSON.stringify({
         text: `Notice for [GSTIN_1] demand ₹50,000 ${canaryPhrase}`,
         language: 'en',
+        speechProvider: 'google-cloud-tts',
       }),
     })
 
@@ -190,7 +268,11 @@ describe('POST /api/tts', () => {
 
     const req = new NextRequest('http://localhost:3000/api/tts', {
       method: 'POST',
-      body: JSON.stringify({ text: 'यह नोटिस है।', language: 'hi' }),
+      body: JSON.stringify({
+        text: 'यह नोटिस है।',
+        language: 'hi',
+        speechProvider: 'google-cloud-tts',
+      }),
     })
     const res = await POST(req)
     expect(res.status).toBe(504)

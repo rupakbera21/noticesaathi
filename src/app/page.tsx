@@ -1,4 +1,6 @@
 import React from 'react'
+import { connection } from 'next/server'
+import { getSpeechProvider } from '@/services/tts'
 import { NoticeAnalyzer } from '@/components/NoticeAnalyzer'
 import { Header, Footer } from '@/components/HomeHeaderFooter'
 import { HomeHero } from '@/components/HomeHero'
@@ -10,7 +12,8 @@ import {
   FaqSection,
 } from '@/components/HomeSections'
 
-export default function HomePage() {
+export default async function HomePage() {
+  await connection()
   return (
     <div
       data-testid="home-page"
@@ -27,7 +30,7 @@ export default function HomePage() {
         <HomeHero />
 
         <div id="analyzer-workspace" className="w-full flex justify-center">
-          <NoticeAnalyzer />
+          <NoticeAnalyzer speechProvider={getSpeechProvider()} />
         </div>
 
         <HowItWorksSection />

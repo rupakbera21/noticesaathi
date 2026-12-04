@@ -1,5 +1,6 @@
 'use client'
 
+import type { SpeechProvider } from '@/services/tts/providerDisclosure'
 import React, { useState, useEffect } from 'react'
 import { SampleNoticeButtons, SampleKey, getSampleNoticeText } from './SampleNoticeButtons'
 import { NoticeInputCard } from './NoticeInputCard'
@@ -139,8 +140,9 @@ function useNoticeState() {
   }
 }
 
-export function NoticeAnalyzer() {
+export function NoticeAnalyzer({ speechProvider }: { speechProvider: SpeechProvider }) {
   const state = useNoticeState()
+  const { uploadedFile, selectedSample, noticeText } = state
 
   return (
     <div className="w-full max-w-4xl space-y-6" data-testid="notice-analyzer">
@@ -203,12 +205,9 @@ export function NoticeAnalyzer() {
         onScrollToResult={scrollToResults}
       />
       <NoticeModalsAndResults
+        speechProvider={speechProvider}
         analysis={state.analysis}
-        noticeContextLabel={getNoticeContextLabel(
-          state.uploadedFile,
-          state.selectedSample,
-          state.noticeText.length
-        )}
+        noticeContextLabel={getNoticeContextLabel(uploadedFile, selectedSample, noticeText.length)}
         onEditNotice={scrollToNoticeInput}
         language={state.language}
         loading={state.loading}

@@ -52,6 +52,35 @@ describe('ExplanationAudioPlayer', () => {
     jest.restoreAllMocks()
   })
 
+  it('names Google and sends its identifier only after confirming', async () => {
+    const fetchMock = jest.fn().mockResolvedValue({ ok: true, blob: async () => new Blob(['mp3']) })
+    global.fetch = fetchMock
+    render(
+      <ExplanationAudioPlayer
+        speechProvider="google-cloud-tts"
+        explanation="Sample."
+        language="en"
+      />
+    )
+    fireEvent.click(screen.getByTestId('listen-explanation-btn'))
+    expect(screen.getByTestId('audio-privacy-disclosure')).toHaveTextContent(
+      'Google Cloud Text-to-Speech'
+    )
+    expect(fetchMock).not.toHaveBeenCalled()
+    fireEvent.click(screen.getByTestId('confirm-cloud-audio-btn'))
+    await screen.findByRole('button', { name: 'Pause narration' })
+    expect(fetchMock).toHaveBeenCalledWith(
+      '/api/tts',
+      expect.objectContaining({
+        body: JSON.stringify({
+          text: 'Sample.',
+          language: 'en',
+          speechProvider: 'google-cloud-tts',
+        }),
+      })
+    )
+  })
+
   it('shows privacy disclosure before first cloud request, then plays, pauses, resumes, changes speed, stops, and replays from cache', async () => {
     const fetchMock = jest.fn().mockResolvedValue({
       ok: true,
@@ -61,6 +90,7 @@ describe('ExplanationAudioPlayer', () => {
 
     const { container } = render(
       <ExplanationAudioPlayer
+        speechProvider="elevenlabs"
         explanation="This ASMT-10 notice states a demand of ₹50,000 for [GSTIN_1]."
         language="en"
       />
@@ -78,9 +108,7 @@ describe('ExplanationAudioPlayer', () => {
     expect(screen.getByTestId('audio-privacy-disclosure')).toHaveTextContent(
       'receives the displayed explanation after it is formatted for speech'
     )
-    expect(screen.getByTestId('audio-privacy-disclosure')).toHaveTextContent(
-      'Google Cloud Text-to-Speech'
-    )
+    expect(screen.getByTestId('audio-privacy-disclosure')).toHaveTextContent('ElevenLabs')
 
     // Confirm cloud audio
     fireEvent.click(screen.getByTestId('confirm-cloud-audio-btn'))
@@ -126,7 +154,13 @@ describe('ExplanationAudioPlayer', () => {
       blob: async () => new Blob(['fake-mp3'], { type: 'audio/mpeg' }),
     })
 
-    render(<ExplanationAudioPlayer explanation="English explanation" language="en" />)
+    render(
+      <ExplanationAudioPlayer
+        speechProvider="elevenlabs"
+        explanation="English explanation"
+        language="en"
+      />
+    )
     fireEvent.click(screen.getByTestId('listen-explanation-btn'))
     fireEvent.click(screen.getByTestId('confirm-cloud-audio-btn'))
     const playPause = await screen.findByRole('button', { name: 'Pause narration' })
@@ -158,7 +192,13 @@ describe('ExplanationAudioPlayer', () => {
       text,
     })) as unknown as typeof SpeechSynthesisUtterance
 
-    render(<ExplanationAudioPlayer explanation="English explanation" language="en" />)
+    render(
+      <ExplanationAudioPlayer
+        speechProvider="elevenlabs"
+        explanation="English explanation"
+        language="en"
+      />
+    )
     const startBrowser = () => {
       fireEvent.click(screen.getByTestId('listen-explanation-btn'))
       fireEvent.click(screen.getByTestId('use-browser-voice-btn'))
@@ -188,7 +228,11 @@ describe('ExplanationAudioPlayer', () => {
     global.fetch = jest.fn(() => pendingFetch) as unknown as typeof fetch
 
     const { rerender, unmount } = render(
-      <ExplanationAudioPlayer explanation="English explanation" language="en" />
+      <ExplanationAudioPlayer
+        speechProvider="elevenlabs"
+        explanation="English explanation"
+        language="en"
+      />
     )
 
     fireEvent.click(screen.getByTestId('listen-explanation-btn'))
@@ -196,7 +240,13 @@ describe('ExplanationAudioPlayer', () => {
     expect(screen.getByTestId('audio-loading-state')).toBeInTheDocument()
 
     // Switch language while request is in flight -> cancels & returns to idle
-    rerender(<ExplanationAudioPlayer explanation="Hindi explanation" language="hi" />)
+    rerender(
+      <ExplanationAudioPlayer
+        speechProvider="elevenlabs"
+        explanation="Hindi explanation"
+        language="hi"
+      />
+    )
     expect(screen.getByTestId('listen-explanation-btn')).toBeInTheDocument()
 
     // Resolve stale fetch -> must NOT start playing
@@ -240,7 +290,11 @@ describe('ExplanationAudioPlayer', () => {
 
     // For Hindi, only an English voice exists -> must NOT offer browser voice fallback
     const { rerender } = render(
-      <ExplanationAudioPlayer explanation="यह हिंदी व्याख्या है।" language="hi" />
+      <ExplanationAudioPlayer
+        speechProvider="elevenlabs"
+        explanation="यह हिंदी व्याख्या है।"
+        language="hi"
+      />
     )
     fireEvent.click(screen.getByTestId('listen-explanation-btn'))
     expect(screen.queryByTestId('use-browser-voice-btn')).not.toBeInTheDocument()
@@ -248,13 +302,19 @@ describe('ExplanationAudioPlayer', () => {
 
     await waitFor(() => {
       expect(screen.getByTestId('audio-error-state')).toHaveTextContent(
-        'Audio isn’t available right now. You can still read the explanation.'
+        'Cloud speech service is not configured on this server. You can read the explanation or use a browser voice.'
       )
     })
     expect(screen.queryByTestId('audio-fallback-btn')).not.toBeInTheDocument()
 
     // For English, en-IN voice exists -> offers browser voice fallback
-    rerender(<ExplanationAudioPlayer explanation="This is an English explanation." language="en" />)
+    rerender(
+      <ExplanationAudioPlayer
+        speechProvider="elevenlabs"
+        explanation="This is an English explanation."
+        language="en"
+      />
+    )
     fireEvent.click(screen.getByTestId('listen-explanation-btn'))
     await waitFor(() => {
       expect(screen.getByTestId('audio-fallback-btn')).toBeInTheDocument()
@@ -262,5 +322,142 @@ describe('ExplanationAudioPlayer', () => {
     fireEvent.click(screen.getByTestId('audio-fallback-btn'))
     expect(speakMock).toHaveBeenCalledTimes(1)
     expect(screen.getByTestId('browser-voice-disclosure')).toBeInTheDocument()
+  })
+
+  it('reacts to asynchronously loaded voices via voiceschanged and cleans up the listener', async () => {
+    let voices: Array<{ lang: string; name: string }> = []
+    const listeners = new Map<string, Set<() => void>>()
+    const addEventListener = jest.fn((event: string, cb: () => void) => {
+      if (!listeners.has(event)) listeners.set(event, new Set())
+      listeners.get(event)!.add(cb)
+    })
+    const removeEventListener = jest.fn((event: string, cb: () => void) => {
+      listeners.get(event)?.delete(cb)
+    })
+
+    Object.defineProperty(window, 'speechSynthesis', {
+      configurable: true,
+      value: {
+        getVoices: () => voices,
+        addEventListener,
+        removeEventListener,
+        speak: jest.fn(),
+        cancel: jest.fn(),
+        pause: jest.fn(),
+        resume: jest.fn(),
+      },
+    })
+
+    const { unmount } = render(
+      <ExplanationAudioPlayer
+        speechProvider="elevenlabs"
+        explanation="Notice explanation."
+        language="bn"
+      />
+    )
+    fireEvent.click(screen.getByTestId('listen-explanation-btn'))
+    expect(screen.queryByTestId('use-browser-voice-btn')).not.toBeInTheDocument()
+
+    voices = [{ lang: 'bn-IN', name: 'Tanishaa' }]
+    act(() => {
+      listeners.get('voiceschanged')?.forEach(cb => cb())
+    })
+
+    await waitFor(() => {
+      expect(screen.getByTestId('use-browser-voice-btn')).toBeInTheDocument()
+    })
+
+    unmount()
+    expect(removeEventListener).toHaveBeenCalledWith('voiceschanged', expect.any(Function))
+  })
+
+  it.each([
+    [
+      'rollback 400 schema rejection',
+      400,
+      {
+        error: 'Invalid narration request',
+        issues: [{ code: 'unrecognized_keys', keys: ['speechProvider'] }],
+      },
+      'Reload the page to continue',
+    ],
+    [
+      '409 provider mismatch',
+      409,
+      {
+        error: 'Speech provider changed. Reload to review the current provider.',
+        code: 'TTS_PROVIDER_CHANGED',
+      },
+      'Reload the page to review the new provider before playing audio',
+    ],
+  ])(
+    'offers a reload recovery path instead of Retry on %s',
+    async (_label, status, body, expectedText) => {
+      global.fetch = jest.fn().mockResolvedValue({
+        ok: false,
+        status,
+        json: async () => body,
+      })
+
+      render(
+        <ExplanationAudioPlayer
+          speechProvider="elevenlabs"
+          explanation="Notice explanation."
+          language="en"
+        />
+      )
+
+      fireEvent.click(screen.getByTestId('listen-explanation-btn'))
+      fireEvent.click(screen.getByTestId('confirm-cloud-audio-btn'))
+
+      const errorBanner = await screen.findByTestId('audio-error-state')
+      expect(errorBanner).toHaveTextContent(expectedText)
+      expect(screen.getByTestId('audio-reload-btn')).toBeInTheDocument()
+      expect(screen.queryByTestId('audio-retry-btn')).not.toBeInTheDocument()
+    }
+  )
+
+  it('refreshes consent in place without reloading or carrying consent over when 409 includes speechProvider', async () => {
+    const fetchMock = jest
+      .fn()
+      .mockResolvedValueOnce({
+        ok: false,
+        status: 409,
+        json: async () => ({
+          error: 'Speech provider changed. Review the current provider before playing audio.',
+          code: 'TTS_PROVIDER_CHANGED',
+          speechProvider: 'google-cloud-tts',
+        }),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        blob: async () => new Blob(['fake-mp3'], { type: 'audio/mpeg' }),
+      })
+    global.fetch = fetchMock
+
+    render(
+      <ExplanationAudioPlayer
+        speechProvider="elevenlabs"
+        explanation="Notice explanation."
+        language="en"
+      />
+    )
+
+    fireEvent.click(screen.getByTestId('listen-explanation-btn'))
+    expect(screen.getByTestId('audio-privacy-disclosure')).toHaveTextContent('ElevenLabs')
+    fireEvent.click(screen.getByTestId('confirm-cloud-audio-btn'))
+
+    // Switched in-place to Google Cloud TTS consent card without carrying consent over
+    const updatedDisclosure = await screen.findByTestId('audio-privacy-disclosure')
+    expect(updatedDisclosure).toHaveTextContent('Google Cloud Text-to-Speech')
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+
+    fireEvent.click(screen.getByTestId('confirm-cloud-audio-btn'))
+    await waitFor(() => {
+      expect(screen.getByTestId('audio-play-pause-btn')).toBeInTheDocument()
+    })
+    expect(JSON.parse(fetchMock.mock.calls[1][1].body)).toMatchObject({
+      speechProvider: 'google-cloud-tts',
+    })
   })
 })

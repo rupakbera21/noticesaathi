@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { admit, readJson, safeError } from '@/services/admission'
 import {
+  getSpeechProvider,
   getTtsProvider,
   normalizeSpeechText,
   TtsServiceError,
@@ -18,6 +19,7 @@ const ttsRequestSchema = z
       .min(1, 'Explanation text is required')
       .max(TTS_MAX_TEXT_LENGTH, `Explanation text exceeds ${TTS_MAX_TEXT_LENGTH} characters`),
     language: z.enum(['en', 'hi', 'bn']),
+    speechProvider: z.enum(['elevenlabs', 'google-cloud-tts']),
   })
   .strict()
 
@@ -76,6 +78,16 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
           code: 'TTS_UNAVAILABLE',
         },
         { status: 503, headers: { 'Cache-Control': 'no-store' } }
+      )
+    }
+    if (parsed.data.speechProvider !== provider.id) {
+      return NextResponse.json(
+        {
+          error: 'Speech provider changed. Review the current provider before playing audio.',
+          code: 'TTS_PROVIDER_CHANGED',
+          speechProvider: getSpeechProvider(),
+        },
+        { status: 409, headers: { 'Cache-Control': 'no-store' } }
       )
     }
 

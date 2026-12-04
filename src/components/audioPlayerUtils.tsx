@@ -1,5 +1,6 @@
 'use client'
 
+import { SPEECH_PROVIDERS, type SpeechProvider } from '@/services/tts/providerDisclosure'
 import React from 'react'
 import type { NarrationLanguage } from '@/services/tts/normalizeSpeechText'
 
@@ -89,11 +90,13 @@ export function applyAudioPitchPreservation(audio: HTMLAudioElement): void {
 }
 
 export function AudioConsentCard({
+  speechProvider,
   hasBrowserVoice,
   onConfirmCloud,
   onUseBrowserVoice,
   onCancel,
 }: {
+  speechProvider: SpeechProvider
   hasBrowserVoice: boolean
   onConfirmCloud: () => void
   onUseBrowserVoice: () => void
@@ -105,9 +108,10 @@ export function AudioConsentCard({
       data-testid="audio-privacy-disclosure"
     >
       <p className="leading-relaxed">
-        <strong>Google Cloud Text-to-Speech</strong> receives the displayed explanation after it is
-        formatted for speech, including any personal details in the text. Identifier mappings are
-        not sent.
+        <strong>{SPEECH_PROVIDERS[speechProvider].name}</strong> receives the displayed explanation
+        after it is formatted for speech, including any personal or unmasked details in the text.
+        Raw notice files and identifier mappings are not sent.{' '}
+        {SPEECH_PROVIDERS[speechProvider].retention}
       </p>
       <div className="flex flex-wrap items-center gap-2">
         <button
@@ -176,13 +180,17 @@ export function AudioSpeedControls({
 
 export function AudioErrorBanner({
   errorMessage,
+  requiresReload = false,
   canOfferBrowserFallback,
   onRetry,
+  onReload,
   onFallback,
 }: {
   errorMessage: string
+  requiresReload?: boolean
   canOfferBrowserFallback: boolean
   onRetry: () => void
+  onReload?: () => void
   onFallback: () => void
 }) {
   return (
@@ -193,14 +201,25 @@ export function AudioErrorBanner({
     >
       <span>{errorMessage}</span>
       <div className="flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          onClick={onRetry}
-          data-testid="audio-retry-btn"
-          className="min-h-[32px] rounded-md border border-amber-400 px-2.5 py-1 text-xs font-semibold hover:bg-amber-100/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-amber-700 dark:hover:bg-amber-950/40 cursor-pointer"
-        >
-          Retry
-        </button>
+        {requiresReload ? (
+          <button
+            type="button"
+            onClick={() => (onReload ?? (() => window.location.reload()))()}
+            data-testid="audio-reload-btn"
+            className="min-h-[32px] rounded-md border border-amber-400 px-2.5 py-1 text-xs font-semibold hover:bg-amber-100/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-amber-700 dark:hover:bg-amber-950/40 cursor-pointer"
+          >
+            Reload page
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={onRetry}
+            data-testid="audio-retry-btn"
+            className="min-h-[32px] rounded-md border border-amber-400 px-2.5 py-1 text-xs font-semibold hover:bg-amber-100/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-amber-700 dark:hover:bg-amber-950/40 cursor-pointer"
+          >
+            Retry
+          </button>
+        )}
         {canOfferBrowserFallback && (
           <button
             type="button"

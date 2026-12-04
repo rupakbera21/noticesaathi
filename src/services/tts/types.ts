@@ -30,16 +30,22 @@ export interface TtsProvider {
   synthesize(req: TtsSynthesizeRequest): Promise<TtsSynthesizeResult>
 }
 
+export type TtsErrorCode =
+  | 'TTS_UNAVAILABLE'
+  | 'TTS_INVALID_INPUT'
+  | 'TTS_AUTH_ERROR'
+  | 'TTS_VOICE_UNAVAILABLE'
+  | 'TTS_QUOTA_EXCEEDED'
+  | 'TTS_RATE_LIMITED'
+  | 'TTS_PROVIDER_ERROR'
+  | 'TTS_TIMEOUT'
+  | 'TTS_ABORTED'
+  | 'TTS_EMPTY_AUDIO'
+
 export class TtsServiceError extends Error {
   constructor(
     public readonly status: number,
-    public readonly code:
-      | 'TTS_UNAVAILABLE'
-      | 'TTS_INVALID_INPUT'
-      | 'TTS_PROVIDER_ERROR'
-      | 'TTS_TIMEOUT'
-      | 'TTS_ABORTED'
-      | 'TTS_EMPTY_AUDIO',
+    public readonly code: TtsErrorCode,
     message: string
   ) {
     super(message)
