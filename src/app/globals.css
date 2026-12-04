@@ -271,10 +271,13 @@ html.dark .grain-overlay {
   }
 }
 
-/* When custom React cursor is active, hide the native system cursor */
+/* When custom dot-trail cursor is active, hide the native system cursor except on text/form/disabled/resize controls */
 html.custom-cursor-active,
 html.custom-cursor-active body,
-html.custom-cursor-active * {
+html.custom-cursor-active
+  *:not(input):not(textarea):not(select):not([contenteditable='true']):not(
+    [contenteditable='']
+  ):not(:disabled):not([aria-disabled='true']) {
   cursor: none !important;
 }
 
