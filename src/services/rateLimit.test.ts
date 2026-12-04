@@ -58,6 +58,20 @@ it('refuses paid work when distributed quota throws or times out', async () => {
       const { checkRateLimit: check } = await import('./rateLimit')
       expect((await check('test', true)).success).toBe(false)
       expect((await check('test', true)).success).toBe(false)
+      expect((await check('tts-provider:client', 'tts')).success).toBe(false)
+
+      limit.mockImplementation(async (key: string) => ({
+        success: key !== 'tts-global',
+        reset: Date.now() + 60000,
+      }))
+      expect((await check('tts-provider:client', 'tts')).success).toBe(false)
+      expect((await check('provider:client', true)).success).toBe(true)
+      expect(limit.mock.calls.slice(-4)).toEqual([
+        ['tts-provider:client'],
+        ['tts-global'],
+        ['provider:client'],
+        ['provider-global'],
+      ])
     })
   } finally {
     if (oldUrl === undefined) delete process.env.UPSTASH_REDIS_REST_URL

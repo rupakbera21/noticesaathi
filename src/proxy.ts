@@ -14,6 +14,7 @@ const CSP = [
   "script-src 'self' 'unsafe-inline'", // Next.js inline scripts; no eval
   "style-src 'self' 'unsafe-inline'", // Next.js critical CSS
   "img-src 'self' data: blob:",
+  "media-src 'self' blob:",
   "font-src 'self' https://fonts.gstatic.com",
   "connect-src 'self'", // expanded per-provider in Phase 3
   "frame-ancestors 'none'",

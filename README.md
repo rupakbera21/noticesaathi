@@ -138,12 +138,24 @@ Visit `http://localhost:3000` to interact with NoticeSaathi.
 | `OLOSTEP_API_KEY`          | Optional | Olostep API key for the owner-run source refresh | —                       |
 | `GEMINI_MODEL`             | Optional | Custom Gemini model                              | `gemini-3.5-flash-lite` |
 | `GROQ_MODEL`               | Optional | Custom Groq model                                | `openai/gpt-oss-120b`   |
+| `GOOGLE_CLOUD_TTS_API_KEY` | Optional | Google Cloud Text-to-Speech API key for audio    | —                       |
 
 ---
 
 ## ASMT-10 official-source check
 
 Open the synthetic ASMT-10 sample and expand **Verify ASMT-10 against official GST sources**. The panel distinguishes saved references from passages fetched via Olostep, and flags differences without choosing a legal deadline. No notice text is sent to Olostep. See [refresh and demo instructions](docs/OLOSTEP-SOURCE-CHECK.md).
+
+## Explanation Audio Narration
+
+NoticeSaathi includes an optional **Listen to explanation** control (`src/components/ExplanationAudioPlayer.tsx`) for the displayed plain-language explanation in **English (`en-IN`)**, **Hindi (`hi-IN`)**, and **Bengali (`bn-IN`)**:
+
+- **Speech Provider & Voices**: Server-side synthesis via `POST /api/tts` (`src/app/api/tts/route.ts`) using **Google Cloud Text-to-Speech** (`en-IN-Neural2-A`, `hi-IN-Neural2-A`, `bn-IN-Wavenet-A`). Requires `GOOGLE_CLOUD_TTS_API_KEY` and Upstash Redis rate limiting; keys remain strictly server-side. Cloud narration has its own distributed quota, separate from provider-backed analysis.
+- **Privacy & Omitted Details**: Before the first cloud request, users are informed that Google Cloud Text-to-Speech receives the displayed explanation after speech normalization. Normalization reads placeholders such as `[GSTIN_1]` as hidden labels (e.g., `"GSTIN hidden"`) and does not remove personal details that appear in the explanation. The narration request does not include raw notice files, uploaded PDFs, or identifier mappings. Audio is kept only in browser memory for the active case and returned with `Cache-Control: private, no-store`.
+- **Provider Retention & Pricing (checked 2026-12-04)**: [Google Cloud Text-to-Speech](https://docs.cloud.google.com/text-to-speech/docs/data-logging) does not log customer TTS text or audio. Data Access and System Event audit data do not apply. Published pricing is usage-based per character: WaveNet (`bn-IN-Wavenet-A`) \$4–\$16/1M chars (with monthly free tier up to 4M chars) and Neural2 (`en-IN-Neural2-A`, `hi-IN-Neural2-A`) \$16/1M chars (with monthly free tier up to 1M chars).
+- **Browser Fallback**: When cloud TTS is unconfigured or unavailable, users can opt into their browser's `speechSynthesis` API only if a matching language voice is installed. Browser/OS voices may use remote speech services depending on the user's device.
+- **Limits**: Requests are capped at 8,000 characters (chunked at 1,000-character sentence/paragraph boundaries, max 8 chunks) and bounded by rate limits and server concurrency.
+- **Known Limitations**: Real cloud audio playback requires a valid `GOOGLE_CLOUD_TTS_API_KEY` and Upstash Redis configuration; without them, `/api/tts` returns `503` or `429` and only browser-voice fallback (when a matching OS voice exists) is available.
 
 ## Verification & Quality Gates
 

@@ -34,10 +34,15 @@ export interface RateLimitResult {
 }
 
 /**
- * Checks route/client budgets and a shared paid-work budget.
+ * Checks route/client budgets and the applicable distributed paid-work budget.
  * Without Redis, only bounded rules-only work is allowed.
  */
-export async function checkRateLimit(identifier: string, paid = false): Promise<RateLimitResult> {
+export type PaidBudget = boolean | 'tts'
+
+export async function checkRateLimit(
+  identifier: string,
+  paid: PaidBudget = false
+): Promise<RateLimitResult> {
   const limiter = getRatelimit()
   if (!limiter) {
     return offline(paid)
@@ -45,7 +50,10 @@ export async function checkRateLimit(identifier: string, paid = false): Promise<
 
   try {
     const res = await limiter.limit(identifier)
-    const budget = paid && res.success ? await limiter.limit('provider-global') : res
+    const budget =
+      paid && res.success && res.reason !== 'timeout'
+        ? await limiter.limit(paid === 'tts' ? 'tts-global' : 'provider-global')
+        : res
     return {
       success:
         res.reason !== 'timeout' && budget.reason !== 'timeout' && res.success && budget.success,
@@ -61,7 +69,7 @@ export async function checkRateLimit(identifier: string, paid = false): Promise<
 
 let windowEnd = 0,
   used = 0
-function offline(paid: boolean): RateLimitResult {
+function offline(paid: PaidBudget): RateLimitResult {
   if (Date.now() >= windowEnd) {
     windowEnd = Date.now() + 60000
     used = 0
