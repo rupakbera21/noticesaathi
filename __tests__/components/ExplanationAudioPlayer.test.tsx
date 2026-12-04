@@ -76,7 +76,7 @@ describe('ExplanationAudioPlayer', () => {
     fireEvent.click(listenBtn)
     expect(fetchMock).not.toHaveBeenCalled()
     expect(screen.getByTestId('audio-privacy-disclosure')).toHaveTextContent(
-      'To create audio, the masked explanation is sent to our speech provider'
+      'receives the displayed explanation after it is formatted for speech'
     )
     expect(screen.getByTestId('audio-privacy-disclosure')).toHaveTextContent(
       'Google Cloud Text-to-Speech'
@@ -118,6 +118,66 @@ describe('ExplanationAudioPlayer', () => {
       expect(screen.getByTestId('audio-play-pause-btn')).toHaveTextContent('Pause')
     })
     expect(fetchMock).toHaveBeenCalledTimes(1)
+  })
+
+  it.each(['Resume', 'Replay'])('shows recovery when %s cannot play cloud audio', async action => {
+    global.fetch = jest.fn().mockResolvedValue({
+      ok: true,
+      blob: async () => new Blob(['fake-mp3'], { type: 'audio/mpeg' }),
+    })
+
+    render(<ExplanationAudioPlayer explanation="English explanation" language="en" />)
+    fireEvent.click(screen.getByTestId('listen-explanation-btn'))
+    fireEvent.click(screen.getByTestId('confirm-cloud-audio-btn'))
+    const playPause = await screen.findByRole('button', { name: 'Pause narration' })
+    const audio = MockAudio.instances[0]!
+    if (action === 'Resume') fireEvent.click(playPause)
+    else act(() => audio.onended?.())
+    audio.play.mockRejectedValueOnce(new DOMException('Playback blocked', 'NotAllowedError'))
+
+    fireEvent.click(screen.getByRole('button', { name: `${action} narration` }))
+    expect(await screen.findByTestId('audio-error-state')).toHaveTextContent('Click Retry to play.')
+  })
+
+  it('retries browser voice without cloud consent and starts fresh after pause and stop', () => {
+    global.fetch = jest.fn()
+    const speech = {
+      paused: false,
+      getVoices: () => [{ lang: 'en-IN', name: 'Rishi' }],
+      cancel: jest.fn(),
+      pause: jest.fn((): void => {
+        speech.paused = true
+      }),
+      resume: jest.fn((): void => {
+        speech.paused = false
+      }),
+      speak: jest.fn<void, [{ onerror: () => void }]>(),
+    }
+    Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: speech })
+    global.SpeechSynthesisUtterance = jest.fn().mockImplementation((text: string) => ({
+      text,
+    })) as unknown as typeof SpeechSynthesisUtterance
+
+    render(<ExplanationAudioPlayer explanation="English explanation" language="en" />)
+    const startBrowser = () => {
+      fireEvent.click(screen.getByTestId('listen-explanation-btn'))
+      fireEvent.click(screen.getByTestId('use-browser-voice-btn'))
+    }
+    startBrowser()
+    fireEvent.click(screen.getByRole('button', { name: 'Pause narration' }))
+    fireEvent.click(screen.getByTestId('audio-stop-btn'))
+    startBrowser()
+
+    expect(speech.speak).toHaveBeenCalledTimes(2)
+    expect(speech.resume).toHaveBeenCalledTimes(1)
+    expect(speech.resume.mock.invocationCallOrder[0]).toBeLessThan(
+      speech.speak.mock.invocationCallOrder[1]!
+    )
+
+    act(() => speech.speak.mock.calls[1]![0].onerror())
+    fireEvent.click(screen.getByTestId('audio-retry-btn'))
+    expect(speech.speak).toHaveBeenCalledTimes(3)
+    expect(global.fetch).not.toHaveBeenCalled()
   })
 
   it('stops playback and ignores stale responses when language switches or component unmounts', async () => {

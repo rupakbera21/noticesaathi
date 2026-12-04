@@ -55,6 +55,7 @@ export function useExplanationAudio(params: UseExplanationAudioParams) {
   )
 
   const cb = { setStatus, setActiveMode, setErrorMessage, setLiveAnnouncement, failWith }
+  const playback = { ...cb, activeMode, status }
   const startCloudNarration = async () => {
     if (!explanation.trim() || disabled) return
     cleanupPlayback(false)
@@ -90,7 +91,7 @@ export function useExplanationAudio(params: UseExplanationAudioParams) {
     startCloudNarration,
     startBrowserFallback,
     handlePauseResume: () =>
-      toggleActivePlayback(activeMode, status, audioRef.current, setStatus, startBrowserFallback),
+      toggleActivePlayback(audioRef.current, requestSeqRef, playback, startBrowserFallback),
     handleSpeedChange: (s: PlaybackSpeed) =>
       applySpeedChange(
         s,

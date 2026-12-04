@@ -153,6 +153,7 @@ export function runBrowserFallback(
   utterance.onerror = () =>
     requestSeqRef.current === seq &&
     cb.failWith('Audio isn’t available right now. You can still read the explanation.')
+  if (window.speechSynthesis.paused) window.speechSynthesis.resume()
   window.speechSynthesis.speak(utterance)
   cb.setActiveMode('browser')
   cb.setStatus('playing')
@@ -160,21 +161,36 @@ export function runBrowserFallback(
   cb.setLiveAnnouncement(`Playing ${LANGUAGE_META[language].label} browser voice.`)
 }
 
-export async function toggleActivePlayback(
-  activeMode: ActiveMode,
-  status: PlayerStatus,
+async function resumeCloudAudio(
+  audio: HTMLAudioElement,
+  seqRef: React.MutableRefObject<number>,
+  { setStatus, failWith }: AudioStateCallbacks
+) {
+  const seq = seqRef.current
+  try {
+    await audio.play()
+    if (seqRef.current === seq) setStatus('playing')
+  } catch {
+    if (seqRef.current === seq) {
+      failWith('Audio playback was blocked by your browser. Click Retry to play.')
+    }
+  }
+}
+
+export function toggleActivePlayback(
   audioEl: HTMLAudioElement | null,
-  setStatus: (s: PlayerStatus) => void,
+  seqRef: React.MutableRefObject<number>,
+  state: AudioStateCallbacks & { activeMode: ActiveMode; status: PlayerStatus },
   startBrowserFallback: () => void
 ) {
+  const { activeMode, status, setStatus } = state
   if (activeMode === 'cloud' && audioEl) {
     if (status === 'playing') {
       audioEl.pause()
       return setStatus('paused')
     }
     if (status === 'ended') audioEl.currentTime = 0
-    await audioEl.play()
-    return setStatus('playing')
+    return resumeCloudAudio(audioEl, seqRef, state)
   }
   if (activeMode === 'browser' && typeof window !== 'undefined' && window.speechSynthesis) {
     if (status === 'playing') {

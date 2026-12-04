@@ -92,6 +92,14 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       )
     }
 
+    if (normalizedText.length > TTS_MAX_TEXT_LENGTH) {
+      throw new TtsServiceError(
+        400,
+        'TTS_INVALID_INPUT',
+        `Narration text exceeds ${TTS_MAX_TEXT_LENGTH} characters.`
+      )
+    }
+
     return await synthesizeAudioResponse(provider, normalizedText, parsed.data.language, req.signal)
   } catch (err: unknown) {
     if (err instanceof TtsServiceError) {

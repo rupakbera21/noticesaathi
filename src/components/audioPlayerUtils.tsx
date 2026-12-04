@@ -105,9 +105,9 @@ export function AudioConsentCard({
       data-testid="audio-privacy-disclosure"
     >
       <p className="leading-relaxed">
-        To create audio, the masked explanation is sent to our speech provider (
-        <strong>Google Cloud Text-to-Speech</strong>). Personal details are omitted or replaced with
-        hidden labels.
+        <strong>Google Cloud Text-to-Speech</strong> receives the displayed explanation after it is
+        formatted for speech, including any personal details in the text. Identifier mappings are
+        not sent.
       </p>
       <div className="flex flex-wrap items-center gap-2">
         <button

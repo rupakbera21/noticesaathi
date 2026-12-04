@@ -45,9 +45,11 @@ function PlayPauseButton({ status, onClick }: { status: PlayerStatus; onClick: (
 function AudioPlayerPanel({
   language,
   audio,
+  onRetry,
 }: {
   language: NarrationLanguage
   audio: ReturnType<typeof useExplanationAudio>
+  onRetry: () => void
 }) {
   return (
     <div
@@ -113,7 +115,7 @@ function AudioPlayerPanel({
         <AudioErrorBanner
           errorMessage={audio.errorMessage}
           canOfferBrowserFallback={audio.canOfferBrowserFallback}
-          onRetry={() => void audio.startCloudNarration()}
+          onRetry={onRetry}
           onFallback={audio.startBrowserFallback}
         />
       )}
@@ -176,7 +178,14 @@ function ExplanationAudioPlayerInner({
       )}
 
       {audio.status !== 'idle' && audio.status !== 'consent' && (
-        <AudioPlayerPanel language={language} audio={audio} />
+        <AudioPlayerPanel
+          language={language}
+          audio={audio}
+          onRetry={() => {
+            if (cloudConsented) void audio.startCloudNarration()
+            else audio.startBrowserFallback()
+          }}
+        />
       )}
     </div>
   )

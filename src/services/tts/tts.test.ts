@@ -1,6 +1,14 @@
 import { chunkSpeechText, escapeSsml, normalizeSpeechText } from './index'
 
 describe('normalizeSpeechText', () => {
+  it.each([
+    ['₹5 lakh.', '5 lakh rupees.'],
+    ['INR 1.5 crore.', '1.5 crore rupees.'],
+    ['₹500', '500 rupees'],
+  ])('places the currency unit after the full amount in %s', (input, expected) => {
+    expect(normalizeSpeechText(input, 'en')).toBe(expected)
+  })
+
   it('normalizes rupee amounts, dates, percentages, forms, and abbreviations in English', () => {
     const input =
       '**Notice Summary:** This ASMT-10 notice under §61 cites GSTIN [GSTIN_1] and PAN [PAN_1]. Total demand is ₹5,27,100 with 18% interest. Issue date: 2026-03-15. Check your deadline with a CA.'

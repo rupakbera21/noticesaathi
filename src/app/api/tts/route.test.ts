@@ -58,6 +58,27 @@ describe('POST /api/tts', () => {
     }
   })
 
+  it('rejects text that exceeds the synthesis limit after speech normalization', async () => {
+    const synthesize = jest.fn()
+    _setTtsProviderForTesting({
+      id: 'mock',
+      name: 'Mock',
+      isConfigured: () => true,
+      getVoiceConfig: jest.fn(),
+      synthesize,
+    })
+
+    const req = new NextRequest('http://localhost:3000/api/tts', {
+      method: 'POST',
+      body: JSON.stringify({ text: 'GST '.repeat(1400), language: 'en' }),
+    })
+    const res = await POST(req)
+
+    expect(res.status).toBe(400)
+    expect(await res.json()).toMatchObject({ code: 'TTS_INVALID_INPUT' })
+    expect(synthesize).not.toHaveBeenCalled()
+  })
+
   it('returns 503 TTS_UNAVAILABLE when provider is not configured', async () => {
     const unconfigured: TtsProvider = {
       id: 'mock',

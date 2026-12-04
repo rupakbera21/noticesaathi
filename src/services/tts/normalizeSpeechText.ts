@@ -173,7 +173,7 @@ export function normalizeSpeechText(rawText: string, language: NarrationLanguage
   // 4. Normalize rupee amounts (supporting ASCII, Devanagari ०-९, and Bengali ০-৯ digits)
   const unit = CURRENCY_UNIT[language]
   text = text.replace(
-    /(?:₹|Rs\.?|INR)\s*([0-9০-৯०-९][0-9০-৯०-९,]*(?:\.[0-9০-৯०-९]+)?)/gi,
+    /(?:₹|Rs\.?|INR)\s*([0-9০-৯०-९][0-9০-৯०-९,]*(?:\.[0-9০-৯०-९]+)?(?:[ \t]+(?:lakhs?|crores?)\b)?)/gi,
     (_m, amount: string) => `${amount} ${unit}`
   )
 
