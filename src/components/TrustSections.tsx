@@ -22,6 +22,71 @@ export function TrustHero() {
   )
 }
 
+function TrustDataLifecycleTable() {
+  return (
+    <div className="space-y-3">
+      <h3 className="text-sm font-bold text-slate-900 dark:text-white">Data Lifecycle Table</h3>
+      <div className="overflow-x-auto">
+        <table className="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr className="border-b border-slate-200 dark:border-[#252542] text-slate-500 dark:text-gray-400">
+              <th className="py-2 pr-4 font-semibold">Component</th>
+              <th className="py-2 pr-4 font-semibold">Role</th>
+              <th className="py-2 pr-4 font-semibold">Storage &amp; Retention</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100 dark:divide-[#1e1e38] text-slate-700 dark:text-gray-300">
+            <tr>
+              <td className="py-2.5 pr-4 font-mono font-medium">Browser Client</td>
+              <td className="py-2.5 pr-4">File selection, text editing, receipt display</td>
+              <td className="py-2.5 pr-4">
+                The browser keeps its copy of the notice in component state during your active
+                session.
+              </td>
+            </tr>
+            <tr>
+              <td className="py-2.5 pr-4 font-mono font-medium">App Server (/api/analyze)</td>
+              <td className="py-2.5 pr-4">PDF parsing, regex rules, statutory retrieval</td>
+              <td className="py-2.5 pr-4">
+                Transient in-memory execution inside serverless functions. Notice text is sent to
+                our server for analysis and may be processed by Google Gemini or Groq. No persistent
+                taxpayer profiles or notice archives are written to an application database.
+              </td>
+            </tr>
+            <tr>
+              <td className="py-2.5 pr-4 font-mono font-medium">AI Providers (Gemini / Groq)</td>
+              <td className="py-2.5 pr-4">Optional comparison of extracted facts</td>
+              <td className="py-2.5 pr-4">
+                Processed via HTTPS per provider API terms. Upstream cloud provider logging, data
+                retention, and system-level retention policies are unverified.
+              </td>
+            </tr>
+            <tr>
+              <td className="py-2.5 pr-4 font-mono font-medium">Upstash Redis</td>
+              <td className="py-2.5 pr-4">
+                Request budget counters; private response caching disabled
+              </td>
+              <td className="py-2.5 pr-4">Notice content is not stored in the rate limiter.</td>
+            </tr>
+            <tr>
+              <td className="py-2.5 pr-4 font-mono font-medium">
+                Speech Provider (Google Cloud TTS)
+              </td>
+              <td className="py-2.5 pr-4">
+                Optional audio narration of the masked explanation in English, Hindi, or Bengali
+              </td>
+              <td className="py-2.5 pr-4">
+                Only the masked explanation text is sent after user confirmation. Generated audio is
+                returned with no-store headers and kept only in browser memory for the active case.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  )
+}
+
 export function TrustArchitectureSection() {
   return (
     <section className="rounded-2xl border p-6 md:p-8 bg-white border-slate-200/90 shadow-sm dark:bg-[#121224] dark:border-[#252542] space-y-6">
@@ -42,55 +107,7 @@ export function TrustArchitectureSection() {
         your identity, or sell data.
       </div>
 
-      <div className="space-y-3">
-        <h3 className="text-sm font-bold text-slate-900 dark:text-white">Data Lifecycle Table</h3>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs border-collapse">
-            <thead>
-              <tr className="border-b border-slate-200 dark:border-[#252542] text-slate-500 dark:text-gray-400">
-                <th className="py-2 pr-4 font-semibold">Component</th>
-                <th className="py-2 pr-4 font-semibold">Role</th>
-                <th className="py-2 pr-4 font-semibold">Storage &amp; Retention</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-[#1e1e38] text-slate-700 dark:text-gray-300">
-              <tr>
-                <td className="py-2.5 pr-4 font-mono font-medium">Browser Client</td>
-                <td className="py-2.5 pr-4">File selection, text editing, receipt display</td>
-                <td className="py-2.5 pr-4">
-                  The browser keeps its copy of the notice in component state during your active
-                  session.
-                </td>
-              </tr>
-              <tr>
-                <td className="py-2.5 pr-4 font-mono font-medium">App Server (/api/analyze)</td>
-                <td className="py-2.5 pr-4">PDF parsing, regex rules, statutory retrieval</td>
-                <td className="py-2.5 pr-4">
-                  Transient in-memory execution inside serverless functions. Notice text is sent to
-                  our server for analysis and may be processed by Google Gemini or Groq. No
-                  persistent taxpayer profiles or notice archives are written to an application
-                  database.
-                </td>
-              </tr>
-              <tr>
-                <td className="py-2.5 pr-4 font-mono font-medium">AI Providers (Gemini / Groq)</td>
-                <td className="py-2.5 pr-4">Optional comparison of extracted facts</td>
-                <td className="py-2.5 pr-4">
-                  Processed via HTTPS per provider API terms. Upstream cloud provider logging, data
-                  retention, and system-level retention policies are unverified.
-                </td>
-              </tr>
-              <tr>
-                <td className="py-2.5 pr-4 font-mono font-medium">Upstash Redis</td>
-                <td className="py-2.5 pr-4">
-                  Request budget counters; private response caching disabled
-                </td>
-                <td className="py-2.5 pr-4">Notice content is not stored in the rate limiter.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+      <TrustDataLifecycleTable />
     </section>
   )
 }
