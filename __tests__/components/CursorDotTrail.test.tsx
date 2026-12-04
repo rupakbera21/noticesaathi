@@ -447,7 +447,8 @@ describe('CursorDotTrail Component', () => {
     const cb = rafCallbacks.shift()!
     act(() => cb(performance.now() + 16))
 
-    // First rendered frame after rapid direction change draws the dot at exact pointer coordinates (125, 95)
+    // First rendered frame after rapid direction change draws the dot at exact pointer coordinates (125, 95) without a trailing line
     expect(mockCtx.arc).toHaveBeenCalledWith(125, 95, expect.any(Number), 0, Math.PI * 2)
+    expect(mockCtx.createLinearGradient).not.toHaveBeenCalled()
   })
 })
