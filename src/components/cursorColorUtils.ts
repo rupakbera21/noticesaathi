@@ -19,16 +19,23 @@ function parseHexRgb(hex: string): [number, number, number] | null {
   return null
 }
 
+function parseChannel(raw: string): number {
+  if (raw.endsWith('%')) {
+    return Math.round((Math.min(100, Math.max(0, Number(raw.slice(0, -1)))) / 100) * 255)
+  }
+  return Number(raw)
+}
+
 function parseColorRgba(color: string): [number, number, number, number] | null {
   const trimmed = color.trim()
   const hex = parseHexRgb(trimmed)
   if (hex) return [hex[0], hex[1], hex[2], 1]
   const match = trimmed.match(
-    /^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)(?:\s*,\s*([\d.]+))?\s*\)$/
+    /^rgba?\(\s*([\d.]+%?)\s*,\s*([\d.]+%?)\s*,\s*([\d.]+%?)(?:\s*,\s*([\d.]+))?\s*\)$/
   )
-  if (!match) return null
+  if (!match || !match[1] || !match[2] || !match[3]) return null
   const alpha = match[4] === undefined ? 1 : Number(match[4])
-  return [Number(match[1]), Number(match[2]), Number(match[3]), alpha]
+  return [parseChannel(match[1]), parseChannel(match[2]), parseChannel(match[3]), alpha]
 }
 
 function parseOpaqueComputedBg(el: Element): [number, number, number] | null {
