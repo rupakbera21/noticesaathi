@@ -1,5 +1,6 @@
 'use client'
 
+import type { SpeechProvider } from '@/services/tts/providerDisclosure'
 import React from 'react'
 import { NarrationLanguage, normalizeSpeechText } from '@/services/tts/normalizeSpeechText'
 import {
@@ -34,6 +35,8 @@ const TTS_CODE_MESSAGES = {
   TTS_RATE_LIMITED: 'Speech service rate limit reached. Please wait a moment and retry.',
   TTS_TIMEOUT: 'Audio generation timed out. Please try again.',
   TTS_EMPTY_AUDIO: 'Speech provider returned empty audio. Please retry.',
+  TTS_PROVIDER_CHANGED:
+    'The speech provider changed. Reload the page to review the new provider before playing audio.',
   TTS_INVALID_INPUT: 'This explanation could not be prepared for speech.',
 } as const
 
@@ -49,13 +52,14 @@ function mapHttpError(status: number, code?: string): string {
 async function fetchTtsAudioBlob(
   explanation: string,
   language: NarrationLanguage,
+  speechProvider: SpeechProvider,
   signal: AbortSignal
 ): Promise<TtsFetchResult> {
   const res = await fetch('/api/tts', {
     method: 'POST',
     signal,
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ text: explanation, language }),
+    body: JSON.stringify({ text: explanation, language, speechProvider }),
   })
   if (!res.ok) {
     let code: string | undefined
@@ -127,6 +131,7 @@ async function playAudioFromUrl(
 }
 
 export async function runCloudFetchAndPlay(params: {
+  speechProvider: SpeechProvider
   explanation: string
   language: NarrationLanguage
   cacheRef: React.MutableRefObject<Map<string, string>>
@@ -140,7 +145,7 @@ export async function runCloudFetchAndPlay(params: {
   const { explanation, language, cacheRef, speedRef, audioRef, abortRef, requestSeqRef, cb } =
     params
   const seq = ++requestSeqRef.current
-  const cacheKey = `${language}:${explanation}`
+  const cacheKey = `${params.speechProvider}:${language}:${explanation}`
   const cachedUrl = cacheRef.current.get(cacheKey)
   if (cachedUrl) {
     return await playAudioFromUrl(cachedUrl, seq, language, speedRef, audioRef, requestSeqRef, cb)
@@ -153,7 +158,12 @@ export async function runCloudFetchAndPlay(params: {
   params.setCanOfferBrowserFallback(false)
   cb.setLiveAnnouncement(`Preparing ${LANGUAGE_META[language].label} audio.`)
   try {
-    const result = await fetchTtsAudioBlob(explanation, language, controller.signal)
+    const result = await fetchTtsAudioBlob(
+      explanation,
+      language,
+      params.speechProvider,
+      controller.signal
+    )
     if (requestSeqRef.current !== seq || controller.signal.aborted) return
     if (!result.ok) {
       return cb.failWith(result.errorMessage)

@@ -60,9 +60,42 @@ describe('ElevenLabsTtsProvider', () => {
           'Content-Type': 'application/json',
           Accept: 'audio/mpeg',
         }),
-        body: JSON.stringify({ text: 'यह एक परीक्षण है।', model_id: 'eleven_v3' }),
+        body: JSON.stringify({
+          text: 'यह एक परीक्षण है।',
+          model_id: 'eleven_v3',
+          language_code: 'hi',
+        }),
       })
     )
+  })
+
+  it.each(['en', 'hi', 'bn'] as const)(
+    'sends the bare %s code for v3 and omits it in v2',
+    async language => {
+      const fetchMock = jest
+        .fn()
+        .mockResolvedValue({ ok: true, arrayBuffer: async () => new Uint8Array([1]).buffer })
+      global.fetch = fetchMock
+      for (const modelId of ['eleven_v3', 'eleven_multilingual_v2']) {
+        const provider = new ElevenLabsTtsProvider({ apiKey: 'el-test-key', modelId })
+        await provider.synthesize({ text: 'Sample.', language })
+        const request = JSON.parse(fetchMock.mock.calls.at(-1)?.[1].body)
+        if (modelId === 'eleven_v3') expect(request.language_code).toBe(language)
+        else expect(request).not.toHaveProperty('language_code')
+      }
+    }
+  )
+
+  it('preserves Google-only deployments unless ElevenLabs is explicitly selected', () => {
+    delete process.env['TTS_PROVIDER']
+    delete process.env['ELEVENLABS_API_KEY']
+    process.env['GOOGLE_CLOUD_TTS_API_KEY'] = 'test-google'
+    expect(getTtsProvider().id).toBe('google-cloud-tts')
+    process.env['TTS_PROVIDER'] = 'elevenlabs'
+    expect(getTtsProvider().id).toBe('elevenlabs')
+    process.env['TTS_PROVIDER'] = 'google'
+    process.env['ELEVENLABS_API_KEY'] = 'el-test-key'
+    expect(getTtsProvider().id).toBe('google-cloud-tts')
   })
 
   it('maps 401, 403/404 voice access, quota_exceeded, and 429 to distinct safe errors', async () => {

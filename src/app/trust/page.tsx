@@ -1,4 +1,6 @@
 import React from 'react'
+import { connection } from 'next/server'
+import { getSpeechProvider } from '@/services/tts'
 import { Header, Footer } from '@/components/HomeHeaderFooter'
 import { InteractiveDots } from '@/components/InteractiveDots'
 import {
@@ -16,7 +18,8 @@ export const metadata = {
     'Complete transparency on data flow, privacy disclosures, calculation methodology, CA escalation policy, and benchmark metrics for NoticeSaathi.',
 }
 
-export default function TrustPage() {
+export default async function TrustPage() {
+  await connection()
   return (
     <div
       style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text)' }}
@@ -31,7 +34,7 @@ export default function TrustPage() {
       >
         <div className="w-full space-y-10">
           <TrustHero />
-          <TrustArchitectureSection />
+          <TrustArchitectureSection speechProvider={getSpeechProvider()} />
           <TrustCalculationsSection />
           <TrustEscalationSection />
           <TrustBenchmarkSection />

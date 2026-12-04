@@ -52,6 +52,35 @@ describe('ExplanationAudioPlayer', () => {
     jest.restoreAllMocks()
   })
 
+  it('names Google and sends its identifier only after confirming', async () => {
+    const fetchMock = jest.fn().mockResolvedValue({ ok: true, blob: async () => new Blob(['mp3']) })
+    global.fetch = fetchMock
+    render(
+      <ExplanationAudioPlayer
+        speechProvider="google-cloud-tts"
+        explanation="Sample."
+        language="en"
+      />
+    )
+    fireEvent.click(screen.getByTestId('listen-explanation-btn'))
+    expect(screen.getByTestId('audio-privacy-disclosure')).toHaveTextContent(
+      'Google Cloud Text-to-Speech'
+    )
+    expect(fetchMock).not.toHaveBeenCalled()
+    fireEvent.click(screen.getByTestId('confirm-cloud-audio-btn'))
+    await screen.findByRole('button', { name: 'Pause narration' })
+    expect(fetchMock).toHaveBeenCalledWith(
+      '/api/tts',
+      expect.objectContaining({
+        body: JSON.stringify({
+          text: 'Sample.',
+          language: 'en',
+          speechProvider: 'google-cloud-tts',
+        }),
+      })
+    )
+  })
+
   it('shows privacy disclosure before first cloud request, then plays, pauses, resumes, changes speed, stops, and replays from cache', async () => {
     const fetchMock = jest.fn().mockResolvedValue({
       ok: true,
@@ -61,6 +90,7 @@ describe('ExplanationAudioPlayer', () => {
 
     const { container } = render(
       <ExplanationAudioPlayer
+        speechProvider="elevenlabs"
         explanation="This ASMT-10 notice states a demand of ₹50,000 for [GSTIN_1]."
         language="en"
       />
@@ -124,7 +154,13 @@ describe('ExplanationAudioPlayer', () => {
       blob: async () => new Blob(['fake-mp3'], { type: 'audio/mpeg' }),
     })
 
-    render(<ExplanationAudioPlayer explanation="English explanation" language="en" />)
+    render(
+      <ExplanationAudioPlayer
+        speechProvider="elevenlabs"
+        explanation="English explanation"
+        language="en"
+      />
+    )
     fireEvent.click(screen.getByTestId('listen-explanation-btn'))
     fireEvent.click(screen.getByTestId('confirm-cloud-audio-btn'))
     const playPause = await screen.findByRole('button', { name: 'Pause narration' })
@@ -156,7 +192,13 @@ describe('ExplanationAudioPlayer', () => {
       text,
     })) as unknown as typeof SpeechSynthesisUtterance
 
-    render(<ExplanationAudioPlayer explanation="English explanation" language="en" />)
+    render(
+      <ExplanationAudioPlayer
+        speechProvider="elevenlabs"
+        explanation="English explanation"
+        language="en"
+      />
+    )
     const startBrowser = () => {
       fireEvent.click(screen.getByTestId('listen-explanation-btn'))
       fireEvent.click(screen.getByTestId('use-browser-voice-btn'))
@@ -186,7 +228,11 @@ describe('ExplanationAudioPlayer', () => {
     global.fetch = jest.fn(() => pendingFetch) as unknown as typeof fetch
 
     const { rerender, unmount } = render(
-      <ExplanationAudioPlayer explanation="English explanation" language="en" />
+      <ExplanationAudioPlayer
+        speechProvider="elevenlabs"
+        explanation="English explanation"
+        language="en"
+      />
     )
 
     fireEvent.click(screen.getByTestId('listen-explanation-btn'))
@@ -194,7 +240,13 @@ describe('ExplanationAudioPlayer', () => {
     expect(screen.getByTestId('audio-loading-state')).toBeInTheDocument()
 
     // Switch language while request is in flight -> cancels & returns to idle
-    rerender(<ExplanationAudioPlayer explanation="Hindi explanation" language="hi" />)
+    rerender(
+      <ExplanationAudioPlayer
+        speechProvider="elevenlabs"
+        explanation="Hindi explanation"
+        language="hi"
+      />
+    )
     expect(screen.getByTestId('listen-explanation-btn')).toBeInTheDocument()
 
     // Resolve stale fetch -> must NOT start playing
@@ -238,7 +290,11 @@ describe('ExplanationAudioPlayer', () => {
 
     // For Hindi, only an English voice exists -> must NOT offer browser voice fallback
     const { rerender } = render(
-      <ExplanationAudioPlayer explanation="यह हिंदी व्याख्या है।" language="hi" />
+      <ExplanationAudioPlayer
+        speechProvider="elevenlabs"
+        explanation="यह हिंदी व्याख्या है।"
+        language="hi"
+      />
     )
     fireEvent.click(screen.getByTestId('listen-explanation-btn'))
     expect(screen.queryByTestId('use-browser-voice-btn')).not.toBeInTheDocument()
@@ -252,7 +308,13 @@ describe('ExplanationAudioPlayer', () => {
     expect(screen.queryByTestId('audio-fallback-btn')).not.toBeInTheDocument()
 
     // For English, en-IN voice exists -> offers browser voice fallback
-    rerender(<ExplanationAudioPlayer explanation="This is an English explanation." language="en" />)
+    rerender(
+      <ExplanationAudioPlayer
+        speechProvider="elevenlabs"
+        explanation="This is an English explanation."
+        language="en"
+      />
+    )
     fireEvent.click(screen.getByTestId('listen-explanation-btn'))
     await waitFor(() => {
       expect(screen.getByTestId('audio-fallback-btn')).toBeInTheDocument()
@@ -287,7 +349,11 @@ describe('ExplanationAudioPlayer', () => {
     })
 
     const { unmount } = render(
-      <ExplanationAudioPlayer explanation="Notice explanation." language="bn" />
+      <ExplanationAudioPlayer
+        speechProvider="elevenlabs"
+        explanation="Notice explanation."
+        language="bn"
+      />
     )
     fireEvent.click(screen.getByTestId('listen-explanation-btn'))
     expect(screen.queryByTestId('use-browser-voice-btn')).not.toBeInTheDocument()

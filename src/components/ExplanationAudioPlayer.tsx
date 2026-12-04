@@ -1,5 +1,6 @@
 'use client'
 
+import type { SpeechProvider } from '@/services/tts/providerDisclosure'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { NarrationLanguage } from '@/services/tts/normalizeSpeechText'
 import {
@@ -16,6 +17,7 @@ import {
 import { PlayerStatus, useExplanationAudio } from './useExplanationAudio'
 
 interface ExplanationAudioPlayerProps {
+  speechProvider: SpeechProvider
   explanation: string
   language: NarrationLanguage
   disabled?: boolean
@@ -124,6 +126,7 @@ function AudioPlayerPanel({
 }
 
 function ExplanationAudioPlayerInner({
+  speechProvider,
   explanation,
   language,
   disabled,
@@ -135,7 +138,7 @@ function ExplanationAudioPlayerInner({
   onCloudConsent: () => void
   cacheRef: React.MutableRefObject<Map<string, string>>
 }) {
-  const audio = useExplanationAudio({ explanation, language, disabled, cacheRef })
+  const audio = useExplanationAudio({ explanation, language, speechProvider, disabled, cacheRef })
   const hasContent = explanation.trim().length > 0 && !disabled
 
   return (
@@ -167,6 +170,7 @@ function ExplanationAudioPlayerInner({
 
       {audio.status === 'consent' && (
         <AudioConsentCard
+          speechProvider={speechProvider}
           hasBrowserVoice={audio.canOfferBrowserFallback}
           onConfirmCloud={() => {
             onCloudConsent()
@@ -192,7 +196,7 @@ function ExplanationAudioPlayerInner({
 }
 
 export function ExplanationAudioPlayer(props: ExplanationAudioPlayerProps) {
-  const [cloudConsented, setCloudConsented] = useState(false)
+  const [consentedProvider, setConsentedProvider] = useState<SpeechProvider | null>(null)
   const cacheRef = useRef<Map<string, string>>(new Map())
 
   const clearCache = useCallback(() => {
@@ -212,10 +216,10 @@ export function ExplanationAudioPlayer(props: ExplanationAudioPlayerProps) {
 
   return (
     <ExplanationAudioPlayerInner
-      key={`${props.language}:${props.explanation}:${Boolean(props.disabled)}`}
+      key={`${props.speechProvider}:${props.language}:${props.explanation}:${Boolean(props.disabled)}`}
       {...props}
-      cloudConsented={cloudConsented}
-      onCloudConsent={() => setCloudConsented(true)}
+      cloudConsented={consentedProvider === props.speechProvider}
+      onCloudConsent={() => setConsentedProvider(props.speechProvider)}
       cacheRef={cacheRef}
     />
   )

@@ -18,6 +18,7 @@ const ttsRequestSchema = z
       .min(1, 'Explanation text is required')
       .max(TTS_MAX_TEXT_LENGTH, `Explanation text exceeds ${TTS_MAX_TEXT_LENGTH} characters`),
     language: z.enum(['en', 'hi', 'bn']),
+    speechProvider: z.enum(['elevenlabs', 'google-cloud-tts']).optional(),
   })
   .strict()
 
@@ -69,6 +70,15 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     }
 
     const provider = getTtsProvider()
+    if (parsed.data.speechProvider && parsed.data.speechProvider !== provider.id) {
+      return NextResponse.json(
+        {
+          error: 'Speech provider changed. Reload to review the current provider.',
+          code: 'TTS_PROVIDER_CHANGED',
+        },
+        { status: 409, headers: { 'Cache-Control': 'no-store' } }
+      )
+    }
     if (!provider.isConfigured()) {
       return NextResponse.json(
         {

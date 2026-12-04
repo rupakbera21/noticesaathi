@@ -1,3 +1,4 @@
+import { SPEECH_PROVIDERS, type SpeechProvider } from '@/services/tts/providerDisclosure'
 import React from 'react'
 import Link from 'next/link'
 
@@ -22,7 +23,7 @@ export function TrustHero() {
   )
 }
 
-function TrustDataLifecycleTable() {
+function TrustDataLifecycleTable({ speechProvider }: { speechProvider: SpeechProvider }) {
   return (
     <div className="space-y-3">
       <h3 className="text-sm font-bold text-slate-900 dark:text-white">Data Lifecycle Table</h3>
@@ -69,7 +70,9 @@ function TrustDataLifecycleTable() {
               <td className="py-2.5 pr-4">Notice content is not stored in the rate limiter.</td>
             </tr>
             <tr>
-              <td className="py-2.5 pr-4 font-mono font-medium">Speech Provider (ElevenLabs)</td>
+              <td className="py-2.5 pr-4 font-mono font-medium">
+                Speech Provider ({SPEECH_PROVIDERS[speechProvider].name})
+              </td>
               <td className="py-2.5 pr-4">
                 Optional audio narration of the displayed explanation in English, Hindi, or Bengali
               </td>
@@ -77,7 +80,7 @@ function TrustDataLifecycleTable() {
                 Only the displayed explanation text after speech normalization (including any
                 unmasked details shown in the explanation) is sent after user confirmation.
                 Generated audio is returned with no-store headers and kept only in browser memory
-                for the active case. Retention depends on the ElevenLabs plan.
+                for the active case. {SPEECH_PROVIDERS[speechProvider].retention}
               </td>
             </tr>
           </tbody>
@@ -87,7 +90,7 @@ function TrustDataLifecycleTable() {
   )
 }
 
-export function TrustArchitectureSection() {
+export function TrustArchitectureSection({ speechProvider }: { speechProvider: SpeechProvider }) {
   return (
     <section className="rounded-2xl border p-6 md:p-8 bg-white border-slate-200/90 shadow-sm dark:bg-[#121224] dark:border-[#252542] space-y-6">
       <div className="space-y-1">
@@ -107,7 +110,7 @@ export function TrustArchitectureSection() {
         your identity, or sell data.
       </div>
 
-      <TrustDataLifecycleTable />
+      <TrustDataLifecycleTable speechProvider={speechProvider} />
     </section>
   )
 }

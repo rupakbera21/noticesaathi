@@ -1,5 +1,6 @@
 'use client'
 
+import type { SpeechProvider } from '@/services/tts/providerDisclosure'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { NarrationLanguage } from '@/services/tts/normalizeSpeechText'
 import { findMatchingBrowserVoice, PlaybackSpeed } from './audioPlayerUtils'
@@ -16,6 +17,7 @@ import {
 export type { ActiveMode, PlayerStatus }
 
 interface UseExplanationAudioParams {
+  speechProvider: SpeechProvider
   explanation: string
   language: NarrationLanguage
   disabled?: boolean
@@ -38,7 +40,8 @@ function useBrowserVoicesSync(
 }
 
 export function useExplanationAudio(params: UseExplanationAudioParams) {
-  const { explanation, language, disabled, cacheRef } = params
+  const { disabled, ...input } = params
+  const { explanation, language } = input
   const [status, setStatus] = useState<PlayerStatus>('idle')
   const [activeMode, setActiveMode] = useState<ActiveMode>(null)
   const [speed, setSpeed] = useState<PlaybackSpeed>(1)
@@ -76,9 +79,7 @@ export function useExplanationAudio(params: UseExplanationAudioParams) {
     if (!explanation.trim() || disabled) return
     cleanupPlayback(false)
     await runCloudFetchAndPlay({
-      explanation,
-      language,
-      cacheRef,
+      ...input,
       speedRef,
       audioRef,
       abortRef,

@@ -37,7 +37,7 @@ describe('Static Presentational Sections', () => {
     render(
       <div>
         <TrustHero />
-        <TrustArchitectureSection />
+        <TrustArchitectureSection speechProvider="google-cloud-tts" />
         <TrustCalculationsSection />
         <TrustEscalationSection />
         <TrustBenchmarkSection />

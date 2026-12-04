@@ -1,5 +1,6 @@
 'use client'
 
+import { SPEECH_PROVIDERS, type SpeechProvider } from '@/services/tts/providerDisclosure'
 import React from 'react'
 import type { NarrationLanguage } from '@/services/tts/normalizeSpeechText'
 
@@ -89,11 +90,13 @@ export function applyAudioPitchPreservation(audio: HTMLAudioElement): void {
 }
 
 export function AudioConsentCard({
+  speechProvider,
   hasBrowserVoice,
   onConfirmCloud,
   onUseBrowserVoice,
   onCancel,
 }: {
+  speechProvider: SpeechProvider
   hasBrowserVoice: boolean
   onConfirmCloud: () => void
   onUseBrowserVoice: () => void
@@ -105,9 +108,10 @@ export function AudioConsentCard({
       data-testid="audio-privacy-disclosure"
     >
       <p className="leading-relaxed">
-        <strong>ElevenLabs</strong> receives the displayed explanation after it is formatted for
-        speech, including any personal or unmasked details in the text. Raw notice files and
-        identifier mappings are not sent; provider retention depends on your ElevenLabs plan.
+        <strong>{SPEECH_PROVIDERS[speechProvider].name}</strong> receives the displayed explanation
+        after it is formatted for speech, including any personal or unmasked details in the text.
+        Raw notice files and identifier mappings are not sent.{' '}
+        {SPEECH_PROVIDERS[speechProvider].retention}
       </p>
       <div className="flex flex-wrap items-center gap-2">
         <button

@@ -1,10 +1,12 @@
 'use client'
 
+import type { SpeechProvider } from '@/services/tts/providerDisclosure'
 import React from 'react'
 import { FormattedExplanation } from './FormattedExplanation'
 import { ExplanationAudioPlayer } from './ExplanationAudioPlayer'
 
 interface ExplanationTabsProps {
+  speechProvider: SpeechProvider
   initialExplanation: string
   onLanguageChange: (lang: 'en' | 'hi' | 'bn') => void
   currentLanguage: 'en' | 'hi' | 'bn'
@@ -59,6 +61,7 @@ function LanguageTabButtons({
 }
 
 export function ExplanationTabs({
+  speechProvider,
   initialExplanation,
   onLanguageChange,
   currentLanguage,
@@ -86,6 +89,7 @@ export function ExplanationTabs({
       {!loading && initialExplanation && (
         <div className="mt-3">
           <ExplanationAudioPlayer
+            speechProvider={speechProvider}
             explanation={initialExplanation}
             language={currentLanguage}
             disabled={loading}

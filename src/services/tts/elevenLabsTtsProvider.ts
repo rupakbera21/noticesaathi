@@ -197,7 +197,7 @@ export class ElevenLabsTtsProvider implements TtsProvider {
       if (req.signal?.aborted) {
         throw new TtsServiceError(499, 'TTS_ABORTED', 'Narration request cancelled.')
       }
-      audioBuffers.push(await this.synthesizeChunk(chunk, voice, req.signal))
+      audioBuffers.push(await this.synthesizeChunk(chunk, voice, req.language, req.signal))
     }
 
     const combined = Buffer.concat(audioBuffers)
@@ -219,6 +219,7 @@ export class ElevenLabsTtsProvider implements TtsProvider {
   private async synthesizeChunk(
     text: string,
     voice: TtsVoiceConfig,
+    language: NarrationLanguage,
     parentSignal?: AbortSignal
   ): Promise<Buffer> {
     if (parentSignal?.aborted) {
@@ -249,6 +250,7 @@ export class ElevenLabsTtsProvider implements TtsProvider {
         body: JSON.stringify({
           text,
           model_id: this.modelId,
+          ...(this.modelId === 'eleven_multilingual_v2' ? {} : { language_code: language }),
         }),
       })
       return await parseElevenLabsResponse(response)

@@ -80,6 +80,26 @@ describe('POST /api/tts', () => {
     expect(mockAdmit).toHaveBeenCalledTimes(1)
   })
 
+  it('rejects stale provider consent before quota admission or upstream synthesis', async () => {
+    const synthesize = jest.fn()
+    _setTtsProviderForTesting({
+      id: 'google-cloud-tts',
+      name: 'Google Cloud Text-to-Speech',
+      isConfigured: () => true,
+      getVoiceConfig: jest.fn(),
+      synthesize,
+    })
+    const req = new NextRequest('http://localhost:3000/api/tts', {
+      method: 'POST',
+      body: JSON.stringify({ text: 'Sample.', language: 'en', speechProvider: 'elevenlabs' }),
+    })
+    const res = await POST(req)
+    expect(res.status).toBe(409)
+    expect(await res.json()).toMatchObject({ code: 'TTS_PROVIDER_CHANGED' })
+    expect(mockAdmit).toHaveBeenCalledTimes(1)
+    expect(synthesize).not.toHaveBeenCalled()
+  })
+
   it('returns 503 TTS_UNAVAILABLE when provider is not configured', async () => {
     const unconfigured: TtsProvider = {
       id: 'mock',

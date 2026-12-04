@@ -114,7 +114,7 @@ describe('NoticeAnalyzer Component', () => {
   })
 
   it('renders intake area, sample buttons, and character count', () => {
-    render(<NoticeAnalyzer />)
+    render(<NoticeAnalyzer speechProvider="elevenlabs" />)
     expect(screen.getByTestId('notice-analyzer')).toBeInTheDocument()
     expect(screen.getByTestId('sample-asmt10-btn')).toBeInTheDocument()
     expect(screen.getByTestId('sample-drc01-btn')).toBeInTheDocument()
@@ -123,7 +123,7 @@ describe('NoticeAnalyzer Component', () => {
   })
 
   it('loads sample notice text when sample button is clicked', () => {
-    render(<NoticeAnalyzer />)
+    render(<NoticeAnalyzer speechProvider="elevenlabs" />)
     const asmt10Btn = screen.getByTestId('sample-asmt10-btn')
     expect(asmt10Btn).toHaveAttribute('aria-pressed', 'false')
     fireEvent.click(asmt10Btn)
@@ -137,7 +137,7 @@ describe('NoticeAnalyzer Component', () => {
   })
 
   it('uploads a PDF/TXT notice file and populates notice text and success pill', async () => {
-    render(<NoticeAnalyzer />)
+    render(<NoticeAnalyzer speechProvider="elevenlabs" />)
     const fileInput = screen.getByTestId('pdf-file-input')
     const sampleFile = new File(['sample content'], 'test_notice.pdf', { type: 'application/pdf' })
 
@@ -153,7 +153,7 @@ describe('NoticeAnalyzer Component', () => {
   })
 
   it('highlights selected sample button border and toggles selection between samples', () => {
-    render(<NoticeAnalyzer />)
+    render(<NoticeAnalyzer speechProvider="elevenlabs" />)
     const asmt10Btn = screen.getByTestId('sample-asmt10-btn')
     const drc01Btn = screen.getByTestId('sample-drc01-btn')
     const gstr3aBtn = screen.getByTestId('sample-gstr3a-btn')
@@ -170,7 +170,7 @@ describe('NoticeAnalyzer Component', () => {
   })
 
   it('submits notice and renders receipt summary, demand in ₹, and citations', async () => {
-    render(<NoticeAnalyzer />)
+    render(<NoticeAnalyzer speechProvider="elevenlabs" />)
     const asmt10Btn = screen.getByTestId('sample-asmt10-btn')
     fireEvent.click(asmt10Btn)
 
@@ -188,7 +188,7 @@ describe('NoticeAnalyzer Component', () => {
   })
 
   it('opens reply drafter modal and triggers draft generation', async () => {
-    render(<NoticeAnalyzer />)
+    render(<NoticeAnalyzer speechProvider="elevenlabs" />)
     fireEvent.click(screen.getByTestId('sample-asmt10-btn'))
     fireEvent.click(screen.getByTestId('analyze-notice-btn'))
 
@@ -231,7 +231,7 @@ describe('NoticeAnalyzer Component', () => {
       return originalFetch(url)
     })
 
-    render(<NoticeAnalyzer />)
+    render(<NoticeAnalyzer speechProvider="elevenlabs" />)
     fireEvent.click(screen.getByTestId('sample-asmt10-btn'))
     fireEvent.click(screen.getByTestId('analyze-notice-btn'))
 
@@ -270,7 +270,7 @@ describe('NoticeAnalyzer Component', () => {
       return originalFetch(url)
     })
 
-    render(<NoticeAnalyzer />)
+    render(<NoticeAnalyzer speechProvider="elevenlabs" />)
     fireEvent.click(screen.getByTestId('sample-asmt10-btn'))
     fireEvent.click(screen.getByTestId('analyze-notice-btn'))
 
@@ -303,7 +303,7 @@ it('ignores an older completion even when the transport ignores abort', async ()
       }),
     }
   }) as unknown as typeof fetch
-  render(<NoticeAnalyzer />)
+  render(<NoticeAnalyzer speechProvider="elevenlabs" />)
   const input = screen.getByTestId('notice-input-textarea'),
     submit = screen.getByTestId('analyze-notice-btn')
   for (const id of ['OLD', 'NEW']) {
