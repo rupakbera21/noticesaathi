@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { admit, readJson, safeError } from '@/services/admission'
 import {
+  getSpeechProvider,
   getTtsProvider,
   normalizeSpeechText,
   TtsServiceError,
@@ -82,8 +83,9 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     if (parsed.data.speechProvider !== provider.id) {
       return NextResponse.json(
         {
-          error: 'Speech provider changed. Reload to review the current provider.',
+          error: 'Speech provider changed. Review the current provider before playing audio.',
           code: 'TTS_PROVIDER_CHANGED',
+          speechProvider: getSpeechProvider(),
         },
         { status: 409, headers: { 'Cache-Control': 'no-store' } }
       )

@@ -23,7 +23,13 @@ export interface AudioStateCallbacks {
 }
 
 type TtsFetchResult =
-  { ok: true; blob: Blob } | { ok: false; errorMessage: string; requiresReload?: boolean }
+  | { ok: true; blob: Blob }
+  | {
+      ok: false
+      errorMessage: string
+      requiresReload?: boolean
+      updatedSpeechProvider?: SpeechProvider
+    }
 
 const TTS_CODE_MESSAGES = {
   TTS_UNAVAILABLE:
@@ -54,7 +60,7 @@ function mapHttpError(
   if (status === 400) {
     return {
       errorMessage:
-        'The speech service version changed. Reload the page to continue, or use a browser voice.',
+        'The speech service version changed. Reload the page to continue (this clears the current notice), or use a browser voice.',
       requiresReload: true,
     }
   }
@@ -69,6 +75,27 @@ function mapHttpError(
   }
 }
 
+async function parseHttpErrorResponse(
+  res: Response
+): Promise<Extract<TtsFetchResult, { ok: false }>> {
+  let code: string | undefined
+  let updatedSpeechProvider: SpeechProvider | undefined
+  try {
+    const json = (await res.json()) as { code?: string; speechProvider?: string }
+    code = json?.code
+    if (json?.speechProvider === 'elevenlabs' || json?.speechProvider === 'google-cloud-tts') {
+      updatedSpeechProvider = json.speechProvider
+    }
+  } catch {
+    // Ignore non-JSON error payload
+  }
+  const mapped = mapHttpError(res.status, code)
+  if (res.status === 409 && code === 'TTS_PROVIDER_CHANGED' && updatedSpeechProvider) {
+    return { ok: false, errorMessage: mapped.errorMessage, updatedSpeechProvider }
+  }
+  return { ok: false, ...mapped }
+}
+
 async function fetchTtsAudioBlob(
   explanation: string,
   language: NarrationLanguage,
@@ -81,16 +108,7 @@ async function fetchTtsAudioBlob(
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ text: explanation, language, speechProvider }),
   })
-  if (!res.ok) {
-    let code: string | undefined
-    try {
-      const json = (await res.json()) as { code?: string }
-      code = json?.code
-    } catch {
-      // Ignore non-JSON error payload
-    }
-    return { ok: false, ...mapHttpError(res.status, code) }
-  }
+  if (!res.ok) return parseHttpErrorResponse(res)
   const blob = await res.blob()
   if (!blob || blob.size === 0) {
     return { ok: false, errorMessage: TTS_CODE_MESSAGES.TTS_EMPTY_AUDIO }
@@ -160,6 +178,7 @@ export async function runCloudFetchAndPlay(params: {
   abortRef: React.MutableRefObject<AbortController | null>
   requestSeqRef: React.MutableRefObject<number>
   setCanOfferBrowserFallback: (v: boolean) => void
+  onProviderChanged?: (nextProvider: SpeechProvider) => void
   cb: AudioStateCallbacks
 }) {
   const { explanation, language, cacheRef, speedRef, audioRef, abortRef, requestSeqRef, cb } =
@@ -187,6 +206,10 @@ export async function runCloudFetchAndPlay(params: {
     )
     if (requestSeqRef.current !== seq || controller.signal.aborted) return
     if (!result.ok) {
+      if (result.updatedSpeechProvider && params.onProviderChanged) {
+        params.onProviderChanged(result.updatedSpeechProvider)
+        return
+      }
       return cb.failWith(result.errorMessage, result.requiresReload)
     }
     const objectUrl = URL.createObjectURL(result.blob)

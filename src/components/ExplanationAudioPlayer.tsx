@@ -126,20 +126,58 @@ function AudioPlayerPanel({
   )
 }
 
+function ListenButton({
+  language,
+  hasContent,
+  onClick,
+}: {
+  language: NarrationLanguage
+  hasContent: boolean
+  onClick: () => void
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={!hasContent}
+      data-testid="listen-explanation-btn"
+      aria-label={`Listen to explanation in ${LANGUAGE_META[language].label}`}
+      className="inline-flex min-h-[36px] items-center gap-2 rounded-lg border border-indigo-200 bg-indigo-50/80 px-3 py-1.5 text-xs font-semibold text-indigo-700 transition-colors hover:bg-indigo-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-indigo-800/60 dark:bg-indigo-950/40 dark:text-indigo-300 dark:hover:bg-indigo-900/50 cursor-pointer"
+    >
+      <SpeakerIcon className="h-4 w-4 shrink-0" />
+      <span>Listen to explanation</span>
+    </button>
+  )
+}
+
 function ExplanationAudioPlayerInner({
   speechProvider,
   explanation,
   language,
   disabled,
+  initialStatus,
   cloudConsented,
   onCloudConsent,
+  onProviderChanged,
+  onCancelConsent,
   cacheRef,
 }: ExplanationAudioPlayerProps & {
+  initialStatus?: PlayerStatus
   cloudConsented: boolean
   onCloudConsent: () => void
+  onProviderChanged: (nextProvider: SpeechProvider) => void
+  onCancelConsent: () => void
   cacheRef: React.MutableRefObject<Map<string, string>>
 }) {
-  const audio = useExplanationAudio({ explanation, language, speechProvider, disabled, cacheRef })
+  const audio = useExplanationAudio({
+    explanation,
+    language,
+    speechProvider,
+    disabled,
+    initialStatus,
+    onProviderChanged,
+    cacheRef,
+  })
   const hasContent = explanation.trim().length > 0 && !disabled
 
   return (
@@ -149,8 +187,9 @@ function ExplanationAudioPlayerInner({
       </div>
 
       {audio.status === 'idle' && (
-        <button
-          type="button"
+        <ListenButton
+          language={language}
+          hasContent={hasContent}
           onClick={() => {
             if (!hasContent) return
             if (cloudConsented) void audio.startCloudNarration()
@@ -159,14 +198,7 @@ function ExplanationAudioPlayerInner({
               audio.setStatus('consent')
             }
           }}
-          disabled={!hasContent}
-          data-testid="listen-explanation-btn"
-          aria-label={`Listen to explanation in ${LANGUAGE_META[language].label}`}
-          className="inline-flex min-h-[36px] items-center gap-2 rounded-lg border border-indigo-200 bg-indigo-50/80 px-3 py-1.5 text-xs font-semibold text-indigo-700 transition-colors hover:bg-indigo-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-indigo-800/60 dark:bg-indigo-950/40 dark:text-indigo-300 dark:hover:bg-indigo-900/50 cursor-pointer"
-        >
-          <SpeakerIcon className="h-4 w-4 shrink-0" />
-          <span>Listen to explanation</span>
-        </button>
+        />
       )}
 
       {audio.status === 'consent' && (
@@ -178,7 +210,10 @@ function ExplanationAudioPlayerInner({
             void audio.startCloudNarration()
           }}
           onUseBrowserVoice={audio.startBrowserFallback}
-          onCancel={() => audio.setStatus('idle')}
+          onCancel={() => {
+            onCancelConsent()
+            audio.setStatus('idle')
+          }}
         />
       )}
 
@@ -197,8 +232,17 @@ function ExplanationAudioPlayerInner({
 }
 
 export function ExplanationAudioPlayer(props: ExplanationAudioPlayerProps) {
+  const [providerOverride, setProviderOverride] = useState<{
+    base: SpeechProvider
+    active: SpeechProvider
+    promptConsent: boolean
+  } | null>(null)
   const [consentedProvider, setConsentedProvider] = useState<SpeechProvider | null>(null)
   const cacheRef = useRef<Map<string, string>>(new Map())
+
+  const isCurrentOverride = providerOverride?.base === props.speechProvider
+  const activeSpeechProvider = isCurrentOverride ? providerOverride.active : props.speechProvider
+  const promptConsentOnSwitch = isCurrentOverride ? providerOverride.promptConsent : false
 
   const clearCache = useCallback(() => {
     for (const url of cacheRef.current.values()) {
@@ -217,10 +261,25 @@ export function ExplanationAudioPlayer(props: ExplanationAudioPlayerProps) {
 
   return (
     <ExplanationAudioPlayerInner
-      key={`${props.speechProvider}:${props.language}:${props.explanation}:${Boolean(props.disabled)}`}
+      key={`${activeSpeechProvider}:${props.language}:${props.explanation}:${Boolean(props.disabled)}`}
       {...props}
-      cloudConsented={consentedProvider === props.speechProvider}
-      onCloudConsent={() => setConsentedProvider(props.speechProvider)}
+      speechProvider={activeSpeechProvider}
+      initialStatus={promptConsentOnSwitch ? 'consent' : 'idle'}
+      cloudConsented={consentedProvider === activeSpeechProvider}
+      onCloudConsent={() => {
+        setProviderOverride(prev => (prev ? { ...prev, promptConsent: false } : null))
+        setConsentedProvider(activeSpeechProvider)
+      }}
+      onProviderChanged={nextProvider =>
+        setProviderOverride({
+          base: props.speechProvider,
+          active: nextProvider,
+          promptConsent: true,
+        })
+      }
+      onCancelConsent={() =>
+        setProviderOverride(prev => (prev ? { ...prev, promptConsent: false } : null))
+      }
       cacheRef={cacheRef}
     />
   )

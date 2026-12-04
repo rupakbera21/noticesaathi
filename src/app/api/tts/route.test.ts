@@ -124,7 +124,10 @@ describe('POST /api/tts', () => {
     })
     const res = await POST(req)
     expect(res.status).toBe(409)
-    expect(await res.json()).toMatchObject({ code: 'TTS_PROVIDER_CHANGED' })
+    expect(await res.json()).toMatchObject({
+      code: 'TTS_PROVIDER_CHANGED',
+      speechProvider: 'google-cloud-tts',
+    })
     expect(mockAdmit).toHaveBeenCalledTimes(1)
     expect(synthesize).not.toHaveBeenCalled()
   })

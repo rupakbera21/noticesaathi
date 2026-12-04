@@ -21,6 +21,8 @@ interface UseExplanationAudioParams {
   explanation: string
   language: NarrationLanguage
   disabled?: boolean
+  initialStatus?: PlayerStatus
+  onProviderChanged?: (nextProvider: SpeechProvider) => void
   cacheRef: React.MutableRefObject<Map<string, string>>
 }
 
@@ -39,8 +41,8 @@ function useBrowserVoicesSync(
   }, [language, setCanOfferBrowserFallback])
 }
 
-function useAudioState(language: NarrationLanguage) {
-  const [status, setStatus] = useState<PlayerStatus>('idle')
+function useAudioState(language: NarrationLanguage, initialStatus: PlayerStatus = 'idle') {
+  const [status, setStatus] = useState<PlayerStatus>(initialStatus)
   const [activeMode, setActiveMode] = useState<ActiveMode>(null)
   const [speed, setSpeed] = useState<PlaybackSpeed>(1)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
@@ -102,9 +104,9 @@ function useAudioState(language: NarrationLanguage) {
 }
 
 export function useExplanationAudio(params: UseExplanationAudioParams) {
-  const { disabled, ...input } = params
+  const { disabled, initialStatus = 'idle', onProviderChanged, ...input } = params
   const { explanation, language } = input
-  const state = useAudioState(language)
+  const state = useAudioState(language, initialStatus)
   const {
     audioRef,
     abortRef,
@@ -129,6 +131,7 @@ export function useExplanationAudio(params: UseExplanationAudioParams) {
       abortRef,
       requestSeqRef,
       setCanOfferBrowserFallback,
+      onProviderChanged,
       cb,
     })
   }

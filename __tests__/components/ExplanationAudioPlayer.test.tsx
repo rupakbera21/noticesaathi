@@ -416,4 +416,48 @@ describe('ExplanationAudioPlayer', () => {
       expect(screen.queryByTestId('audio-retry-btn')).not.toBeInTheDocument()
     }
   )
+
+  it('refreshes consent in place without reloading or carrying consent over when 409 includes speechProvider', async () => {
+    const fetchMock = jest
+      .fn()
+      .mockResolvedValueOnce({
+        ok: false,
+        status: 409,
+        json: async () => ({
+          error: 'Speech provider changed. Review the current provider before playing audio.',
+          code: 'TTS_PROVIDER_CHANGED',
+          speechProvider: 'google-cloud-tts',
+        }),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        blob: async () => new Blob(['fake-mp3'], { type: 'audio/mpeg' }),
+      })
+    global.fetch = fetchMock
+
+    render(
+      <ExplanationAudioPlayer
+        speechProvider="elevenlabs"
+        explanation="Notice explanation."
+        language="en"
+      />
+    )
+
+    fireEvent.click(screen.getByTestId('listen-explanation-btn'))
+    expect(screen.getByTestId('audio-privacy-disclosure')).toHaveTextContent('ElevenLabs')
+    fireEvent.click(screen.getByTestId('confirm-cloud-audio-btn'))
+
+    // Switched in-place to Google Cloud TTS consent card without carrying consent over
+    const updatedDisclosure = await screen.findByTestId('audio-privacy-disclosure')
+    expect(updatedDisclosure).toHaveTextContent('Google Cloud Text-to-Speech')
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+
+    fireEvent.click(screen.getByTestId('confirm-cloud-audio-btn'))
+    await waitFor(() => {
+      expect(screen.getByTestId('audio-play-pause-btn')).toBeInTheDocument()
+    })
+    expect(JSON.parse(fetchMock.mock.calls[1][1].body)).toMatchObject({
+      speechProvider: 'google-cloud-tts',
+    })
+  })
 })

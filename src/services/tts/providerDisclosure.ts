@@ -1,7 +1,8 @@
 export const SPEECH_PROVIDERS = {
   elevenlabs: {
     name: 'ElevenLabs',
-    retention: 'Provider retention depends on your ElevenLabs plan.',
+    retention:
+      'Retention is governed by this deployment’s server-side ElevenLabs account plan and is not guaranteed to be zero-retention.',
   },
   'google-cloud-tts': {
     name: 'Google Cloud Text-to-Speech',
