@@ -207,8 +207,8 @@ export function ExportSummarySections({
   questions,
   draftText,
   draftLoading,
-  hasNewerExternalDraft = false,
-  onAcceptExternalDraft,
+  hasNewerDraft = false,
+  onAcceptNewerDraft,
   onToggleChecklist,
   onAddChecklistItem,
   onAddQuestion,
@@ -220,8 +220,8 @@ export function ExportSummarySections({
   questions: string[]
   draftText: string
   draftLoading: boolean
-  hasNewerExternalDraft?: boolean
-  onAcceptExternalDraft?: () => void
+  hasNewerDraft?: boolean
+  onAcceptNewerDraft?: () => void
   onToggleChecklist: (id: string) => void
   onAddChecklistItem: (label: string) => void
   onAddQuestion: (question: string) => void
@@ -241,8 +241,8 @@ export function ExportSummarySections({
       <EditableDraftBlock
         draftText={draftText}
         draftLoading={draftLoading}
-        hasNewerExternalDraft={hasNewerExternalDraft}
-        onAcceptExternalDraft={onAcceptExternalDraft}
+        hasNewerDraft={hasNewerDraft}
+        onAcceptNewerDraft={onAcceptNewerDraft}
         onDraftChange={onDraftChange}
         onGenerateStructuredDraft={onGenerateStructuredDraft}
       />

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import {
   buildDefaultEditableDraft,
   buildDocumentChecklist,
@@ -57,7 +57,8 @@ function useExportActions(params: {
   personalDetails: PersonalDetailsReview
   hasReviewed: boolean
   summary: ExportSummaryData
-  onDraftReady: (text: string) => void
+  draftRevision: RefObject<number>
+  onDraftReady: (text: string, details: PersonalDetailsReview, revision: number) => void
 }) {
   const [draftLoading, setDraftLoading] = useState(false)
   const [error, setError] = useState('')
@@ -76,6 +77,7 @@ function useExportActions(params: {
     const controller = new AbortController()
     requestRef.current = controller
     const snapshot = params.personalDetails
+    const startingRevision = params.draftRevision.current
     setError('')
     setDraftLoading(true)
     try {
@@ -95,7 +97,7 @@ function useExportActions(params: {
         )
         return
       }
-      params.onDraftReady(data.draft.fullReplyText)
+      params.onDraftReady(data.draft.fullReplyText, snapshot, startingRevision)
     } catch {
       if (!controller.signal.aborted) {
         setError('Could not refresh draft from server; you can continue editing the draft below.')
@@ -128,6 +130,57 @@ function useExportActions(params: {
   }
 }
 
+function useEditableExportDraft(
+  personalDetails: PersonalDetailsReview,
+  defaultDraft: string,
+  initialDraftText?: string,
+  onDraftTextChange?: (next: string) => void
+) {
+  const [editedDraft, setEditedDraft] = useState<string | null>(null)
+  const [pendingDraft, setPendingDraft] = useState<{
+    text: string
+    details: PersonalDetailsReview
+  } | null>(null)
+  const draftRevision = useRef(0)
+
+  const draftText = editedDraft ?? (initialDraftText || defaultDraft)
+  const refreshedDraft =
+    pendingDraft && personalDetailsMatch(pendingDraft.details, personalDetails)
+      ? pendingDraft.text
+      : null
+  const hasNewerDraft = Boolean(
+    (refreshedDraft !== null && refreshedDraft !== draftText) ||
+    (editedDraft !== null && initialDraftText && initialDraftText !== editedDraft)
+  )
+
+  const updateDraft = (next: string) => {
+    draftRevision.current += 1
+    setEditedDraft(next)
+    onDraftTextChange?.(next)
+  }
+
+  const acceptNewerDraft = () => {
+    setPendingDraft(null)
+    if (refreshedDraft !== null && refreshedDraft !== draftText) {
+      updateDraft(refreshedDraft)
+    } else {
+      draftRevision.current += 1
+      setEditedDraft(null)
+    }
+  }
+
+  const onDraftReady = (text: string, details: PersonalDetailsReview, startingRevision: number) => {
+    if (draftRevision.current !== startingRevision) {
+      setPendingDraft({ text, details })
+      return
+    }
+    setPendingDraft(null)
+    updateDraft(text)
+  }
+
+  return { draftText, hasNewerDraft, acceptNewerDraft, updateDraft, draftRevision, onDraftReady }
+}
+
 export function useExportSummaryController(
   analysis: ExportAnalysisInput,
   _isOpen: boolean,
@@ -144,16 +197,12 @@ export function useExportSummaryController(
   const [questions, setQuestions] = useState<string[]>(() =>
     buildQuestionsForCa(analysis, analysis.deadline.status ?? 'uncertain')
   )
-  const [editedDraft, setEditedDraft] = useState<string | null>(null)
-
   const defaultDraft = useMemo(
     () => buildDefaultEditableDraft(analysis.notice, personalDetails, checklist),
     [analysis.notice, personalDetails, checklist]
   )
-  const draftText = editedDraft ?? (initialDraftText || defaultDraft)
-  const hasNewerExternalDraft = Boolean(
-    editedDraft !== null && initialDraftText && initialDraftText !== editedDraft
-  )
+  const { draftText, hasNewerDraft, acceptNewerDraft, updateDraft, draftRevision, onDraftReady } =
+    useEditableExportDraft(personalDetails, defaultDraft, initialDraftText, onDraftTextChange)
 
   const summary = useMemo(
     () =>
@@ -167,22 +216,14 @@ export function useExportSummaryController(
     [analysis, personalDetails, checklist, questions, draftText]
   )
 
-  const updateDraft = (next: string) => {
-    setEditedDraft(next)
-    onDraftTextChange?.(next)
-  }
-
-  const acceptExternalDraft = () => {
-    setEditedDraft(null)
-  }
-
   const actions = useExportActions({
     notice: analysis.notice,
     originalDeadline: analysis.deadline,
     personalDetails,
     hasReviewed,
     summary,
-    onDraftReady: updateDraft,
+    draftRevision,
+    onDraftReady,
   })
 
   return {
@@ -195,8 +236,8 @@ export function useExportSummaryController(
     questions,
     setQuestions,
     draftText,
-    hasNewerExternalDraft,
-    acceptExternalDraft,
+    hasNewerDraft,
+    acceptNewerDraft,
     updateDraft,
     summary,
     ...actions,

@@ -203,8 +203,8 @@ export function ExportSummaryModal({
             questions={ctrl.questions}
             draftText={ctrl.draftText}
             draftLoading={ctrl.draftLoading}
-            hasNewerExternalDraft={ctrl.hasNewerExternalDraft}
-            onAcceptExternalDraft={ctrl.acceptExternalDraft}
+            hasNewerDraft={ctrl.hasNewerDraft}
+            onAcceptNewerDraft={ctrl.acceptNewerDraft}
             onToggleChecklist={id =>
               ctrl.setChecklist(prev =>
                 prev.map(item => (item.id === id ? { ...item, checked: !item.checked } : item))

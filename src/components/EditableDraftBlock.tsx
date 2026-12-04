@@ -5,15 +5,15 @@ import React from 'react'
 export function EditableDraftBlock({
   draftText,
   draftLoading,
-  hasNewerExternalDraft,
-  onAcceptExternalDraft,
+  hasNewerDraft,
+  onAcceptNewerDraft,
   onDraftChange,
   onGenerateStructuredDraft,
 }: {
   draftText: string
   draftLoading: boolean
-  hasNewerExternalDraft: boolean
-  onAcceptExternalDraft?: () => void
+  hasNewerDraft: boolean
+  onAcceptNewerDraft?: () => void
   onDraftChange: (value: string) => void
   onGenerateStructuredDraft: () => void
 }) {
@@ -36,18 +36,15 @@ export function EditableDraftBlock({
           {draftLoading ? 'Drafting...' : 'Refresh Structured Draft'}
         </button>
       </div>
-      {hasNewerExternalDraft && onAcceptExternalDraft && (
+      {hasNewerDraft && onAcceptNewerDraft && (
         <div
           className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-300 bg-amber-50/80 px-3 py-2 text-[11px] text-amber-950 dark:border-amber-700 dark:bg-amber-950/30 dark:text-amber-200"
           data-testid="newer-external-draft-banner"
         >
-          <span>
-            A newer draft reply was generated in the Reply Drafter. Your manual edits are currently
-            kept.
-          </span>
+          <span>A newer generated draft is available. Your manual edits have been kept.</span>
           <button
             type="button"
-            onClick={onAcceptExternalDraft}
+            onClick={onAcceptNewerDraft}
             className="font-bold underline"
             data-testid="load-newer-draft-btn"
           >

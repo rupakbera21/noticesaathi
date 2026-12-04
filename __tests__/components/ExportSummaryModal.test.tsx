@@ -1,5 +1,5 @@
 import React from 'react'
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { ExportSummaryModal } from '@/components/ExportSummaryModal'
 import type { ExportAnalysisInput } from '@/domain/exportSummary'
 
@@ -235,6 +235,69 @@ describe('ExportSummaryModal', () => {
       global.fetch = origFetch
     }
   })
+
+  it.each(['load the generated draft', 'change the notice reference'])(
+    'preserves edits made during a refresh when users %s',
+    async nextAction => {
+      const origFetch = global.fetch
+      let resolveFetch!: (value: unknown) => void
+      global.fetch = jest.fn(
+        () =>
+          new Promise(resolve => {
+            resolveFetch = resolve
+          })
+      ) as unknown as typeof fetch
+      const onDraftTextChange = jest.fn()
+      const manual = 'Edited reply while refreshing'
+      const generated = 'Generated reply for ASMT10/DL/2024/0912'
+
+      try {
+        render(
+          <ExportSummaryModal
+            analysis={sampleAnalysis}
+            isOpen={true}
+            onClose={jest.fn()}
+            onDraftTextChange={onDraftTextChange}
+          />
+        )
+        const textarea = screen.getByTestId('export-draft-reply-textarea')
+        fireEvent.click(screen.getByTestId('export-generate-draft-btn'))
+        fireEvent.change(textarea, { target: { value: manual } })
+
+        await act(async () => {
+          resolveFetch({
+            ok: true,
+            json: async () => ({ success: true, draft: { fullReplyText: generated } }),
+          })
+        })
+
+        const load = screen.getByRole('button', { name: 'Load newer generated draft' })
+        expect(textarea).toHaveValue(manual)
+        expect(onDraftTextChange.mock.calls).toEqual([[manual]])
+
+        fireEvent.click(screen.getByTestId('confirm-personal-details-checkbox'))
+        fireEvent.click(screen.getByTestId('download-md-btn'))
+        const exported = await readBlobText(createdBlobs[0]!)
+        expect(exported).toContain(manual)
+        expect(exported).not.toContain(generated)
+
+        if (nextAction === 'load the generated draft') {
+          fireEvent.click(load)
+          expect(textarea).toHaveValue(generated)
+          expect(onDraftTextChange.mock.calls).toEqual([[manual], [generated]])
+        } else {
+          fireEvent.change(screen.getByTestId('review-ref-input'), {
+            target: { value: 'NEW/NOTICE/REF' },
+          })
+          expect(textarea).toHaveValue(manual)
+          expect(onDraftTextChange.mock.calls).toEqual([[manual]])
+        }
+        expect(screen.queryByRole('button', { name: 'Load newer generated draft' })).toBeNull()
+      } finally {
+        global.fetch = origFetch
+      }
+    }
+  )
 
   it('preserves focus across onClose identity changes and surfaces newer external drafts without clobbering manual edits', () => {
     const { rerender } = render(
