@@ -334,4 +334,32 @@ describe('CursorDotTrail Component', () => {
     expect(ctxWithLoss.setTransform).toHaveBeenCalledWith(2, 0, 0, 2, 0, 0)
     expect(document.documentElement.classList.contains('custom-cursor-active')).toBe(true)
   })
+
+  it('switches to contrasting white color when hovering a same-color indigo button', () => {
+    const rafCallbacks: FrameRequestCallback[] = []
+    jest.spyOn(window, 'requestAnimationFrame').mockImplementation(cb => {
+      rafCallbacks.push(cb)
+      return rafCallbacks.length
+    })
+
+    const button = document.createElement('button')
+    button.style.backgroundColor = 'rgb(67, 56, 202)'
+    document.body.appendChild(button)
+    document.elementFromPoint = jest.fn(() => button)
+
+    render(<CursorDotTrail />)
+    act(() => {
+      window.dispatchEvent(
+        new PointerEvent('pointermove', { clientX: 100, clientY: 100, pointerType: 'mouse' })
+      )
+    })
+
+    for (let i = 0; i < 10 && rafCallbacks.length > 0; i++) {
+      const cb = rafCallbacks.shift()!
+      act(() => cb(performance.now() + i * 16))
+    }
+
+    expect(mockCtx.strokeStyle).toContain('rgba(255,255,255,')
+    button.remove()
+  })
 })
