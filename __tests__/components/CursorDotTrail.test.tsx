@@ -296,4 +296,42 @@ describe('CursorDotTrail Component', () => {
     })
     expect(document.documentElement.classList.contains('custom-cursor-active')).toBe(false)
   })
+
+  it('reapplies DPR canvas scale after context loss and restoration before reactivating', () => {
+    Object.defineProperty(window, 'devicePixelRatio', { configurable: true, value: 2 })
+    let contextLost = false
+    const ctxWithLoss = { ...mockCtx, isContextLost: () => contextLost }
+    jest
+      .spyOn(HTMLCanvasElement.prototype, 'getContext')
+      .mockReturnValue(ctxWithLoss as unknown as CanvasRenderingContext2D)
+
+    render(<CursorDotTrail />)
+    const canvas = document.body.querySelector(
+      '[data-testid="cursor-dot-trail"]'
+    ) as HTMLCanvasElement
+
+    act(() => {
+      window.dispatchEvent(
+        new PointerEvent('pointermove', { clientX: 100, clientY: 100, pointerType: 'mouse' })
+      )
+    })
+    expect(document.documentElement.classList.contains('custom-cursor-active')).toBe(true)
+
+    contextLost = true
+    act(() => {
+      canvas.dispatchEvent(new Event('contextlost'))
+    })
+    expect(document.documentElement.classList.contains('custom-cursor-active')).toBe(false)
+
+    ctxWithLoss.setTransform.mockClear()
+    contextLost = false
+    act(() => {
+      window.dispatchEvent(
+        new PointerEvent('pointermove', { clientX: 140, clientY: 140, pointerType: 'mouse' })
+      )
+    })
+
+    expect(ctxWithLoss.setTransform).toHaveBeenCalledWith(2, 0, 0, 2, 0, 0)
+    expect(document.documentElement.classList.contains('custom-cursor-active')).toBe(true)
+  })
 })

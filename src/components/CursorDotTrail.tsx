@@ -44,15 +44,18 @@ function bindControllerEvents(
   startLoop: () => void,
   resize: () => void
 ): () => void {
+  let needsScaleReset = false
   const onPointerMove = (e: PointerEvent) => {
-    if (
+    const blocked =
       e.pointerType === 'touch' ||
       e.pointerType === 'pen' ||
       reducedMotionQuery?.matches ||
       ctx.isContextLost?.() ||
       shouldYieldToNativeCursor(e.target)
-    ) {
-      return deactivate()
+    if (blocked) return deactivate()
+    if (needsScaleReset) {
+      resize()
+      needsScaleReset = false
     }
     if (!state.initialized) {
       state.ball.x = e.clientX
@@ -65,10 +68,8 @@ function bindControllerEvents(
     root.classList.add('custom-cursor-active')
     startLoop()
   }
-
-  const onPointerDown = (e: PointerEvent) => {
-    if (e.pointerType === 'touch' || e.pointerType === 'pen') deactivate()
-  }
+  const onPointerDown = (e: PointerEvent) =>
+    (e.pointerType === 'touch' || e.pointerType === 'pen') && deactivate()
   const onScroll = () => {
     if (!state.active || !state.initialized) return
     const el =
@@ -78,13 +79,11 @@ function bindControllerEvents(
     if (shouldYieldToNativeCursor(el)) return deactivate()
     startLoop()
   }
+  const onContextLost = () => ((needsScaleReset = true), deactivate())
+  const onContextRestored = () => (resize(), (needsScaleReset = false))
   const onVisibilityChange = () => document.hidden && deactivate()
   const onReducedMotionChange = () => reducedMotionQuery?.matches && deactivate()
-  const onResize = () => {
-    resize()
-    if (state.active) startLoop()
-  }
-
+  const onResize = () => (resize(), state.active && startLoop())
   const themeObserver = new MutationObserver(() => state.active && startLoop())
   themeObserver.observe(root, { attributes: true, attributeFilter: ['class'] })
 
@@ -93,7 +92,8 @@ function bindControllerEvents(
   window.addEventListener('resize', onResize, { passive: true })
   window.addEventListener('scroll', onScroll, { passive: true })
   window.addEventListener('blur', deactivate)
-  canvas.addEventListener('contextlost', deactivate)
+  canvas.addEventListener('contextlost', onContextLost)
+  canvas.addEventListener('contextrestored', onContextRestored)
   document.addEventListener('mouseleave', deactivate)
   document.addEventListener('visibilitychange', onVisibilityChange)
   reducedMotionQuery?.addEventListener?.('change', onReducedMotionChange)
@@ -105,7 +105,8 @@ function bindControllerEvents(
     window.removeEventListener('resize', onResize)
     window.removeEventListener('scroll', onScroll)
     window.removeEventListener('blur', deactivate)
-    canvas.removeEventListener('contextlost', deactivate)
+    canvas.removeEventListener('contextlost', onContextLost)
+    canvas.removeEventListener('contextrestored', onContextRestored)
     document.removeEventListener('mouseleave', deactivate)
     document.removeEventListener('visibilitychange', onVisibilityChange)
     reducedMotionQuery?.removeEventListener?.('change', onReducedMotionChange)
