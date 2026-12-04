@@ -105,9 +105,9 @@ export function AudioConsentCard({
       data-testid="audio-privacy-disclosure"
     >
       <p className="leading-relaxed">
-        <strong>Google Cloud Text-to-Speech</strong> receives the displayed explanation after it is
-        formatted for speech, including any personal details in the text. Identifier mappings are
-        not sent.
+        <strong>ElevenLabs</strong> receives the displayed explanation after it is formatted for
+        speech, including any personal or unmasked details in the text. Raw notice files and
+        identifier mappings are not sent; provider retention depends on your ElevenLabs plan.
       </p>
       <div className="flex flex-wrap items-center gap-2">
         <button

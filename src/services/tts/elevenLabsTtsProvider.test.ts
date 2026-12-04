@@ -1,0 +1,97 @@
+import { ElevenLabsTtsProvider, TtsServiceError, getTtsProvider } from './index'
+
+describe('ElevenLabsTtsProvider', () => {
+  const originalFetch = global.fetch
+  const originalEnv = { ...process.env }
+
+  afterEach(() => {
+    global.fetch = originalFetch
+    process.env = { ...originalEnv }
+    jest.restoreAllMocks()
+  })
+
+  it('reports unconfigured when ELEVENLABS_API_KEY is missing or placeholder', () => {
+    expect(new ElevenLabsTtsProvider({ apiKey: '' }).isConfigured()).toBe(false)
+    expect(new ElevenLabsTtsProvider({ apiKey: 'your_key_here' }).isConfigured()).toBe(false)
+    expect(new ElevenLabsTtsProvider({ apiKey: 'valid-secret-key' }).isConfigured()).toBe(true)
+  })
+
+  it('selects ElevenLabs by default without requiring Google TTS credentials', () => {
+    delete process.env['TTS_PROVIDER']
+    delete process.env['GOOGLE_CLOUD_TTS_API_KEY']
+    process.env['ELEVENLABS_API_KEY'] = 'el-test-key'
+
+    const provider = getTtsProvider()
+    expect(provider.id).toBe('elevenlabs')
+    expect(provider.isConfigured()).toBe(true)
+  })
+
+  it('calls official ElevenLabs Create Speech API with xi-api-key, eleven_v3, and mp3_44100_128', async () => {
+    const mockBytes = Uint8Array.from([0xff, 0xfb, 0x90, 0x64])
+    const fetchMock = jest.fn().mockResolvedValue({
+      ok: true,
+      arrayBuffer: async () => mockBytes.buffer,
+    })
+    global.fetch = fetchMock as unknown as typeof fetch
+
+    const provider = new ElevenLabsTtsProvider({
+      apiKey: 'el-test-key',
+      modelId: 'eleven_v3',
+      voiceIds: {
+        en: 'ehkmHwveHNn5eiLBcJT9',
+        hi: 'CFsvjsiSRcQFtKgzWpMh',
+        bn: 'tjjrXn7E3t87z2yjvund',
+      },
+    })
+
+    const result = await provider.synthesize({ text: 'यह एक परीक्षण है।', language: 'hi' })
+    expect(result.mimeType).toBe('audio/mpeg')
+    expect(result.provider).toBe('elevenlabs')
+    expect(result.voiceName).toBe('CFsvjsiSRcQFtKgzWpMh')
+    expect(result.languageCode).toBe('hi-IN')
+    expect(result.audioBuffer.byteLength).toBe(4)
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      'https://api.elevenlabs.io/v1/text-to-speech/CFsvjsiSRcQFtKgzWpMh?output_format=mp3_44100_128',
+      expect.objectContaining({
+        method: 'POST',
+        headers: expect.objectContaining({
+          'xi-api-key': 'el-test-key',
+          'Content-Type': 'application/json',
+          Accept: 'audio/mpeg',
+        }),
+        body: JSON.stringify({ text: 'यह एक परीक्षण है।', model_id: 'eleven_v3' }),
+      })
+    )
+  })
+
+  it('maps 401, 403/404 voice access, quota_exceeded, and 429 to distinct safe errors', async () => {
+    const provider = new ElevenLabsTtsProvider({ apiKey: 'el-test-key' })
+
+    const cases: Array<[number, unknown, string]> = [
+      [401, { detail: { status: 'invalid_api_key' } }, 'TTS_AUTH_ERROR'],
+      [403, { detail: { status: 'voice_not_found' } }, 'TTS_VOICE_UNAVAILABLE'],
+      [401, { detail: { status: 'quota_exceeded' } }, 'TTS_QUOTA_EXCEEDED'],
+      [429, { detail: { status: 'too_many_concurrent_requests' } }, 'TTS_RATE_LIMITED'],
+    ]
+
+    for (const [status, body, expectedCode] of cases) {
+      global.fetch = jest.fn().mockResolvedValue({
+        ok: false,
+        status,
+        json: async () => body,
+      }) as unknown as typeof fetch
+
+      await expect(provider.synthesize({ text: 'Hello', language: 'en' })).rejects.toMatchObject({
+        code: expectedCode,
+      })
+    }
+  })
+
+  it('throws TTS_UNAVAILABLE when not configured', async () => {
+    const provider = new ElevenLabsTtsProvider({ apiKey: '' })
+    await expect(provider.synthesize({ text: 'Hello', language: 'en' })).rejects.toBeInstanceOf(
+      TtsServiceError
+    )
+  })
+})

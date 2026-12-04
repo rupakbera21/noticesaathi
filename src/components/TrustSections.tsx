@@ -69,15 +69,15 @@ function TrustDataLifecycleTable() {
               <td className="py-2.5 pr-4">Notice content is not stored in the rate limiter.</td>
             </tr>
             <tr>
-              <td className="py-2.5 pr-4 font-mono font-medium">
-                Speech Provider (Google Cloud TTS)
+              <td className="py-2.5 pr-4 font-mono font-medium">Speech Provider (ElevenLabs)</td>
+              <td className="py-2.5 pr-4">
+                Optional audio narration of the displayed explanation in English, Hindi, or Bengali
               </td>
               <td className="py-2.5 pr-4">
-                Optional audio narration of the masked explanation in English, Hindi, or Bengali
-              </td>
-              <td className="py-2.5 pr-4">
-                Only the masked explanation text is sent after user confirmation. Generated audio is
-                returned with no-store headers and kept only in browser memory for the active case.
+                Only the displayed explanation text after speech normalization (including any
+                unmasked details shown in the explanation) is sent after user confirmation.
+                Generated audio is returned with no-store headers and kept only in browser memory
+                for the active case. Retention depends on the ElevenLabs plan.
               </td>
             </tr>
           </tbody>

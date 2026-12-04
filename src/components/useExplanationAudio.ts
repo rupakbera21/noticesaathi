@@ -22,6 +22,21 @@ interface UseExplanationAudioParams {
   cacheRef: React.MutableRefObject<Map<string, string>>
 }
 
+function useBrowserVoicesSync(
+  language: NarrationLanguage,
+  setCanOfferBrowserFallback: (v: boolean) => void
+) {
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.speechSynthesis) return
+    const synth = window.speechSynthesis
+    const syncVoices = () => setCanOfferBrowserFallback(Boolean(findMatchingBrowserVoice(language)))
+    syncVoices()
+    if (typeof synth.addEventListener !== 'function') return undefined
+    synth.addEventListener('voiceschanged', syncVoices)
+    return () => synth.removeEventListener('voiceschanged', syncVoices)
+  }, [language, setCanOfferBrowserFallback])
+}
+
 export function useExplanationAudio(params: UseExplanationAudioParams) {
   const { explanation, language, disabled, cacheRef } = params
   const [status, setStatus] = useState<PlayerStatus>('idle')
@@ -44,6 +59,7 @@ export function useExplanationAudio(params: UseExplanationAudioParams) {
     setCanOfferBrowserFallback(false)
   }, [])
   useEffect(() => () => cleanupPlayback(false), [cleanupPlayback])
+  useBrowserVoicesSync(language, setCanOfferBrowserFallback)
   const failWith = useCallback(
     (msg: string) => {
       setStatus('error')

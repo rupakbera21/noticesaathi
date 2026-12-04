@@ -20,20 +20,58 @@ export interface AudioStateCallbacks {
   failWith: (m: string) => void
 }
 
+type TtsFetchResult = { ok: true; blob: Blob } | { ok: false; errorMessage: string }
+
+const TTS_CODE_MESSAGES = {
+  TTS_UNAVAILABLE:
+    'Cloud speech service is not configured on this server. You can read the explanation or use a browser voice.',
+  TTS_AUTH_ERROR:
+    'Cloud speech authentication failed on the server. You can still read the explanation.',
+  TTS_VOICE_UNAVAILABLE:
+    'Configured cloud voice is unavailable on this speech plan. You can still read the explanation.',
+  TTS_QUOTA_EXCEEDED:
+    'Cloud speech credits are exhausted right now. You can still read the explanation or use a browser voice.',
+  TTS_RATE_LIMITED: 'Speech service rate limit reached. Please wait a moment and retry.',
+  TTS_TIMEOUT: 'Audio generation timed out. Please try again.',
+  TTS_EMPTY_AUDIO: 'Speech provider returned empty audio. Please retry.',
+  TTS_INVALID_INPUT: 'This explanation could not be prepared for speech.',
+} as const
+
+function mapHttpError(status: number, code?: string): string {
+  const known = code ? (TTS_CODE_MESSAGES as Record<string, string | undefined>)[code] : undefined
+  if (known) return known
+  if (status === 429) return TTS_CODE_MESSAGES.TTS_RATE_LIMITED
+  if (status === 503) return TTS_CODE_MESSAGES.TTS_UNAVAILABLE
+  if (status === 504) return TTS_CODE_MESSAGES.TTS_TIMEOUT
+  return 'Audio isn’t available right now. You can still read the explanation.'
+}
+
 async function fetchTtsAudioBlob(
   explanation: string,
   language: NarrationLanguage,
   signal: AbortSignal
-): Promise<Blob | null> {
+): Promise<TtsFetchResult> {
   const res = await fetch('/api/tts', {
     method: 'POST',
     signal,
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ text: explanation, language }),
   })
-  if (!res.ok) return null
+  if (!res.ok) {
+    let code: string | undefined
+    try {
+      const json = (await res.json()) as { code?: string }
+      code = json?.code
+    } catch {
+      // Ignore non-JSON error payload
+    }
+    return { ok: false, errorMessage: mapHttpError(res.status, code) }
+  }
   const blob = await res.blob()
-  return blob && blob.size > 0 ? blob : null
+  if (!blob || blob.size === 0) {
+    return { ok: false, errorMessage: TTS_CODE_MESSAGES.TTS_EMPTY_AUDIO }
+  }
+  return { ok: true, blob }
 }
 
 export function stopActiveMedia(
@@ -72,7 +110,7 @@ async function playAudioFromUrl(
   audio.onended = () => requestSeqRef.current === seq && cb.setStatus('ended')
   audio.onerror = () =>
     requestSeqRef.current === seq &&
-    cb.failWith('Audio isn’t available right now. You can still read the explanation.')
+    cb.failWith('Audio playback failed in your browser. Click Retry to play.')
   audioRef.current = audio
   try {
     await audio.play()
@@ -115,18 +153,18 @@ export async function runCloudFetchAndPlay(params: {
   params.setCanOfferBrowserFallback(false)
   cb.setLiveAnnouncement(`Preparing ${LANGUAGE_META[language].label} audio.`)
   try {
-    const blob = await fetchTtsAudioBlob(explanation, language, controller.signal)
+    const result = await fetchTtsAudioBlob(explanation, language, controller.signal)
     if (requestSeqRef.current !== seq || controller.signal.aborted) return
-    if (!blob) {
-      return cb.failWith('Audio isn’t available right now. You can still read the explanation.')
+    if (!result.ok) {
+      return cb.failWith(result.errorMessage)
     }
-    const objectUrl = URL.createObjectURL(blob)
+    const objectUrl = URL.createObjectURL(result.blob)
     cacheRef.current.set(cacheKey, objectUrl)
     await playAudioFromUrl(objectUrl, seq, language, speedRef, audioRef, requestSeqRef, cb)
   } catch (err) {
     if (controller.signal.aborted || requestSeqRef.current !== seq) return
     if (!(err instanceof DOMException && err.name === 'AbortError')) {
-      cb.failWith('Audio isn’t available right now. You can still read the explanation.')
+      cb.failWith('Could not reach the speech service. Check your connection and try again.')
     }
   }
 }

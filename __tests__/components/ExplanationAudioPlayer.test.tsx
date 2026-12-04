@@ -78,9 +78,7 @@ describe('ExplanationAudioPlayer', () => {
     expect(screen.getByTestId('audio-privacy-disclosure')).toHaveTextContent(
       'receives the displayed explanation after it is formatted for speech'
     )
-    expect(screen.getByTestId('audio-privacy-disclosure')).toHaveTextContent(
-      'Google Cloud Text-to-Speech'
-    )
+    expect(screen.getByTestId('audio-privacy-disclosure')).toHaveTextContent('ElevenLabs')
 
     // Confirm cloud audio
     fireEvent.click(screen.getByTestId('confirm-cloud-audio-btn'))
@@ -248,7 +246,7 @@ describe('ExplanationAudioPlayer', () => {
 
     await waitFor(() => {
       expect(screen.getByTestId('audio-error-state')).toHaveTextContent(
-        'Audio isn’t available right now. You can still read the explanation.'
+        'Cloud speech service is not configured on this server. You can read the explanation or use a browser voice.'
       )
     })
     expect(screen.queryByTestId('audio-fallback-btn')).not.toBeInTheDocument()
@@ -262,5 +260,48 @@ describe('ExplanationAudioPlayer', () => {
     fireEvent.click(screen.getByTestId('audio-fallback-btn'))
     expect(speakMock).toHaveBeenCalledTimes(1)
     expect(screen.getByTestId('browser-voice-disclosure')).toBeInTheDocument()
+  })
+
+  it('reacts to asynchronously loaded voices via voiceschanged and cleans up the listener', async () => {
+    let voices: Array<{ lang: string; name: string }> = []
+    const listeners = new Map<string, Set<() => void>>()
+    const addEventListener = jest.fn((event: string, cb: () => void) => {
+      if (!listeners.has(event)) listeners.set(event, new Set())
+      listeners.get(event)!.add(cb)
+    })
+    const removeEventListener = jest.fn((event: string, cb: () => void) => {
+      listeners.get(event)?.delete(cb)
+    })
+
+    Object.defineProperty(window, 'speechSynthesis', {
+      configurable: true,
+      value: {
+        getVoices: () => voices,
+        addEventListener,
+        removeEventListener,
+        speak: jest.fn(),
+        cancel: jest.fn(),
+        pause: jest.fn(),
+        resume: jest.fn(),
+      },
+    })
+
+    const { unmount } = render(
+      <ExplanationAudioPlayer explanation="Notice explanation." language="bn" />
+    )
+    fireEvent.click(screen.getByTestId('listen-explanation-btn'))
+    expect(screen.queryByTestId('use-browser-voice-btn')).not.toBeInTheDocument()
+
+    voices = [{ lang: 'bn-IN', name: 'Tanishaa' }]
+    act(() => {
+      listeners.get('voiceschanged')?.forEach(cb => cb())
+    })
+
+    await waitFor(() => {
+      expect(screen.getByTestId('use-browser-voice-btn')).toBeInTheDocument()
+    })
+
+    unmount()
+    expect(removeEventListener).toHaveBeenCalledWith('voiceschanged', expect.any(Function))
   })
 })

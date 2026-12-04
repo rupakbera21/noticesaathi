@@ -21,7 +21,7 @@ test.describe('Explanation Audio Narration UI', () => {
           contentType: 'audio/mpeg',
           headers: {
             'Cache-Control': 'private, no-store, no-cache, must-revalidate',
-            'X-TTS-Provider': 'google-cloud-tts',
+            'X-TTS-Provider': 'elevenlabs',
           },
           body: MOCK_MP3_BYTES,
         })
@@ -72,9 +72,7 @@ test.describe('Explanation Audio Narration UI', () => {
     await listenBtn.click()
     expect(ttsRequests).toBe(0)
     await expect(page.getByTestId('audio-privacy-disclosure')).toBeVisible()
-    await expect(page.getByTestId('audio-privacy-disclosure')).toContainText(
-      'Google Cloud Text-to-Speech'
-    )
+    await expect(page.getByTestId('audio-privacy-disclosure')).toContainText('ElevenLabs')
 
     // Confirm -> calls /api/tts and shows player controls
     await page.getByTestId('confirm-cloud-audio-btn').click()
