@@ -362,4 +362,32 @@ describe('CursorDotTrail Component', () => {
     expect(mockCtx.strokeStyle).toContain('rgba(255,255,255,')
     button.remove()
   })
+
+  it('supports rgb() base colors and preserves baseColor on translucent backgrounds', () => {
+    const rafCallbacks: FrameRequestCallback[] = []
+    jest.spyOn(window, 'requestAnimationFrame').mockImplementation(cb => {
+      rafCallbacks.push(cb)
+      return rafCallbacks.length
+    })
+
+    const translucentBtn = document.createElement('button')
+    translucentBtn.style.backgroundColor = 'rgba(67, 56, 202, 0.3)'
+    document.body.appendChild(translucentBtn)
+    document.elementFromPoint = jest.fn(() => translucentBtn)
+
+    render(<CursorDotTrail color="rgb(16,17,26)" />)
+    act(() => {
+      window.dispatchEvent(
+        new PointerEvent('pointermove', { clientX: 100, clientY: 100, pointerType: 'mouse' })
+      )
+    })
+
+    for (let i = 0; i < 10 && rafCallbacks.length > 0; i++) {
+      const cb = rafCallbacks.shift()!
+      act(() => cb(performance.now() + i * 16))
+    }
+
+    expect(mockCtx.strokeStyle).toContain('rgba(16,17,26,')
+    translucentBtn.remove()
+  })
 })

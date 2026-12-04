@@ -19,13 +19,22 @@ function parseHexRgb(hex: string): [number, number, number] | null {
   return null
 }
 
-function parseComputedBg(el: Element): [number, number, number] | null {
-  const match = window
-    .getComputedStyle(el)
-    .backgroundColor.match(/rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)(?:\s*,\s*([\d.]+))?/)
+function parseColorRgba(color: string): [number, number, number, number] | null {
+  const trimmed = color.trim()
+  const hex = parseHexRgb(trimmed)
+  if (hex) return [hex[0], hex[1], hex[2], 1]
+  const match = trimmed.match(
+    /^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)(?:\s*,\s*([\d.]+))?\s*\)$/
+  )
   if (!match) return null
-  if (match[4] !== undefined && Number(match[4]) <= 0.2) return null
-  return [Number(match[1]), Number(match[2]), Number(match[3])]
+  const alpha = match[4] === undefined ? 1 : Number(match[4])
+  return [Number(match[1]), Number(match[2]), Number(match[3]), alpha]
+}
+
+function parseOpaqueComputedBg(el: Element): [number, number, number] | null {
+  const rgba = parseColorRgba(window.getComputedStyle(el).backgroundColor)
+  if (!rgba || rgba[3] < 0.85) return null
+  return [rgba[0], rgba[1], rgba[2]]
 }
 
 export function resolveContrastColor(
@@ -36,11 +45,11 @@ export function resolveContrastColor(
 ): string {
   if (explicitInvert) return invertedColor
   const target = el?.closest('a, button, [role~="button"]') ?? el
-  const bg = target ? parseComputedBg(target) : null
+  const bg = target ? parseOpaqueComputedBg(target) : null
   if (!bg) return baseColor
 
   const [r, g, b] = bg
-  const baseRgb = parseHexRgb(baseColor)
+  const baseRgb = parseColorRgba(baseColor)
   const closeToBase = baseRgb
     ? Math.hypot(r - baseRgb[0], g - baseRgb[1], b - baseRgb[2]) < 120
     : false
@@ -51,15 +60,7 @@ export function resolveContrastColor(
 }
 
 export function hexToRgba(color: string, alpha: number): string {
-  if (!color) return `rgba(0,0,0,${alpha})`
-  if (color.startsWith('rgba')) {
-    return color.replace(
-      /rgba\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*[^)]+\)/,
-      (_, r, g, b) => `rgba(${r},${g},${b},${alpha})`
-    )
-  }
-  if (color.startsWith('rgb(')) return `rgba(${color.slice(4, -1)},${alpha})`
-  const rgb = parseHexRgb(color)
-  if (rgb) return `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${alpha})`
+  const rgba = color ? parseColorRgba(color) : null
+  if (rgba) return `rgba(${rgba[0]},${rgba[1]},${rgba[2]},${alpha})`
   return `rgba(0,0,0,${alpha})`
 }
