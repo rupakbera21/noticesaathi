@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
-import { checkRateLimit } from './rateLimit'
+import { checkRateLimit, type PaidBudget } from './rateLimit'
 
-export async function admit(req: Request, route: string, paid = false) {
+export async function admit(req: Request, route: string, paid: PaidBudget = false) {
   // Outside Vercel do not trust client-supplied forwarding headers.
   const client =
     process.env.VERCEL === '1'

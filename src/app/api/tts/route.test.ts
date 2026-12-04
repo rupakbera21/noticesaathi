@@ -20,7 +20,7 @@ const mockAdmit = admit as jest.MockedFunction<typeof admit>
 describe('POST /api/tts', () => {
   afterEach(() => {
     _setTtsProviderForTesting(null)
-    mockAdmit.mockResolvedValue(null)
+    mockAdmit.mockReset().mockResolvedValue(null)
     jest.restoreAllMocks()
   })
 
@@ -36,7 +36,7 @@ describe('POST /api/tts', () => {
     })
     const res = await POST(req)
     expect(res.status).toBe(429)
-    expect(mockAdmit).toHaveBeenCalledWith(req, 'tts', true)
+    expect(mockAdmit).toHaveBeenCalledWith(req, 'tts')
   })
 
   it('rejects invalid language, empty text, oversized text, and extra provider options', async () => {
@@ -77,6 +77,7 @@ describe('POST /api/tts', () => {
     expect(res.status).toBe(400)
     expect(await res.json()).toMatchObject({ code: 'TTS_INVALID_INPUT' })
     expect(synthesize).not.toHaveBeenCalled()
+    expect(mockAdmit).toHaveBeenCalledTimes(1)
   })
 
   it('returns 503 TTS_UNAVAILABLE when provider is not configured', async () => {
@@ -101,6 +102,30 @@ describe('POST /api/tts', () => {
     expect(res.status).toBe(503)
     const body = await res.json()
     expect(body.code).toBe('TTS_UNAVAILABLE')
+    expect(mockAdmit).toHaveBeenCalledTimes(1)
+  })
+
+  it('fails closed when the narration synthesis budget is unavailable', async () => {
+    const synthesize = jest.fn()
+    _setTtsProviderForTesting({
+      id: 'mock',
+      name: 'Mock',
+      isConfigured: () => true,
+      getVoiceConfig: jest.fn(),
+      synthesize,
+    })
+    const { NextResponse } = await import('next/server')
+    mockAdmit
+      .mockResolvedValueOnce(null)
+      .mockResolvedValueOnce(NextResponse.json({ error: 'Budget unavailable' }, { status: 429 }))
+
+    const req = new NextRequest('http://localhost:3000/api/tts', {
+      method: 'POST',
+      body: JSON.stringify({ text: 'Hello', language: 'en' }),
+    })
+    expect((await POST(req)).status).toBe(429)
+    expect(mockAdmit).toHaveBeenNthCalledWith(2, req, 'tts-provider', 'tts')
+    expect(synthesize).not.toHaveBeenCalled()
   })
 
   it('returns audio/mpeg with no-store headers and never logs sensitive narration text', async () => {

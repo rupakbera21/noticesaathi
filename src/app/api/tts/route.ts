@@ -28,11 +28,13 @@ async function synthesizeAudioResponse(
   provider: TtsProvider,
   normalizedText: string,
   language: NarrationLanguage,
-  signal: AbortSignal
+  req: NextRequest
 ): Promise<NextResponse> {
   activeTtsRequests++
   try {
-    const result = await provider.synthesize({ text: normalizedText, language, signal })
+    const denial = await admit(req, 'tts-provider', 'tts')
+    if (denial) return denial
+    const result = await provider.synthesize({ text: normalizedText, language, signal: req.signal })
     return new NextResponse(new Uint8Array(result.audioBuffer), {
       status: 200,
       headers: {
@@ -55,7 +57,7 @@ async function synthesizeAudioResponse(
 
 export async function POST(req: NextRequest): Promise<NextResponse> {
   try {
-    const denial = await admit(req, 'tts', true)
+    const denial = await admit(req, 'tts')
     if (denial) return denial
 
     const parsed = ttsRequestSchema.safeParse(await readJson(req))
@@ -100,7 +102,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       )
     }
 
-    return await synthesizeAudioResponse(provider, normalizedText, parsed.data.language, req.signal)
+    return await synthesizeAudioResponse(provider, normalizedText, parsed.data.language, req)
   } catch (err: unknown) {
     if (err instanceof TtsServiceError) {
       return NextResponse.json(
