@@ -228,4 +228,110 @@ describe('CursorDotTrail Component', () => {
     unmount()
     expect(cancelSpy).toHaveBeenCalledWith(42)
   })
+
+  it('adds trail points only while moving and stops requesting frames once the trail expires', () => {
+    let now = 1000
+    jest.spyOn(performance, 'now').mockImplementation(() => now)
+
+    const rafCallbacks: FrameRequestCallback[] = []
+    jest.spyOn(window, 'requestAnimationFrame').mockImplementation(cb => {
+      rafCallbacks.push(cb)
+      return rafCallbacks.length
+    })
+
+    render(<CursorDotTrail />)
+
+    act(() => {
+      window.dispatchEvent(
+        new PointerEvent('pointermove', { clientX: 50, clientY: 50, pointerType: 'mouse' })
+      )
+      window.dispatchEvent(
+        new PointerEvent('pointermove', { clientX: 160, clientY: 160, pointerType: 'mouse' })
+      )
+    })
+
+    expect(rafCallbacks.length).toBeGreaterThan(0)
+    for (let i = 0; i < 80 && rafCallbacks.length > 0; i++) {
+      now += 16
+      const cb = rafCallbacks.shift()!
+      act(() => {
+        cb(now)
+      })
+    }
+
+    expect(rafCallbacks).toHaveLength(0)
+  })
+
+  it('deactivates custom cursor on scroll when a native-cursor element moves under the pointer', () => {
+    const textarea = document.createElement('textarea')
+    document.body.appendChild(textarea)
+    document.elementFromPoint = jest.fn(() => textarea)
+
+    render(<CursorDotTrail />)
+    act(() => {
+      window.dispatchEvent(
+        new PointerEvent('pointermove', { clientX: 100, clientY: 100, pointerType: 'mouse' })
+      )
+    })
+    expect(document.documentElement.classList.contains('custom-cursor-active')).toBe(true)
+
+    act(() => {
+      window.dispatchEvent(new Event('scroll'))
+    })
+    expect(document.documentElement.classList.contains('custom-cursor-active')).toBe(false)
+    textarea.remove()
+  })
+
+  it('restores native cursor if the 2D canvas context is lost', () => {
+    const lostCtx = { ...createMockCanvasContext(), isContextLost: () => true }
+    jest
+      .spyOn(HTMLCanvasElement.prototype, 'getContext')
+      .mockReturnValue(lostCtx as unknown as CanvasRenderingContext2D)
+
+    render(<CursorDotTrail />)
+    act(() => {
+      window.dispatchEvent(
+        new PointerEvent('pointermove', { clientX: 100, clientY: 100, pointerType: 'mouse' })
+      )
+    })
+    expect(document.documentElement.classList.contains('custom-cursor-active')).toBe(false)
+  })
+
+  it('reapplies DPR canvas scale after context loss and restoration before reactivating', () => {
+    Object.defineProperty(window, 'devicePixelRatio', { configurable: true, value: 2 })
+    let contextLost = false
+    const ctxWithLoss = { ...mockCtx, isContextLost: () => contextLost }
+    jest
+      .spyOn(HTMLCanvasElement.prototype, 'getContext')
+      .mockReturnValue(ctxWithLoss as unknown as CanvasRenderingContext2D)
+
+    render(<CursorDotTrail />)
+    const canvas = document.body.querySelector(
+      '[data-testid="cursor-dot-trail"]'
+    ) as HTMLCanvasElement
+
+    act(() => {
+      window.dispatchEvent(
+        new PointerEvent('pointermove', { clientX: 100, clientY: 100, pointerType: 'mouse' })
+      )
+    })
+    expect(document.documentElement.classList.contains('custom-cursor-active')).toBe(true)
+
+    contextLost = true
+    act(() => {
+      canvas.dispatchEvent(new Event('contextlost'))
+    })
+    expect(document.documentElement.classList.contains('custom-cursor-active')).toBe(false)
+
+    ctxWithLoss.setTransform.mockClear()
+    contextLost = false
+    act(() => {
+      window.dispatchEvent(
+        new PointerEvent('pointermove', { clientX: 140, clientY: 140, pointerType: 'mouse' })
+      )
+    })
+
+    expect(ctxWithLoss.setTransform).toHaveBeenCalledWith(2, 0, 0, 2, 0, 0)
+    expect(document.documentElement.classList.contains('custom-cursor-active')).toBe(true)
+  })
 })
