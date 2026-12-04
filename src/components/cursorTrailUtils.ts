@@ -1,5 +1,7 @@
 'use client'
 
+import { hexToRgba, resolveContrastColor } from './cursorColorUtils'
+
 export interface CursorDotTrailProps {
   color?: string
   darkColor?: string
@@ -76,33 +78,6 @@ const NATIVE_PRESERVED_CURSORS = new Set(
 
 export function lerp(from: number, to: number, amt: number): number {
   return from + (to - from) * amt
-}
-
-export function hexToRgba(color: string, alpha: number): string {
-  if (!color) return `rgba(0,0,0,${alpha})`
-  if (color.startsWith('rgba')) {
-    return color.replace(
-      /rgba\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*[^)]+\)/,
-      (_, r, g, b) => `rgba(${r},${g},${b},${alpha})`
-    )
-  }
-  if (color.startsWith('rgb(')) return `rgba(${color.slice(4, -1)},${alpha})`
-  if (color.startsWith('#')) {
-    let r = 0
-    let g = 0
-    let b = 0
-    if (color.length === 4) {
-      r = parseInt(color.charAt(1) + color.charAt(1), 16)
-      g = parseInt(color.charAt(2) + color.charAt(2), 16)
-      b = parseInt(color.charAt(3) + color.charAt(3), 16)
-    } else if (color.length === 7) {
-      r = parseInt(color.slice(1, 3), 16)
-      g = parseInt(color.slice(3, 5), 16)
-      b = parseInt(color.slice(5, 7), 16)
-    }
-    return `rgba(${r},${g},${b},${alpha})`
-  }
-  return `rgba(0,0,0,${alpha})`
 }
 
 export function shouldYieldToNativeCursor(target: EventTarget | null): boolean {
@@ -270,7 +245,7 @@ export function renderCursorFrame(
 
   const baseColor = isDark ? cfg.darkColor : cfg.color
   const inverted = isDark ? cfg.darkColorInverted : cfg.colorInverted
-  const currentColor = hit.isInvertColor ? inverted : baseColor
+  const currentColor = resolveContrastColor(el, baseColor, inverted, hit.isInvertColor)
 
   drawTrailPath(ctx, state.points, currentColor, cfg.size, cfg.trailDuration)
 
