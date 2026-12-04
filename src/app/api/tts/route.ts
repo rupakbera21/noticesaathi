@@ -70,15 +70,6 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     }
 
     const provider = getTtsProvider()
-    if (parsed.data.speechProvider !== provider.id) {
-      return NextResponse.json(
-        {
-          error: 'Speech provider changed. Reload to review the current provider.',
-          code: 'TTS_PROVIDER_CHANGED',
-        },
-        { status: 409, headers: { 'Cache-Control': 'no-store' } }
-      )
-    }
     if (!provider.isConfigured()) {
       return NextResponse.json(
         {
@@ -86,6 +77,15 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
           code: 'TTS_UNAVAILABLE',
         },
         { status: 503, headers: { 'Cache-Control': 'no-store' } }
+      )
+    }
+    if (parsed.data.speechProvider !== provider.id) {
+      return NextResponse.json(
+        {
+          error: 'Speech provider changed. Reload to review the current provider.',
+          code: 'TTS_PROVIDER_CHANGED',
+        },
+        { status: 409, headers: { 'Cache-Control': 'no-store' } }
       )
     }
 

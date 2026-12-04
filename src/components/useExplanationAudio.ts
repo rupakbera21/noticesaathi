@@ -39,13 +39,12 @@ function useBrowserVoicesSync(
   }, [language, setCanOfferBrowserFallback])
 }
 
-export function useExplanationAudio(params: UseExplanationAudioParams) {
-  const { disabled, ...input } = params
-  const { explanation, language } = input
+function useAudioState(language: NarrationLanguage) {
   const [status, setStatus] = useState<PlayerStatus>('idle')
   const [activeMode, setActiveMode] = useState<ActiveMode>(null)
   const [speed, setSpeed] = useState<PlaybackSpeed>(1)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
+  const [requiresReload, setRequiresReload] = useState(false)
   const [canOfferBrowserFallback, setCanOfferBrowserFallback] = useState(false)
   const [liveAnnouncement, setLiveAnnouncement] = useState('')
   const audioRef = useRef<HTMLAudioElement | null>(null)
@@ -59,22 +58,67 @@ export function useExplanationAudio(params: UseExplanationAudioParams) {
     setStatus('idle')
     setActiveMode(null)
     setErrorMessage(null)
+    setRequiresReload(false)
     setCanOfferBrowserFallback(false)
   }, [])
-  useEffect(() => () => cleanupPlayback(false), [cleanupPlayback])
-  useBrowserVoicesSync(language, setCanOfferBrowserFallback)
+
   const failWith = useCallback(
-    (msg: string) => {
+    (msg: string, reloadRequired = false) => {
       setStatus('error')
       setErrorMessage(msg)
+      setRequiresReload(reloadRequired)
       setCanOfferBrowserFallback(Boolean(findMatchingBrowserVoice(language)))
       setLiveAnnouncement('Audio unavailable.')
     },
     [language]
   )
 
-  const cb = { setStatus, setActiveMode, setErrorMessage, setLiveAnnouncement, failWith }
-  const playback = { ...cb, activeMode, status }
+  return {
+    status,
+    setStatus,
+    activeMode,
+    speed,
+    setSpeed,
+    errorMessage,
+    requiresReload,
+    canOfferBrowserFallback,
+    setCanOfferBrowserFallback,
+    liveAnnouncement,
+    setLiveAnnouncement,
+    audioRef,
+    abortRef,
+    requestSeqRef,
+    speedRef,
+    cleanupPlayback,
+    cb: {
+      setStatus,
+      setActiveMode,
+      setErrorMessage,
+      setRequiresReload,
+      setLiveAnnouncement,
+      failWith,
+    },
+  }
+}
+
+export function useExplanationAudio(params: UseExplanationAudioParams) {
+  const { disabled, ...input } = params
+  const { explanation, language } = input
+  const state = useAudioState(language)
+  const {
+    audioRef,
+    abortRef,
+    requestSeqRef,
+    speedRef,
+    cleanupPlayback,
+    cb,
+    setCanOfferBrowserFallback,
+  } = state
+
+  useEffect(() => () => cleanupPlayback(false), [cleanupPlayback])
+  useBrowserVoicesSync(language, setCanOfferBrowserFallback)
+
+  const playback = { ...cb, activeMode: state.activeMode, status: state.status }
   const startCloudNarration = async () => {
     if (!explanation.trim() || disabled) return
     cleanupPlayback(false)
@@ -95,29 +139,20 @@ export function useExplanationAudio(params: UseExplanationAudioParams) {
   }
 
   return {
-    status,
-    setStatus,
-    activeMode,
-    speed,
-    errorMessage,
-    canOfferBrowserFallback,
-    setCanOfferBrowserFallback,
-    liveAnnouncement,
-    setLiveAnnouncement,
-    cleanupPlayback,
-    startCloudNarration,
-    startBrowserFallback,
+    ...state,
     handlePauseResume: () =>
       toggleActivePlayback(audioRef.current, requestSeqRef, playback, startBrowserFallback),
     handleSpeedChange: (s: PlaybackSpeed) =>
       applySpeedChange(
         s,
-        activeMode,
-        status,
+        state.activeMode,
+        state.status,
         speedRef,
         audioRef.current,
-        setSpeed,
+        state.setSpeed,
         startBrowserFallback
       ),
+    startCloudNarration,
+    startBrowserFallback,
   }
 }

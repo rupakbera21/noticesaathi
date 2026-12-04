@@ -180,13 +180,17 @@ export function AudioSpeedControls({
 
 export function AudioErrorBanner({
   errorMessage,
+  requiresReload = false,
   canOfferBrowserFallback,
   onRetry,
+  onReload,
   onFallback,
 }: {
   errorMessage: string
+  requiresReload?: boolean
   canOfferBrowserFallback: boolean
   onRetry: () => void
+  onReload?: () => void
   onFallback: () => void
 }) {
   return (
@@ -197,14 +201,25 @@ export function AudioErrorBanner({
     >
       <span>{errorMessage}</span>
       <div className="flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          onClick={onRetry}
-          data-testid="audio-retry-btn"
-          className="min-h-[32px] rounded-md border border-amber-400 px-2.5 py-1 text-xs font-semibold hover:bg-amber-100/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-amber-700 dark:hover:bg-amber-950/40 cursor-pointer"
-        >
-          Retry
-        </button>
+        {requiresReload ? (
+          <button
+            type="button"
+            onClick={() => (onReload ?? (() => window.location.reload()))()}
+            data-testid="audio-reload-btn"
+            className="min-h-[32px] rounded-md border border-amber-400 px-2.5 py-1 text-xs font-semibold hover:bg-amber-100/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-amber-700 dark:hover:bg-amber-950/40 cursor-pointer"
+          >
+            Reload page
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={onRetry}
+            data-testid="audio-retry-btn"
+            className="min-h-[32px] rounded-md border border-amber-400 px-2.5 py-1 text-xs font-semibold hover:bg-amber-100/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-amber-700 dark:hover:bg-amber-950/40 cursor-pointer"
+          >
+            Retry
+          </button>
+        )}
         {canOfferBrowserFallback && (
           <button
             type="button"

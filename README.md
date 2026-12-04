@@ -129,22 +129,22 @@ Visit `http://localhost:3000` to interact with NoticeSaathi.
 
 ### Environment Variables
 
-| Variable                   | Required | Description                                                                   | Default                 |
-| -------------------------- | -------- | ----------------------------------------------------------------------------- | ----------------------- |
-| `GEMINI_API_KEY`           | **Yes**  | Google AI Studio API key                                                      | —                       |
-| `GROQ_API_KEY`             | **Yes**  | Groq Cloud API key                                                            | —                       |
-| `UPSTASH_REDIS_REST_URL`   | **Yes**  | Upstash Redis REST URL                                                        | —                       |
-| `UPSTASH_REDIS_REST_TOKEN` | **Yes**  | Upstash Redis REST Token                                                      | —                       |
-| `OLOSTEP_API_KEY`          | Optional | Olostep API key for the owner-run source refresh                              | —                       |
-| `GEMINI_MODEL`             | Optional | Custom Gemini model                                                           | `gemini-3.5-flash-lite` |
-| `GROQ_MODEL`               | Optional | Custom Groq model                                                             | `openai/gpt-oss-120b`   |
-| `TTS_PROVIDER`             | Optional | Select `elevenlabs` or `google`; leave unset to detect configured credentials | —                       |
-| `ELEVENLABS_API_KEY`       | Optional | ElevenLabs API key for multilingual audio                                     | —                       |
-| `ELEVENLABS_MODEL_ID`      | Optional | ElevenLabs model ID                                                           | `eleven_v3`             |
-| `ELEVENLABS_VOICE_ID_EN`   | Optional | ElevenLabs voice ID for English                                               | —                       |
-| `ELEVENLABS_VOICE_ID_HI`   | Optional | ElevenLabs voice ID for Hindi                                                 | —                       |
-| `ELEVENLABS_VOICE_ID_BN`   | Optional | ElevenLabs voice ID for Bengali                                               | —                       |
-| `GOOGLE_CLOUD_TTS_API_KEY` | Optional | Google Cloud TTS API key (when `TTS_PROVIDER=google`)                         | —                       |
+| Variable                   | Required | Description                                                                                                                                                             | Default                 |
+| -------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| `GEMINI_API_KEY`           | **Yes**  | Google AI Studio API key                                                                                                                                                | —                       |
+| `GROQ_API_KEY`             | **Yes**  | Groq Cloud API key                                                                                                                                                      | —                       |
+| `UPSTASH_REDIS_REST_URL`   | **Yes**  | Upstash Redis REST URL                                                                                                                                                  | —                       |
+| `UPSTASH_REDIS_REST_TOKEN` | **Yes**  | Upstash Redis REST Token                                                                                                                                                | —                       |
+| `OLOSTEP_API_KEY`          | Optional | Olostep API key for the owner-run source refresh                                                                                                                        | —                       |
+| `GEMINI_MODEL`             | Optional | Custom Gemini model                                                                                                                                                     | `gemini-3.5-flash-lite` |
+| `GROQ_MODEL`               | Optional | Custom Groq model                                                                                                                                                       | `openai/gpt-oss-120b`   |
+| `TTS_PROVIDER`             | Optional | Select `elevenlabs` or `google`; leave unset to keep Google when configured or use ElevenLabs when only ElevenLabs is configured (unsupported values disable cloud TTS) | —                       |
+| `ELEVENLABS_API_KEY`       | Optional | ElevenLabs API key for multilingual audio                                                                                                                               | —                       |
+| `ELEVENLABS_MODEL_ID`      | Optional | ElevenLabs model ID                                                                                                                                                     | `eleven_v3`             |
+| `ELEVENLABS_VOICE_ID_EN`   | Optional | ElevenLabs voice ID for English                                                                                                                                         | —                       |
+| `ELEVENLABS_VOICE_ID_HI`   | Optional | ElevenLabs voice ID for Hindi                                                                                                                                           | —                       |
+| `ELEVENLABS_VOICE_ID_BN`   | Optional | ElevenLabs voice ID for Bengali                                                                                                                                         | —                       |
+| `GOOGLE_CLOUD_TTS_API_KEY` | Optional | Google Cloud TTS API key (when `TTS_PROVIDER=google`)                                                                                                                   | —                       |
 
 ---
 
@@ -161,7 +161,7 @@ NoticeSaathi includes an optional **Listen to explanation** control (`src/compon
 - **Provider Retention**: ElevenLabs retention depends on the plan. Google Cloud Text-to-Speech does not log customer TTS text or audio.
 - **Browser Fallback**: When cloud TTS is unconfigured or unavailable, users can opt into their browser's `speechSynthesis` API (updated via `voiceschanged`) only if a matching language voice is installed. Browser/OS voices may use remote speech services depending on the user's device.
 - **Limits**: Requests are capped at 8,000 characters (chunked at 1,000-character sentence/paragraph boundaries, max 8 chunks) and bounded by rate limits and server concurrency.
-- **Configuration and rollback**: ElevenLabs is preferred when configured. If `TTS_PROVIDER` is unset and only Google is configured, narration uses Google. To pin a provider, set `TTS_PROVIDER` to `elevenlabs` or `google` and keep its credentials. There is no fallback to another provider after a synthesis error. Both providers require Upstash Redis for cloud narration.
+- **Configuration and rollback**: When `TTS_PROVIDER` is unset and Google credentials are configured, NoticeSaathi stays on Google even if `ELEVENLABS_API_KEY` is added, so operators can stage and verify credentials before setting `TTS_PROVIDER=elevenlabs`. If `TTS_PROVIDER` is unset and only ElevenLabs is configured, narration uses ElevenLabs. Unsupported `TTS_PROVIDER` values disable cloud TTS (`503 TTS_UNAVAILABLE`) rather than silently falling back to ElevenLabs. To pin a provider, set `TTS_PROVIDER` to `elevenlabs` or `google` and keep its credentials. There is no fallback to another provider after a synthesis error. During a provider change (`409 TTS_PROVIDER_CHANGED`) or a rollback to an older `/api/tts` schema (`400`), the player prompts the user with a **Reload page** action (and browser-voice fallback when available) instead of retrying the incompatible request. Both providers require Upstash Redis for cloud narration.
 
 ## Verification & Quality Gates
 

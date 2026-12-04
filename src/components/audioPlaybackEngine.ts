@@ -17,11 +17,13 @@ export interface AudioStateCallbacks {
   setStatus: (s: PlayerStatus) => void
   setActiveMode: (m: ActiveMode) => void
   setErrorMessage: (m: string | null) => void
+  setRequiresReload: (r: boolean) => void
   setLiveAnnouncement: (m: string) => void
-  failWith: (m: string) => void
+  failWith: (m: string, requiresReload?: boolean) => void
 }
 
-type TtsFetchResult = { ok: true; blob: Blob } | { ok: false; errorMessage: string }
+type TtsFetchResult =
+  { ok: true; blob: Blob } | { ok: false; errorMessage: string; requiresReload?: boolean }
 
 const TTS_CODE_MESSAGES = {
   TTS_UNAVAILABLE:
@@ -40,13 +42,31 @@ const TTS_CODE_MESSAGES = {
   TTS_INVALID_INPUT: 'This explanation could not be prepared for speech.',
 } as const
 
-function mapHttpError(status: number, code?: string): string {
+function mapHttpError(
+  status: number,
+  code?: string
+): { errorMessage: string; requiresReload: boolean } {
+  if (code === 'TTS_PROVIDER_CHANGED') {
+    return { errorMessage: TTS_CODE_MESSAGES.TTS_PROVIDER_CHANGED, requiresReload: true }
+  }
   const known = code ? (TTS_CODE_MESSAGES as Record<string, string | undefined>)[code] : undefined
-  if (known) return known
-  if (status === 429) return TTS_CODE_MESSAGES.TTS_RATE_LIMITED
-  if (status === 503) return TTS_CODE_MESSAGES.TTS_UNAVAILABLE
-  if (status === 504) return TTS_CODE_MESSAGES.TTS_TIMEOUT
-  return 'Audio isn’t available right now. You can still read the explanation.'
+  if (known) return { errorMessage: known, requiresReload: false }
+  if (status === 400) {
+    return {
+      errorMessage:
+        'The speech service version changed. Reload the page to continue, or use a browser voice.',
+      requiresReload: true,
+    }
+  }
+  if (status === 429)
+    return { errorMessage: TTS_CODE_MESSAGES.TTS_RATE_LIMITED, requiresReload: false }
+  if (status === 503)
+    return { errorMessage: TTS_CODE_MESSAGES.TTS_UNAVAILABLE, requiresReload: false }
+  if (status === 504) return { errorMessage: TTS_CODE_MESSAGES.TTS_TIMEOUT, requiresReload: false }
+  return {
+    errorMessage: 'Audio isn’t available right now. You can still read the explanation.',
+    requiresReload: false,
+  }
 }
 
 async function fetchTtsAudioBlob(
@@ -69,7 +89,7 @@ async function fetchTtsAudioBlob(
     } catch {
       // Ignore non-JSON error payload
     }
-    return { ok: false, errorMessage: mapHttpError(res.status, code) }
+    return { ok: false, ...mapHttpError(res.status, code) }
   }
   const blob = await res.blob()
   if (!blob || blob.size === 0) {
@@ -155,6 +175,7 @@ export async function runCloudFetchAndPlay(params: {
   abortRef.current = controller
   cb.setStatus('loading')
   cb.setErrorMessage(null)
+  cb.setRequiresReload(false)
   params.setCanOfferBrowserFallback(false)
   cb.setLiveAnnouncement(`Preparing ${LANGUAGE_META[language].label} audio.`)
   try {
@@ -166,7 +187,7 @@ export async function runCloudFetchAndPlay(params: {
     )
     if (requestSeqRef.current !== seq || controller.signal.aborted) return
     if (!result.ok) {
-      return cb.failWith(result.errorMessage)
+      return cb.failWith(result.errorMessage, result.requiresReload)
     }
     const objectUrl = URL.createObjectURL(result.blob)
     cacheRef.current.set(cacheKey, objectUrl)

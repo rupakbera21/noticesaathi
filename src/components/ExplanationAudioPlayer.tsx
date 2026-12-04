@@ -116,6 +116,7 @@ function AudioPlayerPanel({
       {audio.status === 'error' && audio.errorMessage && (
         <AudioErrorBanner
           errorMessage={audio.errorMessage}
+          requiresReload={audio.requiresReload}
           canOfferBrowserFallback={audio.canOfferBrowserFallback}
           onRetry={onRetry}
           onFallback={audio.startBrowserFallback}

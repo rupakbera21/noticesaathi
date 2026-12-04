@@ -158,6 +158,27 @@ describe('POST /api/tts', () => {
     expect(mockAdmit).toHaveBeenCalledTimes(1)
   })
 
+  it('returns 503 TTS_UNAVAILABLE when TTS_PROVIDER is unsupported even if speechProvider differs', async () => {
+    const prevProvider = process.env['TTS_PROVIDER']
+    process.env['TTS_PROVIDER'] = 'azure'
+    try {
+      const req = new NextRequest('http://localhost:3000/api/tts', {
+        method: 'POST',
+        body: JSON.stringify({
+          text: 'Notice explanation.',
+          language: 'en',
+          speechProvider: 'elevenlabs',
+        }),
+      })
+      const res = await POST(req)
+      expect(res.status).toBe(503)
+      expect(await res.json()).toMatchObject({ code: 'TTS_UNAVAILABLE' })
+    } finally {
+      if (prevProvider === undefined) delete process.env['TTS_PROVIDER']
+      else process.env['TTS_PROVIDER'] = prevProvider
+    }
+  })
+
   it('fails closed when the narration synthesis budget is unavailable', async () => {
     const synthesize = jest.fn()
     _setTtsProviderForTesting({

@@ -370,4 +370,50 @@ describe('ExplanationAudioPlayer', () => {
     unmount()
     expect(removeEventListener).toHaveBeenCalledWith('voiceschanged', expect.any(Function))
   })
+
+  it.each([
+    [
+      'rollback 400 schema rejection',
+      400,
+      {
+        error: 'Invalid narration request',
+        issues: [{ code: 'unrecognized_keys', keys: ['speechProvider'] }],
+      },
+      'Reload the page to continue',
+    ],
+    [
+      '409 provider mismatch',
+      409,
+      {
+        error: 'Speech provider changed. Reload to review the current provider.',
+        code: 'TTS_PROVIDER_CHANGED',
+      },
+      'Reload the page to review the new provider before playing audio',
+    ],
+  ])(
+    'offers a reload recovery path instead of Retry on %s',
+    async (_label, status, body, expectedText) => {
+      global.fetch = jest.fn().mockResolvedValue({
+        ok: false,
+        status,
+        json: async () => body,
+      })
+
+      render(
+        <ExplanationAudioPlayer
+          speechProvider="elevenlabs"
+          explanation="Notice explanation."
+          language="en"
+        />
+      )
+
+      fireEvent.click(screen.getByTestId('listen-explanation-btn'))
+      fireEvent.click(screen.getByTestId('confirm-cloud-audio-btn'))
+
+      const errorBanner = await screen.findByTestId('audio-error-state')
+      expect(errorBanner).toHaveTextContent(expectedText)
+      expect(screen.getByTestId('audio-reload-btn')).toBeInTheDocument()
+      expect(screen.queryByTestId('audio-retry-btn')).not.toBeInTheDocument()
+    }
+  )
 })

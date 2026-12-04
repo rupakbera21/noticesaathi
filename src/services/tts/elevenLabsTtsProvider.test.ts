@@ -91,11 +91,29 @@ describe('ElevenLabsTtsProvider', () => {
     delete process.env['ELEVENLABS_API_KEY']
     process.env['GOOGLE_CLOUD_TTS_API_KEY'] = 'test-google'
     expect(getTtsProvider().id).toBe('google-cloud-tts')
+
+    // Adding ElevenLabs credentials while TTS_PROVIDER is unset must not switch active traffic away from Google
+    process.env['ELEVENLABS_API_KEY'] = 'el-test-key'
+    expect(getTtsProvider().id).toBe('google-cloud-tts')
+
     process.env['TTS_PROVIDER'] = 'elevenlabs'
     expect(getTtsProvider().id).toBe('elevenlabs')
     process.env['TTS_PROVIDER'] = 'google'
-    process.env['ELEVENLABS_API_KEY'] = 'el-test-key'
     expect(getTtsProvider().id).toBe('google-cloud-tts')
+  })
+
+  it('disables cloud TTS safely when TTS_PROVIDER is an unsupported value', async () => {
+    process.env['TTS_PROVIDER'] = 'unsupported-provider'
+    process.env['ELEVENLABS_API_KEY'] = 'el-test-key'
+    process.env['GOOGLE_CLOUD_TTS_API_KEY'] = 'test-google'
+
+    const provider = getTtsProvider()
+    expect(provider.id).toBe('unconfigured')
+    expect(provider.isConfigured()).toBe(false)
+    await expect(provider.synthesize({ text: 'Sample.', language: 'en' })).rejects.toMatchObject({
+      status: 503,
+      code: 'TTS_UNAVAILABLE',
+    })
   })
 
   it('maps 401, 403/404 voice access, quota_exceeded, and 429 to distinct safe errors', async () => {
