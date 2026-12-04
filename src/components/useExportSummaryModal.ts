@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState, type RefObject } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import {
   buildDefaultEditableDraft,
   buildDocumentChecklist,
@@ -136,33 +136,50 @@ function useEditableExportDraft(
   initialDraftText?: string,
   onDraftTextChange?: (next: string) => void
 ) {
-  const [editedDraft, setEditedDraft] = useState<string | null>(null)
+  const [editedDraft, setEditedDraft] = useState<{
+    text: string
+    externalAtStart: string | undefined
+  } | null>(null)
   const [pendingDraft, setPendingDraft] = useState<{
     text: string
     details: PersonalDetailsReview
   } | null>(null)
   const draftRevision = useRef(0)
 
-  const draftText = editedDraft ?? (initialDraftText || defaultDraft)
+  // Count committed changes, including a draft changing away from and back to its original text.
+  useLayoutEffect(() => {
+    draftRevision.current += 1
+  }, [initialDraftText])
+
+  const draftText = editedDraft?.text ?? (initialDraftText || defaultDraft)
   const refreshedDraft =
     pendingDraft && personalDetailsMatch(pendingDraft.details, personalDetails)
       ? pendingDraft.text
       : null
   const hasNewerDraft = Boolean(
     (refreshedDraft !== null && refreshedDraft !== draftText) ||
-    (editedDraft !== null && initialDraftText && initialDraftText !== editedDraft)
+    (editedDraft &&
+      initialDraftText &&
+      initialDraftText !== editedDraft.externalAtStart &&
+      initialDraftText !== editedDraft.text)
   )
 
-  const updateDraft = (next: string) => {
+  const updateDraft = (next: string, startNewDraft = false) => {
     draftRevision.current += 1
-    setEditedDraft(next)
+    setEditedDraft(previous => ({
+      text: next,
+      externalAtStart:
+        startNewDraft || !previous || initialDraftText === previous.text
+          ? initialDraftText
+          : previous.externalAtStart,
+    }))
     onDraftTextChange?.(next)
   }
 
   const acceptNewerDraft = () => {
     setPendingDraft(null)
     if (refreshedDraft !== null && refreshedDraft !== draftText) {
-      updateDraft(refreshedDraft)
+      updateDraft(refreshedDraft, true)
     } else {
       draftRevision.current += 1
       setEditedDraft(null)
@@ -175,7 +192,7 @@ function useEditableExportDraft(
       return
     }
     setPendingDraft(null)
-    updateDraft(text)
+    updateDraft(text, true)
   }
 
   return { draftText, hasNewerDraft, acceptNewerDraft, updateDraft, draftRevision, onDraftReady }

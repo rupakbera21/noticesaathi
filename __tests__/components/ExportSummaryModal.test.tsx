@@ -299,6 +299,56 @@ describe('ExportSummaryModal', () => {
     }
   )
 
+  it.each(['new external draft', 'reverted external change'])(
+    'keeps a refresh pending after an external change (%s)',
+    async scenario => {
+      const origFetch = global.fetch
+      let resolveFetch!: (value: unknown) => void
+      global.fetch = jest.fn(
+        () =>
+          new Promise(resolve => {
+            resolveFetch = resolve
+          })
+      ) as unknown as typeof fetch
+      const onDraftTextChange = jest.fn()
+      const props = {
+        analysis: sampleAnalysis,
+        isOpen: true,
+        onClose: jest.fn(),
+        onDraftTextChange,
+      }
+      const startingDraft = 'Original external draft'
+      const newerDraft = 'Another reply from the Reply Drafter'
+      const generated = 'Structured refresh result'
+      try {
+        const { rerender } = render(
+          <ExportSummaryModal {...props} initialDraftText={startingDraft} />
+        )
+        fireEvent.click(screen.getByTestId('export-generate-draft-btn'))
+        rerender(<ExportSummaryModal {...props} initialDraftText={newerDraft} />)
+        if (scenario === 'reverted external change') {
+          rerender(<ExportSummaryModal {...props} initialDraftText={startingDraft} />)
+        }
+
+        await act(async () => {
+          resolveFetch({
+            ok: true,
+            json: async () => ({ success: true, draft: { fullReplyText: generated } }),
+          })
+        })
+
+        const textarea = screen.getByTestId('export-draft-reply-textarea')
+        expect(textarea).toHaveValue(scenario === 'new external draft' ? newerDraft : startingDraft)
+        expect(onDraftTextChange).not.toHaveBeenCalled()
+        fireEvent.click(screen.getByRole('button', { name: 'Load newer generated draft' }))
+        expect(textarea).toHaveValue(generated)
+        expect(onDraftTextChange).toHaveBeenCalledWith(generated)
+      } finally {
+        global.fetch = origFetch
+      }
+    }
+  )
+
   it('preserves focus across onClose identity changes and surfaces newer external drafts without clobbering manual edits', () => {
     const { rerender } = render(
       <ExportSummaryModal
@@ -314,6 +364,8 @@ describe('ExportSummaryModal', () => {
     expect(document.activeElement).toBe(textarea)
 
     fireEvent.change(textarea, { target: { value: 'User manual edit' } })
+    expect(screen.queryByTestId('newer-external-draft-banner')).not.toBeInTheDocument()
+
     rerender(
       <ExportSummaryModal
         analysis={sampleAnalysis}
@@ -325,6 +377,8 @@ describe('ExportSummaryModal', () => {
 
     expect(document.activeElement).toBe(textarea)
     expect(textarea).toHaveValue('User manual edit')
+    expect(screen.getByTestId('newer-external-draft-banner')).toBeInTheDocument()
+    fireEvent.change(textarea, { target: { value: 'Continued manual edit' } })
     expect(screen.getByTestId('newer-external-draft-banner')).toBeInTheDocument()
 
     fireEvent.click(screen.getByTestId('load-newer-draft-btn'))
