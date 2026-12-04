@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react'
 import type { ChecklistItem, ExportSummaryData } from '@/domain/exportSummary'
+import { EditableDraftBlock } from './EditableDraftBlock'
 
 function SummaryAmountsAndDeadline({ summary }: { summary: ExportSummaryData }) {
   return (
@@ -206,6 +207,8 @@ export function ExportSummarySections({
   questions,
   draftText,
   draftLoading,
+  hasNewerExternalDraft = false,
+  onAcceptExternalDraft,
   onToggleChecklist,
   onAddChecklistItem,
   onAddQuestion,
@@ -217,6 +220,8 @@ export function ExportSummarySections({
   questions: string[]
   draftText: string
   draftLoading: boolean
+  hasNewerExternalDraft?: boolean
+  onAcceptExternalDraft?: () => void
   onToggleChecklist: (id: string) => void
   onAddChecklistItem: (label: string) => void
   onAddQuestion: (question: string) => void
@@ -233,33 +238,14 @@ export function ExportSummarySections({
         onAddItem={onAddChecklistItem}
       />
       <CaQuestionsBlock questions={questions} onAddQuestion={onAddQuestion} />
-      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-raised)] p-3.5 text-xs space-y-2">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <label
-            htmlFor="export-draft-reply-textarea"
-            className="font-bold uppercase tracking-wider text-[var(--color-primary)]"
-          >
-            Editable Draft Reply
-          </label>
-          <button
-            type="button"
-            onClick={onGenerateStructuredDraft}
-            disabled={draftLoading}
-            className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-primary)] hover:border-[var(--border-strong)] disabled:opacity-50"
-            data-testid="export-generate-draft-btn"
-          >
-            {draftLoading ? 'Drafting...' : 'Refresh Structured Draft'}
-          </button>
-        </div>
-        <textarea
-          id="export-draft-reply-textarea"
-          rows={7}
-          value={draftText}
-          onChange={e => onDraftChange(e.target.value)}
-          className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] p-3 font-mono text-xs text-[var(--text-primary)] focus:border-[var(--primary-action)] focus:outline-none"
-          data-testid="export-draft-reply-textarea"
-        />
-      </div>
+      <EditableDraftBlock
+        draftText={draftText}
+        draftLoading={draftLoading}
+        hasNewerExternalDraft={hasNewerExternalDraft}
+        onAcceptExternalDraft={onAcceptExternalDraft}
+        onDraftChange={onDraftChange}
+        onGenerateStructuredDraft={onGenerateStructuredDraft}
+      />
     </div>
   )
 }

@@ -103,22 +103,33 @@ async function submitNoticeAnalysis(params: {
   return data as AnalysisResponse
 }
 
-function useNoticeModals() {
+function useNoticeModals(analysis: AnalysisResponse | null) {
   const [isDraftModalOpen, setIsDraftModalOpen] = useState(false)
   const [isExportModalOpen, setIsExportModalOpen] = useState(false)
   const [draftReplyText, setDraftReplyText] = useState('')
+  const analysisRef = React.useRef<AnalysisResponse | null>(analysis)
+  useEffect(() => {
+    analysisRef.current = analysis
+  }, [analysis])
   const resetModals = React.useCallback(() => {
+    analysisRef.current = null
     setIsDraftModalOpen(false)
     setIsExportModalOpen(false)
     setDraftReplyText('')
   }, [])
+  const updateDraftForCurrent = React.useCallback(
+    (next: string) => {
+      if (analysisRef.current === analysis) setDraftReplyText(next)
+    },
+    [analysis]
+  )
   return {
     isDraftModalOpen,
     setIsDraftModalOpen,
     isExportModalOpen,
     setIsExportModalOpen,
     draftReplyText,
-    setDraftReplyText,
+    updateDraftForCurrent,
     resetModals,
   }
 }
@@ -133,7 +144,7 @@ function useNoticeState() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [analysis, setAnalysis] = useState<AnalysisResponse | null>(null)
-  const modals = useNoticeModals()
+  const modals = useNoticeModals(analysis)
   const { resetModals } = modals
 
   const invalidate = React.useCallback(() => {
@@ -275,7 +286,7 @@ export function NoticeAnalyzer({ speechProvider }: { speechProvider: SpeechProvi
         onCloseDraftModal={() => state.setIsDraftModalOpen(false)}
         onOpenExportModal={() => state.setIsExportModalOpen(true)}
         onCloseExportModal={() => state.setIsExportModalOpen(false)}
-        onDraftReplyTextChange={state.setDraftReplyText}
+        onDraftReplyTextChange={state.updateDraftForCurrent}
       />
     </div>
   )

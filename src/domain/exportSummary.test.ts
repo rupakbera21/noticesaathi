@@ -323,4 +323,73 @@ describe('Export Summary Domain Logic', () => {
       'No statutory citations retrieved.'
     )
   })
+
+  it('redacts both original and reviewed identifiers across all exported text sections when masking is enabled', () => {
+    const details = {
+      ...createInitialPersonalDetails(baseNotice),
+      taxpayerTradeName: 'Corrected Trade Name Ltd',
+      taxpayerGstin: '29NEWGS1234R1Z5',
+      noticeReferenceNumber: 'NEW/REF/2026/01',
+      maskSensitiveFields: true,
+    }
+    const summary = buildExportSummaryData({
+      analysis: {
+        ...baseAnalysis,
+        notice: {
+          ...baseNotice,
+          statedGrounds: ['Mismatch for 07TESTU9999R1Z9 and Corrected Trade Name Ltd'],
+          deadlinePhrase: 'within 30 days of ASMT10/DL/2024/0912',
+          amountSources: {
+            taxDemand: {
+              status: 'uncertain',
+              phrase: 'Tax for M/s Apex Synthetic Supplies unclear',
+            },
+          },
+        },
+        totals: {
+          ...baseAnalysis.totals,
+          isConsistent: false,
+          discrepancyMessage: 'Total mismatch for 29NEWGS1234R1Z5',
+        },
+        escalation: {
+          shouldEscalate: true,
+          riskLevel: 'HIGH',
+          reasons: ['High exposure for M/s Apex Synthetic Supplies'],
+          recommendedActions: ['Verify ASMT10/DL/2024/0912 before filing'],
+        },
+        orchestration: {
+          providerUsed: 'GEMINI',
+          discrepancyFlags: [{ message: 'Flagged 07TESTU9999R1Z9 mismatch' }],
+          grounding: { unverifiedCitations: [] },
+        },
+      },
+      personalDetails: details,
+      checklist: [
+        {
+          id: 'doc-1',
+          label: 'Invoices for Corrected Trade Name Ltd (07TESTU9999R1Z9)',
+          source: 'Requested in notice',
+          checked: true,
+        },
+      ],
+      questionsForCa: ['Confirm liability for NEW/REF/2026/01 and M/s Apex Synthetic Supplies?'],
+      draftReplyText: 'Reply for 07TESTU9999R1Z9 / 29NEWGS1234R1Z5',
+    })
+
+    const md = formatExportAsMarkdown(summary)
+    for (const secret of [
+      '07TESTU9999R1Z9',
+      '29NEWGS1234R1Z5',
+      'M/s Apex Synthetic Supplies',
+      'Corrected Trade Name Ltd',
+      'ASMT10/DL/2024/0912',
+      'NEW/REF/2026/01',
+    ]) {
+      expect(md).not.toContain(secret)
+    }
+    expect(md).toContain('07***********Z9')
+    expect(md).toContain('29***********Z5')
+    expect(md).toContain('[REDACTED TAXPAYER]')
+    expect(md).toContain('[REDACTED REF]')
+  })
 })

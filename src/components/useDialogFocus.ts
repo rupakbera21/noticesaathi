@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect } from 'react'
+import React, { useEffect, useRef } from 'react'
 
 const FOCUSABLE_SELECTOR =
   'a[href],button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled)'
@@ -10,6 +10,11 @@ export function useDialogFocus(
   onClose: () => void,
   dialog: React.RefObject<HTMLDivElement | null>
 ) {
+  const onCloseRef = useRef(onClose)
+  useEffect(() => {
+    onCloseRef.current = onClose
+  }, [onClose])
+
   useEffect(() => {
     if (!isOpen) return
     const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null
@@ -35,7 +40,7 @@ export function useDialogFocus(
           first?.focus()
         }
       }
-      if (e.key === 'Escape') onClose()
+      if (e.key === 'Escape') onCloseRef.current()
     }
 
     window.addEventListener('keydown', handleKeyDown)
@@ -43,5 +48,5 @@ export function useDialogFocus(
       window.removeEventListener('keydown', handleKeyDown)
       previous?.focus()
     }
-  }, [isOpen, onClose, dialog])
+  }, [isOpen, dialog])
 }

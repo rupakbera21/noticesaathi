@@ -65,21 +65,55 @@ export function applyPersonalDetailsMask(details: PersonalDetailsReview): Person
   }
 }
 
+function collectRedactionPairs(
+  rawDetails: PersonalDetailsReview,
+  originalNotice?: Pick<
+    ExtractedNotice,
+    'taxpayerGstin' | 'taxpayerTradeName' | 'noticeReferenceNumber'
+  >
+): Array<[string, string]> {
+  const sources = [
+    {
+      gstin: rawDetails.taxpayerGstin,
+      name: rawDetails.taxpayerTradeName,
+      ref: rawDetails.noticeReferenceNumber,
+    },
+    ...(originalNotice
+      ? [
+          {
+            gstin: originalNotice.taxpayerGstin ?? '',
+            name: originalNotice.taxpayerTradeName ?? '',
+            ref: originalNotice.noticeReferenceNumber ?? '',
+          },
+        ]
+      : []),
+  ]
+  const unique = new Map<string, string>()
+  for (const s of sources) {
+    const entries: Array<[string, string]> = [
+      [s.gstin.trim(), maskGstin(s.gstin)],
+      [s.name.trim(), '[REDACTED TAXPAYER]'],
+      [s.ref.trim(), '[REDACTED REF]'],
+    ]
+    for (const [orig, repl] of entries) {
+      if (orig.length >= 4 && repl && !unique.has(orig)) unique.set(orig, repl)
+    }
+  }
+  return Array.from(unique.entries()).sort((a, b) => b[0].length - a[0].length)
+}
+
 export function redactTextWithPersonalDetails(
   text: string,
-  rawDetails: PersonalDetailsReview
+  rawDetails: PersonalDetailsReview,
+  originalNotice?: Pick<
+    ExtractedNotice,
+    'taxpayerGstin' | 'taxpayerTradeName' | 'noticeReferenceNumber'
+  >
 ): string {
   if (!rawDetails.maskSensitiveFields || !text) return text
-  const pairs: Array<[string, string]> = [
-    [rawDetails.taxpayerGstin.trim(), maskGstin(rawDetails.taxpayerGstin)],
-    [rawDetails.taxpayerTradeName.trim(), '[REDACTED TAXPAYER]'],
-    [rawDetails.noticeReferenceNumber.trim(), '[REDACTED REF]'],
-  ]
   let output = text
-  for (const [original, replacement] of pairs) {
-    if (original.length >= 4 && replacement) {
-      output = output.split(original).join(replacement)
-    }
+  for (const [original, replacement] of collectRedactionPairs(rawDetails, originalNotice)) {
+    output = output.split(original).join(replacement)
   }
   return output
 }
@@ -196,6 +230,17 @@ function getFraudStatusLabel(notice: ExtractedNotice): string {
   return 'Not established'
 }
 
+function redactEscalation(
+  escalation: ExportSummaryData['escalation'],
+  redact: (value: string) => string
+): ExportSummaryData['escalation'] {
+  return {
+    ...escalation,
+    reasons: (escalation.reasons ?? []).map(redact),
+    recommendedActions: (escalation.recommendedActions ?? []).map(redact),
+  }
+}
+
 export function buildExportSummaryData(
   params: Parameters<typeof buildExportSummaryInternal>[0]
 ): ExportSummaryData {
@@ -213,6 +258,10 @@ function buildExportSummaryInternal(params: {
   const { analysis, personalDetails, checklist, questionsForCa, draftReplyText } = params
   const { notice, totals, escalation, citations, orchestration } = analysis
   const resolvedDeadline = resolveReviewedDeadline(notice, personalDetails, analysis.deadline)
+  const redact = (value: string) => redactTextWithPersonalDetails(value, personalDetails, notice)
+  const totalsNote = totals.isConsistent
+    ? 'Line items agree within ₹1 rounding tolerance.'
+    : totals.discrepancyMessage || 'Incomplete breakdown — total cannot be verified.'
 
   return {
     generatedAtIso: params.generatedAtIso ?? new Date().toISOString().slice(0, 10),
@@ -222,16 +271,14 @@ function buildExportSummaryInternal(params: {
       noticeTypeDescription: notice.noticeTypeDescription,
       processingProvider: orchestration?.providerUsed ?? 'Rules',
       fraudStatusLabel: getFraudStatusLabel(notice),
-      statedGrounds: notice.statedGrounds,
-      discrepancyFlags: orchestration?.discrepancyFlags.map(f => f.message) ?? [],
+      statedGrounds: notice.statedGrounds.map(redact),
+      discrepancyFlags: (orchestration?.discrepancyFlags ?? []).map(f => redact(f.message)),
     },
     statedAmounts: {
       rows: buildAmountRows(notice),
       totalsConsistent: totals.isConsistent,
-      totalsNote: totals.isConsistent
-        ? 'Line items agree within ₹1 rounding tolerance.'
-        : totals.discrepancyMessage || 'Incomplete breakdown — total cannot be verified.',
-      uncertainties: buildAmountUncertainties(notice),
+      totalsNote: redact(totalsNote),
+      uncertainties: buildAmountUncertainties(notice).map(redact),
     },
     deadline: {
       status: resolvedDeadline.status,
@@ -241,10 +288,12 @@ function buildExportSummaryInternal(params: {
       summaryLabel: buildDeadlineSummaryLabel(resolvedDeadline),
       replyDaysAllowed: notice.replyDaysAllowed,
       isReceiptBased: Boolean(notice.isReceiptBased),
-      deadlinePhrase: notice.deadlinePhrase ?? null,
-      uncertainties: buildDeadlineUncertainties(notice, personalDetails, resolvedDeadline),
+      deadlinePhrase: notice.deadlinePhrase ? redact(notice.deadlinePhrase) : null,
+      uncertainties: buildDeadlineUncertainties(notice, personalDetails, resolvedDeadline).map(
+        redact
+      ),
     },
-    explanation: redactTextWithPersonalDetails(analysis.explanation, personalDetails),
+    explanation: redact(analysis.explanation),
     citations: {
       sectionsCited: notice.sectionsCited,
       rulesCited: notice.rulesCited,
@@ -252,9 +301,9 @@ function buildExportSummaryInternal(params: {
       references: citations,
       unverifiedCitations: orchestration?.grounding.unverifiedCitations ?? [],
     },
-    escalation,
-    documentChecklist: checklist,
-    questionsForCa,
-    draftReplyText: redactTextWithPersonalDetails(draftReplyText, personalDetails),
+    escalation: redactEscalation(escalation, redact),
+    documentChecklist: checklist.map(item => ({ ...item, label: redact(item.label) })),
+    questionsForCa: questionsForCa.map(redact),
+    draftReplyText: redact(draftReplyText),
   }
 }

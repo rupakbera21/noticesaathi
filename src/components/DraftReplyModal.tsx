@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { ExtractedNotice, DraftReply } from '@/schemas/notice'
 import { useDialogFocus } from './useDialogFocus'
 
@@ -158,6 +158,57 @@ function useDraftCopy(draft: DraftReply | null, setError: (value: string) => voi
 
   return { copied, handleCopy }
 }
+function useDraftGeneration(
+  notice: ExtractedNotice,
+  userNotes: string,
+  onDraftGenerated?: (fullReplyText: string) => void
+) {
+  const [loading, setLoading] = useState(false)
+  const [draft, setDraft] = useState<DraftReply | null>(null)
+  const [error, setError] = useState('')
+  const requestRef = useRef<AbortController | null>(null)
+  const currentNoticeRef = useRef(notice)
+
+  useEffect(() => {
+    currentNoticeRef.current = notice
+    requestRef.current?.abort()
+    requestRef.current = null
+  }, [notice])
+
+  useEffect(() => () => requestRef.current?.abort(), [])
+
+  async function handleGenerateDraft() {
+    requestRef.current?.abort()
+    const controller = new AbortController()
+    requestRef.current = controller
+    const requestNotice = notice
+    setError('')
+    setLoading(true)
+    try {
+      const res = await fetch('/api/draft-reply', {
+        method: 'POST',
+        signal: controller.signal,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ notice: requestNotice, userNotes }),
+      })
+      const data = await res.json()
+      if (controller.signal.aborted || currentNoticeRef.current !== requestNotice) return
+      if (!res.ok || !data.success) throw new Error('Draft generation failed. Please try again.')
+      setDraft(data.draft)
+      onDraftGenerated?.(data.draft.fullReplyText)
+    } catch {
+      if (controller.signal.aborted || currentNoticeRef.current !== requestNotice) return
+      setError('Draft generation failed. Please try again.')
+    } finally {
+      if (!controller.signal.aborted && currentNoticeRef.current === requestNotice) {
+        setLoading(false)
+      }
+    }
+  }
+
+  return { loading, draft, error, setError, handleGenerateDraft }
+}
+
 export function DraftReplyModal({
   notice,
   isOpen,
@@ -165,36 +216,16 @@ export function DraftReplyModal({
   onDraftGenerated,
 }: DraftReplyModalProps) {
   const [userNotes, setUserNotes] = useState('')
-  const [loading, setLoading] = useState(false)
-  const [draft, setDraft] = useState<DraftReply | null>(null)
-  const dialog = React.useRef<HTMLDivElement>(null)
-  const [error, setError] = useState('')
+  const dialog = useRef<HTMLDivElement>(null)
+  const { loading, draft, error, setError, handleGenerateDraft } = useDraftGeneration(
+    notice,
+    userNotes,
+    onDraftGenerated
+  )
   const { copied, handleCopy } = useDraftCopy(draft, setError)
 
   useDialogFocus(isOpen, onClose, dialog)
   if (!isOpen) return null
-
-  async function handleGenerateDraft() {
-    setError('')
-    setLoading(true)
-    try {
-      const res = await fetch('/api/draft-reply', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ notice, userNotes }),
-      })
-      const data = await res.json()
-      if (!res.ok || !data.success) throw new Error('Draft generation failed. Please try again.')
-      if (data.success) {
-        setDraft(data.draft)
-        onDraftGenerated?.(data.draft.fullReplyText)
-      }
-    } catch {
-      setError('Draft generation failed. Please try again.')
-    } finally {
-      setLoading(false)
-    }
-  }
 
   return (
     <div

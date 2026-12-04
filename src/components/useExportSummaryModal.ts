@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   buildDefaultEditableDraft,
   buildDocumentChecklist,
@@ -8,17 +8,21 @@ import {
   buildQuestionsForCa,
   ChecklistItem,
   createInitialPersonalDetails,
+  DeadlineSnapshot,
   ExportAnalysisInput,
   ExportSummaryData,
   PersonalDetailsReview,
+  resolveReviewedDeadline,
 } from '@/domain/exportSummary'
 import { formatExportAsMarkdown } from '@/domain/exportFormatters'
 import { ExtractedNotice } from '@/schemas/notice'
 
 function buildReviewedNotice(
   notice: ExtractedNotice,
-  details: PersonalDetailsReview
+  details: PersonalDetailsReview,
+  originalDeadline: DeadlineSnapshot
 ): ExtractedNotice {
+  const resolved = resolveReviewedDeadline(notice, details, originalDeadline)
   return {
     ...notice,
     taxpayerTradeName: details.taxpayerTradeName.trim() || null,
@@ -28,11 +32,28 @@ function buildReviewedNotice(
     noticeDate: details.noticeDate.trim() || null,
     serviceDate: details.serviceDate.trim() || null,
     taxPeriod: details.taxPeriod.trim() || null,
+    resolvedDeadline: {
+      status: resolved.status,
+      date: resolved.formattedDate ?? null,
+    },
   }
+}
+
+function personalDetailsMatch(a: PersonalDetailsReview, b: PersonalDetailsReview): boolean {
+  return (
+    a.taxpayerTradeName === b.taxpayerTradeName &&
+    a.taxpayerGstin === b.taxpayerGstin &&
+    a.noticeReferenceNumber === b.noticeReferenceNumber &&
+    a.issuingAuthority === b.issuingAuthority &&
+    a.noticeDate === b.noticeDate &&
+    a.serviceDate === b.serviceDate &&
+    a.taxPeriod === b.taxPeriod
+  )
 }
 
 function useExportActions(params: {
   notice: ExtractedNotice
+  originalDeadline: DeadlineSnapshot
   personalDetails: PersonalDetailsReview
   hasReviewed: boolean
   summary: ExportSummaryData
@@ -41,24 +62,46 @@ function useExportActions(params: {
   const [draftLoading, setDraftLoading] = useState(false)
   const [error, setError] = useState('')
   const [copied, setCopied] = useState(false)
+  const requestRef = useRef<AbortController | null>(null)
+  const detailsRef = useRef(params.personalDetails)
+
+  useEffect(() => {
+    detailsRef.current = params.personalDetails
+  }, [params.personalDetails])
+
+  useEffect(() => () => requestRef.current?.abort(), [])
 
   const handleGenerateStructuredDraft = async () => {
+    requestRef.current?.abort()
+    const controller = new AbortController()
+    requestRef.current = controller
+    const snapshot = params.personalDetails
     setError('')
     setDraftLoading(true)
     try {
-      const reviewedNotice = buildReviewedNotice(params.notice, params.personalDetails)
+      const reviewedNotice = buildReviewedNotice(params.notice, snapshot, params.originalDeadline)
       const res = await fetch('/api/draft-reply', {
         method: 'POST',
+        signal: controller.signal,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ notice: reviewedNotice }),
       })
       const data = await res.json()
+      if (controller.signal.aborted) return
       if (!res.ok || !data.success) throw new Error('Draft generation failed')
+      if (!personalDetailsMatch(detailsRef.current, snapshot)) {
+        setError(
+          'Personal details changed while drafting. Click Refresh Structured Draft to regenerate.'
+        )
+        return
+      }
       params.onDraftReady(data.draft.fullReplyText)
     } catch {
-      setError('Could not refresh draft from server; you can continue editing the draft below.')
+      if (!controller.signal.aborted) {
+        setError('Could not refresh draft from server; you can continue editing the draft below.')
+      }
     } finally {
-      setDraftLoading(false)
+      if (!controller.signal.aborted) setDraftLoading(false)
     }
   }
 
@@ -108,6 +151,9 @@ export function useExportSummaryController(
     [analysis.notice, personalDetails, checklist]
   )
   const draftText = editedDraft ?? (initialDraftText || defaultDraft)
+  const hasNewerExternalDraft = Boolean(
+    editedDraft !== null && initialDraftText && initialDraftText !== editedDraft
+  )
 
   const summary = useMemo(
     () =>
@@ -126,8 +172,13 @@ export function useExportSummaryController(
     onDraftTextChange?.(next)
   }
 
+  const acceptExternalDraft = () => {
+    setEditedDraft(null)
+  }
+
   const actions = useExportActions({
     notice: analysis.notice,
+    originalDeadline: analysis.deadline,
     personalDetails,
     hasReviewed,
     summary,
@@ -144,6 +195,8 @@ export function useExportSummaryController(
     questions,
     setQuestions,
     draftText,
+    hasNewerExternalDraft,
+    acceptExternalDraft,
     updateDraft,
     summary,
     ...actions,

@@ -194,4 +194,78 @@ describe('ExportSummaryModal', () => {
       global.fetch = origFetch
     }
   })
+
+  it('sends recalculated resolvedDeadline and discards stale draft if personal details change mid-request', async () => {
+    const origFetch = global.fetch
+    let resolveFetch!: (value: unknown) => void
+    let sentBody: { notice?: { resolvedDeadline?: { status: string; date: string | null } } } = {}
+    global.fetch = jest.fn((_url: string, init?: RequestInit) => {
+      sentBody = JSON.parse(String(init?.body ?? '{}'))
+      return new Promise(resolve => {
+        resolveFetch = resolve
+      })
+    }) as unknown as typeof fetch
+
+    try {
+      render(<ExportSummaryModal analysis={sampleAnalysis} isOpen={true} onClose={jest.fn()} />)
+      fireEvent.change(screen.getByTestId('review-service-date-input'), {
+        target: { value: '2024-08-15' },
+      })
+      fireEvent.click(screen.getByTestId('export-generate-draft-btn'))
+
+      expect(sentBody.notice?.resolvedDeadline).toEqual({ status: 'derived', date: '14 Sep 2024' })
+
+      // Mutate personal details before in-flight draft finishes
+      fireEvent.change(screen.getByTestId('review-trade-name-input'), {
+        target: { value: 'M/s Changed Mid Request' },
+      })
+
+      resolveFetch({
+        ok: true,
+        json: async () => ({ success: true, draft: { fullReplyText: 'Stale reply text' } }),
+      })
+
+      await waitFor(() => {
+        expect(screen.getByRole('alert')).toHaveTextContent(
+          'Personal details changed while drafting'
+        )
+      })
+      expect(screen.getByTestId('export-draft-reply-textarea')).not.toHaveValue('Stale reply text')
+    } finally {
+      global.fetch = origFetch
+    }
+  })
+
+  it('preserves focus across onClose identity changes and surfaces newer external drafts without clobbering manual edits', () => {
+    const { rerender } = render(
+      <ExportSummaryModal
+        analysis={sampleAnalysis}
+        initialDraftText="Initial external draft"
+        isOpen={true}
+        onClose={() => {}}
+      />
+    )
+
+    const textarea = screen.getByTestId('export-draft-reply-textarea')
+    textarea.focus()
+    expect(document.activeElement).toBe(textarea)
+
+    fireEvent.change(textarea, { target: { value: 'User manual edit' } })
+    rerender(
+      <ExportSummaryModal
+        analysis={sampleAnalysis}
+        initialDraftText="Newer external draft"
+        isOpen={true}
+        onClose={() => {}}
+      />
+    )
+
+    expect(document.activeElement).toBe(textarea)
+    expect(textarea).toHaveValue('User manual edit')
+    expect(screen.getByTestId('newer-external-draft-banner')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByTestId('load-newer-draft-btn'))
+    expect(textarea).toHaveValue('Newer external draft')
+    expect(screen.queryByTestId('newer-external-draft-banner')).not.toBeInTheDocument()
+  })
 })
