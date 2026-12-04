@@ -163,10 +163,10 @@ export function CursorDotTrail(props: CursorDotTrailProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const cfg = useMemo<ResolvedTrailConfig>(
     () => ({
-      color: props.color ?? '#080808',
-      darkColor: props.darkColor ?? '#FFFFFF',
-      colorInverted: props.colorInverted ?? '#FFFFFF',
-      darkColorInverted: props.darkColorInverted ?? '#080808',
+      color: props.color ?? '#4338ca',
+      darkColor: props.darkColor ?? '#b4a6ff',
+      colorInverted: props.colorInverted ?? '#ffffff',
+      darkColorInverted: props.darkColorInverted ?? '#10111a',
       size: props.size ?? 12,
       hoverSize: props.hoverSize ?? 40,
       borderWidth: props.borderWidth ?? 2,
