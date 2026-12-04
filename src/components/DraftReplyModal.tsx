@@ -1,12 +1,14 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { ExtractedNotice, DraftReply } from '@/schemas/notice'
+import { useDialogFocus } from './useDialogFocus'
 
 interface DraftReplyModalProps {
   notice: ExtractedNotice
   isOpen: boolean
   onClose: () => void
+  onDraftGenerated?: (fullReplyText: string) => void
 }
 
 function DraftReplyEditor({
@@ -138,46 +140,6 @@ function DraftModalHeader({ onClose }: { onClose: () => void }) {
   )
 }
 
-function useDialogFocus(
-  isOpen: boolean,
-  onClose: () => void,
-  dialog: React.RefObject<HTMLDivElement | null>
-) {
-  useEffect(() => {
-    if (!isOpen) return
-    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null
-    const controls = () =>
-      Array.from(
-        dialog.current?.querySelectorAll<HTMLElement>('button:not(:disabled),textarea') ?? []
-      )
-    controls()[0]?.focus()
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Tab') {
-        const nodes = controls(),
-          first = nodes[0],
-          last = nodes.at(-1)
-        if (!dialog.current?.contains(document.activeElement)) {
-          e.preventDefault()
-          first?.focus()
-          return
-        }
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault()
-          last?.focus()
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault()
-          first?.focus()
-        }
-      }
-      if (e.key === 'Escape') onClose()
-    }
-    window.addEventListener('keydown', handleKeyDown)
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown)
-      previous?.focus()
-    }
-  }, [isOpen, onClose, dialog])
-}
 function useDraftCopy(draft: DraftReply | null, setError: (value: string) => void) {
   const [copied, setCopied] = useState(false)
   async function handleCopy() {
@@ -196,37 +158,74 @@ function useDraftCopy(draft: DraftReply | null, setError: (value: string) => voi
 
   return { copied, handleCopy }
 }
-export function DraftReplyModal({ notice, isOpen, onClose }: DraftReplyModalProps) {
-  const [userNotes, setUserNotes] = useState('')
+function useDraftGeneration(
+  notice: ExtractedNotice,
+  userNotes: string,
+  onDraftGenerated?: (fullReplyText: string) => void
+) {
   const [loading, setLoading] = useState(false)
   const [draft, setDraft] = useState<DraftReply | null>(null)
-  const dialog = React.useRef<HTMLDivElement>(null)
   const [error, setError] = useState('')
-  const { copied, handleCopy } = useDraftCopy(draft, setError)
+  const requestRef = useRef<AbortController | null>(null)
+  const currentNoticeRef = useRef(notice)
 
-  useDialogFocus(isOpen, onClose, dialog)
-  if (!isOpen) return null
+  useEffect(() => {
+    currentNoticeRef.current = notice
+    requestRef.current?.abort()
+    requestRef.current = null
+  }, [notice])
+
+  useEffect(() => () => requestRef.current?.abort(), [])
 
   async function handleGenerateDraft() {
+    requestRef.current?.abort()
+    const controller = new AbortController()
+    requestRef.current = controller
+    const requestNotice = notice
     setError('')
     setLoading(true)
     try {
       const res = await fetch('/api/draft-reply', {
         method: 'POST',
+        signal: controller.signal,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ notice, userNotes }),
+        body: JSON.stringify({ notice: requestNotice, userNotes }),
       })
       const data = await res.json()
+      if (controller.signal.aborted || currentNoticeRef.current !== requestNotice) return
       if (!res.ok || !data.success) throw new Error('Draft generation failed. Please try again.')
-      if (data.success) {
-        setDraft(data.draft)
-      }
+      setDraft(data.draft)
+      onDraftGenerated?.(data.draft.fullReplyText)
     } catch {
+      if (controller.signal.aborted || currentNoticeRef.current !== requestNotice) return
       setError('Draft generation failed. Please try again.')
     } finally {
-      setLoading(false)
+      if (!controller.signal.aborted && currentNoticeRef.current === requestNotice) {
+        setLoading(false)
+      }
     }
   }
+
+  return { loading, draft, error, setError, handleGenerateDraft }
+}
+
+export function DraftReplyModal({
+  notice,
+  isOpen,
+  onClose,
+  onDraftGenerated,
+}: DraftReplyModalProps) {
+  const [userNotes, setUserNotes] = useState('')
+  const dialog = useRef<HTMLDivElement>(null)
+  const { loading, draft, error, setError, handleGenerateDraft } = useDraftGeneration(
+    notice,
+    userNotes,
+    onDraftGenerated
+  )
+  const { copied, handleCopy } = useDraftCopy(draft, setError)
+
+  useDialogFocus(isOpen, onClose, dialog)
+  if (!isOpen) return null
 
   return (
     <div

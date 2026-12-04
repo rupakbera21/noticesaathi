@@ -209,6 +209,91 @@ describe('NoticeAnalyzer Component', () => {
     expect(screen.getByTestId('draft-reply-text')).toHaveTextContent('To the Proper Officer')
   })
 
+  it('opens export summary modal and carries over generated draft reply', async () => {
+    render(<NoticeAnalyzer speechProvider="elevenlabs" />)
+    fireEvent.click(screen.getByTestId('sample-asmt10-btn'))
+    fireEvent.click(screen.getByTestId('analyze-notice-btn'))
+
+    await waitFor(() => {
+      expect(screen.getByTestId('open-draft-modal-btn')).toBeInTheDocument()
+    })
+
+    fireEvent.click(screen.getByTestId('open-draft-modal-btn'))
+    fireEvent.click(screen.getByTestId('generate-draft-btn'))
+
+    await waitFor(() => {
+      expect(screen.getByTestId('draft-reply-text')).toBeInTheDocument()
+    })
+
+    fireEvent.click(screen.getByTestId('close-modal-btn'))
+    fireEvent.click(screen.getByTestId('open-export-modal-btn'))
+
+    expect(screen.getByTestId('export-summary-modal')).toBeInTheDocument()
+    expect(screen.getByTestId('export-draft-reply-textarea')).toHaveValue(
+      'To the Proper Officer...'
+    )
+    expect(screen.getByTestId('download-md-btn')).toBeDisabled()
+  })
+
+  it('ignores stale draft-reply completion after notice is invalidated for a new analysis', async () => {
+    const { act } = await import('@testing-library/react')
+    let releaseDraft!: () => void
+    const pendingDraft = new Promise<void>(r => {
+      releaseDraft = r
+    })
+    let analyzeCount = 0
+
+    global.fetch = jest.fn(async (url: string) => {
+      if (url.includes('/api/analyze')) {
+        const idx = ++analyzeCount
+        return {
+          ok: true,
+          json: async () => ({
+            ...mockAnalysisData,
+            notice: {
+              ...mockAnalysisData.notice,
+              noticeReferenceNumber: idx === 1 ? 'FIRST-REF' : 'SECOND-REF',
+            },
+          }),
+        }
+      }
+      if (url.includes('/api/draft-reply')) {
+        await pendingDraft
+        return {
+          ok: true,
+          json: async () => ({
+            success: true,
+            draft: { fullReplyText: 'STALE FIRST NOTICE DRAFT' },
+          }),
+        }
+      }
+      return { ok: false, json: async () => ({}) }
+    }) as unknown as typeof fetch
+
+    render(<NoticeAnalyzer speechProvider="elevenlabs" />)
+    fireEvent.click(screen.getByTestId('sample-asmt10-btn'))
+    fireEvent.click(screen.getByTestId('analyze-notice-btn'))
+    await waitFor(() => expect(screen.getByText('FIRST-REF')).toBeInTheDocument())
+
+    fireEvent.click(screen.getByTestId('open-draft-modal-btn'))
+    fireEvent.click(screen.getByTestId('generate-draft-btn'))
+
+    // Start another analysis while draft request is still pending
+    fireEvent.click(screen.getByTestId('sample-drc01-btn'))
+    fireEvent.click(screen.getByTestId('analyze-notice-btn'))
+    await waitFor(() => expect(screen.getByText('SECOND-REF')).toBeInTheDocument())
+
+    await act(async () => {
+      releaseDraft()
+      await pendingDraft
+    })
+
+    fireEvent.click(screen.getByTestId('open-export-modal-btn'))
+    expect(screen.getByTestId('export-draft-reply-textarea')).not.toHaveValue(
+      'STALE FIRST NOTICE DRAFT'
+    )
+  })
+
   it('renders uncertain deadline badge when deadline info is missing or uncertain', async () => {
     const uncertainMock = {
       ...mockAnalysisData,

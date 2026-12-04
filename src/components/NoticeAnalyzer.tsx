@@ -62,6 +62,78 @@ function useSampleSelection(load: (key: SampleKey, text: string) => void) {
     return () => window.removeEventListener('noticesaathi:load-sample', handleLoadSample)
   }, [load])
 }
+function ProcessingConsentToggle({
+  processing,
+  onChange,
+}: {
+  processing: 'rules' | 'providers'
+  onChange: (next: 'rules' | 'providers') => void
+}) {
+  return (
+    <label className="block text-sm">
+      <input
+        type="checkbox"
+        checked={processing === 'providers'}
+        onChange={e => onChange(e.target.checked ? 'providers' : 'rules')}
+      />{' '}
+      Allow Gemini and, if unavailable, Groq to check the original unmasked text. Leave unchecked
+      for server-side rules only.
+    </label>
+  )
+}
+
+async function submitNoticeAnalysis(params: {
+  noticeText: string
+  processing: 'rules' | 'providers'
+  language: 'en' | 'hi' | 'bn'
+  signal: AbortSignal
+}) {
+  const res = await fetch('/api/analyze', {
+    method: 'POST',
+    signal: params.signal,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      noticeText: params.noticeText,
+      processing: params.processing,
+      language: params.language,
+    }),
+  })
+  const data = await res.json()
+  if (!res.ok) throw new Error(data.error || 'Failed to analyze notice')
+  return data as AnalysisResponse
+}
+
+function useNoticeModals(analysis: AnalysisResponse | null) {
+  const [isDraftModalOpen, setIsDraftModalOpen] = useState(false)
+  const [isExportModalOpen, setIsExportModalOpen] = useState(false)
+  const [draftReplyText, setDraftReplyText] = useState('')
+  const analysisRef = React.useRef<AnalysisResponse | null>(analysis)
+  useEffect(() => {
+    analysisRef.current = analysis
+  }, [analysis])
+  const resetModals = React.useCallback(() => {
+    analysisRef.current = null
+    setIsDraftModalOpen(false)
+    setIsExportModalOpen(false)
+    setDraftReplyText('')
+  }, [])
+  const updateDraftForCurrent = React.useCallback(
+    (next: string) => {
+      if (analysisRef.current === analysis) setDraftReplyText(next)
+    },
+    [analysis]
+  )
+  return {
+    isDraftModalOpen,
+    setIsDraftModalOpen,
+    isExportModalOpen,
+    setIsExportModalOpen,
+    draftReplyText,
+    updateDraftForCurrent,
+    resetModals,
+  }
+}
+
 function useNoticeState() {
   const current = React.useRef<AbortController | null>(null)
   const [processing, setProcessing] = useState<'rules' | 'providers'>('rules')
@@ -72,15 +144,17 @@ function useNoticeState() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [analysis, setAnalysis] = useState<AnalysisResponse | null>(null)
-  const [isDraftModalOpen, setIsDraftModalOpen] = useState(false)
+  const modals = useNoticeModals(analysis)
+  const { resetModals } = modals
 
   const invalidate = React.useCallback(() => {
     current.current?.abort()
     setAnalysis(null)
     setLoading(false)
-    setIsDraftModalOpen(false)
+    resetModals()
     setError(null)
-  }, [])
+  }, [resetModals])
+
   useSampleSelection(
     React.useCallback(
       (key, t) => {
@@ -92,6 +166,7 @@ function useNoticeState() {
       [invalidate]
     )
   )
+
   const handleAnalyze = async () => {
     if (noticeText.trim().length < 20) {
       setError('Please enter at least 20 characters of the notice text.')
@@ -102,14 +177,12 @@ function useNoticeState() {
     current.current = request
     setLoading(true)
     try {
-      const res = await fetch('/api/analyze', {
-        method: 'POST',
+      const data = await submitNoticeAnalysis({
+        noticeText,
+        processing,
+        language,
         signal: request.signal,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ noticeText, processing, language }),
       })
-      const data = await res.json()
-      if (!res.ok) throw new Error(data.error || 'Failed to analyze notice')
       if (!request.signal.aborted) setAnalysis(data)
     } catch (err: unknown) {
       if (!request.signal.aborted) setError(err instanceof Error ? err.message : 'Analysis failed')
@@ -134,8 +207,7 @@ function useNoticeState() {
     error,
     setError,
     analysis,
-    isDraftModalOpen,
-    setIsDraftModalOpen,
+    ...modals,
     handleAnalyze,
   }
 }
@@ -155,18 +227,13 @@ export function NoticeAnalyzer({ speechProvider }: { speechProvider: SpeechProvi
           state.setUploadedFile(null)
         }}
       />
-      <label className="block text-sm">
-        <input
-          type="checkbox"
-          checked={state.processing === 'providers'}
-          onChange={e => {
-            state.invalidate()
-            state.setProcessing(e.target.checked ? 'providers' : 'rules')
-          }}
-        />{' '}
-        Allow Gemini and, if unavailable, Groq to check the original unmasked text. Leave unchecked
-        for server-side rules only.
-      </label>
+      <ProcessingConsentToggle
+        processing={state.processing}
+        onChange={next => {
+          state.invalidate()
+          state.setProcessing(next)
+        }}
+      />
       <NoticeInputCard
         noticeText={state.noticeText}
         setNoticeText={t => {
@@ -212,9 +279,14 @@ export function NoticeAnalyzer({ speechProvider }: { speechProvider: SpeechProvi
         language={state.language}
         loading={state.loading}
         isDraftModalOpen={state.isDraftModalOpen}
+        isExportModalOpen={state.isExportModalOpen}
+        draftReplyText={state.draftReplyText}
         onLanguageChange={state.setLanguage}
         onOpenDraftModal={() => state.setIsDraftModalOpen(true)}
         onCloseDraftModal={() => state.setIsDraftModalOpen(false)}
+        onOpenExportModal={() => state.setIsExportModalOpen(true)}
+        onCloseExportModal={() => state.setIsExportModalOpen(false)}
+        onDraftReplyTextChange={state.updateDraftForCurrent}
       />
     </div>
   )
