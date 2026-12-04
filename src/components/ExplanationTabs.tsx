@@ -2,6 +2,7 @@
 
 import React from 'react'
 import { FormattedExplanation } from './FormattedExplanation'
+import { ExplanationAudioPlayer } from './ExplanationAudioPlayer'
 
 interface ExplanationTabsProps {
   initialExplanation: string
@@ -73,7 +74,7 @@ export function ExplanationTabs({
       data-testid="explanation-tabs"
     >
       <div
-        className="flex flex-wrap items-center justify-between border-b pb-3"
+        className="flex flex-wrap items-center justify-between gap-2 border-b pb-3"
         style={{ borderColor: 'var(--color-border)' }}
       >
         <h3 className="text-sm font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
@@ -81,6 +82,16 @@ export function ExplanationTabs({
         </h3>
         <LanguageTabButtons activeTab={currentLanguage} onTabClick={onLanguageChange} />
       </div>
+
+      {!loading && initialExplanation && (
+        <div className="mt-3">
+          <ExplanationAudioPlayer
+            explanation={initialExplanation}
+            language={currentLanguage}
+            disabled={loading}
+          />
+        </div>
+      )}
 
       <div
         className="mt-4 min-h-[120px] text-sm leading-relaxed text-slate-800 dark:text-gray-200"

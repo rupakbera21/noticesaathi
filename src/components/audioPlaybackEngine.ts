@@ -1,0 +1,209 @@
+'use client'
+
+import React from 'react'
+import { NarrationLanguage, normalizeSpeechText } from '@/services/tts/normalizeSpeechText'
+import {
+  applyAudioPitchPreservation,
+  findMatchingBrowserVoice,
+  LANGUAGE_META,
+  PlaybackSpeed,
+} from './audioPlayerUtils'
+
+export type PlayerStatus = 'idle' | 'consent' | 'loading' | 'playing' | 'paused' | 'ended' | 'error'
+export type ActiveMode = 'cloud' | 'browser' | null
+
+export interface AudioStateCallbacks {
+  setStatus: (s: PlayerStatus) => void
+  setActiveMode: (m: ActiveMode) => void
+  setErrorMessage: (m: string | null) => void
+  setLiveAnnouncement: (m: string) => void
+  failWith: (m: string) => void
+}
+
+async function fetchTtsAudioBlob(
+  explanation: string,
+  language: NarrationLanguage,
+  signal: AbortSignal
+): Promise<Blob | null> {
+  const res = await fetch('/api/tts', {
+    method: 'POST',
+    signal,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text: explanation, language }),
+  })
+  if (!res.ok) return null
+  const blob = await res.blob()
+  return blob && blob.size > 0 ? blob : null
+}
+
+export function stopActiveMedia(
+  audioRef: React.MutableRefObject<HTMLAudioElement | null>,
+  abortRef: React.MutableRefObject<AbortController | null>,
+  requestSeqRef: React.MutableRefObject<number>
+) {
+  requestSeqRef.current += 1
+  abortRef.current?.abort()
+  abortRef.current = null
+  if (audioRef.current) {
+    audioRef.current.pause()
+    audioRef.current.onended = null
+    audioRef.current.onerror = null
+    audioRef.current.src = ''
+    audioRef.current = null
+  }
+  if (typeof window !== 'undefined' && window.speechSynthesis) {
+    window.speechSynthesis.cancel()
+  }
+}
+
+async function playAudioFromUrl(
+  objectUrl: string,
+  seq: number,
+  language: NarrationLanguage,
+  speedRef: React.MutableRefObject<PlaybackSpeed>,
+  audioRef: React.MutableRefObject<HTMLAudioElement | null>,
+  requestSeqRef: React.MutableRefObject<number>,
+  cb: AudioStateCallbacks
+) {
+  if (requestSeqRef.current !== seq) return
+  const audio = new Audio(objectUrl)
+  audio.playbackRate = speedRef.current
+  applyAudioPitchPreservation(audio)
+  audio.onended = () => requestSeqRef.current === seq && cb.setStatus('ended')
+  audio.onerror = () =>
+    requestSeqRef.current === seq &&
+    cb.failWith('Audio isn’t available right now. You can still read the explanation.')
+  audioRef.current = audio
+  try {
+    await audio.play()
+    if (requestSeqRef.current !== seq) return audio.pause()
+    cb.setActiveMode('cloud')
+    cb.setStatus('playing')
+    cb.setErrorMessage(null)
+    cb.setLiveAnnouncement(`Playing ${LANGUAGE_META[language].label} narration.`)
+  } catch {
+    if (requestSeqRef.current === seq) {
+      cb.failWith('Audio playback was blocked by your browser. Click Retry to play.')
+    }
+  }
+}
+
+export async function runCloudFetchAndPlay(params: {
+  explanation: string
+  language: NarrationLanguage
+  cacheRef: React.MutableRefObject<Map<string, string>>
+  speedRef: React.MutableRefObject<PlaybackSpeed>
+  audioRef: React.MutableRefObject<HTMLAudioElement | null>
+  abortRef: React.MutableRefObject<AbortController | null>
+  requestSeqRef: React.MutableRefObject<number>
+  setCanOfferBrowserFallback: (v: boolean) => void
+  cb: AudioStateCallbacks
+}) {
+  const { explanation, language, cacheRef, speedRef, audioRef, abortRef, requestSeqRef, cb } =
+    params
+  const seq = ++requestSeqRef.current
+  const cacheKey = `${language}:${explanation}`
+  const cachedUrl = cacheRef.current.get(cacheKey)
+  if (cachedUrl) {
+    return await playAudioFromUrl(cachedUrl, seq, language, speedRef, audioRef, requestSeqRef, cb)
+  }
+
+  const controller = new AbortController()
+  abortRef.current = controller
+  cb.setStatus('loading')
+  cb.setErrorMessage(null)
+  params.setCanOfferBrowserFallback(false)
+  cb.setLiveAnnouncement(`Preparing ${LANGUAGE_META[language].label} audio.`)
+  try {
+    const blob = await fetchTtsAudioBlob(explanation, language, controller.signal)
+    if (requestSeqRef.current !== seq || controller.signal.aborted) return
+    if (!blob) {
+      return cb.failWith('Audio isn’t available right now. You can still read the explanation.')
+    }
+    const objectUrl = URL.createObjectURL(blob)
+    cacheRef.current.set(cacheKey, objectUrl)
+    await playAudioFromUrl(objectUrl, seq, language, speedRef, audioRef, requestSeqRef, cb)
+  } catch (err) {
+    if (controller.signal.aborted || requestSeqRef.current !== seq) return
+    if (!(err instanceof DOMException && err.name === 'AbortError')) {
+      cb.failWith('Audio isn’t available right now. You can still read the explanation.')
+    }
+  }
+}
+
+export function runBrowserFallback(
+  explanation: string,
+  language: NarrationLanguage,
+  speedRef: React.MutableRefObject<PlaybackSpeed>,
+  requestSeqRef: React.MutableRefObject<number>,
+  cb: AudioStateCallbacks
+) {
+  const voice = findMatchingBrowserVoice(language)
+  if (!voice) {
+    return cb.failWith(
+      `No matching ${LANGUAGE_META[language].label} voice is available in this browser. You can still read the explanation.`
+    )
+  }
+  const seq = ++requestSeqRef.current
+  const utterance = new SpeechSynthesisUtterance(normalizeSpeechText(explanation, language))
+  utterance.voice = voice
+  utterance.lang = voice.lang || LANGUAGE_META[language].bcp47Full
+  utterance.rate = speedRef.current
+  utterance.onend = () => requestSeqRef.current === seq && cb.setStatus('ended')
+  utterance.onerror = () =>
+    requestSeqRef.current === seq &&
+    cb.failWith('Audio isn’t available right now. You can still read the explanation.')
+  window.speechSynthesis.speak(utterance)
+  cb.setActiveMode('browser')
+  cb.setStatus('playing')
+  cb.setErrorMessage(null)
+  cb.setLiveAnnouncement(`Playing ${LANGUAGE_META[language].label} browser voice.`)
+}
+
+export async function toggleActivePlayback(
+  activeMode: ActiveMode,
+  status: PlayerStatus,
+  audioEl: HTMLAudioElement | null,
+  setStatus: (s: PlayerStatus) => void,
+  startBrowserFallback: () => void
+) {
+  if (activeMode === 'cloud' && audioEl) {
+    if (status === 'playing') {
+      audioEl.pause()
+      return setStatus('paused')
+    }
+    if (status === 'ended') audioEl.currentTime = 0
+    await audioEl.play()
+    return setStatus('playing')
+  }
+  if (activeMode === 'browser' && typeof window !== 'undefined' && window.speechSynthesis) {
+    if (status === 'playing') {
+      window.speechSynthesis.pause()
+      return setStatus('paused')
+    }
+    if (status === 'paused') {
+      window.speechSynthesis.resume()
+      return setStatus('playing')
+    }
+    startBrowserFallback()
+  }
+}
+
+export function applySpeedChange(
+  nextSpeed: PlaybackSpeed,
+  activeMode: ActiveMode,
+  status: PlayerStatus,
+  speedRef: React.MutableRefObject<PlaybackSpeed>,
+  audioEl: HTMLAudioElement | null,
+  setSpeed: (s: PlaybackSpeed) => void,
+  startBrowserFallback: () => void
+) {
+  speedRef.current = nextSpeed
+  setSpeed(nextSpeed)
+  if (activeMode === 'cloud' && audioEl) {
+    audioEl.playbackRate = nextSpeed
+    applyAudioPitchPreservation(audioEl)
+  } else if (activeMode === 'browser' && (status === 'playing' || status === 'paused')) {
+    startBrowserFallback()
+  }
+}
