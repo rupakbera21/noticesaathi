@@ -106,32 +106,6 @@ export function resolveTrailTarget(el: Element | null) {
   }
 }
 
-export function drawTrailPath(
-  ctx: CanvasRenderingContext2D,
-  points: TrailPoint[],
-  currentColor: string,
-  size: number,
-  trailDuration: number
-): void {
-  if (points.length <= 1) return
-  ctx.beginPath()
-  ctx.moveTo(points[0]!.x, points[0]!.y)
-  for (let i = 1; i < points.length; i++) {
-    ctx.lineTo(points[i]!.x, points[i]!.y)
-  }
-  const oldest = points[0]!
-  const newest = points[points.length - 1]!
-  const oldestOpacity = 1 - oldest.age / trailDuration
-  const gradient = ctx.createLinearGradient(oldest.x, oldest.y, newest.x, newest.y)
-  gradient.addColorStop(0, hexToRgba(currentColor, Math.max(0, oldestOpacity * 0.3)))
-  gradient.addColorStop(1, hexToRgba(currentColor, 1))
-  ctx.strokeStyle = gradient
-  ctx.lineWidth = Math.max(2, size / 4)
-  ctx.lineCap = 'round'
-  ctx.lineJoin = 'round'
-  ctx.stroke()
-}
-
 export function drawCursorShape(
   ctx: CanvasRenderingContext2D,
   state: CursorVisualState,
@@ -167,17 +141,11 @@ export function drawCursorShape(
 }
 
 export function recordDirectPointerMove(state: CursorRuntimeState, x: number, y: number): void {
-  const moved = !state.initialized || state.target.x !== x || state.target.y !== y
   state.initialized = true
   state.ball.x = x
   state.ball.y = y
   state.target.x = x
   state.target.y = y
-  if (!moved) return
-  state.points.push({ x, y, age: 0 })
-  if (state.points.length > MAX_TRAIL_POINTS) {
-    state.points.splice(0, state.points.length - MAX_TRAIL_POINTS)
-  }
 }
 
 export function stepCursorPhysics(
@@ -255,8 +223,6 @@ export function renderCursorFrame(
   const baseColor = isDark ? cfg.darkColor : cfg.color
   const inverted = isDark ? cfg.darkColorInverted : cfg.colorInverted
   const currentColor = resolveContrastColor(el, baseColor, inverted, hit.isInvertColor)
-
-  drawTrailPath(ctx, state.points, currentColor, cfg.size, cfg.trailDuration)
 
   if (hit.isLink && hit.linkEl) {
     const rect = hit.linkEl.getBoundingClientRect()
