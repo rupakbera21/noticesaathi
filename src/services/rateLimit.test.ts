@@ -136,6 +136,19 @@ describe('Official source budgets', () => {
       expect(limit.mock.calls).toEqual(Array.from({ length: 3 }, () => ['olostep-public-global']))
     })
   })
+  it('fails closed when both reservation and cancellation are unavailable', async () => {
+    process.env.UPSTASH_REDIS_REST_URL = 'https://redis.invalid'
+    process.env.UPSTASH_REDIS_REST_TOKEN = 'synthetic'
+    await jest.isolateModulesAsync(async () => {
+      const { Redis } = await import('@upstash/redis')
+      const evaluate = jest.fn().mockRejectedValue(new Error('offline'))
+      ;(Redis as unknown as jest.Mock).mockImplementation(() => ({ eval: evaluate }))
+      const { takeOfficialSourceBudget } = await import('./rateLimit')
+      expect(await takeOfficialSourceBudget('a', 'client')).toBe(false)
+      expect(evaluate).toHaveBeenCalledTimes(2)
+    })
+  })
+
   it('fails closed for analysis attempts if atomic quota cannot be confirmed', async () => {
     process.env.UPSTASH_REDIS_REST_URL = 'https://redis.invalid'
     process.env.UPSTASH_REDIS_REST_TOKEN = 'synthetic'
@@ -144,6 +157,7 @@ describe('Official source budgets', () => {
       const evalScript = jest
         .fn()
         .mockRejectedValueOnce(new Error('offline'))
+        .mockResolvedValueOnce(1) // cancellation succeeds
         .mockResolvedValueOnce(0)
         .mockResolvedValueOnce(1)
       ;(Redis as unknown as jest.Mock).mockImplementation(() => ({ eval: evalScript }))
@@ -151,12 +165,16 @@ describe('Official source budgets', () => {
       expect(await takeOfficialSourceBudget('a', 'client')).toBe(false)
       expect(await takeOfficialSourceBudget('a', 'client')).toBe(false)
       expect(await takeOfficialSourceBudget('a', 'client')).toBe(true)
-      expect(evalScript).toHaveBeenCalledTimes(3)
-      const [, keys] = evalScript.mock.calls[2]!
-      expect(keys).toHaveLength(3)
+      expect(evalScript).toHaveBeenCalledTimes(4)
+      const [reservation, cancellation] = evalScript.mock.calls
+      expect(cancellation?.[1]).toEqual(reservation?.[1])
+      expect(cancellation?.[2]).toEqual(reservation?.[2])
+      const [, keys] = evalScript.mock.calls[3]!
+      expect(keys).toHaveLength(4)
       expect(keys[0]).toBe('{noticesaathi:olostep:analysis}:global')
       expect(keys[1]).toMatch(/^\{noticesaathi:olostep:analysis\}:client:[a-f0-9]{64}$/)
       expect(keys[2]).toBe('{noticesaathi:olostep:analysis}:id:a')
+      expect(keys[3]).toMatch(/^\{noticesaathi:olostep:analysis\}:cancel:[a-f0-9-]+$/)
     })
   })
 })

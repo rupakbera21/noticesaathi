@@ -28,7 +28,13 @@ The browser reads a same-origin saved snapshot when the panel opens. The owner c
 
 <!-- coderabbit-ai-generated-section:v1:869122342e1956b248f329dc0d7a6a6540ff991cdad58effeefd55f6fbbbc26f -->
 
-Across application instances sharing Redis, Olostep attempts are limited to seven per 60 seconds for completed analyses and three per 60 seconds for standalone public lookups. A short-lived server-signed token ties reserved capacity to the analysis, its cited identifiers, and the trusted client key. Each analysis and client may use up to three attempts per 60 seconds, with all three limits checked together in Redis. Outside Vercel the client key is shared because client-provided forwarding headers are not trusted. Requests without a valid token use the public quota. Each new fetch needs a slot; process-local cache hits and successfully admitted work already in flight use no additional slots. If Redis cannot confirm a slot, the lookup skips the live fetch and can still show saved reference information. An unconfirmed Redis response may leave a debit until its window expires. Local admission gives source lookups separate buckets so they do not consume the notice analysis fallback budget.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:ac2161bafd5f6a2bed91e4e0c7ffe04501761d5fbd45f1da653f4e02e04c74d4 -->
+
+Across application instances sharing Redis, Olostep attempts are limited to seven per 60 seconds for completed analyses and three per 60 seconds for standalone public lookups. A short-lived server-signed token ties reserved capacity to the analysis, its cited identifiers, and the trusted client key. Each analysis and client may use up to three attempts per 60 seconds, with all three limits checked together in Redis. Outside Vercel the client key is shared because client-provided forwarding headers are not trusted. Requests without a valid token use the public quota. Each new fetch needs a slot; process-local cache hits and successfully admitted work already in flight use no additional slots. If Redis cannot confirm an analysis slot, the lookup skips the live fetch and attempts to cancel the debit. A cancellation marker prevents a delayed debit from reappearing. If Redis cannot confirm the cancellation, a debit can remain until the window expires. Local admission gives source lookups separate buckets so they do not consume the notice analysis fallback budget.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 <!-- /coderabbit-ai-generated:v1 -->
 

@@ -72,16 +72,26 @@ export async function checkRateLimit(
 
 // Atomically check all analysis limits before debiting any of them.
 export const ANALYSIS_BUDGET_SCRIPT = `
+if redis.call('EXISTS', KEYS[4]) == 1 then return 0 end
 local t = redis.call('TIME')
 local now = t[1] * 1000 + math.floor(t[2] / 1000)
 local caps = {7, 3, 3}
-for i = 1, #KEYS do
+for i = 1, 3 do
   redis.call('ZREMRANGEBYSCORE', KEYS[i], '-inf', now - 60000)
   if redis.call('ZCARD', KEYS[i]) >= caps[i] then return 0 end
 end
-for i = 1, #KEYS do
+for i = 1, 3 do
   redis.call('ZADD', KEYS[i], now, ARGV[1])
   redis.call('PEXPIRE', KEYS[i], 60000)
+end
+return 1
+`
+
+// The marker prevents a delayed debit from racing with cancellation.
+export const CANCEL_ANALYSIS_BUDGET_SCRIPT = `
+redis.call('SET', KEYS[4], '1', 'PX', 120000)
+for i = 1, 3 do
+  redis.call('ZREM', KEYS[i], ARGV[1])
 end
 return 1
 `
@@ -102,16 +112,24 @@ export async function takeOfficialSourceBudget(
     if (!url || !token || !verifiedClient) return false
     const clientHash = createHash('sha256').update(verifiedClient).digest('hex')
     const redis = new Redis({ url, token, retry: false, signal: () => AbortSignal.timeout(1500) })
-    const result = await redis.eval(
-      ANALYSIS_BUDGET_SCRIPT,
-      [
-        '{noticesaathi:olostep:analysis}:global',
-        `{noticesaathi:olostep:analysis}:client:${clientHash}`,
-        `{noticesaathi:olostep:analysis}:id:${verifiedAnalysisId}`,
-      ],
-      [randomUUID()]
-    )
-    return result === 1
+    const attemptId = randomUUID()
+    const keys = [
+      '{noticesaathi:olostep:analysis}:global',
+      `{noticesaathi:olostep:analysis}:client:${clientHash}`,
+      `{noticesaathi:olostep:analysis}:id:${verifiedAnalysisId}`,
+      `{noticesaathi:olostep:analysis}:cancel:${attemptId}`,
+    ]
+    try {
+      return (await redis.eval(ANALYSIS_BUDGET_SCRIPT, keys, [attemptId])) === 1
+    } catch {
+      // No scrape can start without confirmation. Undo a possible late debit.
+      try {
+        await redis.eval(CANCEL_ANALYSIS_BUDGET_SCRIPT, keys, [attemptId])
+      } catch {
+        // Redis is unreachable; any unconfirmed debit expires with the window.
+      }
+      return false
+    }
   } catch {
     return false
   }
