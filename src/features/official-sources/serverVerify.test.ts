@@ -1,0 +1,191 @@
+/**
+ * @jest-environment node
+ */
+import { _resetSourceVerifyCacheForTesting, verifyOfficialSources } from './serverVerify'
+import { isAllowedOfficialUrl } from './registry'
+
+describe('Official source registry and serverVerify', () => {
+  const originalEnv = { ...process.env }
+
+  beforeEach(() => {
+    _resetSourceVerifyCacheForTesting()
+    process.env = { ...originalEnv, OLOSTEP_API_KEY: 'live-olostep-test-key' }
+  })
+
+  afterEach(() => {
+    process.env = { ...originalEnv }
+    jest.restoreAllMocks()
+  })
+
+  it('rejects non-official or non-HTTPS URLs in the allowlist', () => {
+    expect(isAllowedOfficialUrl('https://cbic-gst.gov.in/pdf/CGST-Act-Updated-30092020.pdf')).toBe(
+      true
+    )
+    expect(isAllowedOfficialUrl('http://cbic-gst.gov.in/pdf/test.pdf')).toBe(false)
+    expect(isAllowedOfficialUrl('https://evil.example.com/cbic-gst.gov.in')).toBe(false)
+  })
+
+  it('matches Section 62 and Rule 68 to official passages while flagging unknown and partial identifiers', async () => {
+    const fetcher = jest.fn(async (_url: RequestInfo | URL, init?: RequestInit) => {
+      const body = JSON.parse(String(init?.body)) as { url_to_scrape: string }
+      expect(init?.redirect).toBe('error')
+      expect(isAllowedOfficialUrl(body.url_to_scrape)).toBe(true)
+      // Verify no private data is sent
+      expect(String(init?.body)).not.toContain('GSTIN')
+      expect(String(init?.body)).not.toContain('27AABCU')
+
+      if (body.url_to_scrape.includes('CGST-Act')) {
+        return new Response(
+          JSON.stringify({
+            result: {
+              markdown_content:
+                '62. Assessment of non-filers of returns. — Where a registered person fails to furnish the return under section 39 even after notice under section 46, the assessment order shall be deemed to have been withdrawn if a valid return is furnished within thirty days.',
+            },
+          }),
+          { status: 200 }
+        )
+      }
+      return new Response(
+        JSON.stringify({
+          result: {
+            markdown_content:
+              '68. Notice to non-filers of returns. — A notice in FORM GSTR-3A shall be issued electronically.',
+          },
+        }),
+        { status: 200 }
+      )
+    })
+
+    const result = await verifyOfficialSources(
+      {
+        analysisId: 'analysis-1',
+        citations: [
+          { identifier: 'Section 62' },
+          { identifier: 'Rule 68' },
+          { identifier: 'Section 62(99)' },
+          { identifier: 'Section 999' },
+        ],
+        claims: [
+          {
+            id: 'claim-supported',
+            citationIdentifier: 'Section 62',
+            statement:
+              'Furnishing a valid return within 30 days allows the assessment order to be withdrawn.',
+          },
+          {
+            id: 'claim-unsupported',
+            citationIdentifier: 'Section 62',
+            statement: 'Penalty is automatically waived for all taxpayers forever.',
+          },
+        ],
+      },
+      fetcher as unknown as typeof fetch
+    )
+
+    const sec62 = result.references.find(r => r.identifier === 'Section 62')
+    const rule68 = result.references.find(r => r.identifier === 'Rule 68')
+    const partial = result.references.find(r => r.identifier === 'Section 62(99)')
+    const unknown = result.references.find(r => r.identifier === 'Section 999')
+
+    expect(sec62?.status).toBe('supporting_passage_found')
+    expect(sec62?.matchType).toBe('exact')
+    expect(sec62?.amendmentNote).toContain('Finance Act, 2023')
+    expect(rule68?.status).toBe('supporting_passage_found')
+    expect(partial?.matchType).toBe('partial')
+    expect(partial?.status).toBe('needs_review')
+    expect(unknown?.matchType).toBe('unmatched')
+    expect(unknown?.status).toBe('needs_review')
+
+    expect(result.claims.find(c => c.id === 'claim-supported')?.status).toBe(
+      'supporting_passage_found'
+    )
+    expect(result.claims.find(c => c.id === 'claim-unsupported')?.status).toBe('needs_review')
+  })
+
+  it('reuses cached public sources and deduplicates simultaneous requests', async () => {
+    let resolveFetch!: (res: Response) => void
+    const fetcher = jest.fn(
+      () =>
+        new Promise<Response>(resolve => {
+          resolveFetch = resolve
+        })
+    )
+
+    const p1 = verifyOfficialSources(
+      { analysisId: 'a1', citations: [{ identifier: 'Section 62' }] },
+      fetcher as unknown as typeof fetch
+    )
+    const p2 = verifyOfficialSources(
+      { analysisId: 'a2', citations: [{ identifier: 'Section 62' }] },
+      fetcher as unknown as typeof fetch
+    )
+
+    // Wait a microtask so both enter fetchPublicUrlViaOlostep
+    await Promise.resolve()
+    expect(fetcher).toHaveBeenCalledTimes(1)
+
+    resolveFetch(
+      new Response(
+        JSON.stringify({
+          result: {
+            markdown_content: '62. Assessment of non-filers of returns. — Valid return.',
+          },
+        }),
+        { status: 200 }
+      )
+    )
+
+    const [r1, r2] = await Promise.all([p1, p2])
+    expect(r1.references[0]?.status).toBe('supporting_passage_found')
+    expect(r2.references[0]?.status).toBe('supporting_passage_found')
+
+    // Subsequent call uses cache without calling fetcher again
+    const r3 = await verifyOfficialSources(
+      { analysisId: 'a3', citations: [{ identifier: 'Section 62' }] },
+      fetcher as unknown as typeof fetch
+    )
+    expect(fetcher).toHaveBeenCalledTimes(1)
+    expect(r3.references[0]?.cached).toBe(true)
+    expect(r3.references[0]?.sourceType).toBe('cached_olostep')
+  })
+
+  it.each([402, 429, 503])(
+    'reports unavailable without calling claim false when Olostep returns HTTP %s',
+    async status => {
+      const fetcher = jest.fn(async () => new Response('error', { status }))
+      const result = await verifyOfficialSources(
+        {
+          analysisId: 'a-err',
+          citations: [{ identifier: 'Section 62' }],
+          claims: [
+            {
+              id: 'c1',
+              citationIdentifier: 'Section 62',
+              statement: 'Assessment under Section 62',
+            },
+          ],
+        },
+        fetcher as unknown as typeof fetch
+      )
+      expect(result.overallStatus).toBe('unavailable')
+      expect(result.references[0]?.status).toBe('unavailable')
+      expect(result.claims[0]?.status).toBe('unavailable')
+    }
+  )
+
+  it('falls back to local KB reference_matched when OLOSTEP_API_KEY is missing', async () => {
+    delete process.env['OLOSTEP_API_KEY']
+    const fetcher = jest.fn()
+    const result = await verifyOfficialSources(
+      {
+        analysisId: 'a-nokey',
+        citations: [{ identifier: 'Section 62' }, { identifier: 'Rule 68' }],
+      },
+      fetcher as unknown as typeof fetch
+    )
+    expect(fetcher).not.toHaveBeenCalled()
+    expect(result.overallStatus).toBe('reference_matched')
+    expect(result.references[0]?.sourceType).toBe('local_kb')
+    expect(result.references[1]?.sourceType).toBe('local_kb')
+  })
+})

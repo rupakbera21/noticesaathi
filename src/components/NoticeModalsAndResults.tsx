@@ -11,6 +11,7 @@ import { ExplanationTabs } from './ExplanationTabs'
 import { StatutoryCitations, CitationItem } from './StatutoryCitations'
 import { DraftReplyModal } from './DraftReplyModal'
 import { ExportSummaryModal } from './ExportSummaryModal'
+import { AnalysisStatusAlerts } from './AnalysisStatusAlerts'
 import { OfficialSourceCheck } from '@/features/official-sources/OfficialSourceCheck'
 import type { OfficialSourceKey } from '@/features/official-sources/catalogs'
 
@@ -27,6 +28,7 @@ function getOfficialSourceKey(analysis: AnalysisResponse): OfficialSourceKey | n
 }
 
 export interface AnalysisResponse {
+  analysisId?: string
   notice: ExtractedNotice
   totals: TotalsConsistencyResult
   escalation: EscalationResult
@@ -34,6 +36,8 @@ export interface AnalysisResponse {
   explanations?: Record<string, string>
   orchestration?: {
     providerUsed: string
+    modelName?: string
+    latencyMs?: number
     discrepancyFlags: { message: string }[]
     grounding: { unverifiedCitations: string[] }
   }
@@ -125,32 +129,11 @@ function NoticeSidebar({
   )
 }
 
-function AnalysisStatusAlerts({ analysis }: { analysis: AnalysisResponse }) {
-  return (
-    <>
-      <p role="status">
-        Processing: {analysis.orchestration?.providerUsed ?? 'Rules'}. Independent interest and
-        late-fee estimates unavailable. Verify the transcript against every page.
-      </p>
-      {analysis.orchestration?.discrepancyFlags.map((f, i) => (
-        <p key={i}>{f.message}</p>
-      ))}
-      {analysis.orchestration?.grounding.unverifiedCitations.map(c => (
-        <p key={c}>Unverified reference: {c}</p>
-      ))}
-      {Object.entries(analysis.notice.amountSources ?? {})
-        .filter(([, v]) => v.status === 'uncertain')
-        .map(([k]) => (
-          <p key={k}>Unclear amount: {k}. Check the original.</p>
-        ))}
-    </>
-  )
-}
-
 interface NoticeModalsAndResultsProps {
   speechProvider: SpeechProvider
   analysis: AnalysisResponse | null
   noticeContextLabel?: string
+  isDocumentExtraction?: boolean
   onEditNotice?: () => void
   language: 'en' | 'hi' | 'bn'
   loading: boolean
@@ -165,23 +148,71 @@ interface NoticeModalsAndResultsProps {
   onDraftReplyTextChange?: (next: string) => void
 }
 
-export function NoticeModalsAndResults({
-  speechProvider,
+function getCitationIdentifiers(analysis: AnalysisResponse): string[] {
+  return [
+    ...analysis.notice.sectionsCited,
+    ...analysis.notice.rulesCited,
+    ...analysis.notice.formsCited,
+  ]
+}
+
+function NoticeResultModals({
   analysis,
-  noticeContextLabel,
-  onEditNotice,
-  language,
-  loading,
   isDraftModalOpen,
-  isExportModalOpen = false,
-  draftReplyText = '',
-  onLanguageChange,
-  onOpenDraftModal,
+  isExportModalOpen,
+  draftReplyText,
   onCloseDraftModal,
-  onOpenExportModal,
   onCloseExportModal,
   onDraftReplyTextChange,
-}: NoticeModalsAndResultsProps) {
+}: {
+  analysis: AnalysisResponse
+  isDraftModalOpen: boolean
+  isExportModalOpen: boolean
+  draftReplyText: string
+  onCloseDraftModal: () => void
+  onCloseExportModal?: () => void
+  onDraftReplyTextChange?: (next: string) => void
+}) {
+  return (
+    <>
+      <DraftReplyModal
+        notice={analysis.notice}
+        isOpen={isDraftModalOpen}
+        onClose={onCloseDraftModal}
+        onDraftGenerated={onDraftReplyTextChange}
+      />
+      {onCloseExportModal && (
+        <ExportSummaryModal
+          analysis={analysis}
+          initialDraftText={draftReplyText}
+          onDraftTextChange={onDraftReplyTextChange}
+          isOpen={isExportModalOpen}
+          onClose={onCloseExportModal}
+        />
+      )}
+    </>
+  )
+}
+
+export function NoticeModalsAndResults(props: NoticeModalsAndResultsProps) {
+  const {
+    speechProvider,
+    analysis,
+    noticeContextLabel,
+    isDocumentExtraction = false,
+    onEditNotice,
+    language,
+    loading,
+    isDraftModalOpen,
+    isExportModalOpen = false,
+    draftReplyText = '',
+    onLanguageChange,
+    onOpenDraftModal,
+    onCloseDraftModal,
+    onOpenExportModal,
+    onCloseExportModal,
+    onDraftReplyTextChange,
+  } = props
   if (!analysis) return null
   const sourceKey = getOfficialSourceKey(analysis)
   return (
@@ -191,7 +222,11 @@ export function NoticeModalsAndResults({
         className="space-y-6 animate-fade-in scroll-mt-24"
         data-testid="analysis-results"
       >
-        <AnalysisStatusAlerts analysis={analysis} />
+        <AnalysisStatusAlerts
+          analysis={analysis}
+          language={language}
+          isDocumentExtraction={isDocumentExtraction}
+        />
         <ActiveNoticeBanner label={noticeContextLabel} onEditNotice={onEditNotice} />
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div className="lg:col-span-8 space-y-6">
@@ -208,7 +243,15 @@ export function NoticeModalsAndResults({
               loading={loading}
             />
             <StatutoryCitations citations={analysis.citations} />
-            {sourceKey ? <OfficialSourceCheck key={sourceKey} noticeKey={sourceKey} /> : null}
+            {sourceKey && (
+              <OfficialSourceCheck
+                key={sourceKey}
+                noticeKey={sourceKey}
+                analysisId={analysis.analysisId}
+                citationIdentifiers={getCitationIdentifiers(analysis)}
+                language={language}
+              />
+            )}
           </div>
           <NoticeSidebar
             escalation={analysis.escalation}
@@ -217,21 +260,15 @@ export function NoticeModalsAndResults({
           />
         </div>
       </div>
-      <DraftReplyModal
-        notice={analysis.notice}
-        isOpen={isDraftModalOpen}
-        onClose={onCloseDraftModal}
-        onDraftGenerated={onDraftReplyTextChange}
+      <NoticeResultModals
+        analysis={analysis}
+        isDraftModalOpen={isDraftModalOpen}
+        isExportModalOpen={isExportModalOpen}
+        draftReplyText={draftReplyText}
+        onCloseDraftModal={onCloseDraftModal}
+        onCloseExportModal={onCloseExportModal}
+        onDraftReplyTextChange={onDraftReplyTextChange}
       />
-      {onCloseExportModal && (
-        <ExportSummaryModal
-          analysis={analysis}
-          initialDraftText={draftReplyText}
-          onDraftTextChange={onDraftReplyTextChange}
-          isOpen={isExportModalOpen}
-          onClose={onCloseExportModal}
-        />
-      )}
     </>
   )
 }

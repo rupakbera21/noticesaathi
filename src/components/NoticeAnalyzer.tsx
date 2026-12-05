@@ -98,9 +98,17 @@ async function submitNoticeAnalysis(params: {
       language: params.language,
     }),
   })
-  const data = await res.json()
-  if (!res.ok) throw new Error(data.error || 'Failed to analyze notice')
-  return data as AnalysisResponse
+  const data = (await res.json()) as AnalysisResponse
+  if (!res.ok)
+    throw new Error((data as unknown as { error?: string }).error || 'Failed to analyze notice')
+  return {
+    ...data,
+    analysisId:
+      data.analysisId ??
+      (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`),
+  }
 }
 
 function useNoticeModals(analysis: AnalysisResponse | null) {
@@ -275,6 +283,7 @@ export function NoticeAnalyzer({ speechProvider }: { speechProvider: SpeechProvi
         speechProvider={speechProvider}
         analysis={state.analysis}
         noticeContextLabel={getNoticeContextLabel(uploadedFile, selectedSample, noticeText.length)}
+        isDocumentExtraction={Boolean(uploadedFile)}
         onEditNotice={scrollToNoticeInput}
         language={state.language}
         loading={state.loading}

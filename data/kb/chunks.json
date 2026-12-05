@@ -102,5 +102,44 @@
     "authority": "CBIC / Department of Revenue, Govt of India",
     "fetchedAt": "2026-11-21T10:00:00Z",
     "checksum": "2dc8982e9e6578ad34cd05d3648a04b35649974d4d3698f951c9941e4f0622dd"
+  },
+  {
+    "id": "cgst-act-sec-62",
+    "actOrRules": "CGST_ACT_2017",
+    "identifier": "Section 62",
+    "normalizedId": "sec-62",
+    "title": "Assessment of non-filers of returns",
+    "content": "Notwithstanding anything to the contrary contained in section 73 or section 74, where a registered person fails to furnish the return under section 39 or section 45 even after the service of a notice under section 46, the proper officer may proceed to assess the tax liability of the said person to the best of his judgement taking into account all the relevant material available or gathered, and issue an assessment order within five years from the due date of annual return. Where the registered person furnishes a valid return within thirty days (extended to sixty days, or up to one hundred and twenty days with additional late fee, by the Finance Act, 2023 w.e.f. 01-10-2023) of the service of the assessment order, the said assessment order shall be deemed to have been withdrawn, though liability for interest under section 50 and late fee under section 47 continues.",
+    "effectiveDate": "2017-07-01",
+    "sourceUrl": "https://cbic-gst.gov.in/pdf/CGST-Act-Updated-30092020.pdf",
+    "authority": "CBIC / Ministry of Finance, Govt of India",
+    "fetchedAt": "2026-12-05T00:00:00Z",
+    "checksum": "3457a463057d46a7aeadd8d8de6f899409c33c028747ff1474f8e178229dfa3c"
+  },
+  {
+    "id": "cgst-rules-rule-68",
+    "actOrRules": "CGST_RULES_2017",
+    "identifier": "Rule 68",
+    "normalizedId": "rule-68",
+    "title": "Notice to non-filers of returns",
+    "content": "A notice in FORM GSTR-3A shall be issued, electronically, to a registered person who fails to furnish return under section 39 or section 44 or section 45 or section 52.",
+    "effectiveDate": "2017-07-01",
+    "sourceUrl": "https://cbic-gst.gov.in/pdf/cgst-rules-01july2017.pdf",
+    "authority": "CBIC / Department of Revenue, Govt of India",
+    "fetchedAt": "2026-12-05T00:00:00Z",
+    "checksum": "6bf5006eec5c52120a3860a24917362edb8cd9839f2499fc4281a4c7a866b3bb"
+  },
+  {
+    "id": "cgst-rules-rule-142",
+    "actOrRules": "CGST_RULES_2017",
+    "identifier": "Rule 142",
+    "normalizedId": "rule-142",
+    "title": "Notice and order for demand of amounts payable under the Act",
+    "content": "The proper officer shall serve, along with the notice issued under section 52, 73, 74, 76, 122, 123, 124, 125, 127, 129, or 130, a summary thereof electronically in FORM GST DRC-01. Before service of notice under section 73(1) or 74(1), the proper officer may communicate details of tax, interest, and penalty ascertained in Part A of FORM GST DRC-01A under Rule 142(1A).",
+    "effectiveDate": "2017-07-01",
+    "sourceUrl": "https://cbic-gst.gov.in/pdf/cgst-rules-01july2017.pdf",
+    "authority": "CBIC / Department of Revenue, Govt of India",
+    "fetchedAt": "2026-12-05T00:00:00Z",
+    "checksum": "74a91fa5e6d5e0018f77b1c8d4dbda82f78ace5b62307211c2fd3fa2755d41f0"
   }
 ]

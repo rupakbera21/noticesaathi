@@ -121,6 +121,7 @@ async function analysisResponse(orchResult: OrchestrationResult, language: strin
   const explanation = explanations[language]
   return NextResponse.json({
     success: true,
+    analysisId: crypto.randomUUID(),
     notice: orchResult.notice,
     orchestration: {
       providerUsed: orchResult.providerUsed,
