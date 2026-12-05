@@ -82,7 +82,7 @@ Results recorded in `evals/results/baseline-eval.json`:
 | **Gemini**                | Language Model (`gemini-3.5-flash-lite`) | Primary extraction, multilingual summarization, and reply drafting engine |
 | **Groq**                  | Language Model (`openai/gpt-oss-120b`)   | Multi-tier fallback provider when Gemini is rate-limited or unavailable   |
 | **Olostep**               | Web Data API                             | Fetching approved CBIC references for the ASMT-10 source check            |
-| **Upstash Redis**         | Managed Redis Service                    | Distributed sliding window rate limiting and response caching             |
+| **Upstash Redis**         | Managed Redis Service                    | Rate-limit and cache helpers (present, not yet called by any route)       |
 | **Next.js**               | React Framework (`^16.4.6`)              | React Server Components, App Router, and Edge/Node API route handlers     |
 | **React**                 | UI Library (`^19.0.0`)                   | Declarative component model and state management                          |
 | **react-dom**             | React Rendering (`^19.0.0`)              | DOM rendering engine for React 19                                         |
@@ -109,7 +109,7 @@ Results recorded in `evals/results/baseline-eval.json`:
    - Allegations of fraud, wilful misstatement, or suppression of facts (§74) are detected.
    - Demands exceed ₹5,00,000.
    - Enforcement actions like search, seizure (§67), or cancellation of registration are threatened.
-4. **Data Privacy & Processing**: Notice text is sent to our server for analysis and may be processed in-memory by Google Gemini or Groq. No taxpayer profiles or persistent records are written to an application database. Provider retention and upstream logging are unverified. Notice history resides in the user's client session.
+4. **Data Privacy & Processing**: Before analysis, users review and hide identifying details (guided masking, see `docs/PRIVACY-MASKING.md`). The reviewed text is sent to our server and may be processed in-memory by Google Gemini or Groq. Uploaded PDF/TXT files reach our server unmasked for text extraction. Detection can miss details. No taxpayer profiles or persistent records are written to an application database. Provider retention and upstream logging are unverified. Notice history resides in the user's client session.
 5. **Synthetic Evaluation Data**: All testing and evaluation samples use fictional taxpayer names, synthetic business entities, and deliberate test-pattern GSTINs.
 
 ---
