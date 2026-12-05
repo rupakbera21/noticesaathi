@@ -12,7 +12,7 @@ const copy = async (source, name) => {
   await copyFile(join(modules, source), target)
 }
 
-await rm(output, { recursive: true, force: true })
+await rm(join(output, 'assets'), { recursive: true, force: true })
 
 await Promise.all([
   copy('pdfjs-dist/build/pdf.worker.min.mjs', 'assets/pdf.worker.min.mjs'),
