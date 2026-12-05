@@ -24,6 +24,7 @@
     "check:tokens": "node scripts/check-tokens.mjs",
     "validate:dataset": "node scripts/validate-dataset.mjs",
     "eval": "node scripts/eval.mjs",
+    "eval:privacy": "PRIVACY_EVAL_WRITE=1 jest __tests__/integration/privacyEval.test.ts && prettier --write evals/results/privacy-eval.json",
     "test:source-refresh": "node --test scripts/olostep-sources.test.mjs"
   },
   "dependencies": {

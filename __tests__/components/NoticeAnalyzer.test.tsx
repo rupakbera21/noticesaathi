@@ -176,6 +176,7 @@ describe('NoticeAnalyzer Component', () => {
 
     const analyzeBtn = screen.getByTestId('analyze-notice-btn')
     fireEvent.click(analyzeBtn)
+    fireEvent.click(screen.getByTestId('privacy-confirm'))
 
     await waitFor(() => {
       expect(screen.getByTestId('receipt-summary')).toBeInTheDocument()
@@ -191,6 +192,7 @@ describe('NoticeAnalyzer Component', () => {
     render(<NoticeAnalyzer />)
     fireEvent.click(screen.getByTestId('sample-asmt10-btn'))
     fireEvent.click(screen.getByTestId('analyze-notice-btn'))
+    fireEvent.click(screen.getByTestId('privacy-confirm'))
 
     await waitFor(() => {
       expect(screen.getByTestId('open-draft-modal-btn')).toBeInTheDocument()
@@ -234,6 +236,7 @@ describe('NoticeAnalyzer Component', () => {
     render(<NoticeAnalyzer />)
     fireEvent.click(screen.getByTestId('sample-asmt10-btn'))
     fireEvent.click(screen.getByTestId('analyze-notice-btn'))
+    fireEvent.click(screen.getByTestId('privacy-confirm'))
 
     await waitFor(() => {
       expect(screen.getByTestId('deadline-badge-uncertain')).toBeInTheDocument()
@@ -273,6 +276,7 @@ describe('NoticeAnalyzer Component', () => {
     render(<NoticeAnalyzer />)
     fireEvent.click(screen.getByTestId('sample-asmt10-btn'))
     fireEvent.click(screen.getByTestId('analyze-notice-btn'))
+    fireEvent.click(screen.getByTestId('privacy-confirm'))
 
     await waitFor(() => {
       expect(screen.getByTestId('deadline-badge')).toBeInTheDocument()

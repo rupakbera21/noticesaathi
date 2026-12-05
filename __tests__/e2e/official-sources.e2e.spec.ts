@@ -170,6 +170,7 @@ test('shows only one panel after ASMT-10 analysis and does not change its deadli
   await page.getByTestId('sample-asmt10-btn').click()
   await expect(page.getByTestId('official-source-check')).toHaveCount(1)
   await page.getByTestId('analyze-notice-btn').click()
+  await page.getByTestId('privacy-confirm').click()
   const results = page.getByTestId('analysis-results')
   const deadline = results.getByTestId('deadline-badge-uncertain')
   await expect(deadline).toBeVisible()

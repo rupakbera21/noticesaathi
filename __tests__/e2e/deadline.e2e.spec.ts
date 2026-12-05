@@ -30,6 +30,7 @@ You are requested to furnish an explanation within 30 days of receipt of this no
 
     const analyzeBtn = page.getByTestId('analyze-notice-btn')
     await analyzeBtn.click()
+    await page.getByTestId('privacy-confirm').click()
 
     // 1. Structured deadline is uncertain and displays "Check the deadline on your notice"
     const uncertainBadge = page.getByTestId('deadline-badge-uncertain')
@@ -71,6 +72,7 @@ Reply on or before 15/12/2024.
 
     const analyzeBtn = page.getByTestId('analyze-notice-btn')
     await analyzeBtn.click()
+    await page.getByTestId('privacy-confirm').click()
 
     const explicitBadge = page.getByTestId('deadline-badge')
     await expect(explicitBadge).toBeVisible({ timeout: 15000 })

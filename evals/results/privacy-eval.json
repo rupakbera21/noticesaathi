@@ -1,0 +1,170 @@
+{
+  "automaticAndManual": {
+    "notices": 24,
+    "labelledIdentifiers": 76,
+    "automatic": {
+      "suggestions": 59,
+      "correctSuggestions": 59,
+      "precisionPct": 100,
+      "detected": 59,
+      "recallPct": 77.6,
+      "labelledRemainingInOutbound": 17,
+      "byCategory": {
+        "REFERENCE": {
+          "labelled": 8,
+          "detected": 8
+        },
+        "GSTIN": {
+          "labelled": 12,
+          "detected": 11
+        },
+        "NAME": {
+          "labelled": 21,
+          "detected": 14
+        },
+        "ADDRESS": {
+          "labelled": 10,
+          "detected": 5
+        },
+        "PAN": {
+          "labelled": 5,
+          "detected": 4
+        },
+        "PHONE": {
+          "labelled": 12,
+          "detected": 10
+        },
+        "EMAIL": {
+          "labelled": 5,
+          "detected": 4
+        },
+        "BANK": {
+          "labelled": 3,
+          "detected": 3
+        }
+      },
+      "missed": [
+        {
+          "notice": "p08",
+          "category": "NAME",
+          "value": "Sunbird Pretend Textiles"
+        },
+        {
+          "notice": "p08",
+          "category": "ADDRESS",
+          "value": "88 Nowhere Road"
+        },
+        {
+          "notice": "p08",
+          "category": "ADDRESS",
+          "value": "Surat 395003"
+        },
+        {
+          "notice": "p09",
+          "category": "NAME",
+          "value": "Arvind Placeholder"
+        },
+        {
+          "notice": "p09",
+          "category": "NAME",
+          "value": "Leela Nobody"
+        },
+        {
+          "notice": "p14",
+          "category": "GSTIN",
+          "value": "07 AAHZZ 0008H 1Z1"
+        },
+        {
+          "notice": "p14",
+          "category": "PAN",
+          "value": "AAHZZ-0008-H"
+        },
+        {
+          "notice": "p14",
+          "category": "EMAIL",
+          "value": "someone (at) broken.example"
+        },
+        {
+          "notice": "p15",
+          "category": "PHONE",
+          "value": "(022) 4000 0000"
+        },
+        {
+          "notice": "p15",
+          "category": "PHONE",
+          "value": "+44 20 7000 0000"
+        },
+        {
+          "notice": "p16",
+          "category": "NAME",
+          "value": "Indigo Newt Sample Works"
+        },
+        {
+          "notice": "p17",
+          "category": "NAME",
+          "value": "Saffron Ibis Test Mart"
+        },
+        {
+          "notice": "p17",
+          "category": "ADDRESS",
+          "value": "3 Grid Street, Pune"
+        },
+        {
+          "notice": "p18",
+          "category": "ADDRESS",
+          "value": "Behind Imaginary Temple"
+        },
+        {
+          "notice": "p18",
+          "category": "ADDRESS",
+          "value": "Jaipur 302001"
+        },
+        {
+          "notice": "p20",
+          "category": "NAME",
+          "value": "R. K. Pretend"
+        },
+        {
+          "notice": "p21",
+          "category": "NAME",
+          "value": "Meera Notreal"
+        }
+      ],
+      "incorrectSuggestions": []
+    },
+    "afterManualCorrection": {
+      "method": "Each missed value was added as a \"hide these words\" phrase.",
+      "labelledRemainingInOutbound": 0
+    }
+  },
+  "extractionImpact": {
+    "benchmarkNotices": 4,
+    "privacyNotices": 24,
+    "changed": [
+      {
+        "notice": "syn-asmt10-001",
+        "field": "detectedForms",
+        "before": ["ASMT-10", "ASMT10", "GSTR-3B"],
+        "after": ["ASMT-10", "GSTR-3B"]
+      },
+      {
+        "notice": "syn-drc01-fraud-002",
+        "field": "detectedForms",
+        "before": ["DRC-01", "DRC01"],
+        "after": ["DRC-01"]
+      },
+      {
+        "notice": "syn-gstr3a-003",
+        "field": "detectedForms",
+        "before": ["GSTR-3A", "GSTR3A", "GSTR-3B"],
+        "after": ["GSTR-3A", "GSTR-3B"]
+      },
+      {
+        "notice": "syn-drc01a-004",
+        "field": "detectedForms",
+        "before": ["DRC-01A", "DRC01A", "GSTR-1", "GSTR-3B"],
+        "after": ["DRC-01A", "GSTR-1", "GSTR-3B"]
+      }
+    ]
+  }
+}
