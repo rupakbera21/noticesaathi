@@ -41,7 +41,9 @@ test('draft stays with the submitted notice through copy and download', async ({
     expect(body).not.toMatch(/liabilities have been discharged|reporting delays|Annexure 1/)
     if (ref.endsWith('B')) expect(body).not.toContain('A-only')
     await page.getByTestId('copy-reply-btn').click()
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(body)
+    expect((await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g, '\n')).toBe(
+      body.replace(/\r\n/g, '\n')
+    )
     const download = page.waitForEvent('download')
     await page.getByText('Download .txt').click()
     expect(await fs.readFile((await (await download).path())!, 'utf8')).toBe(body)
