@@ -1,4 +1,4 @@
-import { copyFile, cp, mkdir } from 'node:fs/promises'
+import { copyFile, cp, mkdir, rm } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -11,6 +11,8 @@ const copy = async (source, name) => {
   await mkdir(dirname(target), { recursive: true })
   await copyFile(join(modules, source), target)
 }
+
+await rm(output, { recursive: true, force: true })
 
 await Promise.all([
   copy('pdfjs-dist/build/pdf.worker.min.mjs', 'assets/pdf.worker.min.mjs'),
