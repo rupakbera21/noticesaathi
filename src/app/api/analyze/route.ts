@@ -1,4 +1,4 @@
-import { admit, readJson, safeError } from '@/services/admission'
+import { admit, readJson, safeError, requestClient } from '@/services/admission'
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { AiOrchestrator, type OrchestrationResult } from '@/services/ai/orchestrator'
@@ -6,6 +6,7 @@ import { RetrievalEngine } from '@/services/retrieval/retrievalEngine'
 import { evaluateEscalation } from '@/domain/escalation'
 import { checkTotalsConsistency } from '@/domain/totals'
 import { resolveNoticeDeadline } from '@/domain/dates'
+import { createSourceCheckToken } from '@/features/official-sources/analysisToken'
 import { KbChunk } from '@/schemas/kb'
 import chunksData from '../../../../data/kb/chunks.json'
 
@@ -60,13 +61,22 @@ export async function POST(req: NextRequest) {
       .finally(() => {
         if (paid) active--
       })
-    return await analysisResponse(orchResult, language)
+    return await analysisResponse(orchResult, language, requestClient(req))
   } catch (err: unknown) {
     return safeError(err)
   }
 }
 
-async function analysisResponse(orchResult: OrchestrationResult, language: string) {
+function sourceCheckDetails(notice: OrchestrationResult['notice'], client: string) {
+  const analysisId = crypto.randomUUID()
+  const identifiers = [...notice.sectionsCited, ...notice.rulesCited, ...notice.formsCited]
+    .filter(Boolean)
+    .slice(0, 8)
+    .map(identifier => identifier.trim())
+  return { analysisId, sourceCheckToken: createSourceCheckToken(analysisId, identifiers, client) }
+}
+
+async function analysisResponse(orchResult: OrchestrationResult, language: string, client: string) {
   const n = orchResult.notice
   const phrase = n.deadlinePhrase ?? ''
   const issueAnchor =
@@ -121,6 +131,7 @@ async function analysisResponse(orchResult: OrchestrationResult, language: strin
   const explanation = explanations[language]
   return NextResponse.json({
     success: true,
+    ...sourceCheckDetails(n, client),
     notice: orchResult.notice,
     orchestration: {
       providerUsed: orchResult.providerUsed,

@@ -102,3 +102,35 @@ it('rejects a partial identifier', () => {
   } as unknown as ExtractedNotice)
   expect(result.isFullyGrounded).toBe(false)
 })
+
+it('grounds Section 46, Section 62, Rule 68, and GSTR-3A against production KB chunks', async () => {
+  const chunks = (await import('../../../data/kb/chunks.json')).default as KbChunk[]
+  const v = new GroundingValidator(chunks)
+  const result = v.validateNoticeGrounding({
+    noticeType: 'GSTR_3A_NON_FILER',
+    noticeTypeDescription: 'Notice to Return Defaulter',
+    issuingAuthority: 'CGST',
+    taxpayerGstin: '27AABCU9603R1ZN',
+    taxpayerTradeName: null,
+    noticeReferenceNumber: null,
+    noticeDate: '2026-11-01',
+    taxPeriod: null,
+    sectionsCited: ['Section 46', 'Section 62'],
+    rulesCited: ['Rule 68'],
+    formsCited: ['GSTR-3A'],
+    taxDemand: null,
+    interestDemand: null,
+    penaltyDemand: null,
+    otherDemand: null,
+    totalStatedDemand: null,
+    replyDeadlineDate: null,
+    replyDaysAllowed: 15,
+    documentsRequested: [],
+    statedGrounds: [],
+    allegationsOfFraudOrWilfulSuppression: false,
+    extractionConfidence: 0.9,
+  })
+  expect(result.isFullyGrounded).toBe(true)
+  expect(result.unverifiedCitations).toEqual([])
+  expect(result.groundedCitations).toEqual(['Section 46', 'Section 62', 'Rule 68', 'GSTR-3A'])
+})

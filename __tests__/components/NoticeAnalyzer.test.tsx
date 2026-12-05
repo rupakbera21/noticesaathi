@@ -377,7 +377,22 @@ it('ignores an older completion even when the transport ignores abort', async ()
     release = r
   })
   let calls = 0
-  global.fetch = jest.fn(async () => {
+  let verifyCalls = 0
+  global.fetch = jest.fn(async (url: RequestInfo | URL) => {
+    if (String(url).includes('/api/sources/verify')) {
+      verifyCalls++
+      return {
+        ok: true,
+        json: async () => ({
+          analysisId: 'ignored',
+          overallStatus: 'reference_matched',
+          checkedAt: '2026-12-05T00:00:00Z',
+          references: [],
+          claims: [],
+          privateFactsNote: '',
+        }),
+      }
+    }
     const first = ++calls === 1
     if (first) await pending
     return {
@@ -401,6 +416,8 @@ it('ignores an older completion even when the transport ignores abort', async ()
     await pending
   })
   expect(screen.queryByText('OLD')).not.toBeInTheDocument()
+  const verifyBeforeLangSwitch = verifyCalls
   fireEvent.click(screen.getByTestId('tab-bn'))
   expect(calls).toBe(2)
+  expect(verifyCalls).toBe(verifyBeforeLangSwitch)
 })
