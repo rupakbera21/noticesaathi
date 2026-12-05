@@ -81,6 +81,7 @@ describe('Official source registry and serverVerify', () => {
               'Furnishing a valid return within 30 days allows the assessment order to be withdrawn.',
           },
           ...[
+            'Assessment assessment is never allowed.',
             'Furnishing a valid return within 60 days allows the assessment order to be withdrawn.',
             'Furnishing a valid return within 999 days allows the officer to withdraw the assessment order.',
             'Furnishing a valid return within 30 days does not allow the assessment order to be withdrawn.',
@@ -114,10 +115,11 @@ describe('Official source registry and serverVerify', () => {
     expect(unknown?.matchType).toBe('unmatched')
     expect(unknown?.status).toBe('needs_review')
 
-    expect(result.claims.find(c => c.id === 'claim-supported')?.status).toBe(
-      'supporting_passage_found'
-    )
-    expect(result.claims.slice(1).map(claim => claim.status)).toEqual(Array(5).fill('needs_review'))
+    expect(result.claims.find(c => c.id === 'claim-supported')).toMatchObject({
+      status: 'supporting_passage_found',
+      sourceType: 'live_olostep',
+    })
+    expect(result.claims.slice(1).map(claim => claim.status)).toEqual(Array(6).fill('needs_review'))
   })
 
   it.each([
@@ -191,6 +193,53 @@ describe('Official source registry and serverVerify', () => {
       expect(result.claims[0]?.status).toBe(status)
     }
   )
+
+  it('recognizes an exact subdivision without treating the parent heading as evidence', async () => {
+    const fetcher = jest.fn(async () =>
+      Response.json({
+        result: { markdown_content: '142. Notice and order for demand of amounts payable.' },
+      })
+    )
+    const subdivision = { identifier: 'Rule 142(1A)' }
+    const subdivisionOnly = await verifyOfficialSources(
+      { analysisId: 'subdivision-only', citations: [subdivision] },
+      fetcher
+    )
+    expect(fetcher).not.toHaveBeenCalled()
+    expect(subdivisionOnly.references[0]).toMatchObject({
+      matchType: 'exact',
+      status: 'needs_review',
+      excerpt: null,
+    })
+
+    const withParent = await verifyOfficialSources(
+      { analysisId: 'with-parent', citations: [{ identifier: 'Rule 142' }, subdivision] },
+      fetcher
+    )
+    expect(fetcher).toHaveBeenCalledTimes(1)
+    expect(withParent.references[0]?.status).toBe('supporting_passage_found')
+    expect(withParent.references[1]?.status).toBe('needs_review')
+  })
+
+  it('identifies a saved summary without treating it as claim evidence', async () => {
+    delete process.env['OLOSTEP_API_KEY']
+    const result = await verifyOfficialSources({
+      analysisId: 'summary-only',
+      citations: [{ identifier: 'Section 62' }],
+      claims: [
+        {
+          id: 'summary-overlap',
+          citationIdentifier: 'Section 62',
+          statement: 'Assessment assessment is never allowed.',
+        },
+      ],
+    })
+    expect(result.references[0]).toMatchObject({
+      status: 'reference_matched',
+      sourceType: 'local_kb',
+    })
+    expect(result.claims[0]).toMatchObject({ status: 'needs_review', sourceType: 'local_kb' })
+  })
 
   it('keeps subsections distinct from base numbers and deduplicates spelling variants', async () => {
     delete process.env['OLOSTEP_API_KEY']

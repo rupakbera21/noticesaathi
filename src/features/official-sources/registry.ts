@@ -21,6 +21,7 @@ export interface CheckedClaim {
   id: string
   citationIdentifier: string
   status: 'supporting_passage_found' | 'needs_review' | 'unavailable'
+  sourceType: CheckedReference['sourceType'] | null
   note: string
 }
 
@@ -220,6 +221,10 @@ function parseProvision(identifier: string): { base: string; subsections: string
 
   const prefix = match[1] === 'rule' ? 'rule' : 'section'
   return { base: `${prefix}${match[2]}`, subsections: (match[3] ?? '').replace(/\s+/g, '') }
+}
+
+export function isProvisionSubdivision(identifier: string): boolean {
+  return Boolean(parseProvision(identifier)?.subsections)
 }
 
 export function normalizeIdentifier(identifier: string): string {

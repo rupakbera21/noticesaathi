@@ -10,6 +10,7 @@ import {
   CheckedClaim,
   CheckedReference,
   isAllowedOfficialUrl,
+  isProvisionSubdivision,
   matchRegistryIdentifier,
   normalizeIdentifier,
   OfficialProvisionEntry,
@@ -56,43 +57,26 @@ function findLocalKbChunk(entry: OfficialProvisionEntry): KbChunk | null {
   )
 }
 
-function evaluateClaimAgainstText(statement: string, passage: string): boolean {
-  const clean = statement
-    .replace(/\b\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]\b/gi, '')
+function supportsSection62Withdrawal(statement: string, passage: string): boolean {
+  // Match a known filing condition; all other propositions require manual review.
+  const claim = statement
     .toLowerCase()
-  const lower = passage.toLowerCase()
-
-  if (/\bwithdraw(?:s|n|al|ing)?\b/.test(clean)) {
-    // Recognize only the supported condition. Added qualifiers or negation
-    // leave the claim for manual review instead of falling back to keywords.
-    const claim = clean
-      .trim()
-      .match(
-        /^furnishing a valid return within (30|60|thirty|sixty) days allows the assessment order to be withdrawn\.?$/
-      )
-    const condition =
-      lower.match(
-        /[^.!?]*\bthe assessment order shall be deemed to have been withdrawn if a valid return is furnished within (30|60|thirty|sixty) days(?: of the service of the assessment order(?: under sub-section \(1\))?)?\s*\./
-      ) ??
-      lower.match(
-        /[^.!?]*\bwhere the registered person furnishes a valid return within (30|60|thirty|sixty) days(?: of the service of the assessment order(?: under sub-section \(1\))?)?, the (?:said )?assessment order shall be deemed to have been withdrawn(?:\s*\.|\s+but the liability for payment of interest under\b)/
-      )
-    const days = (value: string) => ({ thirty: '30', sixty: '60' })[value] ?? value
-    return Boolean(
-      claim?.[1] &&
-      condition?.[1] &&
-      !/\b(?:not|no|never|unless|except)\b|n['’]t\b/.test(condition[0]) &&
-      days(claim[1]) === days(condition[1])
+    .trim()
+    .match(
+      /^furnishing a valid return within (30|60|thirty|sixty) days allows the assessment order to be withdrawn\.?$/
     )
-  }
-  if (/\bfraud\b|\bwilful misstatement\b|\bsuppression\b/.test(clean)) {
-    return /\bfraud\b|\bsuppression\b/.test(lower) && !/other than[^\n]{0,20}fraud/.test(lower)
-  }
-  const keywords = clean
-    .split(/[^a-z0-9]+/)
-    .filter(w => w.length >= 5 && !['section', 'notice', 'under', 'within', 'shall'].includes(w))
-  if (keywords.length === 0) return false
-  return keywords.filter(k => lower.includes(k)).length >= Math.min(2, keywords.length)
+  if (!claim?.[1]) return false
+
+  const lower = passage.toLowerCase()
+  const condition =
+    lower.match(
+      /(?:^|[.!?])\s*(?:—\s*)?(?:where a registered person fails to furnish the return under section 39 even after notice under section 46,\s*)?the assessment order shall be deemed to have been withdrawn if a valid return is furnished within (30|60|thirty|sixty) days(?: of the service of the assessment order(?: under sub-section \(1\))?)?\s*\./
+    ) ??
+    lower.match(
+      /(?:^|[.!?])\s*(?:\(2\)\s*)?where the registered person furnishes a valid return within (30|60|thirty|sixty) days(?: of the service of the assessment order(?: under sub-section \(1\))?)?, the (?:said )?assessment order shall be deemed to have been withdrawn(?:\s*\.|\s+but the liability for payment of interest under\b)/
+    )
+  const days = (value: string) => ({ thirty: '30', sixty: '60' })[value] ?? value
+  return Boolean(condition?.[1] && days(claim[1]) === days(condition[1]))
 }
 
 function buildMatchedReference(
@@ -181,11 +165,11 @@ function buildReferenceResult(
       scope: 'Identifier did not match a verified provision in the official GST registry.',
     }
   }
-  if (match.matchType === 'partial') {
+  if (match.matchType === 'partial' || isProvisionSubdivision(identifier)) {
     return {
       identifier,
       citedInNotice: true,
-      matchType: 'partial',
+      matchType: match.matchType,
       status: 'needs_review',
       officialTitle: match.entry.officialTitle,
       officialUrl: match.entry.officialUrl,
@@ -193,8 +177,8 @@ function buildReferenceResult(
       excerpt: null,
       fetchedAt: null,
       cached: false,
-      sourceType: 'unmatched',
-      scope: `Only base provision (${match.entry.canonicalIdentifier}) is indexed; exact subsection/sub-rule requires manual review.`,
+      sourceType: match.matchType === 'exact' ? 'unavailable' : 'unmatched',
+      scope: `Passage matching covers only the base provision (${match.entry.canonicalIdentifier}). Review the cited subdivision in the official source.`,
       amendmentNote: match.entry.amendmentNote,
     }
   }
@@ -213,35 +197,36 @@ function evaluateClaims(
   const refByNorm = new Map(references.map(r => [normalizeIdentifier(r.identifier), r]))
   return claims.map(claim => {
     const ref = refByNorm.get(normalizeIdentifier(claim.citationIdentifier))
+    const result = {
+      id: claim.id,
+      citationIdentifier: claim.citationIdentifier,
+      sourceType: ref?.sourceType ?? null,
+    }
     if (!ref || ref.status === 'unavailable') {
       return {
-        id: claim.id,
-        citationIdentifier: claim.citationIdentifier,
+        ...result,
         status: 'unavailable',
         note: 'Official source text could not be retrieved to check this statement.',
       }
     }
-    if (ref.matchType !== 'exact' || !ref.excerpt) {
+    if (
+      ref.status === 'supporting_passage_found' &&
+      (ref.sourceType === 'live_olostep' || ref.sourceType === 'cached_olostep') &&
+      ref.excerpt &&
+      normalizeIdentifier(ref.identifier) === 'section62' &&
+      supportsSection62Withdrawal(claim.statement, ref.excerpt)
+    ) {
       return {
-        id: claim.id,
-        citationIdentifier: claim.citationIdentifier,
-        status: 'needs_review',
-        note: 'Statement requires manual review against the official text.',
+        ...result,
+        status: 'supporting_passage_found',
+        note: 'Retrieved official text supports this filing condition; confirm applicability to your notice facts.',
       }
     }
-    return evaluateClaimAgainstText(claim.statement, ref.excerpt)
-      ? {
-          id: claim.id,
-          citationIdentifier: claim.citationIdentifier,
-          status: 'supporting_passage_found',
-          note: 'Official passage mentions the cited terms; confirm applicability to your notice facts.',
-        }
-      : {
-          id: claim.id,
-          citationIdentifier: claim.citationIdentifier,
-          status: 'needs_review',
-          note: 'Retrieved official passage does not clearly establish this statement or its conditions.',
-        }
+    return {
+      ...result,
+      status: 'needs_review',
+      note: 'This statement requires manual review against the official text.',
+    }
   })
 }
 
@@ -287,6 +272,7 @@ export async function verifyOfficialSources(
         .filter(
           m =>
             m.match.matchType === 'exact' &&
+            !isProvisionSubdivision(m.identifier) &&
             m.match.entry &&
             isAllowedOfficialUrl(m.match.entry.officialUrl)
         )
