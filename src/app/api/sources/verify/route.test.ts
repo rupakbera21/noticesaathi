@@ -3,6 +3,7 @@
  */
 import { NextRequest } from 'next/server'
 import { POST } from './route'
+import { POST as analyze } from '@/app/api/analyze/route'
 
 jest.mock('@/services/admission', () => {
   const actual = jest.requireActual('@/services/admission')
@@ -23,12 +24,16 @@ jest.mock('@/features/official-sources/serverVerify', () => ({
   })),
 }))
 
+import { createSourceCheckToken } from '@/features/official-sources/analysisToken'
+import { verifyOfficialSources } from '@/features/official-sources/serverVerify'
 import { admit } from '@/services/admission'
 
 const mockAdmit = admit as jest.MockedFunction<typeof admit>
 
 describe('POST /api/sources/verify', () => {
+  const originalEnv = { ...process.env }
   afterEach(() => {
+    process.env = { ...originalEnv }
     mockAdmit.mockReset().mockResolvedValue(null)
   })
 
@@ -63,6 +68,75 @@ describe('POST /api/sources/verify', () => {
       const res = await POST(req)
       expect(res.status).toBe(400)
     }
+  })
+
+  it('reserves analysis capacity only for valid analysis-bound citations', async () => {
+    process.env.UPSTASH_REDIS_REST_URL = 'https://redis.invalid'
+    process.env.UPSTASH_REDIS_REST_TOKEN = 'synthetic'
+    const token = createSourceCheckToken('completed', ['Section 62'])!
+    const request = async (analysisId: string, citation: string, sourceCheckToken?: string) => {
+      const response = await POST(
+        new NextRequest('http://localhost:3000/api/sources/verify', {
+          method: 'POST',
+          body: JSON.stringify({
+            analysisId,
+            citations: [{ identifier: citation }],
+            sourceCheckToken,
+          }),
+        })
+      )
+      expect(response.status).toBe(200)
+    }
+    await request('completed', 'Section 62', token)
+    expect(jest.mocked(verifyOfficialSources).mock.lastCall?.[0].verifiedAnalysisId).toBe(
+      'completed'
+    )
+    await request('forged', 'Section 62', token)
+    expect(jest.mocked(verifyOfficialSources).mock.lastCall?.[0].verifiedAnalysisId).toBeUndefined()
+    await request('completed', 'Rule 68', token)
+    expect(jest.mocked(verifyOfficialSources).mock.lastCall?.[0].verifiedAnalysisId).toBeUndefined()
+    await request('completed', 'Section 62')
+    expect(jest.mocked(verifyOfficialSources).mock.lastCall?.[0].verifiedAnalysisId).toBeUndefined()
+  })
+
+  it('carries a capability from completed analysis through verification', async () => {
+    process.env.UPSTASH_REDIS_REST_URL = 'https://redis.invalid'
+    process.env.UPSTASH_REDIS_REST_TOKEN = 'synthetic'
+    const analysis = await analyze(
+      new NextRequest('http://localhost:3000/api/analyze', {
+        method: 'POST',
+        body: JSON.stringify({
+          noticeText:
+            'FORM GST GSTR-3A. Notice under Section 46 and Section 62. Return required within 15 days.',
+          processing: 'rules',
+        }),
+      })
+    )
+    expect(analysis.status).toBe(200)
+    const data = await analysis.json()
+    const citations = [
+      ...data.notice.sectionsCited,
+      ...data.notice.rulesCited,
+      ...data.notice.formsCited,
+    ]
+      .filter(Boolean)
+      .slice(0, 8)
+      .map(identifier => ({ identifier }))
+    expect(citations.length).toBeGreaterThan(0)
+    const response = await POST(
+      new NextRequest('http://localhost:3000/api/sources/verify', {
+        method: 'POST',
+        body: JSON.stringify({
+          analysisId: data.analysisId,
+          sourceCheckToken: data.sourceCheckToken,
+          citations,
+        }),
+      })
+    )
+    expect(response.status).toBe(200)
+    expect(jest.mocked(verifyOfficialSources).mock.lastCall?.[0].verifiedAnalysisId).toBe(
+      data.analysisId
+    )
   })
 
   it('returns verification result with private no-store cache headers', async () => {

@@ -1,10 +1,11 @@
 import { Ratelimit } from '@upstash/ratelimit'
 import { Redis } from '@upstash/redis'
 
-let ratelimitInstance: Ratelimit | null = null
+const ratelimitInstances = new Map<number, Ratelimit>()
 
-function getRatelimit(): Ratelimit | null {
-  if (ratelimitInstance) return ratelimitInstance
+function getRatelimit(limit = 10): Ratelimit | null {
+  const existing = ratelimitInstances.get(limit)
+  if (existing) return existing
 
   const url = process.env.UPSTASH_REDIS_REST_URL
   const token = process.env.UPSTASH_REDIS_REST_TOKEN
@@ -13,13 +14,14 @@ function getRatelimit(): Ratelimit | null {
 
   try {
     const redis = new Redis({ url, token })
-    ratelimitInstance = new Ratelimit({
+    const ratelimitInstance = new Ratelimit({
       redis,
-      limiter: Ratelimit.slidingWindow(10, '60 s'),
+      limiter: Ratelimit.slidingWindow(limit, '60 s'),
       analytics: false,
       timeout: 1500,
       prefix: 'noticesaathi:ratelimit',
     })
+    ratelimitInstances.set(limit, ratelimitInstance)
     return ratelimitInstance
   } catch {
     return null
@@ -67,13 +69,20 @@ export async function checkRateLimit(
   }
 }
 
-// Charge one shared budget slot per actual Olostep attempt across all instances.
-export async function takeOfficialSourceBudget(): Promise<boolean> {
-  const limiter = getRatelimit()
+// Separate windows add up to the former shared limit of ten attempts per minute.
+export async function takeOfficialSourceBudget(verifiedAnalysisId?: string): Promise<boolean> {
+  const category = verifiedAnalysisId ? 'analysis' : 'public'
+  const limiter = getRatelimit(verifiedAnalysisId ? 7 : 3)
   if (!limiter) return false
 
   try {
-    const result = await limiter.limit('olostep-global')
+    if (verifiedAnalysisId) {
+      const perAnalysis = getRatelimit(3)
+      if (!perAnalysis) return false
+      const personal = await perAnalysis.limit(`olostep-analysis:${verifiedAnalysisId}`)
+      if (!personal.success || personal.reason === 'timeout') return false
+    }
+    const result = await limiter.limit(`olostep-${category}-global`)
     return result.success && result.reason !== 'timeout'
   } catch {
     return false

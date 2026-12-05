@@ -211,6 +211,37 @@ describe('AnalysisStatusAlerts and OfficialSourceCheck', () => {
     expect(verify).toHaveBeenCalledTimes(1)
   })
 
+  it.each([
+    ['en', 'Some source checks unavailable'],
+    ['hi', 'कुछ स्रोतों की जांच अनुपलब्ध है'],
+    ['bn', 'কিছু উৎস যাচাই করা যায়নি'],
+  ] as const)(
+    'shows partial availability in the collapsed summary in %s',
+    async (language, label) => {
+      global.fetch = jest.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          analysisId: 'mixed',
+          overallStatus: 'partially_unavailable',
+          references: [],
+          claims: [],
+        }),
+      })
+      render(
+        <OfficialSourceCheck
+          analysisId="mixed"
+          citationIdentifiers={['Section 62']}
+          language={language}
+        />
+      )
+      const panel = screen.getByTestId('official-source-check')
+      expect(panel).not.toHaveAttribute('open')
+      expect(await screen.findByTestId('source-status-partially_unavailable')).toHaveTextContent(
+        label
+      )
+    }
+  )
+
   it('replaces work aborted by effect replay or an analysis change', async () => {
     const signals: AbortSignal[] = []
     global.fetch = jest.fn(async (_url, options) => {

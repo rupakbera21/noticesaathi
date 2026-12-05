@@ -1,11 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { admit, readJson, safeError } from '@/services/admission'
+import { isValidSourceCheckToken } from '@/features/official-sources/analysisToken'
 import { verifyOfficialSources } from '@/features/official-sources/serverVerify'
 
 const verifyRequestSchema = z
   .object({
     analysisId: z.string().trim().min(1).max(120),
+    sourceCheckToken: z.string().max(100).optional(),
     noticeKey: z.enum(['asmt10', 'drc01', 'gstr3a', 'drc01a']).nullable().optional(),
     citations: z
       .array(
@@ -43,6 +45,13 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
 
     const result = await verifyOfficialSources({
       analysisId: parsed.data.analysisId,
+      verifiedAnalysisId: isValidSourceCheckToken(
+        parsed.data.sourceCheckToken,
+        parsed.data.analysisId,
+        parsed.data.citations.map(c => c.identifier)
+      )
+        ? parsed.data.analysisId
+        : undefined,
       citations: parsed.data.citations,
       claims: parsed.data.claims,
     })

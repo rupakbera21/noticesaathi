@@ -35,7 +35,8 @@ function getCacheTtlMs(): number {
 export async function fetchPublicUrlViaOlostep(
   url: string,
   apiKey: string,
-  fetcher: typeof fetch
+  fetcher: typeof fetch,
+  verifiedAnalysisId?: string
 ): Promise<{ scrape: CachedScrape; wasCached: boolean }> {
   const now = Date.now()
   const cached = publicSourceCache.get(url)
@@ -43,12 +44,13 @@ export async function fetchPublicUrlViaOlostep(
     return { scrape: cached, wasCached: true }
   }
 
-  let flight = inFlightByUrl.get(url)
+  const flightKey = `${verifiedAnalysisId ? 'analysis' : 'public'}:${url}`
+  let flight = inFlightByUrl.get(flightKey)
   if (!flight) {
     flight = (async (): Promise<CachedScrape> => {
       const fetchedAt = new Date().toISOString()
       try {
-        if (!(await takeOfficialSourceBudget())) {
+        if (!(await takeOfficialSourceBudget(verifiedAnalysisId))) {
           return {
             markdown: null,
             fetchedAt,
@@ -87,10 +89,10 @@ export async function fetchPublicUrlViaOlostep(
       } catch {
         return { markdown: null, fetchedAt, expiresAt: 0, unavailableReason: 'Request failed' }
       } finally {
-        inFlightByUrl.delete(url)
+        inFlightByUrl.delete(flightKey)
       }
     })()
-    inFlightByUrl.set(url, flight)
+    inFlightByUrl.set(flightKey, flight)
   }
 
   const scrape = await flight
@@ -100,14 +102,15 @@ export async function fetchPublicUrlViaOlostep(
 export async function scrapeOfficialUrls(
   urls: string[],
   apiKey: string,
-  fetcher: typeof fetch
+  fetcher: typeof fetch,
+  verifiedAnalysisId?: string
 ): Promise<Map<string, { scrape: CachedScrape; wasCached: boolean }>> {
   const results = new Map<string, { scrape: CachedScrape; wasCached: boolean }>()
   let nextIdx = 0
   async function worker() {
     while (nextIdx < urls.length) {
       const url = urls[nextIdx++]!
-      results.set(url, await fetchPublicUrlViaOlostep(url, apiKey, fetcher))
+      results.set(url, await fetchPublicUrlViaOlostep(url, apiKey, fetcher, verifiedAnalysisId))
     }
   }
   await Promise.all(

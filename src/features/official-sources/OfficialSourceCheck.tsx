@@ -56,6 +56,7 @@ function EvidenceSources({
 function useAutoSourceVerification(
   analysisId: string | undefined,
   noticeKey: OfficialSourceKey | undefined,
+  sourceCheckToken: string | undefined,
   citationIdentifiers: string[] | undefined
 ) {
   const citations = (citationIdentifiers ?? [])
@@ -65,7 +66,7 @@ function useAutoSourceVerification(
   // Compare the actual request payload so equivalent arrays do not restart the effect.
   const requestBody =
     analysisId && citations.length > 0
-      ? JSON.stringify({ analysisId, noticeKey: noticeKey ?? null, citations })
+      ? JSON.stringify({ analysisId, noticeKey: noticeKey ?? null, sourceCheckToken, citations })
       : null
   const [settled, setSettled] = useState<{
     requestBody: string
@@ -162,11 +163,13 @@ function OfficialSourcePanelBody({
 export function OfficialSourceCheck({
   noticeKey = 'asmt10',
   analysisId,
+  sourceCheckToken,
   citationIdentifiers,
   language = 'en',
 }: {
   noticeKey?: OfficialSourceKey
   analysisId?: string
+  sourceCheckToken?: string
   citationIdentifiers?: string[]
   language?: UiLanguage
 }) {
@@ -176,6 +179,7 @@ export function OfficialSourceCheck({
   const { liveResult, liveState } = useAutoSourceVerification(
     analysisId,
     noticeKey,
+    sourceCheckToken,
     citationIdentifiers
   )
 

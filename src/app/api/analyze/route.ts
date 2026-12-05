@@ -6,6 +6,7 @@ import { RetrievalEngine } from '@/services/retrieval/retrievalEngine'
 import { evaluateEscalation } from '@/domain/escalation'
 import { checkTotalsConsistency } from '@/domain/totals'
 import { resolveNoticeDeadline } from '@/domain/dates'
+import { createSourceCheckToken } from '@/features/official-sources/analysisToken'
 import { KbChunk } from '@/schemas/kb'
 import chunksData from '../../../../data/kb/chunks.json'
 
@@ -66,6 +67,15 @@ export async function POST(req: NextRequest) {
   }
 }
 
+function sourceCheckDetails(notice: OrchestrationResult['notice']) {
+  const analysisId = crypto.randomUUID()
+  const identifiers = [...notice.sectionsCited, ...notice.rulesCited, ...notice.formsCited]
+    .filter(Boolean)
+    .slice(0, 8)
+    .map(identifier => identifier.trim())
+  return { analysisId, sourceCheckToken: createSourceCheckToken(analysisId, identifiers) }
+}
+
 async function analysisResponse(orchResult: OrchestrationResult, language: string) {
   const n = orchResult.notice
   const phrase = n.deadlinePhrase ?? ''
@@ -121,7 +131,7 @@ async function analysisResponse(orchResult: OrchestrationResult, language: strin
   const explanation = explanations[language]
   return NextResponse.json({
     success: true,
-    analysisId: crypto.randomUUID(),
+    ...sourceCheckDetails(n),
     notice: orchResult.notice,
     orchestration: {
       providerUsed: orchResult.providerUsed,

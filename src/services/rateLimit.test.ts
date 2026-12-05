@@ -116,7 +116,7 @@ describe('Official source budgets', () => {
     })
   })
 
-  it('uses one dedicated Redis key and refuses denied or unconfirmed quota', async () => {
+  it('uses separate Redis keys and refuses denied or unconfirmed quota', async () => {
     process.env.UPSTASH_REDIS_REST_URL = 'https://redis.invalid'
     process.env.UPSTASH_REDIS_REST_TOKEN = 'synthetic'
 
@@ -132,7 +132,29 @@ describe('Official source budgets', () => {
       expect(await takeOfficialSourceBudget()).toBe(true)
       expect(await takeOfficialSourceBudget()).toBe(false)
       expect(await takeOfficialSourceBudget()).toBe(false)
-      expect(limit.mock.calls).toEqual(Array.from({ length: 3 }, () => ['olostep-global']))
+      expect(limit.mock.calls).toEqual(Array.from({ length: 3 }, () => ['olostep-public-global']))
+    })
+  })
+  it('keeps completed analysis quota separate and limits each analysis', async () => {
+    process.env.UPSTASH_REDIS_REST_URL = 'https://redis.invalid'
+    process.env.UPSTASH_REDIS_REST_TOKEN = 'synthetic'
+    await jest.isolateModulesAsync(async () => {
+      const { Ratelimit } = await import('@upstash/ratelimit')
+      const counts = new Map<string, number>()
+      const limit = jest.fn(async (key: string) => {
+        const count = (counts.get(key) ?? 0) + 1
+        counts.set(key, count)
+        return { success: count <= (key === 'olostep-analysis-global' ? 7 : 3) }
+      })
+      ;(Ratelimit as unknown as jest.Mock).mockImplementation(() => ({ limit }))
+      const { takeOfficialSourceBudget } = await import('./rateLimit')
+      expect(
+        await Promise.all(Array.from({ length: 4 }, () => takeOfficialSourceBudget()))
+      ).toEqual([true, true, true, false])
+      expect(
+        await Promise.all(Array.from({ length: 4 }, () => takeOfficialSourceBudget('analysis-1')))
+      ).toEqual([true, true, true, false])
+      expect(counts.get('olostep-analysis-global')).toBe(3)
     })
   })
 })

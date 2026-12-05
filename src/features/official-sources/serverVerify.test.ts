@@ -194,6 +194,53 @@ describe('Official source registry and serverVerify', () => {
     }
   )
 
+  it('does not let a denied public flight block an analysis flight for the same URL', async () => {
+    let resolvePublic!: (allowed: boolean) => void
+    takeBudget.mockImplementation(analysisId =>
+      analysisId
+        ? Promise.resolve(true)
+        : new Promise(resolve => {
+            resolvePublic = resolve
+          })
+    )
+    const fetcher = jest.fn(async () =>
+      Response.json({ result: { markdown_content: '62. Assessment of non-filers of returns.' } })
+    )
+    const request = { analysisId: 'a', citations: [{ identifier: 'Section 62' }] }
+    const publicResult = verifyOfficialSources(request, fetcher)
+    const analysisResult = verifyOfficialSources({ ...request, verifiedAnalysisId: 'a' }, fetcher)
+    resolvePublic(false)
+    const [publicCheck, analysisCheck] = await Promise.all([publicResult, analysisResult])
+    expect(publicCheck.references[0]?.status).toBe('unavailable')
+    expect(analysisCheck.references[0]?.status).toBe('supporting_passage_found')
+    expect(fetcher).toHaveBeenCalledTimes(1)
+  })
+
+  it('reports partial availability when any reference or claim could not be checked', async () => {
+    const fetcher = jest.fn(async (_url: RequestInfo | URL, init?: RequestInit) => {
+      const { url_to_scrape } = JSON.parse(String(init?.body)) as { url_to_scrape: string }
+      return url_to_scrape.includes('CGST-Act')
+        ? Response.json({
+            result: { markdown_content: '62. Assessment of non-filers of returns.' },
+          })
+        : new Response('unavailable', { status: 503 })
+    })
+    const result = await verifyOfficialSources(
+      {
+        analysisId: 'mixed',
+        citations: [{ identifier: 'Section 62' }, { identifier: 'Rule 68' }],
+        claims: [{ id: 'missing', citationIdentifier: 'Section 46', statement: 'A claim.' }],
+      },
+      fetcher
+    )
+    expect(result.references.map(ref => ref.status)).toEqual([
+      'supporting_passage_found',
+      'unavailable',
+    ])
+    expect(result.claims[0]?.status).toBe('unavailable')
+    expect(result.overallStatus).toBe('partially_unavailable')
+  })
+
   it('recognizes an exact subdivision without treating the parent heading as evidence', async () => {
     const fetcher = jest.fn(async () =>
       Response.json({

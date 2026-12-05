@@ -29,6 +29,7 @@ function getOfficialSourceKey(analysis: AnalysisResponse): OfficialSourceKey | n
 
 export interface AnalysisResponse {
   analysisId?: string
+  sourceCheckToken?: string
   notice: ExtractedNotice
   totals: TotalsConsistencyResult
   escalation: EscalationResult
@@ -248,6 +249,7 @@ export function NoticeModalsAndResults(props: NoticeModalsAndResultsProps) {
                 key={sourceKey}
                 noticeKey={sourceKey}
                 analysisId={analysis.analysisId}
+                sourceCheckToken={analysis.sourceCheckToken}
                 citationIdentifiers={getCitationIdentifiers(analysis)}
                 language={language}
               />

@@ -54,6 +54,7 @@ export const STATUS_UI_COPY: Record<UiLanguage, StatusUiStrings> = {
       supporting_passage_found: 'Supporting passage found',
       needs_review: 'Needs review',
       unavailable: 'Sources temporarily unavailable',
+      partially_unavailable: 'Some source checks unavailable',
     },
     matchTypeLabels: {
       exact: 'Exact identifier',
@@ -89,6 +90,7 @@ export const STATUS_UI_COPY: Record<UiLanguage, StatusUiStrings> = {
       supporting_passage_found: 'सहायक अंश मिला',
       needs_review: 'समीक्षा आवश्यक',
       unavailable: 'स्रोत अस्थायी रूप से अनुपलब्ध',
+      partially_unavailable: 'कुछ स्रोतों की जांच अनुपलब्ध है',
     },
     matchTypeLabels: {
       exact: 'सटीक पहचान',
@@ -123,6 +125,7 @@ export const STATUS_UI_COPY: Record<UiLanguage, StatusUiStrings> = {
       supporting_passage_found: 'সহায়ক অংশ পাওয়া গেছে',
       needs_review: 'পর্যালোচনা প্রয়োজন',
       unavailable: 'উৎস সাময়িকভাবে অনুপলব্ধ',
+      partially_unavailable: 'কিছু উৎস যাচাই করা যায়নি',
     },
     matchTypeLabels: {
       exact: 'সঠিক ধারা',

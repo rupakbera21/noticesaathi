@@ -1,5 +1,9 @@
 export type SourceCheckStatus =
-  'reference_matched' | 'supporting_passage_found' | 'needs_review' | 'unavailable'
+  | 'reference_matched'
+  | 'supporting_passage_found'
+  | 'needs_review'
+  | 'unavailable'
+  | 'partially_unavailable'
 
 export interface CheckedReference {
   identifier: string

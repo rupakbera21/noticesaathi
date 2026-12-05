@@ -234,6 +234,12 @@ function computeOverallStatus(
   references: CheckedReference[],
   claims: CheckedClaim[]
 ): SourceCheckStatus {
+  const statuses = [...references.map(r => r.status), ...claims.map(c => c.status)]
+  const hasUnavailable = statuses.includes('unavailable')
+  if (hasUnavailable)
+    return statuses.some(status => status !== 'unavailable')
+      ? 'partially_unavailable'
+      : 'unavailable'
   if (
     references.some(r => r.status === 'needs_review') ||
     claims.some(c => c.status === 'needs_review')
@@ -241,9 +247,6 @@ function computeOverallStatus(
     return 'needs_review'
   }
   const hasPassage = references.some(r => r.status === 'supporting_passage_found')
-  const hasUnavailable =
-    references.some(r => r.status === 'unavailable') || claims.some(c => c.status === 'unavailable')
-  if (hasUnavailable && !hasPassage) return 'unavailable'
   if (hasPassage) return 'supporting_passage_found'
   return references.length > 0 ? 'reference_matched' : 'needs_review'
 }
@@ -251,6 +254,7 @@ function computeOverallStatus(
 export async function verifyOfficialSources(
   params: {
     analysisId: string
+    verifiedAnalysisId?: string
     citations: Array<{ identifier: string }>
     claims?: Array<{ id: string; statement: string; citationIdentifier: string }>
   },
@@ -283,7 +287,7 @@ export async function verifyOfficialSources(
   const apiKey = getUsableOlostepKey()
   const scrapeByUrl =
     apiKey && urlsToCheck.length > 0
-      ? await scrapeOfficialUrls(urlsToCheck, apiKey, fetcher)
+      ? await scrapeOfficialUrls(urlsToCheck, apiKey, fetcher, params.verifiedAnalysisId)
       : new Map()
 
   const references = matches.map(m =>
