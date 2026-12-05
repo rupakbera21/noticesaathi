@@ -17,6 +17,9 @@ describe('completed analysis source check capability', () => {
   it('binds the token to the analysis and citations, and rejects tampering or expiry', () => {
     const token = createSourceCheckToken('analysis-1', ['Section 62', 'Rule 68'])
     expect(isValidSourceCheckToken(token, 'analysis-1', ['Section 62', 'Rule 68'])).toBe(true)
+    expect(
+      isValidSourceCheckToken(token, 'analysis-1', ['Section 62', 'Rule 68'], 'other-client')
+    ).toBe(false)
     expect(isValidSourceCheckToken(token, 'analysis-2', ['Section 62', 'Rule 68'])).toBe(false)
     expect(isValidSourceCheckToken(token, 'analysis-1', ['Section 62'])).toBe(false)
     expect(isValidSourceCheckToken(`${token}0`, 'analysis-1', ['Section 62', 'Rule 68'])).toBe(

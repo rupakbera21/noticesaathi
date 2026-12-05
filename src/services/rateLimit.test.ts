@@ -111,6 +111,7 @@ describe('Official source budgets', () => {
         expect((await check('sources-verify:shared')).success).toBe(true)
       }
       expect((await check('sources-verify:another-client')).success).toBe(false)
+      expect((await check('sources-verify-analysis:shared')).success).toBe(true)
       expect((await check('analyze:shared')).remaining).toBe(59)
       expect(await takeOfficialSourceBudget()).toBe(false)
     })
@@ -135,26 +136,27 @@ describe('Official source budgets', () => {
       expect(limit.mock.calls).toEqual(Array.from({ length: 3 }, () => ['olostep-public-global']))
     })
   })
-  it('keeps completed analysis quota separate and limits each analysis', async () => {
+  it('fails closed for analysis attempts if atomic quota cannot be confirmed', async () => {
     process.env.UPSTASH_REDIS_REST_URL = 'https://redis.invalid'
     process.env.UPSTASH_REDIS_REST_TOKEN = 'synthetic'
     await jest.isolateModulesAsync(async () => {
-      const { Ratelimit } = await import('@upstash/ratelimit')
-      const counts = new Map<string, number>()
-      const limit = jest.fn(async (key: string) => {
-        const count = (counts.get(key) ?? 0) + 1
-        counts.set(key, count)
-        return { success: count <= (key === 'olostep-analysis-global' ? 7 : 3) }
-      })
-      ;(Ratelimit as unknown as jest.Mock).mockImplementation(() => ({ limit }))
+      const { Redis } = await import('@upstash/redis')
+      const evalScript = jest
+        .fn()
+        .mockRejectedValueOnce(new Error('offline'))
+        .mockResolvedValueOnce(0)
+        .mockResolvedValueOnce(1)
+      ;(Redis as unknown as jest.Mock).mockImplementation(() => ({ eval: evalScript }))
       const { takeOfficialSourceBudget } = await import('./rateLimit')
-      expect(
-        await Promise.all(Array.from({ length: 4 }, () => takeOfficialSourceBudget()))
-      ).toEqual([true, true, true, false])
-      expect(
-        await Promise.all(Array.from({ length: 4 }, () => takeOfficialSourceBudget('analysis-1')))
-      ).toEqual([true, true, true, false])
-      expect(counts.get('olostep-analysis-global')).toBe(3)
+      expect(await takeOfficialSourceBudget('a', 'client')).toBe(false)
+      expect(await takeOfficialSourceBudget('a', 'client')).toBe(false)
+      expect(await takeOfficialSourceBudget('a', 'client')).toBe(true)
+      expect(evalScript).toHaveBeenCalledTimes(3)
+      const [, keys] = evalScript.mock.calls[2]!
+      expect(keys).toHaveLength(3)
+      expect(keys[0]).toBe('{noticesaathi:olostep:analysis}:global')
+      expect(keys[1]).toMatch(/^\{noticesaathi:olostep:analysis\}:client:[a-f0-9]{64}$/)
+      expect(keys[2]).toBe('{noticesaathi:olostep:analysis}:id:a')
     })
   })
 })

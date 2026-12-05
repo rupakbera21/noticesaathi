@@ -1,4 +1,4 @@
-import { admit, readJson, safeError } from '@/services/admission'
+import { admit, readJson, safeError, requestClient } from '@/services/admission'
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { AiOrchestrator, type OrchestrationResult } from '@/services/ai/orchestrator'
@@ -61,22 +61,22 @@ export async function POST(req: NextRequest) {
       .finally(() => {
         if (paid) active--
       })
-    return await analysisResponse(orchResult, language)
+    return await analysisResponse(orchResult, language, requestClient(req))
   } catch (err: unknown) {
     return safeError(err)
   }
 }
 
-function sourceCheckDetails(notice: OrchestrationResult['notice']) {
+function sourceCheckDetails(notice: OrchestrationResult['notice'], client: string) {
   const analysisId = crypto.randomUUID()
   const identifiers = [...notice.sectionsCited, ...notice.rulesCited, ...notice.formsCited]
     .filter(Boolean)
     .slice(0, 8)
     .map(identifier => identifier.trim())
-  return { analysisId, sourceCheckToken: createSourceCheckToken(analysisId, identifiers) }
+  return { analysisId, sourceCheckToken: createSourceCheckToken(analysisId, identifiers, client) }
 }
 
-async function analysisResponse(orchResult: OrchestrationResult, language: string) {
+async function analysisResponse(orchResult: OrchestrationResult, language: string, client: string) {
   const n = orchResult.notice
   const phrase = n.deadlinePhrase ?? ''
   const issueAnchor =
@@ -131,7 +131,7 @@ async function analysisResponse(orchResult: OrchestrationResult, language: strin
   const explanation = explanations[language]
   return NextResponse.json({
     success: true,
-    ...sourceCheckDetails(n),
+    ...sourceCheckDetails(n, client),
     notice: orchResult.notice,
     orchestration: {
       providerUsed: orchResult.providerUsed,

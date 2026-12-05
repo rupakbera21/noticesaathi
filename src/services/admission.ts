@@ -1,13 +1,17 @@
 import { NextResponse } from 'next/server'
 import { checkRateLimit, type PaidBudget } from './rateLimit'
 
-export async function admit(req: Request, route: string, paid: PaidBudget = false) {
-  // Outside Vercel do not trust client-supplied forwarding headers.
+// Outside Vercel do not trust client-supplied forwarding headers.
+export function requestClient(req: Request): string {
   const client =
     process.env.VERCEL === '1'
       ? req.headers.get('x-vercel-forwarded-for')?.split(',')[0]?.trim()
       : null
-  const result = await checkRateLimit(route + ':' + (client || 'shared'), paid)
+  return client || 'shared'
+}
+
+export async function admit(req: Request, route: string, paid: PaidBudget = false) {
+  const result = await checkRateLimit(route + ':' + requestClient(req), paid)
   if (!result.success)
     return NextResponse.json(
       { error: 'Request budget unavailable. Retry later or choose rules-only processing.' },

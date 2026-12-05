@@ -24,7 +24,13 @@ The browser reads a same-origin saved snapshot when the panel opens. The owner c
 
 <!-- coderabbit-ai-generated-section:v1:a5c6368bcda2fcdd2922f372039984ac1e38fb6b331cc009ce46bd6e7cc14315 -->
 
-Across application instances sharing Redis, Olostep attempts are limited to seven per 60 seconds for completed analyses and three per 60 seconds for standalone public lookups. A short-lived server-signed token ties reserved capacity to the analysis and its cited identifiers; each analysis can use at most three attempts per 60 seconds. The signature key is derived from the configured Redis token and never sent to the browser. A request without a valid token remains a public lookup. Each new fetch needs a slot; process-local cache hits and requests already in flight within the same category use no additional slots. If Redis cannot confirm a slot, the lookup skips the live fetch and can still show saved reference information. Local admission gives source lookups a separate bucket so they do not consume the notice analysis fallback budget.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:869122342e1956b248f329dc0d7a6a6540ff991cdad58effeefd55f6fbbbc26f -->
+
+Across application instances sharing Redis, Olostep attempts are limited to seven per 60 seconds for completed analyses and three per 60 seconds for standalone public lookups. A short-lived server-signed token ties reserved capacity to the analysis, its cited identifiers, and the trusted client key. Each analysis and client may use up to three attempts per 60 seconds, with all three limits checked together in Redis. Outside Vercel the client key is shared because client-provided forwarding headers are not trusted. Requests without a valid token use the public quota. Each new fetch needs a slot; process-local cache hits and successfully admitted work already in flight use no additional slots. If Redis cannot confirm a slot, the lookup skips the live fetch and can still show saved reference information. An unconfirmed Redis response may leave a debit until its window expires. Local admission gives source lookups separate buckets so they do not consume the notice analysis fallback budget.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 <!-- /coderabbit-ai-generated:v1 -->
 

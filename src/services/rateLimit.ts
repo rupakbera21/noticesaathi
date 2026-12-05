@@ -1,5 +1,6 @@
 import { Ratelimit } from '@upstash/ratelimit'
 import { Redis } from '@upstash/redis'
+import { createHash, randomUUID } from 'node:crypto'
 
 const ratelimitInstances = new Map<number, Ratelimit>()
 
@@ -69,21 +70,48 @@ export async function checkRateLimit(
   }
 }
 
-// Separate windows add up to the former shared limit of ten attempts per minute.
-export async function takeOfficialSourceBudget(verifiedAnalysisId?: string): Promise<boolean> {
-  const category = verifiedAnalysisId ? 'analysis' : 'public'
-  const limiter = getRatelimit(verifiedAnalysisId ? 7 : 3)
-  if (!limiter) return false
+// Atomically check all analysis limits before debiting any of them.
+export const ANALYSIS_BUDGET_SCRIPT = `
+local t = redis.call('TIME')
+local now = t[1] * 1000 + math.floor(t[2] / 1000)
+local caps = {7, 3, 3}
+for i = 1, #KEYS do
+  redis.call('ZREMRANGEBYSCORE', KEYS[i], '-inf', now - 60000)
+  if redis.call('ZCARD', KEYS[i]) >= caps[i] then return 0 end
+end
+for i = 1, #KEYS do
+  redis.call('ZADD', KEYS[i], now, ARGV[1])
+  redis.call('PEXPIRE', KEYS[i], 60000)
+end
+return 1
+`
 
+export async function takeOfficialSourceBudget(
+  verifiedAnalysisId?: string,
+  verifiedClient?: string
+): Promise<boolean> {
   try {
-    if (verifiedAnalysisId) {
-      const perAnalysis = getRatelimit(3)
-      if (!perAnalysis) return false
-      const personal = await perAnalysis.limit(`olostep-analysis:${verifiedAnalysisId}`)
-      if (!personal.success || personal.reason === 'timeout') return false
+    if (!verifiedAnalysisId) {
+      const publicLimiter = getRatelimit(3)
+      if (!publicLimiter) return false
+      const result = await publicLimiter.limit('olostep-public-global')
+      return result.success && result.reason !== 'timeout'
     }
-    const result = await limiter.limit(`olostep-${category}-global`)
-    return result.success && result.reason !== 'timeout'
+    const url = process.env.UPSTASH_REDIS_REST_URL
+    const token = process.env.UPSTASH_REDIS_REST_TOKEN
+    if (!url || !token || !verifiedClient) return false
+    const clientHash = createHash('sha256').update(verifiedClient).digest('hex')
+    const redis = new Redis({ url, token, retry: false, signal: () => AbortSignal.timeout(1500) })
+    const result = await redis.eval(
+      ANALYSIS_BUDGET_SCRIPT,
+      [
+        '{noticesaathi:olostep:analysis}:global',
+        `{noticesaathi:olostep:analysis}:client:${clientHash}`,
+        `{noticesaathi:olostep:analysis}:id:${verifiedAnalysisId}`,
+      ],
+      [randomUUID()]
+    )
+    return result === 1
   } catch {
     return false
   }
@@ -91,9 +119,14 @@ export async function takeOfficialSourceBudget(verifiedAnalysisId?: string): Pro
 
 const sharedWindow = { end: 0, used: 0 }
 const sourceVerificationWindow = { end: 0, used: 0 }
+const sourceAnalysisWindow = { end: 0, used: 0 }
 
 function offline(identifier: string, paid: PaidBudget): RateLimitResult {
-  const window = identifier.startsWith('sources-verify:') ? sourceVerificationWindow : sharedWindow
+  const window = identifier.startsWith('sources-verify-analysis:')
+    ? sourceAnalysisWindow
+    : identifier.startsWith('sources-verify:')
+      ? sourceVerificationWindow
+      : sharedWindow
   const now = Date.now()
   if (now >= window.end) {
     window.end = now + 60000

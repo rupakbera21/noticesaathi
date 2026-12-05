@@ -78,6 +78,7 @@ describe('POST /api/sources/verify', () => {
       const response = await POST(
         new NextRequest('http://localhost:3000/api/sources/verify', {
           method: 'POST',
+          headers: sourceCheckToken ? { 'X-Source-Check-Token': sourceCheckToken } : {},
           body: JSON.stringify({
             analysisId,
             citations: [{ identifier: citation }],
@@ -88,14 +89,36 @@ describe('POST /api/sources/verify', () => {
       expect(response.status).toBe(200)
     }
     await request('completed', 'Section 62', token)
+    expect(mockAdmit.mock.lastCall?.[1]).toBe('sources-verify-analysis')
     expect(jest.mocked(verifyOfficialSources).mock.lastCall?.[0].verifiedAnalysisId).toBe(
       'completed'
     )
-    await request('forged', 'Section 62', token)
-    expect(jest.mocked(verifyOfficialSources).mock.lastCall?.[0].verifiedAnalysisId).toBeUndefined()
-    await request('completed', 'Rule 68', token)
-    expect(jest.mocked(verifyOfficialSources).mock.lastCall?.[0].verifiedAnalysisId).toBeUndefined()
+    const mismatch = await POST(
+      new NextRequest('http://localhost:3000/api/sources/verify', {
+        method: 'POST',
+        headers: { 'X-Source-Check-Token': token },
+        body: JSON.stringify({
+          analysisId: 'forged',
+          citations: [{ identifier: 'Section 62' }],
+          sourceCheckToken: token,
+        }),
+      })
+    )
+    expect(mismatch.status).toBe(400)
+    const wrongCitation = await POST(
+      new NextRequest('http://localhost:3000/api/sources/verify', {
+        method: 'POST',
+        headers: { 'X-Source-Check-Token': token },
+        body: JSON.stringify({
+          analysisId: 'completed',
+          citations: [{ identifier: 'Rule 68' }],
+          sourceCheckToken: token,
+        }),
+      })
+    )
+    expect(wrongCitation.status).toBe(400)
     await request('completed', 'Section 62')
+    expect(mockAdmit.mock.lastCall?.[1]).toBe('sources-verify')
     expect(jest.mocked(verifyOfficialSources).mock.lastCall?.[0].verifiedAnalysisId).toBeUndefined()
   })
 
@@ -126,6 +149,7 @@ describe('POST /api/sources/verify', () => {
     const response = await POST(
       new NextRequest('http://localhost:3000/api/sources/verify', {
         method: 'POST',
+        headers: { 'X-Source-Check-Token': data.sourceCheckToken },
         body: JSON.stringify({
           analysisId: data.analysisId,
           sourceCheckToken: data.sourceCheckToken,

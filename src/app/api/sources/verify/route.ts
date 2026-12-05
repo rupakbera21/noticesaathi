@@ -1,13 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
-import { admit, readJson, safeError } from '@/services/admission'
-import { isValidSourceCheckToken } from '@/features/official-sources/analysisToken'
+import { admit, readJson, safeError, requestClient } from '@/services/admission'
+import {
+  isValidSourceCheckToken,
+  readSourceCheckProof,
+} from '@/features/official-sources/analysisToken'
 import { verifyOfficialSources } from '@/features/official-sources/serverVerify'
 
 const verifyRequestSchema = z
   .object({
     analysisId: z.string().trim().min(1).max(120),
-    sourceCheckToken: z.string().max(100).optional(),
+    sourceCheckToken: z.string().max(260).optional(),
     noticeKey: z.enum(['asmt10', 'drc01', 'gstr3a', 'drc01a']).nullable().optional(),
     citations: z
       .array(
@@ -32,7 +35,10 @@ const verifyRequestSchema = z
 
 export async function POST(req: NextRequest): Promise<NextResponse> {
   try {
-    const denial = await admit(req, 'sources-verify', false)
+    const client = requestClient(req)
+    const proofToken = req.headers.get('X-Source-Check-Token') ?? undefined
+    const proof = readSourceCheckProof(proofToken, client)
+    const denial = await admit(req, proof ? 'sources-verify-analysis' : 'sources-verify', false)
     if (denial) return denial
 
     const parsed = verifyRequestSchema.safeParse(await readJson(req))
@@ -43,15 +49,21 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       )
     }
 
+    const verified =
+      proofToken === parsed.data.sourceCheckToken &&
+      isValidSourceCheckToken(
+        proofToken,
+        parsed.data.analysisId,
+        parsed.data.citations.map(c => c.identifier),
+        client
+      )
+    if (proof && !verified) {
+      return NextResponse.json({ error: 'Invalid source check capability' }, { status: 400 })
+    }
     const result = await verifyOfficialSources({
       analysisId: parsed.data.analysisId,
-      verifiedAnalysisId: isValidSourceCheckToken(
-        parsed.data.sourceCheckToken,
-        parsed.data.analysisId,
-        parsed.data.citations.map(c => c.identifier)
-      )
-        ? parsed.data.analysisId
-        : undefined,
+      verifiedAnalysisId: verified ? parsed.data.analysisId : undefined,
+      verifiedClient: verified ? client : undefined,
       citations: parsed.data.citations,
       claims: parsed.data.claims,
     })

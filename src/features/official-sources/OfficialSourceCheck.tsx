@@ -82,7 +82,10 @@ function useAutoSourceVerification(
         const res = await fetch('/api/sources/verify', {
           method: 'POST',
           signal: controller.signal,
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            ...(sourceCheckToken ? { 'X-Source-Check-Token': sourceCheckToken } : {}),
+          },
           body: requestBody,
         })
         if (!res.ok) throw new Error('Source verify failed')
@@ -95,7 +98,7 @@ function useAutoSourceVerification(
     })()
 
     return () => controller.abort()
-  }, [analysisId, requestBody])
+  }, [analysisId, requestBody, sourceCheckToken])
 
   const active = settled?.requestBody === requestBody ? settled : null
   const liveState = !requestBody ? 'idle' : !active ? 'checking' : active.result ? 'done' : 'error'

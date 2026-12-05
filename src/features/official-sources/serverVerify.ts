@@ -255,6 +255,7 @@ export async function verifyOfficialSources(
   params: {
     analysisId: string
     verifiedAnalysisId?: string
+    verifiedClient?: string
     citations: Array<{ identifier: string }>
     claims?: Array<{ id: string; statement: string; citationIdentifier: string }>
   },
@@ -287,7 +288,13 @@ export async function verifyOfficialSources(
   const apiKey = getUsableOlostepKey()
   const scrapeByUrl =
     apiKey && urlsToCheck.length > 0
-      ? await scrapeOfficialUrls(urlsToCheck, apiKey, fetcher, params.verifiedAnalysisId)
+      ? await scrapeOfficialUrls(
+          urlsToCheck,
+          apiKey,
+          fetcher,
+          params.verifiedAnalysisId,
+          params.verifiedClient
+        )
       : new Map()
 
   const references = matches.map(m =>

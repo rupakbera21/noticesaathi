@@ -13,7 +13,10 @@ export interface CachedScrape {
 }
 
 const publicSourceCache = new Map<string, CachedScrape>()
-const inFlightByUrl = new Map<string, Promise<CachedScrape>>()
+const inFlightByUrl = new Map<
+  string,
+  { owner: string | undefined; promise: Promise<CachedScrape> }
+>()
 
 export function resetOlostepCache(): void {
   publicSourceCache.clear()
@@ -36,7 +39,8 @@ export async function fetchPublicUrlViaOlostep(
   url: string,
   apiKey: string,
   fetcher: typeof fetch,
-  verifiedAnalysisId?: string
+  verifiedAnalysisId?: string,
+  verifiedClient?: string
 ): Promise<{ scrape: CachedScrape; wasCached: boolean }> {
   const now = Date.now()
   const cached = publicSourceCache.get(url)
@@ -47,10 +51,10 @@ export async function fetchPublicUrlViaOlostep(
   const flightKey = `${verifiedAnalysisId ? 'analysis' : 'public'}:${url}`
   let flight = inFlightByUrl.get(flightKey)
   if (!flight) {
-    flight = (async (): Promise<CachedScrape> => {
+    const promise = (async (): Promise<CachedScrape> => {
       const fetchedAt = new Date().toISOString()
       try {
-        if (!(await takeOfficialSourceBudget(verifiedAnalysisId))) {
+        if (!(await takeOfficialSourceBudget(verifiedAnalysisId, verifiedClient))) {
           return {
             markdown: null,
             fetchedAt,
@@ -92,10 +96,15 @@ export async function fetchPublicUrlViaOlostep(
         inFlightByUrl.delete(flightKey)
       }
     })()
+    flight = { owner: verifiedAnalysisId, promise }
     inFlightByUrl.set(flightKey, flight)
   }
 
-  const scrape = await flight
+  const scrape = await flight.promise
+  if (scrape.unavailableReason === 'Budget unavailable' && flight.owner !== verifiedAnalysisId) {
+    // A denial belongs only to the analysis whose allowance was checked.
+    return fetchPublicUrlViaOlostep(url, apiKey, fetcher, verifiedAnalysisId, verifiedClient)
+  }
   return { scrape, wasCached: false }
 }
 
@@ -103,14 +112,18 @@ export async function scrapeOfficialUrls(
   urls: string[],
   apiKey: string,
   fetcher: typeof fetch,
-  verifiedAnalysisId?: string
+  verifiedAnalysisId?: string,
+  verifiedClient?: string
 ): Promise<Map<string, { scrape: CachedScrape; wasCached: boolean }>> {
   const results = new Map<string, { scrape: CachedScrape; wasCached: boolean }>()
   let nextIdx = 0
   async function worker() {
     while (nextIdx < urls.length) {
       const url = urls[nextIdx++]!
-      results.set(url, await fetchPublicUrlViaOlostep(url, apiKey, fetcher, verifiedAnalysisId))
+      results.set(
+        url,
+        await fetchPublicUrlViaOlostep(url, apiKey, fetcher, verifiedAnalysisId, verifiedClient)
+      )
     }
   }
   await Promise.all(

@@ -194,6 +194,35 @@ describe('Official source registry and serverVerify', () => {
     }
   )
 
+  it('lets a fresh analysis retry its own budget after another analysis is denied', async () => {
+    let denyFirst!: (allowed: boolean) => void
+    takeBudget.mockImplementation(id =>
+      id === 'exhausted'
+        ? new Promise(resolve => {
+            denyFirst = resolve
+          })
+        : Promise.resolve(true)
+    )
+    const fetcher = jest.fn(async () =>
+      Response.json({ result: { markdown_content: '62. Assessment of non-filers of returns.' } })
+    )
+    const citations = [{ identifier: 'Section 62' }]
+    const exhausted = verifyOfficialSources(
+      { analysisId: 'exhausted', verifiedAnalysisId: 'exhausted', citations },
+      fetcher
+    )
+    const fresh = verifyOfficialSources(
+      { analysisId: 'fresh', verifiedAnalysisId: 'fresh', citations },
+      fetcher
+    )
+    denyFirst(false)
+    const [a, b] = await Promise.all([exhausted, fresh])
+    expect(a.references[0]?.status).toBe('unavailable')
+    expect(b.references[0]?.status).toBe('supporting_passage_found')
+    expect(takeBudget.mock.calls.map(call => call[0])).toEqual(['exhausted', 'fresh'])
+    expect(fetcher).toHaveBeenCalledTimes(1)
+  })
+
   it('does not let a denied public flight block an analysis flight for the same URL', async () => {
     let resolvePublic!: (allowed: boolean) => void
     takeBudget.mockImplementation(analysisId =>
