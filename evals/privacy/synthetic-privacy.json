@@ -1,0 +1,125 @@
+{
+  "description": "Synthetic notices written for privacy-detection evaluation. Every name and identifier is invented. [[CATEGORY:value]] marks a labelled identifier.",
+  "notices": [
+    {
+      "id": "p01",
+      "title": "Labelled English scrutiny notice",
+      "markedText": "FORM GST ASMT-10\nReference No: [[REFERENCE:ZZ10/DL/2024/0001]]\nDate: 10/08/2024\nGSTIN: [[GSTIN:07AAAZZ0001A1Z5]]\nLegal Name: M/s [[NAME:Marigold Test Supplies]]\nAddress: [[ADDRESS:14 Sample Marg, Test Nagar]],\n[[ADDRESS:New Delhi 110001]]\nTax: Rs 42,000\nInterest under Sec 50: Rs 3,500\nTotal Stated Demand: Rs 45,500\nYou are requested to furnish an explanation within 30 days of receipt of this notice in FORM GST ASMT-11."
+    },
+    {
+      "id": "p02",
+      "title": "Demand notice with contacts",
+      "markedText": "FORM GST DRC-01\nDIN: [[REFERENCE:20240904ZZZZ0000AB12]]\nGSTIN: [[GSTIN:27AABZZ0002B1Z3]]\nPAN: [[PAN:AABZZ0002B]]\nTrade Name: [[NAME:Fictional Metal Works]]\nMobile: [[PHONE:+91 90000 00001]]\nEmail: [[EMAIL:accounts@fictional-metal.example]]\nShow Cause Notice under Section 74 of the CGST Act, 2017.\nTax: Rs 6,80,000\nPenalty under Sec 74: Rs 6,80,000\nTotal Stated Demand: Rs 14,72,000\nDear [[NAME:Fictional Metal Works]], show cause within 30 days."
+    },
+    {
+      "id": "p03",
+      "title": "Bank attachment details",
+      "markedText": "Notice Number: [[REFERENCE:ATT/WB/2024/334]]\nName of the Taxpayer: [[NAME:Blue Heron Imaginary Foods]]\nBank Account No: [[BANK:309900112233]]\nIFSC Code: [[BANK:ZZZZ0004455]]\nAmount to be attached: Rs 1,25,000 under Section 83."
+    },
+    {
+      "id": "p04",
+      "title": "Hindi labels",
+      "markedText": "प्रपत्र GST ASMT-10\nसंदर्भ संख्या: [[REFERENCE:यूपी/2024/889]]\nकरदाता का नाम: [[NAME:गुलमोहर परीक्षण भंडार]]\nपता: [[ADDRESS:१२ उदाहरण गली, काल्पनिक नगर]]\nGSTIN: [[GSTIN:09AACZZ0003C1Z1]]\nमोबाइल नंबर: [[PHONE:९०००० ००००२]]\nकर: ₹25,000 ब्याज: ₹1,200\nधारा 61 के अंतर्गत 30 दिनों के भीतर उत्तर दें।"
+    },
+    {
+      "id": "p05",
+      "title": "Bengali labels",
+      "markedText": "ফর্ম GST DRC-01A\nসূত্র নং: [[REFERENCE:WB/DRC/2024/17]]\nকরদাতার নাম: [[NAME:পলাশ পরীক্ষা ভাণ্ডার]]\nঠিকানা: [[ADDRESS:৫ নমুনা সরণি, কল্পনা শহর ৭০০০০১]]\nGSTIN: [[GSTIN:19AADZZ0004D1Z9]]\nফোন: [[PHONE:৯০০০০০০০০৩]]\nকর: ₹1,50,000 ধারা 73(5) অনুযায়ী ৩০ দিনের মধ্যে জবাব দিন।"
+    },
+    {
+      "id": "p06",
+      "title": "Phone formats",
+      "markedText": "Contact the taxpayer on [[PHONE:+91-9000000004]] or [[PHONE:91 90000 00005]].\nAlternate [[PHONE:09000000006]] and [[PHONE:900-000-0007]] or [[PHONE:90000 00008]].\nReply within 15 days. Tax: Rs 9,000"
+    },
+    {
+      "id": "p07",
+      "title": "False positives only",
+      "markedText": "FORM GSTR-3A, FORM GST DRC-01 and ASMT-10 are referred to.\nSection 46 read with Rule 68 and Section 73(5), Rule 142(1A).\nTax Period: April 2023 to March 2024. FY 2023-24. Date: 25/08/2024.\nTax: Rs 1,50,000.00 Interest: ₹18,000 Penalty: INR 0\nInvoice No 9000000009 value Rs 9000000010. Challan 8000000011.\nHSN 99831300. Turnover 900000001234.\nSee https://cbic-gst.gov.in/gst-acts/9000000012.html\nReply within 30 days of receipt of this notice."
+    },
+    {
+      "id": "p08",
+      "title": "Unlabelled names in a To block",
+      "markedText": "To,\n[[NAME:Sunbird Pretend Textiles]]\n[[ADDRESS:88 Nowhere Road]]\n[[ADDRESS:Surat 395003]]\nGSTIN [[GSTIN:24AAEZZ0005E1Z7]]\nSubject: return default under Section 46 for July 2024. Furnish within 15 days."
+    },
+    {
+      "id": "p09",
+      "title": "Personal names in prose",
+      "markedText": "This intimation is served on Shri [[NAME:Arvind Placeholder]], proprietor.\nHis representative Ms [[NAME:Leela Nobody]] attended the office.\nTax: Rs 12,000 under Section 73."
+    },
+    {
+      "id": "p10",
+      "title": "Repeated name without label",
+      "markedText": "Legal Name: [[NAME:Copper Kite Mock Traders]]\nIt is noticed that [[NAME:Copper Kite Mock Traders]] availed excess credit.\n[[NAME:COPPER KITE MOCK TRADERS]] must reply. Tax: Rs 5,000"
+    },
+    {
+      "id": "p11",
+      "title": "M/s mentions",
+      "markedText": "Show cause notice issued to M/s [[NAME:Teal Otter Demo Agencies]] for July 2023.\nM/s. [[NAME:Teal Otter Demo Agencies]] may appear. Tax: Rs 77,000"
+    },
+    {
+      "id": "p12",
+      "title": "Identifiers in running text",
+      "markedText": "The registrant [[GSTIN:29AAFZZ0006F1Z5]] holding PAN [[PAN:AAFZZ0006F]] wrote from [[EMAIL:owner.test+gst@mail.example.in]] on 02/07/2024. Tax: Rs 3,000"
+    },
+    {
+      "id": "p13",
+      "title": "Lowercase identifiers",
+      "markedText": "gstin [[GSTIN:33aagzz0007g1z3]] pan [[PAN:aagzz0007g]] email [[EMAIL:shop@lower.example]]\ntax: rs 8,000"
+    },
+    {
+      "id": "p14",
+      "title": "Spaced and broken identifiers",
+      "markedText": "GSTIN: [[GSTIN:07 AAHZZ 0008H 1Z1]]\nPAN: [[PAN:AAHZZ-0008-H]]\nEmail: [[EMAIL:someone (at) broken.example]]\nTax: Rs 2,000"
+    },
+    {
+      "id": "p15",
+      "title": "Landline and international",
+      "markedText": "Office telephone: [[PHONE:033-2200 0000]]\nReach us at [[PHONE:(022) 4000 0000]] on weekdays.\nOverseas [[PHONE:+44 20 7000 0000]]. Tax: Rs 4,000"
+    },
+    {
+      "id": "p16",
+      "title": "Labels without separators",
+      "markedText": "Legal Name [[NAME:Indigo Newt Sample Works]]\nReference Number [[REFERENCE:IN/2024/5521]]\nAccount number [[BANK:001122334455]]\nTax: Rs 6,000"
+    },
+    {
+      "id": "p17",
+      "title": "Table style",
+      "markedText": "Particulars | Details\nTrade Name | [[NAME:Saffron Ibis Test Mart]]\nAddress | [[ADDRESS:3 Grid Street, Pune]]\nGSTIN | [[GSTIN:27AAIZZ0009I1Z8]]\nTax Demand | Rs 15,000"
+    },
+    {
+      "id": "p18",
+      "title": "Address wrapping without commas",
+      "markedText": "Registered Address: [[ADDRESS:Flat 9 Pretend Towers]]\n[[ADDRESS:Behind Imaginary Temple]]\n[[ADDRESS:Jaipur 302001]]\nTax: Rs 11,000"
+    },
+    {
+      "id": "p19",
+      "title": "Multiple fields on one line",
+      "markedText": "Legal Name: [[NAME:Olive Gecko Mock Co]]   GSTIN: [[GSTIN:36AAJZZ0010J1Z6]]  Date: 01/02/2024\nTaxpayer Name: [[NAME:Olive Gecko Mock Co]], PAN: [[PAN:AAJZZ0010J]]\nTax: Rs 19,000 Interest: Rs 900"
+    },
+    {
+      "id": "p20",
+      "title": "Officer and case identifiers",
+      "markedText": "ARN: [[REFERENCE:AA070824000111Z]]\nCase ID: [[REFERENCE:AD2407000123456]]\nIssued by [[NAME:R. K. Pretend]], Superintendent.\nTax: Rs 21,000"
+    },
+    {
+      "id": "p21",
+      "title": "Signature block",
+      "markedText": "Reply within 30 days.\nYours faithfully,\n[[NAME:Meera Notreal]]\nPhone no. [[PHONE:9000000013]]\n[[EMAIL:meera@office.example]]"
+    },
+    {
+      "id": "p22",
+      "title": "Emoji and CRLF",
+      "markedText": "✅ GSTIN: [[GSTIN:32AAKZZ0011K1Z4]]\r\nName: [[NAME:Coral Finch Test Shop]]\r\nTax: Rs 1,000 — देय\r\n"
+    },
+    {
+      "id": "p23",
+      "title": "Placeholder-like user text",
+      "markedText": "Template field [GSTIN_1] and [NAME_1] are printed on this form.\nGSTIN: [[GSTIN:10AALZZ0012L1Z2]]\nTax: Rs 14,000"
+    },
+    {
+      "id": "p24",
+      "title": "Label words in prose",
+      "markedText": "The name of the Act and the address given in the return are not disputed.\nNotice reference is made to Section 16. Please note the account of tax payable: Rs 31,000.\nContact the jurisdictional office within 7 days."
+    }
+  ]
+}

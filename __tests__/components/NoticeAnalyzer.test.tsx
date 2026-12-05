@@ -2,9 +2,13 @@ import React from 'react'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { NoticeAnalyzer } from '@/components/NoticeAnalyzer'
 
+jest.mock('@/features/scan/extract', () => ({ extractNotice: jest.fn() }))
+import { extractNotice } from '@/features/scan/extract'
+
 // Mock fetch globally
 const mockAnalysisData = {
   success: true,
+  analysisId: 'synthetic-analysis',
   notice: {
     noticeType: 'ASMT_10_SCRUTINY',
     noticeTypeDescription: 'Scrutiny of Returns (ASMT-10)',
@@ -136,10 +140,21 @@ describe('NoticeAnalyzer Component', () => {
     expect(screen.getByTestId('analyze-notice-btn')).not.toBeDisabled()
   })
 
-  it('uploads a PDF/TXT notice file and populates notice text and success pill', async () => {
+  it('reads a TXT notice locally and opens privacy review and populates notice text and success pill', async () => {
     render(<NoticeAnalyzer speechProvider="elevenlabs" />)
     const fileInput = screen.getByTestId('pdf-file-input')
-    const sampleFile = new File(['sample content'], 'test_notice.pdf', { type: 'application/pdf' })
+    const sampleFile = new File(['sample content'], 'test_notice.txt', { type: 'text/plain' })
+    jest.mocked(extractNotice).mockResolvedValueOnce({
+      kind: 'text',
+      name: 'test_notice.txt',
+      pages: [
+        {
+          number: 1,
+          mode: 'digital',
+          lines: [{ text: 'FORM GST ASMT-10 Discrepancy Notice extracted from file' }],
+        },
+      ],
+    })
 
     fireEvent.change(fileInput, { target: { files: [sampleFile] } })
 
@@ -149,7 +164,7 @@ describe('NoticeAnalyzer Component', () => {
 
     const textarea = screen.getByTestId('notice-input-textarea') as HTMLTextAreaElement
     expect(textarea.value).toContain('FORM GST ASMT-10 Discrepancy Notice extracted from file')
-    expect(screen.getByTestId('upload-success-pill')).toHaveTextContent('test_notice.pdf')
+    expect(screen.getByTestId('upload-success-pill')).toHaveTextContent('test_notice.txt')
   })
 
   it('highlights selected sample button border and toggles selection between samples', () => {
@@ -176,6 +191,7 @@ describe('NoticeAnalyzer Component', () => {
 
     const analyzeBtn = screen.getByTestId('analyze-notice-btn')
     fireEvent.click(analyzeBtn)
+    fireEvent.click(screen.getByTestId('privacy-confirm'))
 
     await waitFor(() => {
       expect(screen.getByTestId('receipt-summary')).toBeInTheDocument()
@@ -191,6 +207,7 @@ describe('NoticeAnalyzer Component', () => {
     render(<NoticeAnalyzer speechProvider="elevenlabs" />)
     fireEvent.click(screen.getByTestId('sample-asmt10-btn'))
     fireEvent.click(screen.getByTestId('analyze-notice-btn'))
+    fireEvent.click(screen.getByTestId('privacy-confirm'))
 
     await waitFor(() => {
       expect(screen.getByTestId('open-draft-modal-btn')).toBeInTheDocument()
@@ -213,6 +230,7 @@ describe('NoticeAnalyzer Component', () => {
     render(<NoticeAnalyzer speechProvider="elevenlabs" />)
     fireEvent.click(screen.getByTestId('sample-asmt10-btn'))
     fireEvent.click(screen.getByTestId('analyze-notice-btn'))
+    fireEvent.click(screen.getByTestId('privacy-confirm'))
 
     await waitFor(() => {
       expect(screen.getByTestId('open-draft-modal-btn')).toBeInTheDocument()
@@ -250,6 +268,7 @@ describe('NoticeAnalyzer Component', () => {
           ok: true,
           json: async () => ({
             ...mockAnalysisData,
+            analysisId: 'synthetic-case-' + idx,
             notice: {
               ...mockAnalysisData.notice,
               noticeReferenceNumber: idx === 1 ? 'FIRST-REF' : 'SECOND-REF',
@@ -273,6 +292,7 @@ describe('NoticeAnalyzer Component', () => {
     render(<NoticeAnalyzer speechProvider="elevenlabs" />)
     fireEvent.click(screen.getByTestId('sample-asmt10-btn'))
     fireEvent.click(screen.getByTestId('analyze-notice-btn'))
+    fireEvent.click(screen.getByTestId('privacy-confirm'))
     await waitFor(() => expect(screen.getByText('FIRST-REF')).toBeInTheDocument())
 
     fireEvent.click(screen.getByTestId('open-draft-modal-btn'))
@@ -281,6 +301,7 @@ describe('NoticeAnalyzer Component', () => {
     // Start another analysis while draft request is still pending
     fireEvent.click(screen.getByTestId('sample-drc01-btn'))
     fireEvent.click(screen.getByTestId('analyze-notice-btn'))
+    fireEvent.click(screen.getByTestId('privacy-confirm'))
     await waitFor(() => expect(screen.getByText('SECOND-REF')).toBeInTheDocument())
 
     await act(async () => {
@@ -319,6 +340,7 @@ describe('NoticeAnalyzer Component', () => {
     render(<NoticeAnalyzer speechProvider="elevenlabs" />)
     fireEvent.click(screen.getByTestId('sample-asmt10-btn'))
     fireEvent.click(screen.getByTestId('analyze-notice-btn'))
+    fireEvent.click(screen.getByTestId('privacy-confirm'))
 
     await waitFor(() => {
       expect(screen.getByTestId('deadline-badge-uncertain')).toBeInTheDocument()
@@ -358,6 +380,7 @@ describe('NoticeAnalyzer Component', () => {
     render(<NoticeAnalyzer speechProvider="elevenlabs" />)
     fireEvent.click(screen.getByTestId('sample-asmt10-btn'))
     fireEvent.click(screen.getByTestId('analyze-notice-btn'))
+    fireEvent.click(screen.getByTestId('privacy-confirm'))
 
     await waitFor(() => {
       expect(screen.getByTestId('deadline-badge')).toBeInTheDocument()
@@ -399,6 +422,7 @@ it('ignores an older completion even when the transport ignores abort', async ()
       ok: true,
       json: async () => ({
         ...mockAnalysisData,
+        analysisId: first ? 'old-case' : 'new-case',
         notice: { ...mockAnalysisData.notice, noticeReferenceNumber: first ? 'OLD' : 'NEW' },
       }),
     }
@@ -409,6 +433,7 @@ it('ignores an older completion even when the transport ignores abort', async ()
   for (const id of ['OLD', 'NEW']) {
     fireEvent.change(input, { target: { value: 'Synthetic notice for reference ' + id } })
     fireEvent.click(submit)
+    fireEvent.click(screen.getByTestId('privacy-confirm'))
   }
   await screen.findByText('NEW')
   await act(async () => {

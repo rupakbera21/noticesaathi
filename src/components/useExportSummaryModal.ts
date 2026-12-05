@@ -15,6 +15,8 @@ import {
   resolveReviewedDeadline,
 } from '@/domain/exportSummary'
 import { formatExportAsMarkdown } from '@/domain/exportFormatters'
+import { redactOutbound, type PrivacyContext } from '@/features/privacy/outbound'
+import { restoreDeep } from '@/features/privacy/restore'
 import { ExtractedNotice } from '@/schemas/notice'
 
 function buildReviewedNotice(
@@ -53,6 +55,7 @@ function personalDetailsMatch(a: PersonalDetailsReview, b: PersonalDetailsReview
 
 function useExportActions(params: {
   notice: ExtractedNotice
+  privacy: PrivacyContext
   originalDeadline: DeadlineSnapshot
   personalDetails: PersonalDetailsReview
   hasReviewed: boolean
@@ -82,11 +85,12 @@ function useExportActions(params: {
     setDraftLoading(true)
     try {
       const reviewedNotice = buildReviewedNotice(params.notice, snapshot, params.originalDeadline)
+      const outbound = redactOutbound({ notice: reviewedNotice }, params.privacy.reviewed)
       const res = await fetch('/api/draft-reply', {
         method: 'POST',
         signal: controller.signal,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ notice: reviewedNotice }),
+        body: JSON.stringify(outbound.value),
       })
       const data = await res.json()
       if (controller.signal.aborted) return
@@ -97,7 +101,12 @@ function useExportActions(params: {
         )
         return
       }
-      params.onDraftReady(data.draft.fullReplyText, snapshot, startingRevision)
+      params.privacy.onMappingChange?.(outbound.mapping)
+      params.onDraftReady(
+        restoreDeep(data.draft.fullReplyText, outbound.mapping),
+        snapshot,
+        startingRevision
+      )
     } catch {
       if (!controller.signal.aborted) {
         setError('Could not refresh draft from server; you can continue editing the draft below.')
@@ -202,7 +211,8 @@ export function useExportSummaryController(
   analysis: ExportAnalysisInput,
   _isOpen: boolean,
   initialDraftText?: string,
-  onDraftTextChange?: (next: string) => void
+  onDraftTextChange?: (next: string) => void,
+  privacy: PrivacyContext = {}
 ) {
   const [personalDetails, setPersonalDetails] = useState<PersonalDetailsReview>(() =>
     createInitialPersonalDetails(analysis.notice)
@@ -235,6 +245,7 @@ export function useExportSummaryController(
 
   const actions = useExportActions({
     notice: analysis.notice,
+    privacy,
     originalDeadline: analysis.deadline,
     personalDetails,
     hasReviewed,

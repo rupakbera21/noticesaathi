@@ -24,7 +24,10 @@
     "check:tokens": "node scripts/check-tokens.mjs",
     "validate:dataset": "node scripts/validate-dataset.mjs",
     "eval": "node scripts/eval.mjs",
-    "test:source-refresh": "node --test scripts/olostep-sources.test.mjs"
+    "test:source-refresh": "node --test scripts/olostep-sources.test.mjs",
+    "predev": "node scripts/prepare-ocr-assets.mjs",
+    "prebuild": "node scripts/prepare-ocr-assets.mjs",
+    "eval:privacy": "node scripts/eval-privacy.mjs"
   },
   "dependencies": {
     "@google/generative-ai": "^0.21.0",
@@ -38,7 +41,12 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "zod": "^4.6.7",
-    "zustand": "^5.0.2"
+    "zustand": "^5.0.2",
+    "pdfjs-dist": "6.5.438",
+    "tesseract.js": "7.0.0",
+    "@tesseract.js-data/eng": "1.0.0",
+    "@tesseract.js-data/hin": "1.0.0",
+    "@tesseract.js-data/ben": "1.0.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.2.0",

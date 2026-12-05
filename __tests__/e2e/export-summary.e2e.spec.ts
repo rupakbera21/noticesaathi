@@ -8,6 +8,7 @@ test.describe('Export Summary & Personal Details Review Flow', () => {
 
     await page.getByTestId('sample-asmt10-btn').click()
     await page.getByTestId('analyze-notice-btn').click()
+    await page.getByTestId('privacy-confirm').click()
 
     const exportBtn = page.getByTestId('open-export-modal-btn')
     await expect(exportBtn).toBeVisible({ timeout: 15000 })

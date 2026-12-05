@@ -85,6 +85,7 @@ test.describe('Result Status UI & Automatic Source Verification', () => {
     await page.goto('/')
     await page.getByTestId('sample-gstr3a-btn').click()
     await page.getByTestId('analyze-notice-btn').click()
+    await page.getByTestId('privacy-confirm').click()
 
     const results = page.getByTestId('analysis-results')
     await expect(results).toBeVisible({ timeout: 15000 })

@@ -22,3 +22,26 @@ describe('Security proxy middleware', () => {
     expect(csp).not.toContain("'unsafe-eval'")
   })
 })
+
+it.each([
+  '/ocr-v1/ocr-controller.js',
+  '/ocr-v1/assets/tesseract-worker.min.js',
+  '/ocr-v1/assets/pdf.worker.min.mjs',
+])('allows Wasm only for the worker response %s', path => {
+  const policy = proxy(new NextRequest('http://localhost:3000' + path)).headers.get(
+    'Content-Security-Policy'
+  )
+  expect(policy).toContain("'wasm-unsafe-eval'")
+  expect(policy).not.toContain("'unsafe-eval'")
+})
+it.each(['/', '/trust', '/api/analyze', '/ocr-v1/assets/core/other.js'])(
+  'keeps document and API CSP restricted: %s',
+  path => {
+    const policy = proxy(new NextRequest('http://localhost:3000' + path)).headers.get(
+      'Content-Security-Policy'
+    )
+    expect(policy).not.toContain("'wasm-unsafe-eval'")
+    expect(policy).toContain("media-src 'self' blob:")
+    expect(policy).toContain("worker-src 'self'")
+  }
+)

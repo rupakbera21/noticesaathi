@@ -1,5 +1,6 @@
 import { SPEECH_PROVIDERS, type SpeechProvider } from '@/services/tts/providerDisclosure'
 import React from 'react'
+import { ProcessingDisclosure, TrustMaskingSection } from '@/features/privacy/TrustMaskingSection'
 import Link from 'next/link'
 
 export function TrustHero() {
@@ -39,7 +40,9 @@ function TrustDataLifecycleTable({ speechProvider }: { speechProvider: SpeechPro
           <tbody className="divide-y divide-slate-100 dark:divide-[#1e1e38] text-slate-700 dark:text-gray-300">
             <tr>
               <td className="py-2.5 pr-4 font-mono font-medium">Browser Client</td>
-              <td className="py-2.5 pr-4">File selection, text editing, receipt display</td>
+              <td className="py-2.5 pr-4">
+                Local file reading, OCR, correction, masking and receipt display
+              </td>
               <td className="py-2.5 pr-4">
                 The browser keeps its copy of the notice in component state during your active
                 session.
@@ -47,11 +50,12 @@ function TrustDataLifecycleTable({ speechProvider }: { speechProvider: SpeechPro
             </tr>
             <tr>
               <td className="py-2.5 pr-4 font-mono font-medium">App Server (/api/analyze)</td>
-              <td className="py-2.5 pr-4">PDF parsing, regex rules, statutory retrieval</td>
+              <td className="py-2.5 pr-4">Regex rules, statutory retrieval on approved text</td>
               <td className="py-2.5 pr-4">
-                Transient in-memory execution inside serverless functions. Notice text is sent to
-                our server for analysis and may be processed by Google Gemini or Groq. No persistent
-                taxpayer profiles or notice archives are written to an application database.
+                Transient in-memory execution inside serverless functions. Only privacy-reviewed
+                text is sent to our server; Google Gemini or Groq receive it only when AI processing
+                is enabled. No persistent taxpayer profiles or notice archives are written to an
+                application database.
               </td>
             </tr>
             <tr>
@@ -77,8 +81,9 @@ function TrustDataLifecycleTable({ speechProvider }: { speechProvider: SpeechPro
                 Optional audio narration of the displayed explanation in English, Hindi, or Bengali
               </td>
               <td className="py-2.5 pr-4">
-                Only the displayed explanation text after speech normalization (including any
-                unmasked details shown in the explanation) is sent after user confirmation.
+                Only the masked explanation after speech normalization is sent after user
+                confirmation. Details restored locally for display are not sent. Details
+                deliberately revealed or missed in privacy review can still appear in narration.
                 Generated audio is returned with no-store headers and kept only in browser memory
                 for the active case. {SPEECH_PROVIDERS[speechProvider].retention}
               </td>
@@ -103,14 +108,11 @@ export function TrustArchitectureSection({ speechProvider }: { speechProvider: S
       </div>
 
       <div className="rounded-xl border border-indigo-100 bg-indigo-50/60 p-4 text-xs text-indigo-950 dark:border-indigo-900/40 dark:bg-indigo-950/30 dark:text-indigo-200 leading-relaxed">
-        <strong>Transparent Processing Disclosure:</strong> When you paste text or upload a PDF
-        notice, the content is transmitted securely via HTTPS to our application server. To provide
-        accurate statutory extraction and explanations, text may be processed in-memory by cloud AI
-        providers (Google Gemini or Groq Cloud). We do not store persistent taxpayer profiles, track
-        your identity, or sell data.
+        <ProcessingDisclosure />
       </div>
 
       <TrustDataLifecycleTable speechProvider={speechProvider} />
+      <TrustMaskingSection />
     </section>
   )
 }

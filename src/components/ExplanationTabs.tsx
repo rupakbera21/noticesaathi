@@ -8,6 +8,7 @@ import { ExplanationAudioPlayer } from './ExplanationAudioPlayer'
 interface ExplanationTabsProps {
   speechProvider: SpeechProvider
   initialExplanation: string
+  narrationExplanation?: string
   onLanguageChange: (lang: 'en' | 'hi' | 'bn') => void
   currentLanguage: 'en' | 'hi' | 'bn'
   loading: boolean
@@ -63,6 +64,7 @@ function LanguageTabButtons({
 export function ExplanationTabs({
   speechProvider,
   initialExplanation,
+  narrationExplanation,
   onLanguageChange,
   currentLanguage,
   loading,
@@ -90,7 +92,7 @@ export function ExplanationTabs({
         <div className="mt-3">
           <ExplanationAudioPlayer
             speechProvider={speechProvider}
-            explanation={initialExplanation}
+            explanation={narrationExplanation ?? initialExplanation}
             language={currentLanguage}
             disabled={loading}
           />

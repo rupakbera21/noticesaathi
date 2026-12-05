@@ -1,0 +1,158 @@
+import { expect, test } from '@playwright/test'
+import fs from 'node:fs/promises'
+
+const gstin = '07TESTU9999R1Z9'
+const name = 'Canary Synthetic Traders'
+const reference = 'SYNTHETIC-PRIVACY-001'
+const source = `FORM GST ASMT-10\nGSTIN: ${gstin}\nTrade Name: ${name}\nReference No: ${reference}\nNotice date: 18/08/2025\nTax demand: Rs 42,001.50\nSection 61 and Rule 99\nReply within 30 days of receipt.`
+
+test('approved text, notes, audio and export refresh stay masked while local copies restore details', async ({
+  page,
+}) => {
+  const bodies: { url: string; body: string }[] = []
+  page.on('request', r => {
+    if (r.method() === 'POST') bodies.push({ url: r.url(), body: r.postData() ?? '' })
+  })
+  // Synthetic audio failure exercises the boundary without making a paid provider call.
+  await page.route('**/api/tts', route =>
+    route.fulfill({ status: 503, json: { error: 'synthetic outage' } })
+  )
+  await page.route('**/api/analyze', async route => {
+    const response = await route.fetch()
+    const data = await response.json()
+    const maskedExplanation =
+      'Dear ' +
+      data.notice.taxpayerTradeName +
+      ', GSTIN ' +
+      data.notice.taxpayerGstin +
+      '. Check Section 61.'
+    await route.fulfill({
+      response,
+      json: {
+        ...data,
+        explanation: maskedExplanation,
+        explanations: { en: maskedExplanation, hi: maskedExplanation, bn: maskedExplanation },
+      },
+    })
+  })
+  await page.goto('/')
+  await page.getByTestId('pdf-file-input').setInputFiles({
+    name: 'private-synthetic.txt',
+    mimeType: 'text/plain',
+    buffer: Buffer.from(source),
+  })
+  await expect(page.getByTestId('privacy-preview')).toBeVisible()
+  const preview = await page.getByTestId('privacy-preview').textContent()
+  expect(bodies).toEqual([])
+  for (const value of [gstin, name, reference]) expect(preview).not.toContain(value)
+  const sent = page.waitForRequest('**/api/analyze')
+  await page.getByTestId('privacy-confirm').click()
+  expect((await sent).postDataJSON()).toEqual({
+    noticeText: preview,
+    language: 'en',
+    processing: 'rules',
+  })
+  await expect(page.getByTestId('taxpayer-gstin')).toHaveText(gstin)
+  await expect(page.getByTestId('explanation-content')).toContainText(name)
+  await page.getByTestId('listen-explanation-btn').click()
+  await page.getByTestId('confirm-cloud-audio-btn').click()
+  await expect(page.getByTestId('audio-error-state')).toBeVisible()
+  expect(bodies.find(r => r.url.endsWith('/api/tts'))?.body).toContain('[NAME_1]')
+  await page.getByTestId('open-draft-modal-btn').click()
+  await page
+    .getByTestId('user-notes-input')
+    .fill(`Please contact canary@example.test about ${gstin}.`)
+  const draftsBefore = bodies.filter(r => r.url.endsWith('/api/draft-reply')).length
+  await page.getByTestId('generate-draft-btn').click()
+  await expect(page.getByTestId('privacy-preview')).not.toContainText('canary@example.test')
+  expect(bodies.filter(r => r.url.endsWith('/api/draft-reply'))).toHaveLength(draftsBefore)
+  const approvedNotes = await page.getByTestId('privacy-preview').textContent()
+  const draftRequest = page.waitForRequest('**/api/draft-reply')
+  await page.getByTestId('privacy-confirm').click()
+  expect((await draftRequest).postDataJSON().userNotes).toBe(approvedNotes)
+  await expect(page.getByTestId('draft-reply-text')).toContainText(gstin)
+  await page.getByTestId('close-modal-btn').click()
+  await page.getByTestId('open-export-modal-btn').click()
+  await expect(page.getByTestId('review-trade-name-input')).toHaveValue(name)
+  await page.getByTestId('review-trade-name-input').fill('Edited Synthetic Business')
+  await page.getByRole('button', { name: 'Refresh Structured Draft' }).click()
+  await expect
+    .poll(() => bodies.filter(r => r.url.endsWith('/api/draft-reply')).length)
+    .toBe(draftsBefore + 2)
+  for (const request of bodies) {
+    for (const value of [
+      gstin,
+      name,
+      reference,
+      'canary@example.test',
+      'Edited Synthetic Business',
+    ])
+      expect(request.body).not.toContain(value)
+    expect(request.body).not.toContain('mapping')
+  }
+  await page.getByTestId('confirm-personal-details-checkbox').check()
+  const download = page.waitForEvent('download')
+  await page.getByTestId('download-txt-btn').click()
+  const plain = await fs.readFile((await (await download).path())!, 'utf8')
+  expect(plain).toContain('Edited Synthetic Business')
+  expect(plain).toContain(gstin)
+  await page.getByTestId('mask-personal-details-checkbox').check()
+  await expect(page.getByTestId('download-txt-btn')).toBeDisabled()
+  await page.getByTestId('confirm-personal-details-checkbox').check()
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.getByTestId('copy-summary-btn').click()
+  const masked = await page.evaluate(() => navigator.clipboard.readText())
+  expect(masked).not.toContain(gstin)
+  expect(masked).not.toContain('Edited Synthetic Business')
+})
+
+test('editing or replacing a notice requires a fresh review and drops the previous mapping', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await page.getByTestId('notice-input-textarea').fill(source)
+  await page.getByTestId('analyze-notice-btn').click()
+  await page.getByTestId('privacy-confirm').click()
+  await expect(page.getByTestId('taxpayer-gstin')).toHaveText(gstin)
+  await page.getByTestId('edit-notice-btn').click()
+  await page
+    .getByTestId('notice-input-textarea')
+    .fill('FORM GST ASMT-10\nTax demand: Rs 99\nSection 61 and Rule 99')
+  await expect(page.getByTestId('analysis-results')).toHaveCount(0)
+  await page.getByTestId('analyze-notice-btn').click()
+  await expect(page.getByTestId('privacy-preview')).not.toContainText('[GSTIN_1]')
+  await page.getByTestId('privacy-confirm').click()
+  await expect(page.getByTestId('taxpayer-gstin')).toHaveText('Not Cited')
+})
+
+for (const language of ['hi', 'bn'] as const) {
+  test(`manual masking and review keyboard controls work in ${language}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/')
+    await page.getByTestId('language-select').selectOption(language)
+    await page
+      .getByTestId('notice-input-textarea')
+      .fill(source + '\nContact person Unlabelled Synthetic Person')
+    await page.getByTestId('analyze-notice-btn').click()
+    const dialog = page.getByTestId('privacy-dialog')
+    await expect(dialog).toHaveAttribute('lang', language)
+    await expect(dialog).toBeFocused()
+    await page.keyboard.press('Shift+Tab')
+    await expect(page.getByTestId('privacy-confirm')).toBeFocused()
+    await page.keyboard.press('Tab')
+    await expect(dialog.getByRole('button').first()).toBeFocused()
+    await page.getByTestId('privacy-phrase-input').fill('Unlabelled Synthetic Person')
+    await page.getByTestId('privacy-phrase-add').click()
+    const preview = await page.getByTestId('privacy-preview').textContent()
+    expect(preview).not.toContain('Unlabelled Synthetic Person')
+    const request = page.waitForRequest('**/api/analyze')
+    await page.getByTestId('privacy-confirm').click()
+    expect((await request).postDataJSON()).toEqual({
+      noticeText: preview,
+      language,
+      processing: 'rules',
+    })
+    await expect(page.getByTestId('taxpayer-gstin')).toHaveText(gstin)
+    await expect(page.getByTestId('tab-' + language)).toHaveAttribute('aria-selected', 'true')
+  })
+}

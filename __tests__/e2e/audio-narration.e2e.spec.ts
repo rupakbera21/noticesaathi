@@ -62,6 +62,7 @@ test.describe('Explanation Audio Narration UI', () => {
     await page.goto('/')
     await page.getByTestId('sample-asmt10-btn').click()
     await page.getByTestId('analyze-notice-btn').click()
+    await page.getByTestId('privacy-confirm').click()
 
     await expect(page.getByTestId('explanation-tabs')).toBeVisible({ timeout: 15000 })
     const listenBtn = page.getByTestId('listen-explanation-btn')
@@ -150,6 +151,7 @@ test.describe('Explanation Audio Narration UI', () => {
     await page.goto('/')
     await page.getByTestId('sample-asmt10-btn').click()
     await page.getByTestId('analyze-notice-btn').click()
+    await page.getByTestId('privacy-confirm').click()
     await page.getByTestId('listen-explanation-btn').click()
     await page.getByTestId('confirm-cloud-audio-btn').click()
     await expect(page.getByRole('button', { name: 'Pause narration' })).toBeVisible()

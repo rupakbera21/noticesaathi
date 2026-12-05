@@ -11,6 +11,7 @@ test('draft stays with the submitted notice through copy and download', async ({
   for (const ref of ['Synthetic-A', 'Synthetic-B']) {
     await editor.fill('FORM GST ASMT-10\nReference No: ' + ref + '\nInterest: Rs 12.5')
     await page.getByTestId('analyze-notice-btn').click()
+    await page.getByTestId('privacy-confirm').click()
     await page.getByTestId('show-interest-excerpt-btn').click()
     await expect(page.locator('#interest-excerpt-panel mark')).toHaveText('Interest: Rs 12.5')
     await page.getByTestId('tab-en').focus()
@@ -28,10 +29,12 @@ test('draft stays with the submitted notice through copy and download', async ({
         { times: 1 }
       )
       await page.getByTestId('generate-draft-btn').click()
+      await page.getByTestId('privacy-confirm').click()
       await expect(page.getByRole('dialog').getByRole('alert')).toContainText('try again')
       await expect(notes).toHaveValue('Confirmed A-only fact')
     }
     await page.getByTestId('generate-draft-btn').click()
+    if (ref.endsWith('A')) await page.getByTestId('privacy-confirm').click()
     const body = await page.getByTestId('draft-reply-text').innerText()
     expect(body).toContain(ref)
     expect(body).toContain('requires factual review')

@@ -1,5 +1,6 @@
 'use client'
 
+import type { PrivacyContext } from '@/features/privacy/outbound'
 import React, { useRef } from 'react'
 import { ExportAnalysisInput, ExportSummaryData } from '@/domain/exportSummary'
 import {
@@ -12,7 +13,7 @@ import { PersonalDetailsReviewCard } from './PersonalDetailsReviewCard'
 import { useDialogFocus } from './useDialogFocus'
 import { useExportSummaryController } from './useExportSummaryModal'
 
-interface ExportSummaryModalProps {
+interface ExportSummaryModalProps extends PrivacyContext {
   analysis: ExportAnalysisInput
   initialDraftText?: string
   onDraftTextChange?: (next: string) => void
@@ -166,9 +167,14 @@ export function ExportSummaryModal({
   onDraftTextChange,
   isOpen,
   onClose,
+  reviewed,
+  onMappingChange,
 }: ExportSummaryModalProps) {
   const dialog = useRef<HTMLDivElement>(null)
-  const ctrl = useExportSummaryController(analysis, isOpen, initialDraftText, onDraftTextChange)
+  const ctrl = useExportSummaryController(analysis, isOpen, initialDraftText, onDraftTextChange, {
+    reviewed,
+    onMappingChange,
+  })
 
   useDialogFocus(isOpen, onClose, dialog)
   if (!isOpen) return null
