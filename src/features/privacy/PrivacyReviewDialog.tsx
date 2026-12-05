@@ -3,7 +3,7 @@
 import React from 'react'
 import { createPortal } from 'react-dom'
 import { HighlightedNotice } from './HighlightedNotice'
-import { ManualMask, PayloadPreview, secondaryButton } from './ReviewSections'
+import { HideSelectionControl, ManualMask, PayloadPreview, secondaryButton } from './ReviewSections'
 import { createCase, payloadProblem, ReviewedCase } from './session'
 import { COPY, Language } from './strings'
 import { ReviewChoices } from './types'
@@ -90,17 +90,11 @@ function ReviewBody({ props }: { props: Props }) {
           <button type="button" className={secondaryButton} onClick={review.revealAll}>
             {copy.revealAll}
           </button>
-          <button
-            type="button"
-            className={secondaryButton}
-            disabled={review.selection.length < 2}
-            // Keeps the text selection alive while the button is pressed.
-            onMouseDown={e => e.preventDefault()}
-            onClick={review.hideSelection}
-            data-testid="privacy-hide-selection"
-          >
-            {copy.hideSelection}
-          </button>
+          <HideSelectionControl
+            copy={copy}
+            selection={review.selection}
+            onHide={review.hideSelection}
+          />
         </div>
         {result.spans.length === 0 && <p className="text-xs">{copy.none}</p>}
         <HighlightedNotice

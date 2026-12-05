@@ -72,3 +72,16 @@ test('masks manual substrings in later fields without modifying placeholders', (
   expect(value.documentsRequested).toEqual(['Purchase[HIDDEN_2].xlsx [GSTIN_8] [HIDDEN_2]'])
   expect(restoreDeep(value, mapping).documentsRequested[0]).toContain('Purchaseledger.xlsx')
 })
+
+test('masks a complete known name containing a placeholder-like literal', () => {
+  const name = 'Sample Merchant [NAME_9]'
+  const source = 'Trade Name: ' + name
+  const approved = createCase(source, NO_CHOICES, buildMask(source))
+  const { value, mapping } = redactOutbound(
+    { taxpayerTradeName: name, documentsRequested: ['Keep [NAME_9]'] },
+    approved
+  )
+  expect(value.taxpayerTradeName).toBe('[NAME_1]')
+  expect(value.documentsRequested).toEqual(['Keep [NAME_9]'])
+  expect(restoreDeep(value, mapping).taxpayerTradeName).toBe(name)
+})

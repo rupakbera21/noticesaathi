@@ -37,7 +37,6 @@ export function useReview(
     const manual = buildMask(source, next, reservedTokens).spans.filter(
       s => s.manualPhrase !== null
     )
-    const occurrences = findOccurrences(source, phrase, false, true)
     const covered = (start: number, end: number) => {
       for (const span of manual) {
         if (span.start > start) break
@@ -47,7 +46,7 @@ export function useReview(
       return false
     }
     if (
-      !occurrences.length ||
+      !findOccurrences(source, phrase, false, true).length ||
       next.phrases.some(value =>
         findOccurrences(source, value, false, true).some(({ start, end }) => !covered(start, end))
       )
@@ -70,10 +69,12 @@ export function useReview(
       ...choices,
       revealed: new Set(result.spans.filter(s => s.manualPhrase === null).map(s => s.key)),
     })
-  const hideSelection = () => {
-    addPhrase(selection)
+  const hideSelection = (): PhraseProblem => {
+    const problem = addPhrase(selection)
+    if (problem) return problem
     setSelection('')
     window.getSelection()?.removeAllRanges()
+    return null
   }
 
   return {

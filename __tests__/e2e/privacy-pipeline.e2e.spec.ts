@@ -156,3 +156,41 @@ for (const language of ['hi', 'bn'] as const) {
     await expect(page.getByTestId('tab-' + language)).toHaveAttribute('aria-selected', 'true')
   })
 }
+
+test('explains a rejected overlapping selection and preserves it for correction', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await page.getByTestId('notice-input-textarea').fill('Banana is part of this synthetic notice.')
+  await page.getByTestId('analyze-notice-btn').click()
+  const notice = page.getByTestId('privacy-notice')
+  const hideSelection = page.getByTestId('privacy-hide-selection')
+  const select = async (start: number, end: number) =>
+    notice.locator('[data-start="0"]').evaluate(
+      (element, { start, end }) => {
+        const range = document.createRange()
+        range.setStart(element.firstChild!, start)
+        range.setEnd(element.firstChild!, end)
+        const selection = window.getSelection()!
+        selection.removeAllRanges()
+        selection.addRange(range)
+      },
+      { start, end }
+    )
+
+  await select(1, 4)
+  await hideSelection.click()
+  await expect(
+    page.getByText('Some occurrences could not be hidden. Try selecting a longer phrase.')
+  ).toBeVisible()
+  expect(await page.evaluate(() => window.getSelection()?.toString())).toBe('ana')
+  await expect(page.getByTestId('privacy-preview')).toContainText('Banana')
+
+  await select(0, 6)
+  await hideSelection.click()
+  await expect(page.getByTestId('privacy-preview')).toContainText('[HIDDEN_1]')
+  await expect(
+    page.getByText('Some occurrences could not be hidden. Try selecting a longer phrase.')
+  ).toHaveCount(0)
+  expect(await page.evaluate(() => window.getSelection()?.rangeCount)).toBe(0)
+})

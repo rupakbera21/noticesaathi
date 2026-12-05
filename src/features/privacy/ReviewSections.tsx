@@ -7,6 +7,41 @@ import { PhraseProblem } from './useReview'
 export const secondaryButton =
   'min-h-11 rounded-lg border border-[var(--border-strong)] bg-[var(--surface-raised)] px-3 py-2 text-xs font-semibold text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 disabled:opacity-40'
 
+export function HideSelectionControl({
+  copy,
+  selection,
+  onHide,
+}: {
+  copy: Copy
+  selection: string
+  onHide: () => PhraseProblem
+}) {
+  const [problem, setProblem] = useState<PhraseProblem>(null)
+  return (
+    <>
+      <button
+        type="button"
+        className={secondaryButton}
+        disabled={selection.length < 2}
+        // Keep the text selection while moving focus to the button.
+        onMouseDown={event => event.preventDefault()}
+        onClick={() => setProblem(onHide())}
+        data-testid="privacy-hide-selection"
+      >
+        {copy.hideSelection}
+      </button>
+      {problem && (
+        <p
+          role="status"
+          className="basis-full text-xs font-semibold text-amber-800 dark:text-amber-300"
+        >
+          {problem === 'short' ? copy.phraseShort : copy.selectionCannotMask}
+        </p>
+      )}
+    </>
+  )
+}
+
 export function ManualMask({
   copy,
   phrases,

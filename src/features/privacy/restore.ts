@@ -49,7 +49,15 @@ function hideKnown(text: string, mapping: Mapping): string {
     const protectedTokens = [...current.matchAll(LOOSE)]
     const found = findOccurrences(current, value, !token.startsWith('[HIDDEN_')).filter(
       range =>
-        !protectedTokens.some(m => range.start < m.index + m[0].length && m.index < range.end)
+        !protectedTokens.some(m => {
+          const start = m.index
+          const end = start + m[0].length
+          const overlaps = range.start < end && start < range.end
+          // A larger known value can include a literal that looks like a placeholder.
+          const contains =
+            range.start <= start && end <= range.end && (range.start < start || end < range.end)
+          return overlaps && !contains
+        })
     )
     return found.reduceRight((out, r) => out.slice(0, r.start) + token + out.slice(r.end), current)
   }, text)
