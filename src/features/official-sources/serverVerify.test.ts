@@ -3,12 +3,20 @@
  */
 import { _resetSourceVerifyCacheForTesting, verifyOfficialSources } from './serverVerify'
 import { isAllowedOfficialUrl, matchRegistryIdentifier } from './registry'
+import { takeOfficialSourceBudget } from '@/services/rateLimit'
+
+jest.mock('@/services/rateLimit', () => ({
+  takeOfficialSourceBudget: jest.fn(),
+}))
+
+const takeBudget = jest.mocked(takeOfficialSourceBudget)
 
 describe('Official source registry and serverVerify', () => {
   const originalEnv = { ...process.env }
 
   beforeEach(() => {
     _resetSourceVerifyCacheForTesting()
+    takeBudget.mockReset().mockResolvedValue(true)
     process.env = { ...originalEnv, OLOSTEP_API_KEY: 'olostep-fixture' }
   })
 
@@ -157,7 +165,7 @@ describe('Official source registry and serverVerify', () => {
       fetcher as unknown as typeof fetch
     )
 
-    // Wait a microtask so both enter fetchPublicUrlViaOlostep
+    // Allow the shared budget check to finish before resolving the provider call.
     await Promise.resolve()
     expect(fetcher).toHaveBeenCalledTimes(1)
 
@@ -182,6 +190,7 @@ describe('Official source registry and serverVerify', () => {
       fetcher as unknown as typeof fetch
     )
     expect(fetcher).toHaveBeenCalledTimes(1)
+    expect(takeBudget).toHaveBeenCalledTimes(1)
     expect(r3.references[0]?.cached).toBe(true)
     expect(r3.references[0]?.sourceType).toBe('cached_olostep')
   })
@@ -210,6 +219,26 @@ describe('Official source registry and serverVerify', () => {
     }
   )
 
+  it('returns saved reference context without scraping when the shared budget denies a cache miss', async () => {
+    takeBudget.mockResolvedValue(false)
+    const fetcher = jest.fn()
+    const result = await verifyOfficialSources(
+      {
+        analysisId: 'budget-denied',
+        citations: [{ identifier: 'Section 62' }, { identifier: 'Rule 68' }],
+      },
+      fetcher
+    )
+    expect(takeBudget).toHaveBeenCalledTimes(2)
+    expect(fetcher).not.toHaveBeenCalled()
+    expect(result.overallStatus).toBe('unavailable')
+    expect(result.references.map(reference => reference.status)).toEqual([
+      'unavailable',
+      'unavailable',
+    ])
+    expect(result.references[0]?.excerpt).toBeTruthy()
+  })
+
   it('falls back to local KB reference_matched when OLOSTEP_API_KEY is missing', async () => {
     delete process.env['OLOSTEP_API_KEY']
     const fetcher = jest.fn()
@@ -221,6 +250,7 @@ describe('Official source registry and serverVerify', () => {
       fetcher as unknown as typeof fetch
     )
     expect(fetcher).not.toHaveBeenCalled()
+    expect(takeBudget).not.toHaveBeenCalled()
     expect(result.overallStatus).toBe('reference_matched')
     expect(result.references[0]?.sourceType).toBe('local_kb')
     expect(result.references[1]?.sourceType).toBe('local_kb')

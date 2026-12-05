@@ -14,7 +14,19 @@ The refresh writes `public/asmt10-sources.json`. Only source excerpts and collec
 
 ## Privacy and limits
 
-The browser reads a single same-origin JSON asset. The only Olostep requests originate in the local operator command and contain a fixed public CBIC URL and the Markdown format. The project does not send uploaded notices, sample input, user queries, amounts, or taxpayer identifiers to Olostep. It does not use paid extraction, discovery, crawling, or automatic retries. A provider may bill attempts according to its plan; compare the dashboard balance before and after the demo, and stop after the first refresh if billing differs from the published standard-scrape rate. See [Olostep scrape docs](https://docs.olostep.com/features/scrapes).
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:b31ed412bb38e21a0406c3d39ee0bef888ba0ae622f62be723ba71071c375198 -->
+
+The browser reads a same-origin saved snapshot when the panel opens. The owner command refreshes that snapshot separately. The result screen can also call the public lookup at `/api/sources/verify` with statutory identifiers. Its analysis ID correlates the response with the current screen and does not grant access or prove that an analysis ran.
+
+Public lookups use a separate Redis budget configured as a sliding window of 10 Olostep attempts per 60 seconds across application instances sharing that Redis configuration. Each new fetch needs a slot; process-local cache hits and requests already in flight use no additional slots. If Redis cannot confirm a slot, the lookup skips the live fetch and can still show saved reference information. Local admission also gives source lookups a separate bucket so they do not consume the notice analysis fallback budget.
+
+Olostep requests contain an allowlisted public CBIC URL and the Markdown format. Uploaded notices, sample input, user queries, amounts, and taxpayer identifiers are not sent to Olostep. The app does not use paid extraction, discovery, crawling, or automatic retries.
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+A provider may bill attempts according to its plan; compare the dashboard balance before and after the demo, and stop after the first refresh if billing differs from the published standard-scrape rate. See [Olostep scrape docs](https://docs.olostep.com/features/scrapes).
 
 The matching code looks for ASMT-10 and ASMT-11 reply language and the specific Rule 99 wording from these references. This is evidence extraction, not authentication or legal research automation. A successful web fetch alone does not prove legal currency, applicability, or that a deadline is known.
 

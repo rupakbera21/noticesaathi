@@ -80,3 +80,59 @@ it('refuses paid work when distributed quota throws or times out', async () => {
     else process.env.UPSTASH_REDIS_REST_TOKEN = oldToken
   }
 })
+
+describe('Official source budgets', () => {
+  const redisUrl = process.env.UPSTASH_REDIS_REST_URL
+  const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN
+
+  afterEach(() => {
+    if (redisUrl === undefined) delete process.env.UPSTASH_REDIS_REST_URL
+    else process.env.UPSTASH_REDIS_REST_URL = redisUrl
+    if (redisToken === undefined) delete process.env.UPSTASH_REDIS_REST_TOKEN
+    else process.env.UPSTASH_REDIS_REST_TOKEN = redisToken
+  })
+
+  it.each(['missing', 'throwing'])('isolates source admission with %s Redis', async mode => {
+    if (mode === 'missing') {
+      delete process.env.UPSTASH_REDIS_REST_URL
+      delete process.env.UPSTASH_REDIS_REST_TOKEN
+    } else {
+      process.env.UPSTASH_REDIS_REST_URL = 'https://redis.invalid'
+      process.env.UPSTASH_REDIS_REST_TOKEN = 'synthetic'
+    }
+
+    await jest.isolateModulesAsync(async () => {
+      const { Ratelimit } = await import('@upstash/ratelimit')
+      ;(Ratelimit as unknown as jest.Mock).mockImplementation(() => ({
+        limit: jest.fn().mockRejectedValue(new Error('offline')),
+      }))
+      const { checkRateLimit: check, takeOfficialSourceBudget } = await import('./rateLimit')
+      for (let i = 0; i < 60; i += 1) {
+        expect((await check('sources-verify:shared')).success).toBe(true)
+      }
+      expect((await check('sources-verify:another-client')).success).toBe(false)
+      expect((await check('analyze:shared')).remaining).toBe(59)
+      expect(await takeOfficialSourceBudget()).toBe(false)
+    })
+  })
+
+  it('uses one dedicated Redis key and refuses denied or unconfirmed quota', async () => {
+    process.env.UPSTASH_REDIS_REST_URL = 'https://redis.invalid'
+    process.env.UPSTASH_REDIS_REST_TOKEN = 'synthetic'
+
+    await jest.isolateModulesAsync(async () => {
+      const { Ratelimit } = await import('@upstash/ratelimit')
+      const limit = jest
+        .fn()
+        .mockResolvedValueOnce({ success: true })
+        .mockResolvedValueOnce({ success: false })
+        .mockResolvedValueOnce({ success: true, reason: 'timeout' })
+      ;(Ratelimit as unknown as jest.Mock).mockImplementation(() => ({ limit }))
+      const { takeOfficialSourceBudget } = await import('./rateLimit')
+      expect(await takeOfficialSourceBudget()).toBe(true)
+      expect(await takeOfficialSourceBudget()).toBe(false)
+      expect(await takeOfficialSourceBudget()).toBe(false)
+      expect(limit.mock.calls).toEqual(Array.from({ length: 3 }, () => ['olostep-global']))
+    })
+  })
+})

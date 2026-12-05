@@ -45,7 +45,7 @@ export async function checkRateLimit(
 ): Promise<RateLimitResult> {
   const limiter = getRatelimit()
   if (!limiter) {
-    return offline(paid)
+    return offline(identifier, paid)
   }
 
   try {
@@ -63,21 +63,37 @@ export async function checkRateLimit(
     }
   } catch {
     // No distributed quota means no provider call.
-    return offline(paid)
+    return offline(identifier, paid)
   }
 }
 
-let windowEnd = 0,
-  used = 0
-function offline(paid: PaidBudget): RateLimitResult {
-  if (Date.now() >= windowEnd) {
-    windowEnd = Date.now() + 60000
-    used = 0
+// Charge one shared budget slot per actual Olostep attempt across all instances.
+export async function takeOfficialSourceBudget(): Promise<boolean> {
+  const limiter = getRatelimit()
+  if (!limiter) return false
+
+  try {
+    const result = await limiter.limit('olostep-global')
+    return result.success && result.reason !== 'timeout'
+  } catch {
+    return false
+  }
+}
+
+const sharedWindow = { end: 0, used: 0 }
+const sourceVerificationWindow = { end: 0, used: 0 }
+
+function offline(identifier: string, paid: PaidBudget): RateLimitResult {
+  const window = identifier.startsWith('sources-verify:') ? sourceVerificationWindow : sharedWindow
+  const now = Date.now()
+  if (now >= window.end) {
+    window.end = now + 60000
+    window.used = 0
   }
   return {
-    success: !paid && ++used <= 60,
+    success: !paid && ++window.used <= 60,
     limit: 60,
-    remaining: Math.max(0, 60 - used),
-    reset: windowEnd,
+    remaining: Math.max(0, 60 - window.used),
+    reset: window.end,
   }
 }

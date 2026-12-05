@@ -1,3 +1,5 @@
+import { takeOfficialSourceBudget } from '@/services/rateLimit'
+
 const OLOSTEP_SCRAPES_URL = 'https://api.olostep.com/v1/scrapes'
 const DEFAULT_CACHE_TTL_MS = 60 * 60 * 1000
 const MAX_OLOSTEP_CONCURRENCY = 2
@@ -46,6 +48,14 @@ export async function fetchPublicUrlViaOlostep(
     flight = (async (): Promise<CachedScrape> => {
       const fetchedAt = new Date().toISOString()
       try {
+        if (!(await takeOfficialSourceBudget())) {
+          return {
+            markdown: null,
+            fetchedAt,
+            expiresAt: 0,
+            unavailableReason: 'Budget unavailable',
+          }
+        }
         const signal =
           typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function'
             ? AbortSignal.timeout(OLOSTEP_TIMEOUT_MS)
