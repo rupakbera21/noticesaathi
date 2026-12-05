@@ -10,6 +10,7 @@ export interface StatusUiStrings {
   modelLabel: string
   latencyLabel: string
   transcriptGuidance: string
+  unverifiedReference: string
   uncertainDeadline: string
   officialSourcesTitle: string
   checkingSources: string
@@ -26,6 +27,7 @@ export interface StatusUiStrings {
 
 export const STATUS_UI_COPY: Record<UiLanguage, StatusUiStrings> = {
   en: {
+    unverifiedReference: 'Unverified reference',
     analysisDetails: 'Analysis details',
     processingMethod: 'Processing method',
     rulesOnly: 'Deterministic rules',
@@ -60,6 +62,7 @@ export const STATUS_UI_COPY: Record<UiLanguage, StatusUiStrings> = {
     },
   },
   hi: {
+    unverifiedReference: 'असत्यापित संदर्भ',
     analysisDetails: 'विश्लेषण विवरण',
     processingMethod: 'प्रोसेसिंग तरीका',
     rulesOnly: 'नियम-आधारित जांच',
@@ -94,6 +97,7 @@ export const STATUS_UI_COPY: Record<UiLanguage, StatusUiStrings> = {
     },
   },
   bn: {
+    unverifiedReference: 'যাচাই করা হয়নি এমন রেফারেন্স',
     analysisDetails: 'বিশ্লেষণের বিবরণ',
     processingMethod: 'প্রসেসিং পদ্ধতি',
     rulesOnly: 'নিয়ম-ভিত্তিক বিশ্লেষণ',

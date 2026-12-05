@@ -12,14 +12,22 @@ function MaterialIssuesBanner({
   copy,
   isUncertainDeadline,
   discrepancyFlags,
+  unverifiedCitations,
   showTranscriptNote,
 }: {
   copy: StatusUiStrings
   isUncertainDeadline: boolean
   discrepancyFlags: { message: string }[]
+  unverifiedCitations: string[]
   showTranscriptNote: boolean
 }) {
-  if (!isUncertainDeadline && discrepancyFlags.length === 0 && !showTranscriptNote) return null
+  if (
+    !isUncertainDeadline &&
+    discrepancyFlags.length === 0 &&
+    unverifiedCitations.length === 0 &&
+    !showTranscriptNote
+  )
+    return null
   return (
     <div
       className="rounded-xl border border-amber-300/80 bg-amber-50/80 px-4 py-3 text-xs text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-100 space-y-1.5"
@@ -30,6 +38,11 @@ function MaterialIssuesBanner({
       {discrepancyFlags.map((flag, idx) => (
         <p key={idx} className="font-medium">
           {flag.message}
+        </p>
+      ))}
+      {unverifiedCitations.map((citation, idx) => (
+        <p key={idx} className="font-medium">
+          {copy.unverifiedReference}: {citation}
         </p>
       ))}
       {showTranscriptNote && <p className="text-[11px] opacity-90">{copy.transcriptGuidance}</p>}
@@ -110,6 +123,7 @@ export function AnalysisStatusAlerts({
         copy={copy}
         isUncertainDeadline={isUncertainDeadline}
         discrepancyFlags={discrepancyFlags}
+        unverifiedCitations={analysis.orchestration?.grounding.unverifiedCitations ?? []}
         showTranscriptNote={showTranscriptNote}
       />
       <AnalysisDetailsBox copy={copy} orchestration={analysis.orchestration} />

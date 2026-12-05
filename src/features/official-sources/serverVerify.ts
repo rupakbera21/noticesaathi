@@ -56,11 +56,23 @@ function evaluateClaimAgainstText(statement: string, passage: string): boolean {
     .toLowerCase()
   const lower = passage.toLowerCase()
 
-  if (/\b(?:withdraw|deemed to have been withdrawn)\b/.test(clean)) {
-    return (
-      /\breturn\b/.test(lower) &&
-      /\b(thirty|sixty|30|60)\s+days\b/.test(lower) &&
-      /\bwithdrawn\b/.test(lower)
+  if (/\bwithdraw(?:s|n|al|ing)?\b/.test(clean)) {
+    // Recognize only the supported condition. Added qualifiers or negation
+    // leave the claim for manual review instead of falling back to keywords.
+    const claim = clean
+      .trim()
+      .match(
+        /^furnishing a valid return within (30|60|thirty|sixty) days allows the assessment order to be withdrawn\.?$/
+      )
+    const condition = lower.match(
+      /[^.!?]*\bthe assessment order shall be deemed to have been withdrawn if a valid return is furnished within (30|60|thirty|sixty) days\s*\./
+    )
+    const days = (value: string) => ({ thirty: '30', sixty: '60' })[value] ?? value
+    return Boolean(
+      claim?.[1] &&
+      condition?.[1] &&
+      !/\b(?:not|no|never|unless|except)\b|n['’]t\b/.test(condition[0]) &&
+      days(claim[1]) === days(condition[1])
     )
   }
   if (/\bfraud\b|\bwilful misstatement\b|\bsuppression\b/.test(clean)) {

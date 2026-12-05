@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   OFFICIAL_SOURCE_CONFIGS,
   type OfficialSourceConfig,
@@ -58,16 +58,22 @@ function useAutoSourceVerification(
   noticeKey: OfficialSourceKey | undefined,
   citationIdentifiers: string[] | undefined
 ) {
-  const [liveResult, setLiveResult] = useState<VerifySourcesResult | null>(null)
-  const [failedId, setFailedId] = useState<string | null>(null)
-  const checkedIdRef = useRef<string | undefined>(undefined)
+  const citations = (citationIdentifiers ?? [])
+    .filter(Boolean)
+    .slice(0, 8)
+    .map(identifier => ({ identifier }))
+  // Compare the actual request payload so equivalent arrays do not restart the effect.
+  const requestBody =
+    analysisId && citations.length > 0
+      ? JSON.stringify({ analysisId, noticeKey: noticeKey ?? null, citations })
+      : null
+  const [settled, setSettled] = useState<{
+    requestBody: string
+    result: VerifySourcesResult | null
+  } | null>(null)
 
   useEffect(() => {
-    if (!analysisId || checkedIdRef.current === analysisId) return
-    const ids = (citationIdentifiers ?? []).filter(Boolean)
-    if (ids.length === 0) return
-
-    checkedIdRef.current = analysisId
+    if (!requestBody) return
     const controller = new AbortController()
 
     void (async () => {
@@ -76,36 +82,24 @@ function useAutoSourceVerification(
           method: 'POST',
           signal: controller.signal,
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            analysisId,
-            noticeKey: noticeKey ?? null,
-            citations: ids.slice(0, 8).map(identifier => ({ identifier })),
-          }),
+          body: requestBody,
         })
         if (!res.ok) throw new Error('Source verify failed')
         const data = (await res.json()) as VerifySourcesResult
-        if (!controller.signal.aborted && data.analysisId === analysisId) {
-          setLiveResult(data)
-        }
+        if (data.analysisId !== analysisId) throw new Error('Mismatched source verify response')
+        if (!controller.signal.aborted) setSettled({ requestBody, result: data })
       } catch {
-        if (!controller.signal.aborted) setFailedId(analysisId)
+        if (!controller.signal.aborted) setSettled({ requestBody, result: null })
       }
     })()
 
     return () => controller.abort()
-  }, [analysisId, noticeKey, citationIdentifiers])
+  }, [analysisId, requestBody])
 
-  const hasIds = Boolean(analysisId && (citationIdentifiers ?? []).some(Boolean))
-  const activeResult = liveResult?.analysisId === analysisId ? liveResult : null
-  const liveState: 'idle' | 'checking' | 'done' | 'error' = !hasIds
-    ? 'idle'
-    : activeResult
-      ? 'done'
-      : failedId === analysisId
-        ? 'error'
-        : 'checking'
+  const active = settled?.requestBody === requestBody ? settled : null
+  const liveState = !requestBody ? 'idle' : !active ? 'checking' : active.result ? 'done' : 'error'
 
-  return { liveResult: activeResult, liveState }
+  return { liveResult: active?.result ?? null, liveState }
 }
 
 function OfficialSourcePanelBody({

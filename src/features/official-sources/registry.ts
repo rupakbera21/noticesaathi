@@ -121,7 +121,7 @@ export const OFFICIAL_PROVISION_REGISTRY: OfficialProvisionEntry[] = [
     pattern: /73\.\s*Determination of tax not paid or short paid[^\n]{0,120}?other than fraud/i,
     amendmentNote:
       'Finance (No. 2) Act, 2024 introduced Section 74A for FY 2024-25 onwards; Section 73 applies up to FY 2023-24.',
-    aliases: ['sec-73', 'section73', 'sec73', 'section731', 'section735'],
+    aliases: ['sec-73', 'section73', 'sec73', 'section73(1)', 'section73(5)'],
   },
   {
     key: 'sec-74',
@@ -132,7 +132,7 @@ export const OFFICIAL_PROVISION_REGISTRY: OfficialProvisionEntry[] = [
     pattern: /74\.\s*Determination of tax not paid or short paid[^\n]{0,120}?fraud/i,
     amendmentNote:
       'Finance (No. 2) Act, 2024 introduced Section 74A for FY 2024-25 onwards; Section 74 applies up to FY 2023-24.',
-    aliases: ['sec-74', 'section74', 'sec74', 'section741', 'section745'],
+    aliases: ['sec-74', 'section74', 'sec74', 'section74(1)', 'section74(5)'],
   },
   {
     key: 'sec-29',
@@ -171,7 +171,7 @@ export const OFFICIAL_PROVISION_REGISTRY: OfficialProvisionEntry[] = [
     authority: 'CBIC / Govt of India',
     officialUrl: 'https://cbic-gst.gov.in/pdf/cgst-rules-01july2017.pdf',
     pattern: /142\.\s*Notice and order for demand of amounts payable/i,
-    aliases: ['rule-142', 'rule142', 'rule1421', 'rule1421a', 'rule1422'],
+    aliases: ['rule-142', 'rule142', 'rule142(1)', 'rule142(1a)', 'rule142(2)'],
   },
   {
     key: 'asmt-10',
@@ -211,31 +211,45 @@ export const OFFICIAL_PROVISION_REGISTRY: OfficialProvisionEntry[] = [
   },
 ]
 
-const EXACT_ALIAS_MAP = new Map<string, OfficialProvisionEntry>()
-for (const entry of OFFICIAL_PROVISION_REGISTRY) {
-  for (const alias of entry.aliases) {
-    EXACT_ALIAS_MAP.set(alias, entry)
-  }
+function parseProvision(identifier: string): { base: string; subsections: string } | null {
+  const match = identifier
+    .trim()
+    .toLowerCase()
+    .match(/^(section|sec\.?|rule)\s*-?\s*(\d+[a-z]?)((?:\s*\(\s*[a-z0-9]+\s*\))*)$/)
+  if (!match) return null
+
+  const prefix = match[1] === 'rule' ? 'rule' : 'section'
+  return { base: `${prefix}${match[2]}`, subsections: (match[3] ?? '').replace(/\s+/g, '') }
 }
 
 export function normalizeIdentifier(identifier: string): string {
+  const provision = parseProvision(identifier)
+  if (provision) return provision.base + provision.subsections
+  // Keep punctuation boundaries on unparsed provision references as well.
+  if (/^\s*(?:section|sec\.?|rule)(?=\s|\d|[-.])/i.test(identifier)) {
+    return identifier.trim().toLowerCase().replace(/\s+/g, ' ')
+  }
   return identifier.toLowerCase().replace(/[^a-z0-9]/g, '')
+}
+
+const EXACT_ALIAS_MAP = new Map<string, OfficialProvisionEntry>()
+for (const entry of OFFICIAL_PROVISION_REGISTRY) {
+  for (const alias of entry.aliases) {
+    EXACT_ALIAS_MAP.set(normalizeIdentifier(alias), entry)
+  }
 }
 
 export function matchRegistryIdentifier(rawIdentifier: string): {
   matchType: 'exact' | 'partial' | 'unmatched'
   entry: OfficialProvisionEntry | null
 } {
-  const norm = normalizeIdentifier(rawIdentifier)
-  if (!norm) return { matchType: 'unmatched', entry: null }
-
-  const exact = EXACT_ALIAS_MAP.get(norm)
+  const exact = EXACT_ALIAS_MAP.get(normalizeIdentifier(rawIdentifier))
   if (exact) return { matchType: 'exact', entry: exact }
 
-  const baseMatch = rawIdentifier.trim().match(/^(section|sec\.?|rule)\s*(\d{1,3}[a-z]?)\b/i)
-  if (baseMatch && baseMatch[1] && baseMatch[2]) {
-    const prefix = /^rule/i.test(baseMatch[1]) ? 'rule' : 'section'
-    const baseEntry = EXACT_ALIAS_MAP.get(`${prefix}${baseMatch[2].toLowerCase()}`)
+  // Keep base-only matches for references with a subsection or additional context.
+  const base = rawIdentifier.trim().match(/^(?:section|sec\.?|rule)\s*-?\s*\d+[a-z]?\b/i)?.[0]
+  if (base) {
+    const baseEntry = EXACT_ALIAS_MAP.get(normalizeIdentifier(base))
     if (baseEntry) return { matchType: 'partial', entry: baseEntry }
   }
 

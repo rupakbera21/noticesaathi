@@ -2,14 +2,14 @@
  * @jest-environment node
  */
 import { _resetSourceVerifyCacheForTesting, verifyOfficialSources } from './serverVerify'
-import { isAllowedOfficialUrl } from './registry'
+import { isAllowedOfficialUrl, matchRegistryIdentifier } from './registry'
 
 describe('Official source registry and serverVerify', () => {
   const originalEnv = { ...process.env }
 
   beforeEach(() => {
     _resetSourceVerifyCacheForTesting()
-    process.env = { ...originalEnv, OLOSTEP_API_KEY: 'live-olostep-test-key' }
+    process.env = { ...originalEnv, OLOSTEP_API_KEY: 'olostep-fixture' }
   })
 
   afterEach(() => {
@@ -72,6 +72,16 @@ describe('Official source registry and serverVerify', () => {
             statement:
               'Furnishing a valid return within 30 days allows the assessment order to be withdrawn.',
           },
+          ...[
+            'Furnishing a valid return within 60 days allows the assessment order to be withdrawn.',
+            'Furnishing a valid return within 999 days allows the officer to withdraw the assessment order.',
+            'Furnishing a valid return within 30 days does not allow the assessment order to be withdrawn.',
+            'Furnishing a valid return within 30 days after making payment allows the assessment order to be withdrawn.',
+          ].map((statement, index) => ({
+            id: `withdrawal-${index}`,
+            citationIdentifier: 'Section 62',
+            statement,
+          })),
           {
             id: 'claim-unsupported',
             citationIdentifier: 'Section 62',
@@ -99,7 +109,34 @@ describe('Official source registry and serverVerify', () => {
     expect(result.claims.find(c => c.id === 'claim-supported')?.status).toBe(
       'supporting_passage_found'
     )
-    expect(result.claims.find(c => c.id === 'claim-unsupported')?.status).toBe('needs_review')
+    expect(result.claims.slice(1).map(claim => claim.status)).toEqual(Array(5).fill('needs_review'))
+  })
+
+  it('keeps subsections distinct from base numbers and deduplicates spelling variants', async () => {
+    delete process.env['OLOSTEP_API_KEY']
+    const result = await verifyOfficialSources({
+      analysisId: 'section-boundaries',
+      citations: [
+        { identifier: 'Section 6(2)' },
+        { identifier: 'Sec. 6 ( 2 )' },
+        { identifier: 'Section 62' },
+      ],
+    })
+    expect(
+      result.references.map(({ identifier, matchType, status }) => ({
+        identifier,
+        matchType,
+        status,
+      }))
+    ).toEqual([
+      { identifier: 'Section 6(2)', matchType: 'unmatched', status: 'needs_review' },
+      { identifier: 'Section 62', matchType: 'exact', status: 'reference_matched' },
+    ])
+    expect(matchRegistryIdentifier('Sec. 73 (1)').matchType).toBe('exact')
+    expect(matchRegistryIdentifier('Rule 142(1A)').matchType).toBe('exact')
+    expect(matchRegistryIdentifier('Section 731').matchType).toBe('unmatched')
+    expect(matchRegistryIdentifier('Section 6 2').matchType).toBe('unmatched')
+    expect(matchRegistryIdentifier('Section 62 of the CGST Act').matchType).toBe('partial')
   })
 
   it('reuses cached public sources and deduplicates simultaneous requests', async () => {
