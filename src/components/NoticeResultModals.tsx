@@ -48,10 +48,13 @@ export function NoticeResultModals({
           initialDraftText={
             reviewed ? restoreDeep(draftReplyText, reviewed.mapping) : draftReplyText
           }
-          onDraftTextChange={next => {
+          onDraftTextChange={(next, masked) => {
+            if (masked !== undefined) {
+              onDraftReplyTextChange?.(masked)
+              return
+            }
             const safe = redactOutbound(next, reviewed)
-            onMappingChange?.(safe.mapping)
-            onDraftReplyTextChange?.(safe.value)
+            if (onMappingChange?.(safe.mapping) !== false) onDraftReplyTextChange?.(safe.value)
           }}
           isOpen={isExportModalOpen}
           onClose={onCloseExportModal}

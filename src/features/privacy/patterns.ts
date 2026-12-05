@@ -71,7 +71,7 @@ export const PHONE_LABELS = [
 
 /** Words that end a labelled value when another field follows on the same line. */
 export const NEXT_FIELD =
-  /(?:\t|\||;| {3,}|,?\s+(?=(?:GSTIN|PAN|Date|Dated|Address|E-?mail|Phone|Mobile|Tax Period)\b))/i
+  /(?:\t|\||;| {3,}|,?\s+(?=(?:GSTIN|PAN|Date|Dated|Reply Deadline|Reply Due Date|Address|E-?mail|Phone|Mobile|Tax Period)\b))/i
 
 export const CATEGORY_RANK: Record<Category, number> = {
   GSTIN: 0,

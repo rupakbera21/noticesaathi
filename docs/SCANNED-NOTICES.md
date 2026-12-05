@@ -4,7 +4,7 @@
 
 - The picker and drag-and-drop share one browser intake. It validates the signature and checks the decoder, file size, PDF page count, and image dimensions. PDF.js extracts digital text page by page; pages with insufficient usable text are rendered and read by Tesseract. A small digital header or watermark does not by itself suppress OCR. A user can explicitly retry one PDF page as an image.
 - Accepted inputs: digital, image-only and mixed PDF; JPEG, PNG, WebP; UTF-8 TXT. No HEIC, SVG, or HTML. The file limit is 10 MiB; the PDF limit is 10 pages. Photo headers are checked before decoding and capped at 32 megapixels and 12,000 pixels per side. Working canvases are bounded separately and pages process sequentially. Pages may still be slow on low-memory devices. The image uses decoder orientation and can be rotated 90° and reread.
-- The upload experience sends no file, image, filename, review edits, or OCR text to the server. No new upload storage is introduced. Language files and workers are pulled from the same origin only. The older server PDF endpoint still accepts files if called directly; the upload UI does not call it. The app is not an offline application.
+- Scan review sends no file, image, filename, review edits, or OCR text to the server. Subsequent analysis sends the approved masked text, which may include OCR text and review edits. No new upload storage is introduced. Language files and workers are pulled from the same origin only. The older server PDF endpoint still accepts files if called directly; the upload UI does not call it. The app is not an offline application.
 - The review keeps source lines and page numbers, original text, and edits separately in memory. OCR boxes highlight the corresponding source line when available; digital or edited pages may show text/excerpts instead. Clicking **View on page** moves focus to the local preview. Replace, cancel, and unmount release active work; obsolete results cannot replace the current upload.
 - Replacements apply to the exact occurrence selected, not as a second set of appended instructions. Editing all text on a page invalidates earlier field choices for that page. The full-text editor remains the fallback for details the rules did not find. No deadline is calculated during review. Ambiguous values, duplicate values, and amount disagreements remain visible; missing values are not assumed to be zero. OCR confidence is a review signal, not legal verification.
 - **Integrated privacy review:** The canonical corrected text proceeds to guided masking after flagged issues are acknowledged. Unreadable pages must be corrected or replaced. Every intake path previews the exact masked notice before analysis. No originals, mappings, or scan field objects accompany the analysis request. Draft notes are reviewed separately, narration uses the masked explanation, and export refresh masks reviewed fields before requesting a new draft. Local displays and downloads may contain restored details according to the export choices.
@@ -25,6 +25,7 @@ Use a clean install and build on Node 22.13+ (22.x) or 24+:
 npm ci
 npm run verify
 npm run format:check
+npx playwright install --with-deps chrome
 npm run test:layout
 npm run test:e2e -- scanned-notice
 ```

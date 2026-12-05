@@ -46,7 +46,11 @@ export function unresolvedPlaceholders(
 function hideKnown(text: string, mapping: Mapping): string {
   const longestFirst = [...mapping].sort((a, b) => b[1].length - a[1].length)
   return longestFirst.reduce((current, [token, value]) => {
-    const found = findOccurrences(current, value, true)
+    const protectedTokens = [...current.matchAll(LOOSE)]
+    const found = findOccurrences(current, value, !token.startsWith('[HIDDEN_')).filter(
+      range =>
+        !protectedTokens.some(m => range.start < m.index + m[0].length && m.index < range.end)
+    )
     return found.reduceRight((out, r) => out.slice(0, r.start) + token + out.slice(r.end), current)
   }, text)
 }

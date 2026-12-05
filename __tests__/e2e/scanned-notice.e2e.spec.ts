@@ -172,7 +172,7 @@ test('shows progress and cancels a pending worker before replacement', async ({ 
   }
 })
 
-async function layeredPdf(page: Page, imageSize: 'body' | 'logo') {
+async function layeredPdf(page: Page, imageSize: 'body' | 'logo', userUnit = 1) {
   const { buffer: jpg } = await syntheticPhoto(page, false, 'jpeg')
   const text =
     imageSize === 'body'
@@ -190,7 +190,7 @@ async function layeredPdf(page: Page, imageSize: 'body' | 'logo') {
     Buffer.from('<< /Type /Catalog /Pages 2 0 R >>'),
     Buffer.from('<< /Type /Pages /Count 1 /Kids [3 0 R] >>'),
     Buffer.from(
-      '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> /XObject << /Img 6 0 R >> >> >>'
+      `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /UserUnit ${userUnit} /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> /XObject << /Img 6 0 R >> >> >>`
     ),
     pdfStream('', stream),
     Buffer.from('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'),
@@ -218,10 +218,12 @@ async function layeredPdf(page: Page, imageSize: 'body' | 'logo') {
   }
 }
 
-test('a selectable header does not bypass OCR for a scanned PDF body', async ({ page }) => {
+test('a selectable header does not bypass OCR for a scanned PDF with a custom user unit', async ({
+  page,
+}) => {
   test.setTimeout(90000)
   await page.goto('/')
-  const fixture = await layeredPdf(page, 'body')
+  const fixture = await layeredPdf(page, 'body', 2)
   const outbound: string[] = []
   const origin = new URL(page.url()).origin
   page.on('request', request => {

@@ -10,14 +10,20 @@ function escapeRegex(value: string): string {
 }
 
 /** Every place a value occurs, ignoring case and differences in whitespace. */
-export function findOccurrences(text: string, value: string, wholeWord: boolean) {
+export function findOccurrences(
+  text: string,
+  value: string,
+  wholeWord: boolean,
+  overlapping = false
+) {
   const body = value.trim().split(/\s+/).map(escapeRegex).join('\\s+')
   if (!body) return []
   const edge = '[\\p{L}\\p{M}\\p{N}]'
   const pattern = wholeWord ? `(?<!${edge})${body}(?!${edge})` : body
-  return Array.from(text.matchAll(new RegExp(pattern, 'giu')), m => ({
+  const matches = new RegExp(overlapping ? '(?=(' + pattern + '))' : pattern, 'giu')
+  return Array.from(text.matchAll(matches), m => ({
     start: m.index,
-    end: m.index + m[0].length,
+    end: m.index + (m[1] ?? m[0]).length,
   }))
 }
 
@@ -59,7 +65,7 @@ function remainder(source: string, candidate: Candidate, claimed: Candidate[]): 
   return parts.flatMap(([a, b]) => {
     if (a === candidate.start && b === candidate.end) return [candidate]
     const [start, end] = trimRange(source, a, b)
-    const useful = /[\p{L}\p{N}]{2}/u.test(source.slice(start, end))
+    const useful = /[\p{L}\p{M}\p{N}]/u.test(source.slice(start, end))
     return useful ? [{ ...candidate, start, end }] : []
   })
 }
@@ -92,7 +98,15 @@ function resolveOverlaps(
 export function spanKey(category: Category, value: string): string {
   const folded = value.replace(/\s+/g, ' ').toUpperCase()
   if (category !== 'PHONE') return `${category}:${folded}`
-  return `${category}:${toAsciiDigits(folded).replace(/\D/g, '').slice(-10)}`
+  const ascii = toAsciiDigits(folded)
+  const digits = ascii.replace(/\D/g, '')
+  const international = /^[ (]*\+/.test(ascii)
+  // Normalize the Indian mobile forms supported by PHONE_PATTERN.
+  const bareIndian = !international && /^(?:0|91)?[6-9]\d{9}$/.test(digits)
+  const internationalIndian = /^91[6-9]\d{9}$/.test(digits)
+  const key =
+    bareIndian || internationalIndian ? digits.slice(-10) : (international ? '+' : '') + digits
+  return category + ':' + key
 }
 
 /** Numbers placeholders per category, skipping any token the user's own text already contains. */

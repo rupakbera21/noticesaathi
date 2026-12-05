@@ -34,7 +34,8 @@ export interface RuleBasedExtractionResult {
 }
 
 // Regex patterns for GST notices
-const GSTIN_REGEX = /\[GSTIN_\d+\]|\b\d{2}[A-Z]{5}\d{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}\b/i
+const GSTIN_REGEX =
+  /\bGSTIN[\s:-]*(\[HIDDEN_\d+\])|(\[GSTIN_\d+\]|\b\d{2}[A-Z]{5}\d{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}\b)/i
 const SECTION_REGEX = /\b(?:Section|Sec\.?)\s*(\d{1,3}[A-Za-z]?(?:\([0-9a-zA-Z]+\))*)/gi
 const RULE_REGEX = /\bRule\s*(\d{1,3}[A-Za-z]?(?:\([0-9a-zA-Z]+\))*)/gi
 const FORM_REGEX =
@@ -188,7 +189,7 @@ function detectIdentifiers(text: string) {
   const gstinMatch = text.match(GSTIN_REGEX)
   const dinMatch = text.match(DIN_REGEX)
   return {
-    detectedGstin: gstinMatch ? gstinMatch[0].toUpperCase() : null,
+    detectedGstin: (gstinMatch?.[1] ?? gstinMatch?.[2])?.toUpperCase() ?? null,
     detectedDinOrRef: dinMatch?.[1] ?? null,
     ...detectDates(text),
   }

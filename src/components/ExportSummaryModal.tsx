@@ -16,7 +16,7 @@ import { useExportSummaryController } from './useExportSummaryModal'
 interface ExportSummaryModalProps extends PrivacyContext {
   analysis: ExportAnalysisInput
   initialDraftText?: string
-  onDraftTextChange?: (next: string) => void
+  onDraftTextChange?: (next: string, masked?: string) => void
   isOpen: boolean
   onClose: () => void
 }

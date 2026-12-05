@@ -5,7 +5,8 @@ import type { Category, Mapping } from './types'
 
 export interface PrivacyContext {
   reviewed?: ReviewedCase
-  onMappingChange?: (mapping: Mapping) => void
+  // Return false if the update conflicts with a placeholder already used by this case.
+  onMappingChange?: (mapping: Mapping) => boolean | void
 }
 const IDENTITY_FIELDS: Record<string, Category> = {
   taxpayerGstin: 'GSTIN',

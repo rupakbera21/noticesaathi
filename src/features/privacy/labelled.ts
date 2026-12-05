@@ -34,8 +34,10 @@ function lineEnd(text: string, from: number): number {
 
 function fieldEnd(text: string, from: number): number {
   const end = lineEnd(text, from)
-  const next = NEXT_FIELD.exec(text.slice(from, end))
-  return next ? from + next.index : end
+  const line = text.slice(from, end)
+  const value = line.trimStart()
+  const next = NEXT_FIELD.exec(value)
+  return next ? end - value.length + next.index : end
 }
 
 const startsLine = (text: string, index: number) =>
@@ -70,14 +72,13 @@ const LOOKS_LIKE_LABEL = /^[^:\n]{1,40}:|^\s*(?:FORM\b|GSTIN\b|PAN\b|Dear\b|Sir\
 
 /** An address may continue onto further lines while each line ends with a comma. */
 function addressEnd(text: string, from: number): number {
-  let end = lineEnd(text, from)
-  for (let extra = 0; extra < 3 && end < text.length; extra++) {
+  let end = fieldEnd(text, from)
+  for (let extra = 0; extra < 3 && end === lineEnd(text, from) && end < text.length; extra++) {
     const line = text.slice(from, end).trimEnd()
-    const nextEnd = lineEnd(text, end + 1)
-    const next = text.slice(end + 1, nextEnd)
-    const continues = line === '' || line.endsWith(',')
-    if (!continues || next.trim() === '' || LOOKS_LIKE_LABEL.test(next)) break
-    end = nextEnd
+    const next = text.slice(end + 1, fieldEnd(text, end + 1))
+    if ((line && !line.endsWith(',')) || !next.trim() || LOOKS_LIKE_LABEL.test(next)) break
+    from = end + 1
+    end = fieldEnd(text, from)
   }
   return end
 }

@@ -34,8 +34,11 @@ export function useMaskedDraft(
     try {
       const result = await requestDraft(notice, privacy.reviewed, notes, controller.signal)
       if (stale()) return
+      if (privacy.onMappingChange?.(result.mapping) === false) {
+        setError('The case details changed while drafting. Please try again.')
+        return
+      }
       setReceived(result)
-      privacy.onMappingChange?.(result.mapping)
       onDraftGenerated?.(result.draft.fullReplyText)
     } catch {
       if (!stale()) setError('Draft generation failed. Please try again.')

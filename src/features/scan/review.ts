@@ -44,9 +44,9 @@ const RULES: Record<FieldKey, RegExp> = {
   ),
   taxPeriod: start('tax\\s+period|financial\\s+year|assessment\\s+period|कर अवधि|কর মেয়াদ', rest),
   tax: start('tax\\s+(?:amount|demand|payable)|tax|कर की राशि|করের পরিমাণ', NUMBER),
-  interest: start(
-    'interest(?:\\s+(?:amount|demand|payable)|\\s+under\\s+(?:sec(?:tion)?\\.?\\s*)?\\d+[A-Z]?)?|ब्याज|সুদ',
-    NUMBER
+  interest: new RegExp(
+    String.raw`(?:^|[\s;])(?:interest\s+under\s+(?:sec(?:tion)?\.?\s*)?[0-9०-९০-৯]+[A-Z]?(?:\([\p{L}\p{N}]+\))*\s*(?:is\s+|[:=–-]\s*)|(?:interest(?:\s+(?:amount|demand|payable))?|ब्याज|সুদ)\s*(?:is\s+|[:=–-]\s*)?)(${NUMBER})`,
+    'iu'
   ),
   penalty: start('penalt(?:y|ies)(?:\\s+(?:amount|demand|payable))?|दंड|জরিমানা', NUMBER),
   charges: start('other\\s+charges|late\\s+fee|fees?|अन्य शुल्क|অন্যান্য চার্জ', NUMBER),

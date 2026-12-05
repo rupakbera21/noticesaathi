@@ -1,5 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 
+const executablePath = process.env['PLAYWRIGHT_CHROME_PATH']
+
 export default defineConfig({
   testDir: './__tests__/e2e',
   fullyParallel: true,
@@ -10,34 +12,34 @@ export default defineConfig({
   use: {
     baseURL: 'http://localhost:3000',
     trace: 'on-first-retry',
-    // Use the installed Chrome (not Playwright's bundled Chromium)
-    channel: 'chrome',
+    // Default to installed Chrome unless a local Chromium executable is specified.
+    ...(executablePath ? { launchOptions: { executablePath } } : { channel: 'chrome' }),
   },
   projects: [
     {
       name: 'layout',
       testMatch: '**/*.layout.spec.ts',
-      use: { ...devices['Desktop Chrome'], channel: 'chrome' },
+      use: { ...devices['Desktop Chrome'] },
     },
     {
       name: 'layout-mobile-360',
       testMatch: '**/*.layout.spec.ts',
-      use: { viewport: { width: 360, height: 800 }, channel: 'chrome' },
+      use: { viewport: { width: 360, height: 800 } },
     },
     {
       name: 'layout-mobile-390',
       testMatch: '**/*.layout.spec.ts',
-      use: { viewport: { width: 390, height: 844 }, channel: 'chrome' },
+      use: { viewport: { width: 390, height: 844 } },
     },
     {
       name: 'layout-tablet',
       testMatch: '**/*.layout.spec.ts',
-      use: { viewport: { width: 768, height: 1024 }, channel: 'chrome' },
+      use: { viewport: { width: 768, height: 1024 } },
     },
     {
       name: 'e2e',
       testMatch: '**/*.e2e.spec.ts',
-      use: { ...devices['Desktop Chrome'], channel: 'chrome' },
+      use: { ...devices['Desktop Chrome'] },
     },
   ],
   webServer: {

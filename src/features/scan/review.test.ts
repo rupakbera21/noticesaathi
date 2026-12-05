@@ -113,3 +113,25 @@ test('handles Indian grouping and Indic digits without changing source text', ()
   }
   expect(collectFields(bd).map(f => f.field)).toEqual(['total', 'issue'])
 })
+
+test('does not read a section number as interest', () => {
+  const document = {
+    ...draft,
+    pages: [
+      {
+        number: 1,
+        mode: 'digital' as const,
+        lines: [
+          { text: 'Interest under Section 50A(1)' },
+          { text: 'Interest under Section 50: Rs 300.00' },
+          { text: 'Interest: Rs 300.00' },
+        ],
+      },
+    ],
+  }
+  expect(
+    collectFields(document)
+      .filter(f => f.field === 'interest')
+      .map(f => f.value)
+  ).toEqual(['Rs 300.00', 'Rs 300.00'])
+})

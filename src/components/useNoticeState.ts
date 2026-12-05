@@ -24,8 +24,10 @@ function useAnalysisRequest() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const request = useRef<AbortController | null>(null)
+  const currentCase = useRef<CaseResult | null>(null)
   const invalidate = useCallback(() => {
     request.current?.abort()
+    currentCase.current = null
     setLoading(false)
     setError(null)
     setResult(null)
@@ -49,25 +51,39 @@ function useAnalysisRequest() {
       })
       const data = await res.json()
       if (controller.signal.aborted) return
+      if (res.status === 429 && processing === 'providers') {
+        setError(
+          'Analysis is temporarily unavailable. Retry later or choose rules-only processing.'
+        )
+        return
+      }
       if (!res.ok) throw new Error('Analysis could not finish. Please retry.')
-      setResult({
+      const next = {
         masked: { ...data, analysisId: data.analysisId ?? newCaseId() },
         reviewed,
-      })
+      }
+      currentCase.current = next
+      setResult(next)
     } catch {
       if (!controller.signal.aborted) setError('Analysis could not finish. Please retry.')
     } finally {
       if (!controller.signal.aborted) setLoading(false)
     }
   }
-  const updateMapping = (mapping: Mapping) =>
-    setResult(
-      current =>
-        current && {
-          ...current,
-          reviewed: { ...current.reviewed, mapping },
-        }
-    )
+  const updateMapping = (mapping: Mapping) => {
+    const current = currentCase.current
+    if (!current || current.masked !== result?.masked) return false
+    // Check and publish synchronously: two responses can complete before React renders.
+    const merged = new Map(current.reviewed.mapping)
+    for (const [token, value] of mapping) {
+      if (merged.has(token) && merged.get(token) !== value) return false
+      merged.set(token, value)
+    }
+    const next = { ...current, reviewed: { ...current.reviewed, mapping: merged } }
+    currentCase.current = next
+    setResult(next)
+    return true
+  }
   return { result, loading, error, setError, invalidate, submit, updateMapping }
 }
 

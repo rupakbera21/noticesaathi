@@ -60,3 +60,15 @@ test('new notes and literal placeholders cannot overwrite an existing mapping', 
   expect(value.mapping.get('[EMAIL_1]')).toBeUndefined()
   for (const [key, original] of reviewed.mapping) expect(value.mapping.get(key)).toBe(original)
 })
+
+test('masks manual substrings in later fields without modifying placeholders', () => {
+  const choices = { ...NO_CHOICES, phrases: ['GSTIN', 'ledger'] }
+  const source = 'Hide the term GSTIN and the word ledger.'
+  const approved = createCase(source, choices, buildMask(source, choices))
+  const { value, mapping } = redactOutbound(
+    { documentsRequested: ['PurchaseLedger.xlsx [GSTIN_8] [HIDDEN_2]'] },
+    approved
+  )
+  expect(value.documentsRequested).toEqual(['Purchase[HIDDEN_2].xlsx [GSTIN_8] [HIDDEN_2]'])
+  expect(restoreDeep(value, mapping).documentsRequested[0]).toContain('Purchaseledger.xlsx')
+})

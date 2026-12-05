@@ -40,8 +40,8 @@ function paintedRasterArea(op: number, args: unknown[], ops: PdfOperators) {
 }
 
 async function hasLargeRaster(page: PDFPageProxy, ops: PdfOperators, signal: AbortSignal) {
-  const { width, height } = page.getViewport({ scale: 1 })
-  const threshold = width * height * SCAN_IMAGE_AREA_RATIO
+  const [left, bottom, right, top] = page.view as [number, number, number, number]
+  const threshold = (right - left) * (top - bottom) * SCAN_IMAGE_AREA_RATIO
   const { fnArray, argsArray } = await untilAborted(page.getOperatorList(), signal)
   const scales: number[] = []
   let scale = 1

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { buildMask } from './mask'
+import { buildMask, findOccurrences } from './mask'
 import { selectedRange } from './selection'
 import { MaskSpan, ReviewChoices } from './types'
 
@@ -34,7 +34,24 @@ export function useReview(
     const phrase = raw.trim()
     if (phrase.length < 2) return 'short'
     const next = { ...choices, phrases: [...new Set([...choices.phrases, phrase])] }
-    if (!buildMask(source, next, reservedTokens).spans.some(s => s.manualPhrase === phrase))
+    const manual = buildMask(source, next, reservedTokens).spans.filter(
+      s => s.manualPhrase !== null
+    )
+    const occurrences = findOccurrences(source, phrase, false, true)
+    const covered = (start: number, end: number) => {
+      for (const span of manual) {
+        if (span.start > start) break
+        start = Math.max(start, span.end)
+        if (start >= end) return true
+      }
+      return false
+    }
+    if (
+      !occurrences.length ||
+      next.phrases.some(value =>
+        findOccurrences(source, value, false, true).some(({ start, end }) => !covered(start, end))
+      )
+    )
       return 'missing'
     onChange(next)
     return null
@@ -49,7 +66,10 @@ export function useReview(
   }
   const maskAll = () => onChange({ ...choices, revealed: new Set() })
   const revealAll = () =>
-    onChange({ phrases: [], revealed: new Set(buildMask(source).spans.map(s => s.key)) })
+    onChange({
+      ...choices,
+      revealed: new Set(result.spans.filter(s => s.manualPhrase === null).map(s => s.key)),
+    })
   const hideSelection = () => {
     addPhrase(selection)
     setSelection('')

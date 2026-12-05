@@ -117,6 +117,7 @@ for (const [file, language, type] of samples) {
             [...document.querySelectorAll('button')].some(
               b => b.textContent?.includes('Rotate 90°') && !b.disabled
             ),
+          undefined,
           { timeout: 125_000 }
         )
         result.retrySeconds = Number(((performance.now() - rotation) / 1000).toFixed(2))

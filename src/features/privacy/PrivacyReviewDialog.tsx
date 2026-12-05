@@ -65,6 +65,15 @@ function reviewProblem(props: Props, text: string, mapping: ReviewedCase['mappin
   return payloadProblem(text, mapping)
 }
 
+function validationMessage(
+  purpose: Props['purpose'],
+  problem: 'short' | 'long',
+  copy: ReturnType<typeof reviewCopy>
+) {
+  if (purpose === 'notes') return copy.notesTooLong
+  return problem === 'short' ? copy.tooShort : copy.tooLong
+}
+
 function ReviewBody({ props }: { props: Props }) {
   const { source, language, choices } = props
   const copy = reviewCopy(props)
@@ -117,7 +126,7 @@ function ReviewBody({ props }: { props: Props }) {
       <div className="space-y-2 border-t border-[var(--border-subtle)] px-4 py-3 sm:px-6">
         {problem && (
           <p role="alert" className="text-xs font-semibold text-red-800 dark:text-red-300">
-            {problem === 'short' ? copy.tooShort : copy.tooLong}
+            {validationMessage(props.purpose, problem, copy)}
           </p>
         )}
         <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">

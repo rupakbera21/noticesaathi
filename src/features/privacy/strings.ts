@@ -45,7 +45,7 @@ const en = {
   unresolved: 'These placeholders could not be filled back in. Check them against your notice:',
   omitted: 'The draft left out these details. Check whether they are needed:',
   notesPreview: 'Your notes as they will be sent',
-  notesTooLong: 'The notes are too long after masking. Please shorten them.',
+  notesTooLong: 'Shorten the masked notes to 2,000 characters or fewer.',
   draftFailed: 'The draft could not be prepared. Please try again.',
   category: {
     GSTIN: 'GSTIN',
@@ -105,7 +105,7 @@ const hi: Copy = {
   unresolved: 'ये प्लेसहोल्डर वापस नहीं भरे जा सके। इन्हें अपने नोटिस से मिलाएँ:',
   omitted: 'ड्राफ़्ट में यह जानकारी नहीं आई। जाँचें कि इसकी ज़रूरत है या नहीं:',
   notesPreview: 'आपके नोट्स जिस रूप में भेजे जाएँगे',
-  notesTooLong: 'मास्क करने के बाद नोट्स बहुत लंबे हैं। कृपया छोटा करें।',
+  notesTooLong: 'मास्क किए गए नोट्स को 2,000 वर्णों या उससे कम तक छोटा करें।',
   draftFailed: 'ड्राफ़्ट तैयार नहीं हो सका। कृपया फिर कोशिश करें।',
   category: {
     GSTIN: 'GSTIN',
@@ -163,7 +163,7 @@ const bn: Copy = {
   unresolved: 'এই প্লেসহোল্ডারগুলি ফিরিয়ে বসানো যায়নি। আপনার নোটিশের সঙ্গে মিলিয়ে দেখুন:',
   omitted: 'খসড়ায় এই তথ্যগুলি বাদ পড়েছে। এগুলি দরকার কিনা দেখুন:',
   notesPreview: 'আপনার নোট যেভাবে পাঠানো হবে',
-  notesTooLong: 'মাস্ক করার পর নোট খুব বড়। অনুগ্রহ করে ছোট করুন।',
+  notesTooLong: 'মাস্ক করা নোট ২,০০০ অক্ষর বা তার কমে ছোট করুন।',
   draftFailed: 'খসড়া তৈরি করা যায়নি। আবার চেষ্টা করুন।',
   category: {
     GSTIN: 'GSTIN',

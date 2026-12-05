@@ -92,8 +92,8 @@ export function useScanUpload(language: ScanLanguage, { onStart, onText }: Uploa
 
   const canUseReviewed =
     !progress &&
-    !error &&
     !!document &&
+    (!error || review.text !== reviewedText(document, emptyReview())) &&
     review.text.trim().length >= 20 &&
     review.text.length <= MAX_NOTICE_CHARS
   const useReviewedText = () => {

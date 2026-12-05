@@ -1,3 +1,4 @@
+import { extractWithRules } from '@/services/extract/ruleBasedExtract'
 import { buildMask } from '@/features/privacy/mask'
 import {
   maskNotes,
@@ -118,4 +119,27 @@ describe('draft notes', () => {
       /^Address: \[ADDRESS_1\],$/
     )
   })
+})
+
+it('keeps an inline deadline visible after masking a multiline address', () => {
+  const source = 'Address: 4 Sample Lane,\n    Example City; Reply deadline: 15/12/2026'
+  const { maskedText } = buildMask(source)
+  expect(maskedText).toBe('Address: [ADDRESS_1],\n    [ADDRESS_2]; Reply deadline: 15/12/2026')
+  expect(extractWithRules(maskedText).detectedExplicitDeadline).toBe('15/12/2026')
+})
+
+it.each(['X', 'कुमार'])('masks a residual surname after a manual overlap: %s', surname => {
+  const { maskedText } = buildMask('Legal Name: Sample ' + surname, {
+    revealed: none,
+    phrases: ['Sample'],
+  })
+  expect(maskedText).toBe('Legal Name: [HIDDEN_1] [NAME_1]')
+})
+
+it('distinguishes international numbers with identical last ten digits', () => {
+  const { mapping, maskedText } = buildMask(
+    'Phone: +44 9876543210\nPhone: +91 9876543210\nMobile: 09876543210'
+  )
+  expect([...mapping.values()]).toEqual(['+44 9876543210', '+91 9876543210'])
+  expect(maskedText).toBe('Phone: [PHONE_1]\nPhone: [PHONE_2]\nMobile: [PHONE_2]')
 })

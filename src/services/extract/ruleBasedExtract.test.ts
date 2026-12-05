@@ -99,3 +99,11 @@ describe('Rule-Based Notice Extractor', () => {
     expect(flags.some(f => f.field === 'taxDemand')).toBe(true)
   })
 })
+
+it('uses a manually masked GSTIN only after its label', () => {
+  const text = 'Legal Name: [HIDDEN_1]\nGSTIN: [HIDDEN_2]\nReply deadline: 15/12/2026'
+  expect(extractWithRules(text)).toMatchObject({
+    detectedGstin: '[HIDDEN_2]',
+    detectedExplicitDeadline: '15/12/2026',
+  })
+})
