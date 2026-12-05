@@ -37,6 +37,12 @@ function extractPassageForEntry(entry: OfficialProvisionEntry, markdown: string)
     .trim()
   const hit = clean.match(entry.pattern)
   if (!hit || hit.index === undefined) return null
+  if (entry.key === 'sec-62') {
+    // Subsection (2) follows the longer assessment paragraph in the official text.
+    const section = clean.slice(hit.index, hit.index + 1000)
+    const nextSection = section.search(/\b63\.\s*assessment of unregistered persons\b/i)
+    return (nextSection < 0 ? section : section.slice(0, nextSection)).trim()
+  }
   return clean.slice(hit.index, hit.index + 360).trim()
 }
 
@@ -64,9 +70,13 @@ function evaluateClaimAgainstText(statement: string, passage: string): boolean {
       .match(
         /^furnishing a valid return within (30|60|thirty|sixty) days allows the assessment order to be withdrawn\.?$/
       )
-    const condition = lower.match(
-      /[^.!?]*\bthe assessment order shall be deemed to have been withdrawn if a valid return is furnished within (30|60|thirty|sixty) days\s*\./
-    )
+    const condition =
+      lower.match(
+        /[^.!?]*\bthe assessment order shall be deemed to have been withdrawn if a valid return is furnished within (30|60|thirty|sixty) days(?: of the service of the assessment order(?: under sub-section \(1\))?)?\s*\./
+      ) ??
+      lower.match(
+        /[^.!?]*\bwhere the registered person furnishes a valid return within (30|60|thirty|sixty) days(?: of the service of the assessment order(?: under sub-section \(1\))?)?, the (?:said )?assessment order shall be deemed to have been withdrawn(?:\s*\.|\s+but the liability for payment of interest under\b)/
+      )
     const days = (value: string) => ({ thirty: '30', sixty: '60' })[value] ?? value
     return Boolean(
       claim?.[1] &&

@@ -120,6 +120,78 @@ describe('Official source registry and serverVerify', () => {
     expect(result.claims.slice(1).map(claim => claim.status)).toEqual(Array(5).fill('needs_review'))
   })
 
+  it.each([
+    [
+      'the statutory condition',
+      'furnishes',
+      'of the service of the assessment order under sub-section (1)',
+      'shall',
+      ' but the liability for payment of interest under sub-section (1) of section 50 or for payment of late fee under section 47 shall continue.',
+      'supporting_passage_found',
+    ],
+    [
+      'a negated filing condition',
+      'does not furnish',
+      'of the service of the assessment order',
+      'shall',
+      '.',
+      'needs_review',
+    ],
+    [
+      'a negated withdrawal',
+      'furnishes',
+      'of the service of the assessment order',
+      'shall not',
+      '.',
+      'needs_review',
+    ],
+    [
+      'an additional filing condition',
+      'furnishes',
+      'of the service of the assessment order and pays the demand',
+      'shall',
+      '.',
+      'needs_review',
+    ],
+    [
+      'an additional withdrawal condition',
+      'furnishes',
+      'of the service of the assessment order',
+      'shall',
+      ' only after approval.',
+      'needs_review',
+    ],
+  ])(
+    'checks a Section 62 passage with %s',
+    async (_label, filing, service, withdrawal, ending, status) => {
+      const fetcher = jest.fn(async () =>
+        Response.json({
+          result: {
+            markdown_content: `62. Assessment of non-filers of returns. (1) When a registered person fails to furnish a return after service of notice, the officer may assess the tax liability to the best of the officer’s judgment. The officer considers the material available or gathered and must issue the order within the period specified for the annual return for the financial year to which the unpaid tax relates. (2) Where the registered person ${filing} a valid return within thirty days ${service}, the said assessment order ${withdrawal} be deemed to have been withdrawn${ending} 63. Assessment of unregistered persons.`,
+          },
+        })
+      )
+      const result = await verifyOfficialSources(
+        {
+          analysisId: 'section-62-condition-first',
+          citations: [{ identifier: 'Section 62' }],
+          claims: [
+            {
+              id: 'withdrawal',
+              citationIdentifier: 'Section 62',
+              statement:
+                'Furnishing a valid return within 30 days allows the assessment order to be withdrawn.',
+            },
+          ],
+        },
+        fetcher
+      )
+      expect(result.references[0]?.excerpt).toContain('of the service of the assessment order')
+      expect(result.references[0]?.excerpt).not.toContain('Assessment of unregistered persons')
+      expect(result.claims[0]?.status).toBe(status)
+    }
+  )
+
   it('keeps subsections distinct from base numbers and deduplicates spelling variants', async () => {
     delete process.env['OLOSTEP_API_KEY']
     const result = await verifyOfficialSources({
