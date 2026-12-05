@@ -2,6 +2,8 @@
 
 import React from 'react'
 import { NoticeUploadZone } from './NoticeUploadZone'
+import { BeginUpload, uploadNotice } from './uploadNotice'
+import { COPY, Language } from '@/features/privacy/strings'
 
 function UploadSuccessBanner({
   uploadedFile,
@@ -100,7 +102,7 @@ function NoticeActionBar({
   )
 }
 
-function PrivacyNoticeFooter() {
+function PrivacyNoticeFooter({ language }: { language: Language }) {
   return (
     <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3 text-[11px] text-[var(--text-secondary)]">
       <span className="flex items-center gap-1.5">
@@ -118,8 +120,7 @@ function PrivacyNoticeFooter() {
             d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
           />
         </svg>
-        Notice text is sent to our server for analysis and may be processed by Google Gemini or
-        Groq.
+        <span lang={language}>{COPY[language].footer}</span>
       </span>
       <a href="/trust" className="text-[var(--color-primary)] hover:underline font-medium">
         Privacy Policy &amp; Architecture →
@@ -130,7 +131,8 @@ function PrivacyNoticeFooter() {
 
 function useNoticeDragDrop(
   onTextExtracted: (text: string, filename: string, charCount: number) => void,
-  onError: (err: string) => void
+  onError: (err: string) => void,
+  beginUpload: BeginUpload
 ) {
   const [isDragging, setIsDragging] = React.useState(false)
 
@@ -153,16 +155,7 @@ function useNoticeDragDrop(
       onError('Unsupported file type. Please upload a .pdf or .txt notice file.')
       return
     }
-    const formData = new FormData()
-    formData.append('file', file)
-    try {
-      const res = await fetch('/api/parse-pdf', { method: 'POST', body: formData })
-      const data = await res.json()
-      if (!res.ok) throw new Error(data.error || 'Failed to parse file')
-      onTextExtracted(data.text, file.name, data.charCount)
-    } catch (err: unknown) {
-      onError(err instanceof Error ? err.message : 'Upload failed')
-    }
+    await uploadNotice(file, beginUpload, onTextExtracted, onError)
   }
 
   return { isDragging, handleDragOver, handleDragLeave, handleDrop }
@@ -172,10 +165,14 @@ function NoticeCardHeader({
   noticeLength,
   onTextExtracted,
   onError,
+  beginUpload,
+  language,
 }: {
   noticeLength: number
   onTextExtracted: (text: string, filename: string, charCount: number) => void
   onError: (err: string) => void
+  beginUpload: BeginUpload
+  language: Language
 }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
@@ -186,11 +183,34 @@ function NoticeCardHeader({
         Paste Notice Text or Upload File
       </label>
       <div className="flex items-center gap-3">
-        <NoticeUploadZone onTextExtracted={onTextExtracted} onError={onError} />
+        <NoticeUploadZone
+          onTextExtracted={onTextExtracted}
+          onError={onError}
+          beginUpload={beginUpload}
+        />
         <span className="text-xs font-medium tabular-nums text-[var(--text-secondary)]">
           {noticeLength.toLocaleString('en-IN')} / 25,000 chars
         </span>
       </div>
+      <p
+        id="upload-privacy-note"
+        lang={language}
+        className="w-full text-[11px] text-[var(--text-secondary)]"
+        data-testid="upload-privacy-note"
+      >
+        {COPY[language].uploadNote}
+      </p>
+    </div>
+  )
+}
+
+function ErrorBanner({ message }: { message: string }) {
+  return (
+    <div
+      className="mt-3 rounded-lg border border-red-300 bg-red-50 p-3 text-xs text-red-800 dark:border-red-800 dark:bg-red-950/50 dark:text-red-300"
+      data-testid="error-banner"
+    >
+      {message}
     </div>
   )
 }
@@ -201,6 +221,7 @@ export function NoticeInputCard({
   uploadedFile,
   onClearUpload,
   onTextExtracted,
+  beginUpload,
   language,
   onLanguageChange,
   onAnalyze,
@@ -213,6 +234,7 @@ export function NoticeInputCard({
   uploadedFile: { name: string; chars: number } | null
   onClearUpload: () => void
   onTextExtracted: (text: string, filename: string, charCount: number) => void
+  beginUpload: BeginUpload
   language: 'en' | 'hi' | 'bn'
   onLanguageChange: (v: 'en' | 'hi' | 'bn') => void
   onAnalyze: () => void
@@ -222,7 +244,8 @@ export function NoticeInputCard({
 }) {
   const { isDragging, handleDragOver, handleDragLeave, handleDrop } = useNoticeDragDrop(
     onTextExtracted,
-    onError
+    onError,
+    beginUpload
   )
 
   return (
@@ -244,6 +267,8 @@ export function NoticeInputCard({
         noticeLength={noticeText.length}
         onTextExtracted={onTextExtracted}
         onError={onError}
+        beginUpload={beginUpload}
+        language={language}
       />
 
       {uploadedFile && (
@@ -260,14 +285,7 @@ export function NoticeInputCard({
         data-testid="notice-input-textarea"
       />
 
-      {error && (
-        <div
-          className="mt-3 rounded-lg border border-red-300 bg-red-50 p-3 text-xs text-red-800 dark:border-red-800 dark:bg-red-950/50 dark:text-red-300"
-          data-testid="error-banner"
-        >
-          {error}
-        </div>
-      )}
+      {error && <ErrorBanner message={error} />}
 
       <NoticeActionBar
         language={language}
@@ -277,7 +295,7 @@ export function NoticeInputCard({
         disabled={loading || noticeText.trim().length === 0}
       />
 
-      <PrivacyNoticeFooter />
+      <PrivacyNoticeFooter language={language} />
     </div>
   )
 }

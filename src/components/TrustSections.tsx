@@ -1,5 +1,6 @@
 import React from 'react'
 import Link from 'next/link'
+import { ProcessingDisclosure } from '@/features/privacy/TrustMaskingSection'
 
 export function TrustHero() {
   return (
@@ -35,11 +36,7 @@ export function TrustArchitectureSection() {
       </div>
 
       <div className="rounded-xl border border-indigo-100 bg-indigo-50/60 p-4 text-xs text-indigo-950 dark:border-indigo-900/40 dark:bg-indigo-950/30 dark:text-indigo-200 leading-relaxed">
-        <strong>Transparent Processing Disclosure:</strong> When you paste text or upload a PDF
-        notice, the content is transmitted securely via HTTPS to our application server. To provide
-        accurate statutory extraction and explanations, text may be processed in-memory by cloud AI
-        providers (Google Gemini or Groq Cloud). We do not store persistent taxpayer profiles, track
-        your identity, or sell data.
+        <ProcessingDisclosure />
       </div>
 
       <div className="space-y-3">
@@ -58,16 +55,19 @@ export function TrustArchitectureSection() {
                 <td className="py-2.5 pr-4 font-mono font-medium">Browser Client</td>
                 <td className="py-2.5 pr-4">File selection, text editing, receipt display</td>
                 <td className="py-2.5 pr-4">
-                  Notice text is stored strictly in client-side component state during your active
-                  session.
+                  The original notice, masking choices and the placeholder list are held only in
+                  page memory. Clearing the notice, starting another case or reloading the page
+                  discards them. Only the theme preference is saved in browser storage.
                 </td>
               </tr>
               <tr>
                 <td className="py-2.5 pr-4 font-mono font-medium">App Server (/api/analyze)</td>
-                <td className="py-2.5 pr-4">PDF parsing, regex rules, statutory retrieval</td>
                 <td className="py-2.5 pr-4">
-                  Transient in-memory execution inside serverless functions. Notice text is sent to
-                  our server for analysis and may be processed by Google Gemini or Groq. No
+                  PDF parsing (receives the original file), regex rules, statutory retrieval
+                </td>
+                <td className="py-2.5 pr-4">
+                  Transient in-memory execution inside serverless functions. Analysis receives the
+                  reviewed (masked) text, which may be processed by Google Gemini or Groq. No
                   persistent taxpayer profiles or notice archives are written to an application
                   database.
                 </td>
@@ -82,10 +82,10 @@ export function TrustArchitectureSection() {
               </tr>
               <tr>
                 <td className="py-2.5 pr-4 font-mono font-medium">Upstash Redis</td>
-                <td className="py-2.5 pr-4">IP rate limiting and SHA-256 hashed cache</td>
+                <td className="py-2.5 pr-4">Rate-limit and cache helpers (not in use)</td>
                 <td className="py-2.5 pr-4">
-                  Only cryptographic hashes and transient rate counts are retained with automatic
-                  24-hour TTL expiration.
+                  The repository contains these helpers, but no request route currently calls them,
+                  so notice analyses are not cached.
                 </td>
               </tr>
             </tbody>

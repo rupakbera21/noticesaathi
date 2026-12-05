@@ -108,8 +108,8 @@ export async function POST(req: NextRequest) {
       citations,
       explanation,
     })
-  } catch (err: unknown) {
-    const details = err instanceof Error ? err.message : 'Unknown error'
-    return NextResponse.json({ error: 'Failed to analyze notice', details }, { status: 500 })
+  } catch {
+    // The error is not returned or logged: its message can echo notice text.
+    return NextResponse.json({ error: 'Failed to analyze notice' }, { status: 500 })
   }
 }

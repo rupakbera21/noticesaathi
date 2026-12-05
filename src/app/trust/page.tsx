@@ -9,6 +9,7 @@ import {
   TrustBenchmarkSection,
   TrustDisclaimerSection,
 } from '@/components/TrustSections'
+import { TrustMaskingSection } from '@/features/privacy/TrustMaskingSection'
 
 export const metadata = {
   title: 'Trust, Safety & Verification — NoticeSaathi',
@@ -32,6 +33,7 @@ export default function TrustPage() {
         <div className="w-full space-y-10">
           <TrustHero />
           <TrustArchitectureSection />
+          <TrustMaskingSection />
           <TrustCalculationsSection />
           <TrustEscalationSection />
           <TrustBenchmarkSection />

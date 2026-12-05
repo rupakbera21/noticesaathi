@@ -66,8 +66,8 @@ export async function POST(req: NextRequest) {
       charCount: result.charCount,
       filename: result.filename,
     })
-  } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : 'Failed to parse file'
-    return NextResponse.json({ error: message }, { status: 500 })
+  } catch {
+    // Parser errors can quote file contents, so they are not returned.
+    return NextResponse.json({ error: 'Failed to parse file' }, { status: 500 })
   }
 }

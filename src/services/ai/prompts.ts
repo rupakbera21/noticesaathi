@@ -1,5 +1,8 @@
 import { ExtractedNotice } from '@/schemas/notice'
 
+const PLACEHOLDER_RULE =
+  'Bracketed tokens such as [GSTIN_1], [NAME_1] or [REFERENCE_1] stand for details the taxpayer chose to hide. Copy each token exactly wherever that detail belongs. Never alter, translate, guess or replace a token.'
+
 export const EXTRACTION_SYSTEM_PROMPT = `You are NoticeSaathi's expert Indian GST statutory notice extractor.
 Extract all relevant facts from the provided official GST notice into strict JSON.
 
@@ -15,7 +18,8 @@ CRITICAL RULES:
    - RFD_08_REFUND_SCN (Section 54)
    - OTHER_GST_NOTICE
 4. Extract only citations explicitly present in the text (Sections, Rules, Forms).
-5. Output ONLY valid JSON matching this structure:
+5. ${PLACEHOLDER_RULE}
+6. Output ONLY valid JSON matching this structure:
 {
   "noticeType": "ASMT_10_SCRUTINY",
   "noticeTypeDescription": "Brief description in English",
@@ -66,6 +70,7 @@ export function buildExplanationPrompt(
 3. Plain action items (documents to prepare and whether to consult a CA).
 
 Language: ${langInstructions[lang]}
+Placeholder Rule: ${PLACEHOLDER_RULE}
 Formatting Rule: Write the word "Section" or "धारा" / "ধারা" — never use the "§" symbol. Translate all concepts into genuine plain language.
 Statutory Deadline Rule: If the reply window is from receipt, do NOT convert it into a deadline from the notice issue date. Explain the uncertainty clearly.
 
@@ -94,6 +99,8 @@ Official Context & Statutory Citations:
 ${citationsSummary}
 
 Taxpayer Notes: ${userNotes ?? 'The taxpayer maintains all purchase records, valid tax invoices, and bank proof of tax payment.'}
+
+Placeholder Rule: ${PLACEHOLDER_RULE}
 
 Return JSON with this schema:
 {

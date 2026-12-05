@@ -11,6 +11,8 @@ import { StatutoryCitations, CitationItem } from './StatutoryCitations'
 import { DraftReplyModal } from './DraftReplyModal'
 import { OfficialSourceCheck } from '@/features/official-sources/OfficialSourceCheck'
 import type { OfficialSourceKey } from '@/features/official-sources/catalogs'
+import { PlaceholderNote } from '@/features/privacy/PlaceholderNote'
+import type { ReviewedCase } from '@/features/privacy/session'
 
 function getOfficialSourceKey(analysis: AnalysisResponse): OfficialSourceKey | null {
   const { noticeType, rawNoticeSnippet } = analysis.notice
@@ -104,8 +106,18 @@ function NoticeSidebar({
   )
 }
 
+export interface CurrentCase {
+  id: number
+  reviewed: ReviewedCase
+  /** As received from the server. Used for any later request. */
+  masked: AnalysisResponse
+  /** Restored in the browser. For display only. */
+  analysis: AnalysisResponse
+  issues: string[]
+}
+
 export function NoticeModalsAndResults({
-  analysis,
+  current,
   noticeContextLabel,
   onEditNotice,
   language,
@@ -115,7 +127,7 @@ export function NoticeModalsAndResults({
   onOpenDraftModal,
   onCloseDraftModal,
 }: {
-  analysis: AnalysisResponse | null
+  current: CurrentCase | null
   noticeContextLabel?: string
   onEditNotice?: () => void
   language: 'en' | 'hi' | 'bn'
@@ -125,7 +137,8 @@ export function NoticeModalsAndResults({
   onOpenDraftModal: () => void
   onCloseDraftModal: () => void
 }) {
-  if (!analysis) return null
+  if (!current) return null
+  const { analysis, reviewed } = current
   return (
     <>
       <div
@@ -134,6 +147,9 @@ export function NoticeModalsAndResults({
         data-testid="analysis-results"
       >
         <ActiveNoticeBanner label={noticeContextLabel} onEditNotice={onEditNotice} />
+        {reviewed.hiddenCount > 0 && (
+          <PlaceholderNote language={language} issues={current.issues} />
+        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div className="lg:col-span-8 space-y-6">
@@ -161,7 +177,10 @@ export function NoticeModalsAndResults({
         </div>
       </div>
       <DraftReplyModal
-        notice={analysis.notice}
+        key={current.id}
+        notice={current.masked.notice}
+        reviewed={reviewed}
+        language={language}
         isOpen={isDraftModalOpen}
         onClose={onCloseDraftModal}
       />

@@ -33,6 +33,9 @@ const RULE_REGEX = /\bRule\s*(\d{1,3}(?:\([0-9a-zA-Z]+\))*)/gi
 const FORM_REGEX =
   /\b(?:FORM\s+)?(ASMT[- ]?10|DRC[- ]?01[A-Za-z]?|GSTR[- ]?3A|REG[- ]?17|RFD[- ]?08|GSTR[- ]?3B|GSTR[- ]?1|GSTR[- ]?9)\b/gi
 const DIN_REGEX = /\b(?:DIN|Document Identification Number)[\s:-]*([0-9A-Z]{10,25})\b/i
+// Privacy placeholders stand in for identifiers the user hid before submitting.
+const MASKED_GSTIN_REGEX = /\[GSTIN_\d+\]/
+const MASKED_DIN_REGEX = /\b(?:DIN|Document Identification Number)[\s:-]*(\[REFERENCE_\d+\])/i
 const REPLY_DAYS_REGEX = /\b(?:within|period of)\s+(\d{1,2})\s+days\b/i
 
 const TAX_AMOUNT_REGEX =
@@ -167,9 +170,13 @@ function detectAmounts(text: string) {
   }
 }
 
+function firstMatch(text: string, plain: RegExp, masked: RegExp) {
+  return text.match(plain) ?? text.match(masked)
+}
+
 function detectIdentifiers(text: string) {
-  const gstinMatch = text.match(GSTIN_REGEX)
-  const dinMatch = text.match(DIN_REGEX)
+  const gstinMatch = firstMatch(text, GSTIN_REGEX, MASKED_GSTIN_REGEX)
+  const dinMatch = firstMatch(text, DIN_REGEX, MASKED_DIN_REGEX)
   const daysMatch = text.match(REPLY_DAYS_REGEX)
   const detectedDates = Array.from(text.matchAll(/\b\d{1,2}[/-]\d{1,2}[/-]\d{4}\b/g)).map(m => m[0])
   const serviceDateMatch = text.match(

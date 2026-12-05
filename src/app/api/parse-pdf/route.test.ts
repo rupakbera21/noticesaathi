@@ -92,6 +92,6 @@ describe('POST /api/parse-pdf', () => {
     const json = await res.json()
 
     expect(res.status).toBe(500)
-    expect(json.error).toContain('Corrupted PDF')
+    expect(json.error).toBe('Failed to parse file')
   })
 })

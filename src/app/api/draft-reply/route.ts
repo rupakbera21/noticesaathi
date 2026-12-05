@@ -11,12 +11,19 @@ const requestSchema = z.object({
   userNotes: z.string().max(2000).optional(),
 })
 
+// A masked notice (snippet up to 20,000 characters) plus notes fits well within this.
+const MAX_BODY_CHARS = 100_000
+
 const retrievalEngine = new RetrievalEngine(chunksData as unknown as KbChunk[])
 const drafter = new ReplyDrafter()
 
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json()
+    const raw = await req.text()
+    if (raw.length > MAX_BODY_CHARS) {
+      return NextResponse.json({ error: 'Draft request is too large' }, { status: 413 })
+    }
+    const body = JSON.parse(raw)
     const parsed = requestSchema.safeParse(body)
     if (!parsed.success) {
       return NextResponse.json(
@@ -45,8 +52,8 @@ export async function POST(req: NextRequest) {
       draft,
       citationsCount: citations.length,
     })
-  } catch (err: unknown) {
-    const details = err instanceof Error ? err.message : 'Unknown error'
-    return NextResponse.json({ error: 'Failed to draft reply', details }, { status: 500 })
+  } catch {
+    // The error is not returned or logged: its message can echo notice text.
+    return NextResponse.json({ error: 'Failed to draft reply' }, { status: 500 })
   }
 }

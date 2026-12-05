@@ -2,24 +2,28 @@
 
 import React, { useState, useEffect } from 'react'
 import { ExtractedNotice, DraftReply } from '@/schemas/notice'
+import { DraftWarnings, NotesPreview } from '@/features/privacy/DraftPrivacy'
+import type { ReviewedCase } from '@/features/privacy/session'
+import { COPY, Language } from '@/features/privacy/strings'
+import { useDraftReply } from '@/features/privacy/useDraftReply'
 
 interface DraftReplyModalProps {
+  /** The masked notice, as received. Real values are restored only for display. */
   notice: ExtractedNotice
+  reviewed: ReviewedCase
+  language: Language
   isOpen: boolean
   onClose: () => void
 }
 
 function DraftReplyEditor({
-  userNotes,
-  setUserNotes,
-  onGenerate,
-  loading,
+  reply,
+  language,
 }: {
-  userNotes: string
-  setUserNotes: (v: string) => void
-  onGenerate: () => void
-  loading: boolean
+  reply: ReturnType<typeof useDraftReply>
+  language: Language
 }) {
+  const { userNotes, setUserNotes, loading } = reply
   return (
     <div className="space-y-4">
       <div>
@@ -35,9 +39,15 @@ function DraftReplyEditor({
           data-testid="user-notes-input"
         />
       </div>
+      <NotesPreview language={language} text={reply.sentNotes} tooLong={reply.notesTooLong} />
+      {reply.failed && (
+        <p role="alert" className="text-xs font-semibold text-red-800 dark:text-red-300">
+          {COPY[language].draftFailed}
+        </p>
+      )}
       <button
-        onClick={onGenerate}
-        disabled={loading}
+        onClick={reply.generate}
+        disabled={loading || reply.notesTooLong}
         className="w-full rounded-xl bg-[#3733C8] hover:bg-[#2B28A8] text-white shadow-md shadow-indigo-100 dark:bg-gradient-to-r dark:from-[#3521C1] dark:via-[#4338CA] dark:to-[#585EF8] dark:shadow-indigo-950/50 py-3 text-xs font-bold uppercase tracking-wider transition-transform active:scale-98 disabled:opacity-50"
         data-testid="generate-draft-btn"
       >
@@ -133,10 +143,14 @@ function DraftModalHeader({ onClose }: { onClose: () => void }) {
   )
 }
 
-export function DraftReplyModal({ notice, isOpen, onClose }: DraftReplyModalProps) {
-  const [userNotes, setUserNotes] = useState('')
-  const [loading, setLoading] = useState(false)
-  const [draft, setDraft] = useState<DraftReply | null>(null)
+export function DraftReplyModal({
+  notice,
+  reviewed,
+  language,
+  isOpen,
+  onClose,
+}: DraftReplyModalProps) {
+  const reply = useDraftReply(notice, reviewed)
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
@@ -149,27 +163,11 @@ export function DraftReplyModal({ notice, isOpen, onClose }: DraftReplyModalProp
   }, [isOpen, onClose])
 
   if (!isOpen) return null
-
-  async function handleGenerateDraft() {
-    setLoading(true)
-    try {
-      const res = await fetch('/api/draft-reply', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ notice, userNotes }),
-      })
-      const data = await res.json()
-      if (data.success) {
-        setDraft(data.draft)
-      }
-    } finally {
-      setLoading(false)
-    }
-  }
+  const { view } = reply
 
   function handleCopy() {
-    if (!draft) return
-    navigator.clipboard.writeText(draft.fullReplyText)
+    if (!view) return
+    navigator.clipboard.writeText(view.draft.fullReplyText)
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
   }
@@ -185,15 +183,17 @@ export function DraftReplyModal({ notice, isOpen, onClose }: DraftReplyModalProp
       <div className="relative flex max-h-[90vh] w-full max-w-3xl flex-col rounded-2xl border p-6 shadow-2xl bg-white border-slate-200 dark:bg-[#0F0F1E] dark:border-[#252542]">
         <DraftModalHeader onClose={onClose} />
         <div className="flex-1 overflow-y-auto py-4">
-          {!draft ? (
-            <DraftReplyEditor
-              userNotes={userNotes}
-              setUserNotes={setUserNotes}
-              onGenerate={handleGenerateDraft}
-              loading={loading}
-            />
+          {!view ? (
+            <DraftReplyEditor reply={reply} language={language} />
           ) : (
-            <DraftReplyViewer draft={draft} onCopy={handleCopy} copied={copied} />
+            <div className="space-y-3">
+              <DraftWarnings
+                language={language}
+                unresolved={view.unresolved}
+                omitted={view.omitted}
+              />
+              <DraftReplyViewer draft={view.draft} onCopy={handleCopy} copied={copied} />
+            </div>
           )}
         </div>
         <div
