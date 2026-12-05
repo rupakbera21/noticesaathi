@@ -39,7 +39,9 @@ CRITICAL RULES:
   "statedGrounds": ["Discrepancy between GSTR-1 and GSTR-3B"],
   "allegationsOfFraudOrWilfulSuppression": false,
   "extractionConfidence": 0.95
-}`
+}
+Preserve privacy placeholders such as [GSTIN_1] and [HIDDEN_1] exactly; never reconstruct hidden values.
+`
 
 export function buildExplanationPrompt(
   notice: ExtractedNotice,
@@ -61,6 +63,7 @@ export function buildExplanationPrompt(
         : `Reply deadline is uncertain. Advise taxpayer to verify the specific reply deadline directly on their notice.`
 
   return `Explain this GST notice to the taxpayer in 3 clear paragraphs:
+Preserve bracketed privacy placeholders exactly, including in translations; never reconstruct hidden values.
 1. What this notice is about and why the department issued it (in plain everyday language).
 2. The exact amounts due (in ₹) and the statutory deadline to reply (${deadlineContext}).
 3. Plain action items (documents to prepare and whether to consult a CA).
@@ -85,6 +88,7 @@ export function buildReplyDraftPrompt(
   userNotes?: string
 ): string {
   return `Draft a formal, polite, legally sound reply to this GST notice for submission on the GST Portal.
+Preserve bracketed privacy placeholders exactly; never reconstruct hidden values.
 Address to: ${notice.issuingAuthority ?? 'The Proper Officer, Goods and Services Tax'}.
 Notice Ref: ${notice.noticeReferenceNumber ?? 'As cited in notice'}.
 Taxpayer GSTIN: ${notice.taxpayerGstin ?? 'Registered Taxpayer'}.

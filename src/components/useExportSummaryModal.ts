@@ -15,6 +15,9 @@ import {
   resolveReviewedDeadline,
 } from '@/domain/exportSummary'
 import { formatExportAsMarkdown } from '@/domain/exportFormatters'
+import { redactOutbound, type PrivacyContext } from '@/features/privacy/outbound'
+import { restoreDeep } from '@/features/privacy/restore'
+import type { Mapping } from '@/features/privacy/types'
 import { ExtractedNotice } from '@/schemas/notice'
 
 function buildReviewedNotice(
@@ -51,18 +54,34 @@ function personalDetailsMatch(a: PersonalDetailsReview, b: PersonalDetailsReview
   )
 }
 
+type DraftReady = (
+  text: string,
+  details: PersonalDetailsReview,
+  revision: number,
+  masked?: string
+) => void
+
+function prepareRefreshedDraft(text: string, privacy: PrivacyContext, mapping: Mapping) {
+  const masked = privacy.reviewed
+    ? redactOutbound(text, { ...privacy.reviewed, mapping })
+    : { value: text, mapping }
+  if (privacy.onMappingChange?.(masked.mapping) === false) return null
+  return {
+    display: restoreDeep(text, mapping),
+    masked: privacy.onMappingChange ? masked.value : undefined,
+  }
+}
+
 function useExportActions(params: {
   notice: ExtractedNotice
+  privacy: PrivacyContext
   originalDeadline: DeadlineSnapshot
   personalDetails: PersonalDetailsReview
-  hasReviewed: boolean
-  summary: ExportSummaryData
   draftRevision: RefObject<number>
-  onDraftReady: (text: string, details: PersonalDetailsReview, revision: number) => void
+  onDraftReady: DraftReady
 }) {
   const [draftLoading, setDraftLoading] = useState(false)
   const [error, setError] = useState('')
-  const [copied, setCopied] = useState(false)
   const requestRef = useRef<AbortController | null>(null)
   const detailsRef = useRef(params.personalDetails)
 
@@ -82,11 +101,12 @@ function useExportActions(params: {
     setDraftLoading(true)
     try {
       const reviewedNotice = buildReviewedNotice(params.notice, snapshot, params.originalDeadline)
+      const outbound = redactOutbound({ notice: reviewedNotice }, params.privacy.reviewed)
       const res = await fetch('/api/draft-reply', {
         method: 'POST',
         signal: controller.signal,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ notice: reviewedNotice }),
+        body: JSON.stringify(outbound.value),
       })
       const data = await res.json()
       if (controller.signal.aborted) return
@@ -97,7 +117,18 @@ function useExportActions(params: {
         )
         return
       }
-      params.onDraftReady(data.draft.fullReplyText, snapshot, startingRevision)
+      const draft = prepareRefreshedDraft(
+        data.draft.fullReplyText,
+        params.privacy,
+        outbound.mapping
+      )
+      if (!draft) {
+        setError(
+          'The case details changed while drafting. Click Refresh Structured Draft to retry.'
+        )
+        return
+      }
+      params.onDraftReady(draft.display, snapshot, startingRevision, draft.masked)
     } catch {
       if (!controller.signal.aborted) {
         setError('Could not refresh draft from server; you can continue editing the draft below.')
@@ -107,11 +138,25 @@ function useExportActions(params: {
     }
   }
 
+  return {
+    draftLoading,
+    error,
+    setError,
+    handleGenerateStructuredDraft,
+  }
+}
+
+function useExportCopy(
+  summary: ExportSummaryData,
+  hasReviewed: boolean,
+  setError: (text: string) => void
+) {
+  const [copied, setCopied] = useState(false)
   const handleCopy = async () => {
-    if (!params.hasReviewed) return
+    if (!hasReviewed) return
     setError('')
     try {
-      await navigator.clipboard.writeText(formatExportAsMarkdown(params.summary))
+      await navigator.clipboard.writeText(formatExportAsMarkdown(summary))
       setCopied(true)
       setTimeout(() => setCopied(false), 2000)
     } catch {
@@ -119,22 +164,14 @@ function useExportActions(params: {
     }
   }
 
-  return {
-    draftLoading,
-    error,
-    setError,
-    copied,
-    setCopied,
-    handleGenerateStructuredDraft,
-    handleCopy,
-  }
+  return { copied, setCopied, handleCopy }
 }
 
 function useEditableExportDraft(
   personalDetails: PersonalDetailsReview,
   defaultDraft: string,
   initialDraftText?: string,
-  onDraftTextChange?: (next: string) => void
+  onDraftTextChange?: (next: string, masked?: string) => void
 ) {
   const [editedDraft, setEditedDraft] = useState<{
     text: string
@@ -143,6 +180,7 @@ function useEditableExportDraft(
   const [pendingDraft, setPendingDraft] = useState<{
     text: string
     details: PersonalDetailsReview
+    masked?: string
   } | null>(null)
   const draftRevision = useRef(0)
 
@@ -164,7 +202,7 @@ function useEditableExportDraft(
       initialDraftText !== editedDraft.text)
   )
 
-  const updateDraft = (next: string, startNewDraft = false) => {
+  const updateDraft = (next: string, startNewDraft = false, masked?: string) => {
     draftRevision.current += 1
     setEditedDraft(previous => ({
       text: next,
@@ -173,26 +211,32 @@ function useEditableExportDraft(
           ? initialDraftText
           : previous.externalAtStart,
     }))
-    onDraftTextChange?.(next)
+    if (masked !== undefined) onDraftTextChange?.(next, masked)
+    else onDraftTextChange?.(next)
   }
 
   const acceptNewerDraft = () => {
     setPendingDraft(null)
     if (refreshedDraft !== null && refreshedDraft !== draftText) {
-      updateDraft(refreshedDraft, true)
+      updateDraft(refreshedDraft, true, pendingDraft?.masked)
     } else {
       draftRevision.current += 1
       setEditedDraft(null)
     }
   }
 
-  const onDraftReady = (text: string, details: PersonalDetailsReview, startingRevision: number) => {
+  const onDraftReady = (
+    text: string,
+    details: PersonalDetailsReview,
+    startingRevision: number,
+    masked?: string
+  ) => {
     if (draftRevision.current !== startingRevision) {
-      setPendingDraft({ text, details })
+      setPendingDraft({ text, details, masked })
       return
     }
     setPendingDraft(null)
-    updateDraft(text, true)
+    updateDraft(text, true, masked)
   }
 
   return { draftText, hasNewerDraft, acceptNewerDraft, updateDraft, draftRevision, onDraftReady }
@@ -202,7 +246,8 @@ export function useExportSummaryController(
   analysis: ExportAnalysisInput,
   _isOpen: boolean,
   initialDraftText?: string,
-  onDraftTextChange?: (next: string) => void
+  onDraftTextChange?: (next: string, masked?: string) => void,
+  privacy: PrivacyContext = {}
 ) {
   const [personalDetails, setPersonalDetails] = useState<PersonalDetailsReview>(() =>
     createInitialPersonalDetails(analysis.notice)
@@ -235,10 +280,9 @@ export function useExportSummaryController(
 
   const actions = useExportActions({
     notice: analysis.notice,
+    privacy,
     originalDeadline: analysis.deadline,
     personalDetails,
-    hasReviewed,
-    summary,
     draftRevision,
     onDraftReady,
   })
@@ -258,5 +302,6 @@ export function useExportSummaryController(
     updateDraft,
     summary,
     ...actions,
+    ...useExportCopy(summary, hasReviewed, actions.setError),
   }
 }

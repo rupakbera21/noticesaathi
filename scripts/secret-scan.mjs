@@ -44,6 +44,8 @@ function walkDir(dir) {
   for (const entry of entries) {
     if (IGNORE_DIRS.has(entry.name)) continue
     const fullPath = path.join(dir, entry.name)
+    if (path.relative(process.cwd(), fullPath).replaceAll(path.sep, '/') === 'public/ocr-v1/assets')
+      continue
     if (entry.isDirectory()) {
       walkDir(fullPath)
     } else if (entry.isFile()) {

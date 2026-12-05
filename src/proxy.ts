@@ -14,6 +14,7 @@ const CSP = [
   "script-src 'self' 'unsafe-inline'", // Next.js inline scripts; no eval
   "style-src 'self' 'unsafe-inline'", // Next.js critical CSS
   "img-src 'self' data: blob:",
+  "worker-src 'self'",
   "media-src 'self' blob:",
   "font-src 'self' https://fonts.gstatic.com",
   "connect-src 'self'", // expanded per-provider in Phase 3
@@ -22,10 +23,18 @@ const CSP = [
   "form-action 'self'",
 ].join('; ')
 
-export function proxy(_request: NextRequest): NextResponse {
+export function proxy(request: NextRequest): NextResponse {
   const response = NextResponse.next()
 
-  response.headers.set('Content-Security-Policy', CSP)
+  const worker = [
+    '/ocr-v1/ocr-controller.js',
+    '/ocr-v1/assets/tesseract-worker.min.js',
+    '/ocr-v1/assets/pdf.worker.min.mjs',
+  ].includes(request.nextUrl.pathname)
+  const policy = worker
+    ? CSP.replace("script-src 'self' 'unsafe-inline'", "script-src 'self' 'wasm-unsafe-eval'")
+    : CSP
+  response.headers.set('Content-Security-Policy', policy)
   response.headers.set('X-Frame-Options', 'DENY')
   response.headers.set('X-Content-Type-Options', 'nosniff')
   response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin')

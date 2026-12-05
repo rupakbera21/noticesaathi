@@ -183,3 +183,17 @@ npm run test:layout
 ## License
 
 This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+
+### Local document reading and privacy review
+
+PDF, JPEG, PNG, WebP and TXT inputs are read on the device. Correct extracted text, acknowledge flagged issues, then review the exact masked text before submitting it. Detection can miss details; use manual masking. Optional provider processing remains opt-in.
+
+| Library                | Purpose                                 |
+| ---------------------- | --------------------------------------- |
+| pdfjs-dist             | Local PDF text extraction and rendering |
+| tesseract.js           | Local OCR in a worker                   |
+| @tesseract.js-data/eng | English OCR model                       |
+| @tesseract.js-data/hin | Hindi OCR model                         |
+| @tesseract.js-data/ben | Bengali OCR model                       |
+
+See [scanned notices](docs/SCANNED-NOTICES.md) and [privacy masking](docs/PRIVACY-MASKING.md).

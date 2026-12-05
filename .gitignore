@@ -52,3 +52,6 @@ next-env.d.ts
 # Transient files from the owner-only source refresh
 /public/asmt10-sources.json.tmp
 /public/asmt10-sources.json.refresh-lock
+
+# Reproducible on-device OCR worker assets
+/public/ocr-v1/assets/

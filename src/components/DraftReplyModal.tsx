@@ -1,10 +1,17 @@
 'use client'
 
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useRef, useState } from 'react'
 import { ExtractedNotice, DraftReply } from '@/schemas/notice'
 import { useDialogFocus } from './useDialogFocus'
+import { useMaskedDraft } from './useMaskedDraft'
+import { PrivacyReviewDialog } from '@/features/privacy/PrivacyReviewDialog'
+import { NO_CHOICES } from '@/features/privacy/mask'
+import type { PrivacyContext } from '@/features/privacy/outbound'
+import type { Language } from '@/features/privacy/strings'
+import type { ReviewChoices } from '@/features/privacy/types'
 
-interface DraftReplyModalProps {
+interface DraftReplyModalProps extends PrivacyContext {
+  language?: Language
   notice: ExtractedNotice
   isOpen: boolean
   onClose: () => void
@@ -34,7 +41,7 @@ function DraftReplyEditor({
         <textarea
           id="draft-facts"
           maxLength={2000}
-          className="mt-2 w-full rounded-lg border bg-slate-50 border-slate-300 p-3 text-xs text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:bg-black/40 dark:text-white dark:border-[#252542]"
+          className="mt-2 w-full rounded-lg border bg-slate-50 border-slate-300 p-3 text-xs text-slate-900 placeholder-slate-400 focus:bg-white dark:focus:bg-[#15152a] focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:bg-black/40 dark:text-white dark:border-[#252542]"
           rows={4}
           placeholder="Include only facts you can confirm."
           value={userNotes}
@@ -158,55 +165,20 @@ function useDraftCopy(draft: DraftReply | null, setError: (value: string) => voi
 
   return { copied, handleCopy }
 }
-function useDraftGeneration(
-  notice: ExtractedNotice,
-  userNotes: string,
-  onDraftGenerated?: (fullReplyText: string) => void
-) {
-  const [loading, setLoading] = useState(false)
-  const [draft, setDraft] = useState<DraftReply | null>(null)
-  const [error, setError] = useState('')
-  const requestRef = useRef<AbortController | null>(null)
-  const currentNoticeRef = useRef(notice)
-
-  useEffect(() => {
-    currentNoticeRef.current = notice
-    requestRef.current?.abort()
-    requestRef.current = null
-  }, [notice])
-
-  useEffect(() => () => requestRef.current?.abort(), [])
-
-  async function handleGenerateDraft() {
-    requestRef.current?.abort()
-    const controller = new AbortController()
-    requestRef.current = controller
-    const requestNotice = notice
-    setError('')
-    setLoading(true)
-    try {
-      const res = await fetch('/api/draft-reply', {
-        method: 'POST',
-        signal: controller.signal,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ notice: requestNotice, userNotes }),
-      })
-      const data = await res.json()
-      if (controller.signal.aborted || currentNoticeRef.current !== requestNotice) return
-      if (!res.ok || !data.success) throw new Error('Draft generation failed. Please try again.')
-      setDraft(data.draft)
-      onDraftGenerated?.(data.draft.fullReplyText)
-    } catch {
-      if (controller.signal.aborted || currentNoticeRef.current !== requestNotice) return
-      setError('Draft generation failed. Please try again.')
-    } finally {
-      if (!controller.signal.aborted && currentNoticeRef.current === requestNotice) {
-        setLoading(false)
-      }
-    }
-  }
-
-  return { loading, draft, error, setError, handleGenerateDraft }
+function DraftModalFooter({ onClose }: { onClose: () => void }) {
+  return (
+    <div
+      className="flex justify-end gap-3 border-t pt-4"
+      style={{ borderColor: 'var(--color-border)' }}
+    >
+      <button
+        onClick={onClose}
+        className="rounded-lg border border-slate-300 dark:border-slate-700 px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:text-gray-300 dark:hover:bg-white/10"
+      >
+        Close
+      </button>
+    </div>
+  )
 }
 
 export function DraftReplyModal({
@@ -214,18 +186,47 @@ export function DraftReplyModal({
   isOpen,
   onClose,
   onDraftGenerated,
+  reviewed,
+  onMappingChange,
+  language = 'en',
 }: DraftReplyModalProps) {
   const [userNotes, setUserNotes] = useState('')
   const dialog = useRef<HTMLDivElement>(null)
-  const { loading, draft, error, setError, handleGenerateDraft } = useDraftGeneration(
+  const [reviewNotes, setReviewNotes] = useState(false)
+  const [noteChoices, setNoteChoices] = useState<ReviewChoices>(NO_CHOICES)
+  const { loading, draft, error, setError, generate } = useMaskedDraft(
     notice,
-    userNotes,
+    { reviewed, onMappingChange },
     onDraftGenerated
   )
+  const handleGenerateDraft = () => {
+    if (!userNotes.trim()) return void generate()
+    setNoteChoices({
+      revealed: reviewed?.revealed ?? new Set(),
+      phrases: [...(reviewed?.mapping.values() ?? [])],
+    })
+    setReviewNotes(true)
+  }
   const { copied, handleCopy } = useDraftCopy(draft, setError)
 
-  useDialogFocus(isOpen, onClose, dialog)
+  useDialogFocus(isOpen && !reviewNotes, onClose, dialog)
   if (!isOpen) return null
+  if (reviewNotes)
+    return (
+      <PrivacyReviewDialog
+        source={userNotes}
+        language={language}
+        purpose="notes"
+        reservedTokens={[...(reviewed?.mapping.keys() ?? [])]}
+        choices={noteChoices}
+        onChoices={setNoteChoices}
+        onCancel={() => setReviewNotes(false)}
+        onConfirm={notes => {
+          setReviewNotes(false)
+          void generate(notes)
+        }}
+      />
+    )
 
   return (
     <div
@@ -251,17 +252,7 @@ export function DraftReplyModal({
             <DraftReplyViewer draft={draft} onCopy={handleCopy} copied={copied} />
           )}
         </div>
-        <div
-          className="flex justify-end gap-3 border-t pt-4"
-          style={{ borderColor: 'var(--color-border)' }}
-        >
-          <button
-            onClick={onClose}
-            className="rounded-lg border border-slate-300 dark:border-slate-700 px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:text-gray-300 dark:hover:bg-white/10"
-          >
-            Close
-          </button>
-        </div>
+        <DraftModalFooter onClose={onClose} />
       </div>
     </div>
   )

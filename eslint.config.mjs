@@ -3,7 +3,14 @@ import tseslint from 'typescript-eslint'
 
 const eslintConfig = tseslint.config(
   {
-    ignores: ['.next/**', 'coverage/**', 'node_modules/**', 'dist/**', 'out/**'],
+    ignores: [
+      'public/ocr-v1/**',
+      '.next/**',
+      'coverage/**',
+      'node_modules/**',
+      'dist/**',
+      'out/**',
+    ],
   },
   ...nextPlugin,
   ...tseslint.configs.recommended,

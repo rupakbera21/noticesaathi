@@ -11,5 +11,5 @@
    - Proposed cancellation or suspension of GST registration
    - High-value demands exceeding configurable risk thresholds
    - Inconsistencies or low confidence in notice extraction
-5. **Data Privacy & Processing**: Notice text is sent to our server for analysis and may be processed in-memory by Google Gemini or Groq. No persistent taxpayer profiles or notice archives are stored on application databases. Provider retention and upstream logging are unverified; client history resides in the active browser session.
+5. **Data Privacy & Processing**: Files are read on-device. Corrected text goes through guided masking before the exact approved text is sent to our server. Google Gemini or Groq processing requires provider opt-in. Hidden details are restored only in the browser; narration and later draft requests use masked representations. Detection can miss details, so manual review is necessary. The legacy PDF endpoint remains available to direct clients. No persistent taxpayer profiles or notice archives are stored on application databases. Provider retention and upstream logging are unverified; client history resides in the active browser session.
 6. **Prompt Injection Guardrails**: Provider extraction is compared against server-side source matches. Identifier matching does not verify legal claims.

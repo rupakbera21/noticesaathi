@@ -1,7 +1,10 @@
 'use client'
 
 import type { SpeechProvider } from '@/services/tts/providerDisclosure'
-import React from 'react'
+import React, { useMemo } from 'react'
+import { restoreDeep, unresolvedPlaceholders } from '@/features/privacy/restore'
+import type { PrivacyContext } from '@/features/privacy/outbound'
+import { PlaceholderNote } from '@/features/privacy/PlaceholderNote'
 import { ExtractedNotice } from '@/schemas/notice'
 import { TotalsConsistencyResult } from '@/domain/totals'
 import { EscalationResult } from '@/domain/escalation'
@@ -9,8 +12,7 @@ import { ReceiptSummary } from './ReceiptSummary'
 import { EscalationCard } from './EscalationCard'
 import { ExplanationTabs } from './ExplanationTabs'
 import { StatutoryCitations, CitationItem } from './StatutoryCitations'
-import { DraftReplyModal } from './DraftReplyModal'
-import { ExportSummaryModal } from './ExportSummaryModal'
+import { NoticeResultModals } from './NoticeResultModals'
 import { AnalysisStatusAlerts } from './AnalysisStatusAlerts'
 import { OfficialSourceCheck } from '@/features/official-sources/OfficialSourceCheck'
 import type { OfficialSourceKey } from '@/features/official-sources/catalogs'
@@ -130,7 +132,7 @@ function NoticeSidebar({
   )
 }
 
-interface NoticeModalsAndResultsProps {
+interface NoticeModalsAndResultsProps extends PrivacyContext {
   speechProvider: SpeechProvider
   analysis: AnalysisResponse | null
   noticeContextLabel?: string
@@ -157,65 +159,71 @@ function getCitationIdentifiers(analysis: AnalysisResponse): string[] {
   ]
 }
 
-function NoticeResultModals({
+function NoticeExplanationSection({
   analysis,
-  isDraftModalOpen,
-  isExportModalOpen,
-  draftReplyText,
-  onCloseDraftModal,
-  onCloseExportModal,
-  onDraftReplyTextChange,
-}: {
-  analysis: AnalysisResponse
-  isDraftModalOpen: boolean
-  isExportModalOpen: boolean
-  draftReplyText: string
-  onCloseDraftModal: () => void
-  onCloseExportModal?: () => void
-  onDraftReplyTextChange?: (next: string) => void
-}) {
+  display,
+  speechProvider,
+  language,
+  loading,
+  onLanguageChange,
+}: Pick<
+  NoticeModalsAndResultsProps,
+  'speechProvider' | 'language' | 'loading' | 'onLanguageChange'
+> & { analysis: AnalysisResponse; display: AnalysisResponse }) {
+  const sourceKey = getOfficialSourceKey(analysis)
   return (
-    <>
-      <DraftReplyModal
-        notice={analysis.notice}
-        isOpen={isDraftModalOpen}
-        onClose={onCloseDraftModal}
-        onDraftGenerated={onDraftReplyTextChange}
+    <div className="lg:col-span-8 space-y-6">
+      <ReceiptSummary
+        notice={display.notice}
+        totals={analysis.totals}
+        deadline={analysis.deadline}
       />
-      {onCloseExportModal && (
-        <ExportSummaryModal
-          analysis={analysis}
-          initialDraftText={draftReplyText}
-          onDraftTextChange={onDraftReplyTextChange}
-          isOpen={isExportModalOpen}
-          onClose={onCloseExportModal}
+      <ExplanationTabs
+        speechProvider={speechProvider}
+        initialExplanation={display.explanations?.[language] ?? display.explanation}
+        narrationExplanation={analysis.explanations?.[language] ?? analysis.explanation}
+        onLanguageChange={onLanguageChange}
+        currentLanguage={language}
+        loading={loading}
+      />
+      <StatutoryCitations citations={analysis.citations} />
+      {sourceKey && (
+        <OfficialSourceCheck
+          key={sourceKey}
+          noticeKey={sourceKey}
+          analysisId={analysis.analysisId}
+          sourceCheckToken={analysis.sourceCheckToken}
+          citationIdentifiers={getCitationIdentifiers(analysis)}
+          language={language}
         />
       )}
-    </>
+    </div>
   )
 }
 
 export function NoticeModalsAndResults(props: NoticeModalsAndResultsProps) {
   const {
-    speechProvider,
     analysis,
+    reviewed,
+    onMappingChange,
     noticeContextLabel,
     isDocumentExtraction = false,
     onEditNotice,
     language,
-    loading,
     isDraftModalOpen,
     isExportModalOpen = false,
     draftReplyText = '',
-    onLanguageChange,
     onOpenDraftModal,
     onCloseDraftModal,
     onOpenExportModal,
     onCloseExportModal,
     onDraftReplyTextChange,
   } = props
-  if (!analysis) return null
-  const sourceKey = getOfficialSourceKey(analysis)
+  const display = useMemo(
+    () => (analysis && reviewed ? restoreDeep(analysis, reviewed.mapping) : analysis),
+    [analysis, reviewed]
+  )
+  if (!analysis || !display) return null
   return (
     <>
       <div
@@ -228,33 +236,15 @@ export function NoticeModalsAndResults(props: NoticeModalsAndResultsProps) {
           language={language}
           isDocumentExtraction={isDocumentExtraction}
         />
+        {reviewed && reviewed.hiddenCount > 0 && (
+          <PlaceholderNote
+            language={language}
+            issues={unresolvedPlaceholders(analysis, reviewed.mapping, reviewed.maskedText)}
+          />
+        )}
         <ActiveNoticeBanner label={noticeContextLabel} onEditNotice={onEditNotice} />
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div className="lg:col-span-8 space-y-6">
-            <ReceiptSummary
-              notice={analysis.notice}
-              totals={analysis.totals}
-              deadline={analysis.deadline}
-            />
-            <ExplanationTabs
-              speechProvider={speechProvider}
-              initialExplanation={analysis.explanations?.[language] ?? analysis.explanation}
-              onLanguageChange={onLanguageChange}
-              currentLanguage={language}
-              loading={loading}
-            />
-            <StatutoryCitations citations={analysis.citations} />
-            {sourceKey && (
-              <OfficialSourceCheck
-                key={sourceKey}
-                noticeKey={sourceKey}
-                analysisId={analysis.analysisId}
-                sourceCheckToken={analysis.sourceCheckToken}
-                citationIdentifiers={getCitationIdentifiers(analysis)}
-                language={language}
-              />
-            )}
-          </div>
+          <NoticeExplanationSection {...props} analysis={analysis} display={display} />
           <NoticeSidebar
             escalation={analysis.escalation}
             onOpenDraftModal={onOpenDraftModal}
@@ -263,7 +253,12 @@ export function NoticeModalsAndResults(props: NoticeModalsAndResultsProps) {
         </div>
       </div>
       <NoticeResultModals
+        key={analysis.analysisId}
         analysis={analysis}
+        display={display}
+        reviewed={reviewed}
+        onMappingChange={onMappingChange}
+        language={language}
         isDraftModalOpen={isDraftModalOpen}
         isExportModalOpen={isExportModalOpen}
         draftReplyText={draftReplyText}
