@@ -1,3 +1,4 @@
+/** @jest-environment node */
 import fc from 'fast-check'
 import {
   CONFLICTING_DEADLINE_MESSAGE,
@@ -301,5 +302,63 @@ describe('Phase 5: Context-aware multiple reply deadline resolution', () => {
       }),
       { numRuns: 20 }
     )
+  })
+
+  it('distinguishes reply obligations from payment/hearing extensions and recognises reply by', () => {
+    const payExt = resolveFromText(
+      'Reply deadline: 15/01/2026. Payment due date is extended to 28/01/2026.'
+    )
+    expect(payExt.deadline.status).toBe('explicit')
+    expect(payExt.deadline.formattedDate).toBe('15 Jan 2026')
+
+    const payExtRev = resolveFromText(
+      'Payment due date is extended to 28/01/2026. Reply deadline: 15/01/2026.'
+    )
+    expect(payExtRev.deadline.status).toBe('explicit')
+    expect(payExtRev.deadline.formattedDate).toBe('15 Jan 2026')
+
+    const replyByConflict = resolveFromText('Reply deadline: 15/01/2026. Reply by 28/01/2026.')
+    expect(replyByConflict.deadline.status).toBe('uncertain')
+    expect(replyByConflict.deadline.formattedDate).toBeNull()
+
+    const payOnlyWindow = resolveFromText(
+      'Notice Date: 01/01/2026\nPay tax within 30 days from the date of issue.'
+    )
+    expect(payOnlyWindow.deadline.status).toBe('uncertain')
+    expect(payOnlyWindow.deadline.formattedDate).toBeNull()
+
+    const hearingPostponed = resolveFromText(
+      'Reply deadline: 15/01/2026. The hearing date is postponed to 28/01/2026.'
+    )
+    expect(hearingPostponed.deadline.status).toBe('explicit')
+    expect(hearingPostponed.deadline.formattedDate).toBe('15 Jan 2026')
+  })
+
+  it('preserves relative anchor through full pipeline when explicit deadline also exists', async () => {
+    const { POST } = await import('@/app/api/analyze/route')
+    const { NextRequest } = await import('next/server')
+    const conflictText =
+      'FORM GST ASMT-10\nNotice Date: 01/01/2026\nReply within 30 days from date of issue.\nReply deadline: 20/01/2026'
+    const req = new NextRequest('http://localhost:3000/api/analyze', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ noticeText: conflictText, processing: 'rules', language: 'en' }),
+    })
+    const json = await (await POST(req)).json()
+    expect(json.deadline.status).toBe('uncertain')
+    expect(json.deadline.formattedDate).toBeNull()
+    expect(json.notice.resolvedDeadline.reason).toBe('conflicting_deadlines')
+    expect(json.explanation).not.toContain('20 Jan 2026')
+
+    const matchingText =
+      'FORM GST ASMT-10\nNotice Date: 01/01/2026\nReply within 30 days from date of issue.\nReply deadline: 31/01/2026'
+    const reqMatch = new NextRequest('http://localhost:3000/api/analyze', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ noticeText: matchingText, processing: 'rules', language: 'en' }),
+    })
+    const jsonMatch = await (await POST(reqMatch)).json()
+    expect(jsonMatch.deadline.status).toBe('explicit')
+    expect(jsonMatch.deadline.formattedDate).toBe('31 Jan 2026')
   })
 })

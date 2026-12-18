@@ -7,6 +7,9 @@ const REPLY_WINDOW_REGEX =
   /\b(?:within(?:\s+(?:a|the)\s+period\s+of)?|period\s+of)\s+(\d{1,2}|thirty|fifteen)\s+days\b/gi
 const RESPONSE_ACTION =
   /\b(?:reply|respond|show\s+cause|(?:furnish|submit|file|provide)\s+(?:(?:an?|the|your|said|such|written|formal|final|preliminary|detailed|complete)\s+)*(?:explanation|response|reply|submission|return))\b/i
+const NON_REPLY_ACTION = /\b(?:pay|payment|deposit|remit|hearing|appeal)\b/i
+const NON_REPLY_EXT_SUBJECT =
+  /\b(?:payment|pay|tax|deposit|hearing|personal\s+hearing|appeal|return|filing|challan)\b/i
 const WINDOW_END = /[;!?\r\n]|\.(?=\s|$)/
 
 function toIsoKey(raw: string): string | null {
@@ -45,10 +48,12 @@ function selectReplyWindow(text: string): {
       : /\b(?:notice|issue)\b/i.test(phrase)
         ? 'issue'
         : 'none'
-    return { days, phrase, anchor, response: RESPONSE_ACTION.test(clause) }
+    const isNonReplyOnly = NON_REPLY_ACTION.test(clause) && !RESPONSE_ACTION.test(clause)
+    return { days, phrase, anchor, response: RESPONSE_ACTION.test(clause), isNonReplyOnly }
   })
 
-  const candidates = windows.some(w => w.response) ? windows.filter(w => w.response) : windows
+  const eligible = windows.filter(w => !w.isNonReplyOnly)
+  const candidates = eligible.some(w => w.response) ? eligible.filter(w => w.response) : eligible
   if (candidates.length === 0) return { hasConflict: false }
 
   const unique = new Map<string, (typeof candidates)[0]>()
@@ -62,7 +67,7 @@ function selectReplyWindow(text: string): {
 
 function collectDirectMatches(text: string) {
   const directPattern = new RegExp(
-    `(?:reply\\s+(?:on\\s+or\\s+)?before|reply\\s+deadline|reply\\s+due\\s+date|furnish\\s+(?:your\\s+)?(?:explanation|reply|response|submission)\\s+(?:on\\s+or\\s+)?by|submit\\s+(?:your\\s+)?(?:reply|response|explanation)\\s+(?:on\\s+or\\s+)?(?:by|before)|response\\s+due\\s+(?:on\\s+or\\s+)?by|last\\s+date\\s+(?:for|to)\\s+(?:reply|submission|response)|show\\s+cause\\s+(?:on\\s+or\\s+)?by)[\\s:,-]+(${DATE_LIT})(?!\\d)`,
+    `(?:reply\\s+(?:(?:on\\s+or\\s+)?before|by)|reply\\s+deadline|reply\\s+due\\s+date|furnish\\s+(?:your\\s+)?(?:explanation|reply|response|submission)\\s+(?:on\\s+or\\s+)?by|submit\\s+(?:your\\s+)?(?:reply|response|explanation)\\s+(?:on\\s+or\\s+)?(?:by|before)|response\\s+due\\s+(?:on\\s+or\\s+)?by|last\\s+date\\s+(?:for|to)\\s+(?:reply|submission|response)|show\\s+cause\\s+(?:on\\s+or\\s+)?by)[\\s:,-]+(${DATE_LIT})(?!\\d)`,
     'gi'
   )
   const out: Array<{ raw: string; phrase: string; iso: string | null; isExtension: boolean }> = []
@@ -78,6 +83,21 @@ function collectDirectMatches(text: string) {
     if (!superseded) {
       out.push({ raw: m[1]!, phrase: m[0].trim(), iso: toIsoKey(m[1]!), isExtension: false })
     }
+  }
+  return out
+}
+
+function collectReplyExtensions(text: string) {
+  const extensionPattern = new RegExp(
+    `(?:previous|earlier|original)?\\s*(?:reply\\s+)?(?:deadline|due\\s+date)(?:\\s+of\\s+${DATE_LIT})?\\s+(?:is|was|has\\s+been)\\s+(?:hereby\\s+)?(?:extended|revised|corrected|postponed|rescheduled)\\s+(?:to|till|until)\\s+(${DATE_LIT})(?!\\d)`,
+    'gi'
+  )
+  const out: Array<{ raw: string; phrase: string; iso: string | null; isExtension: boolean }> = []
+  for (const m of text.matchAll(extensionPattern)) {
+    const before = text.slice(Math.max(0, m.index! - 40), m.index!)
+    const clause = (before + m[0]).split(WINDOW_END).at(-1) ?? ''
+    if (NON_REPLY_EXT_SUBJECT.test(clause) && !/\breply\b/i.test(clause)) continue
+    out.push({ raw: m[1]!, phrase: m[0].trim(), iso: toIsoKey(m[1]!), isExtension: true })
   }
   return out
 }
@@ -104,16 +124,7 @@ function summarizeExplicitCandidates(
 }
 
 function extractExplicitReplyCandidates(text: string) {
-  const extensionPattern = new RegExp(
-    `(?:previous|earlier|original)?\\s*(?:reply\\s+)?(?:deadline|due\\s+date)(?:\\s+of\\s+${DATE_LIT})?\\s+(?:is|was|has\\s+been)\\s+(?:hereby\\s+)?(?:extended|revised|corrected|postponed|rescheduled)\\s+(?:to|till|until)\\s+(${DATE_LIT})(?!\\d)`,
-    'gi'
-  )
-  const extensions = Array.from(text.matchAll(extensionPattern), m => ({
-    raw: m[1]!,
-    phrase: m[0].trim(),
-    iso: toIsoKey(m[1]!),
-    isExtension: true,
-  }))
+  const extensions = collectReplyExtensions(text)
   const active = extensions.length > 0 ? extensions : collectDirectMatches(text)
   return summarizeExplicitCandidates(active)
 }
@@ -155,16 +166,18 @@ export function detectDates(text: string) {
 
   const hasConflictingDeadlines =
     explicit.hasExplicitConflict || hasWindowConflict || hasServiceConflict
-  const deadlinePhrase = explicit.explicitPhrase ?? window?.phrase ?? null
+  const relativeDeadlinePhrase = window?.phrase ?? null
+  const deadlinePhrase = explicit.explicitPhrase ?? relativeDeadlinePhrase
 
   return {
     replyDaysAllowed: hasWindowConflict ? null : (window?.days ?? null),
     deadlinePhrase,
+    relativeDeadlinePhrase,
     issueDate: extractIssueDate(text),
     detectedDates,
     detectedServiceDate,
     detectedExplicitDeadline: explicit.detectedExplicitDeadline,
-    isReceiptBased: /\b(?:receipt|service)\b/i.test(deadlinePhrase ?? ''),
+    isReceiptBased: /\b(?:receipt|service)\b/i.test(relativeDeadlinePhrase ?? deadlinePhrase ?? ''),
     hasConflictingDeadlines,
     hasInvalidDeadlineDate: explicit.hasInvalidDeadlineDate,
   }

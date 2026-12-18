@@ -69,6 +69,7 @@ export const ExtractedNoticeSchema = z.object({
   hasConflictingDeadlines: z.boolean().optional(),
   hasInvalidDeadlineDate: z.boolean().optional(),
   deadlinePhrase: z.string().max(512).nullable().optional(),
+  relativeDeadlinePhrase: z.string().max(512).nullable().optional(),
   rawNoticeSnippet: z.string().max(20000).optional(),
 })
 

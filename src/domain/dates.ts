@@ -289,13 +289,14 @@ export function resolveAnalysisDeadline(
     replyDeadlineDate?: string | null
     replyDaysAllowed?: number | null
     deadlinePhrase?: string | null
+    relativeDeadlinePhrase?: string | null
     isReceiptBased?: boolean
     hasConflictingDeadlines?: boolean
     hasInvalidDeadlineDate?: boolean
   },
   clock: () => Date = () => new Date()
 ): DeadlineResolution {
-  const phrase = notice.deadlinePhrase ?? ''
+  const phrase = notice.relativeDeadlinePhrase ?? notice.deadlinePhrase ?? ''
   const issueAnchor =
     /\b(?:from|of)\s+(?:the\s+)?(?:date of (?:this |the )?notice|issue date|date of issue)\b/i.test(
       phrase

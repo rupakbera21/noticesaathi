@@ -113,6 +113,7 @@ export class AiOrchestrator {
       amountSources: r.sources,
       replyDeadlineDate: r.detectedExplicitDeadline,
       deadlinePhrase: r.deadlinePhrase,
+      relativeDeadlinePhrase: r.relativeDeadlinePhrase,
       replyDaysAllowed: r.replyDaysAllowed,
       isReceiptBased: r.isReceiptBased,
       hasConflictingDeadlines: r.hasConflictingDeadlines,
