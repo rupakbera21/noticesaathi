@@ -18,6 +18,7 @@ const OFFICIAL_STATUTORY_FORMS = new Set([
   'asmt11',
   'drc01',
   'drc01a',
+  'drc03',
   'drc07',
   'gstr3a',
   'gstr3b',
@@ -41,7 +42,15 @@ export class GroundingValidator {
   }
 
   private normalize(identifier: string): string {
-    return identifier.toLowerCase().replace(/[^a-z0-9]/g, '')
+    const trimmed = identifier.trim().toLowerCase()
+    // Preserve structured Section / Rule hierarchy so Section 73(5) != Section 735
+    const structured = /^(sec(?:tion)?|rule)\b\.?[\s-]*(.+)$/i.exec(trimmed)
+    if (structured) {
+      const kind = structured[1]!.startsWith('sec') ? 'section' : 'rule'
+      const body = structured[2]!.replace(/\s+/g, '')
+      return `${kind}:${body}`
+    }
+    return trimmed.replace(/[^a-z0-9]/g, '')
   }
 
   public validateNoticeGrounding(notice: ExtractedNotice): GroundingValidationResult {

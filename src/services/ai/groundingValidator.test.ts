@@ -135,7 +135,7 @@ it('grounds Section 46, Section 62, Rule 68, and GSTR-3A against production KB c
   expect(result.groundedCitations).toEqual(['Section 46', 'Section 62', 'Rule 68', 'GSTR-3A'])
 })
 
-it('does not conflate Rule 61 with Section 61 or treat parent Section 73 as proof of Section 73(5)', async () => {
+it('does not conflate Rule 61 with Section 61 or treat parent Section 73 as proof of unsupported child Section 73(9)', async () => {
   const chunks = (await import('../../../data/kb/chunks.json')).default as KbChunk[]
   const v = new GroundingValidator(chunks)
   const res = v.validateNoticeGrounding({
@@ -147,7 +147,7 @@ it('does not conflate Rule 61 with Section 61 or treat parent Section 73 as proo
     noticeReferenceNumber: null,
     noticeDate: null,
     taxPeriod: null,
-    sectionsCited: ['Section 73(5)'],
+    sectionsCited: ['Section 73(9)'],
     rulesCited: ['Rule 61'],
     formsCited: [],
     taxDemand: null,
@@ -164,5 +164,36 @@ it('does not conflate Rule 61 with Section 61 or treat parent Section 73 as proo
   })
   expect(res.isFullyGrounded).toBe(false)
   expect(res.groundedCitations).toEqual([])
-  expect(res.unverifiedCitations).toEqual(['Section 73(5)', 'Rule 61'])
+  expect(res.unverifiedCitations).toEqual(['Section 73(9)', 'Rule 61'])
+})
+
+it('preserves structured subsection identity so Section 735 does not match Section 73(5) and Sec. 73 (5) normalizes cleanly', async () => {
+  const chunks = (await import('../../../data/kb/chunks.json')).default as KbChunk[]
+  const v = new GroundingValidator(chunks)
+  const res = v.validateNoticeGrounding({
+    noticeType: 'DRC_01A',
+    noticeTypeDescription: 'Pre-SCN Intimation',
+    issuingAuthority: null,
+    taxpayerGstin: null,
+    taxpayerTradeName: null,
+    noticeReferenceNumber: null,
+    noticeDate: null,
+    taxPeriod: null,
+    sectionsCited: ['Sec. 73 (5)', 'Section 735', 'Section 16(2)(a)', 'Section 16(2)(aa)'],
+    rulesCited: ['Rule 99(1)', 'Rule 99(2)'],
+    formsCited: [],
+    taxDemand: null,
+    interestDemand: null,
+    penaltyDemand: null,
+    otherDemand: null,
+    totalStatedDemand: null,
+    replyDeadlineDate: null,
+    replyDaysAllowed: null,
+    documentsRequested: [],
+    statedGrounds: [],
+    allegationsOfFraudOrWilfulSuppression: false,
+    extractionConfidence: null,
+  })
+  expect(res.groundedCitations).toEqual(['Sec. 73 (5)', 'Section 16(2)(aa)', 'Rule 99(1)'])
+  expect(res.unverifiedCitations).toEqual(['Section 735', 'Section 16(2)(a)', 'Rule 99(2)'])
 })
