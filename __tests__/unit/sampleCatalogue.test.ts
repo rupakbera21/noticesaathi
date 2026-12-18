@@ -6,6 +6,8 @@ import { getSampleCatalogue, getSampleCatalogueTotal } from '@/features/samples/
 import { GET as getSamplesRoute } from '@/app/api/samples/route'
 import { buildMask } from '@/features/privacy/mask'
 import { AiOrchestrator } from '@/services/ai/orchestrator'
+import { NextRequest } from 'next/server'
+import { POST as analyzePost } from '@/app/api/analyze/route'
 
 const kbChunks = chunksData as unknown as KbChunk[]
 const orchestrator = new AiOrchestrator({ kbChunks })
@@ -73,6 +75,34 @@ describe('Sample Notice Library catalogue projection & deterministic analysis', 
       const masked = buildMask(item.rawText, DEFAULT_CHOICES).maskedText
       const result = await orchestrator.extractNoticeFacts(masked)
       expect(result.notice.noticeType).toBeTruthy()
+    }
+  })
+
+  it('analyzes representative notices from all 7 categories via POST /api/analyze preserving source grounding boundaries', async () => {
+    const { items } = getSampleCatalogue()
+    for (const category of [
+      'ASMT_10',
+      'DRC_01',
+      'DRC_01A',
+      'GSTR_3A',
+      'REG_17',
+      'RFD_08',
+      'OTHER',
+    ] as const) {
+      const sample = items.find(i => i.category === category)
+      expect(sample).toBeDefined()
+      const masked = buildMask(sample!.rawText, DEFAULT_CHOICES).maskedText
+      const req = new NextRequest('http://localhost:3000/api/analyze', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ noticeText: masked, processing: 'rules', language: 'en' }),
+      })
+      const res = await analyzePost(req)
+      expect(res.status).toBe(200)
+      const json = await res.json()
+      expect(json.notice.noticeType).toBeTruthy()
+      expect(Array.isArray(json.orchestration.grounding.groundedCitations)).toBe(true)
+      expect(Array.isArray(json.orchestration.grounding.unverifiedCitations)).toBe(true)
     }
   })
 })

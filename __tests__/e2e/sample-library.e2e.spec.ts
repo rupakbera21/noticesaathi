@@ -3,7 +3,7 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 
 const SHOT_DIR =
-  'C:/Users/RUPAK/.gemini/antigravity/brain/83ce8ca4-9710-41b2-89b0-6500d008fda3/scratch/sample-library-screenshots'
+  'C:/Users/RUPAK/.gemini/antigravity/brain/83ce8ca4-9710-41b2-89b0-6500d008fda3/scratch/sample-library-final-shots'
 
 test.describe('Sample Notice Library E2E', () => {
   test('browses 104 notices, searches/filters, previews, loads without auto-analyzing, edits, and analyses after privacy review', async ({
@@ -91,20 +91,78 @@ test.describe('Sample Notice Library E2E', () => {
     expect((await sent).postDataJSON().noticeText).toBe(previewText)
     await expect(page.getByTestId('receipt-summary')).toBeVisible()
 
-    // Selecting another notice with existing input triggers replace confirmation and clears stale details
+    // Selecting another notice with existing input triggers replace confirmation: test Keep current + Replace
     await browseBtn.click()
     await page.getByTestId('sample-library-use-btn').click()
     await expect(page.getByTestId('sample-library-confirm-replace')).toBeVisible()
+    await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-light-overwrite.png') })
+    await page.getByRole('button', { name: 'Keep current' }).click()
+    await expect(page.getByTestId('sample-library-confirm-replace')).toHaveCount(0)
+    await page.getByTestId('sample-library-close').click()
+    await expect(page.getByTestId('receipt-summary')).toBeVisible()
+
+    // Now confirm overwrite and verify stale receipt & official-source state reset
+    await browseBtn.click()
+    await page.getByTestId('sample-library-use-btn').click()
     await page.getByTestId('sample-library-confirm-replace').click()
     await expect(page.getByTestId('receipt-summary')).toHaveCount(0)
+
+    // Quick sample shows OfficialSourceCheck, while library sample does not mis-associate
+    await page.getByTestId('sample-asmt10-btn').click()
+    await expect(page.getByTestId('official-source-check')).toBeVisible()
+    await browseBtn.click()
+    await page.getByTestId('sample-library-search').fill('nonexistent-xyz')
+    await expect(page.getByTestId('sample-library-empty')).toBeVisible()
+    await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-light-empty.png') })
+    await page.getByTestId('sample-library-clear-filters').click()
+    await expect(page.getByTestId('sample-library-count')).toContainText(
+      'Showing 104 of 104 notices'
+    )
+    await page.getByTestId('sample-library-use-btn').click()
+    await page.getByTestId('sample-library-confirm-replace').click()
+    await expect(page.getByTestId('official-source-check')).toHaveCount(0)
 
     expect(consoleErrors).toEqual([])
   })
 
+  test('error state with retry recovers cleanly and progressive Show more exposes all 104 notices', async ({
+    page,
+  }) => {
+    let failOnce = true
+    await page.route('**/api/samples', async route => {
+      if (failOnce) {
+        failOnce = false
+        await route.fulfill({ status: 500, json: { error: 'synthetic error' } })
+        return
+      }
+      await route.continue()
+    })
+
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto('/')
+    await page.getByTestId('browse-samples-btn').click()
+    await expect(page.getByTestId('sample-library-error')).toBeVisible()
+    await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-light-error.png') })
+    await page.getByTestId('sample-library-retry').click()
+    await expect(page.getByTestId('sample-library-count')).toContainText(
+      'Showing 104 of 104 notices'
+    )
+
+    // Progressive loading: click Show more until all 104 are rendered
+    while ((await page.getByTestId('sample-library-load-more').count()) > 0) {
+      await page.getByTestId('sample-library-load-more').click()
+    }
+    await expect(page.getByTestId('sample-library-item')).toHaveCount(104)
+  })
+
   for (const vp of [
-    { name: 'mobile-320', width: 320, height: 640 },
-    { name: 'mobile-390', width: 390, height: 844 },
+    { name: 'desktop-1920', width: 1920, height: 1080 },
+    { name: 'desktop-1280', width: 1280, height: 800 },
+    { name: 'tablet-1024', width: 1024, height: 768 },
     { name: 'tablet-768', width: 768, height: 1024 },
+    { name: 'mobile-390', width: 390, height: 844 },
+    { name: 'mobile-360', width: 360, height: 800 },
+    { name: 'mobile-320', width: 320, height: 568 },
   ]) {
     test(`responsive library and dark mode at ${vp.name} with zero horizontal overflow`, async ({
       page,
