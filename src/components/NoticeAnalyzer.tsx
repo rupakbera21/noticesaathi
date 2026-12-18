@@ -1,7 +1,7 @@
 'use client'
 
 import type { SpeechProvider } from '@/services/tts/providerDisclosure'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import dynamic from 'next/dynamic'
 import { useNoticeState, type SelectedLibrarySample } from './useNoticeState'
 import { PrivacyReviewDialog } from '@/features/privacy/PrivacyReviewDialog'
@@ -110,6 +110,7 @@ function NoticeLibrarySection({
   libraryOpen,
   libraryTotal,
   hasExistingInput,
+  workVersion,
   selectedLibrarySample,
   onOpen,
   onClose,
@@ -118,6 +119,7 @@ function NoticeLibrarySection({
   libraryOpen: boolean
   libraryTotal: number
   hasExistingInput: boolean
+  workVersion: symbol
   selectedLibrarySample: SelectedLibrarySample | null
   onOpen: () => void
   onClose: () => void
@@ -130,6 +132,7 @@ function NoticeLibrarySection({
           isOpen={libraryOpen}
           libraryTotal={libraryTotal}
           hasExistingInput={hasExistingInput}
+          workVersion={workVersion}
           onClose={onClose}
           onUseNotice={onUseNotice}
         />
@@ -252,6 +255,10 @@ export function NoticeAnalyzer({
   const [libraryOpen, setLibraryOpen] = useState(false)
   const state = useNoticeState(scrollToNoticeInput, libraryOpen)
   const { selectedLibrarySample } = state
+  // A scan hides the textarea until React commits the replacement.
+  useEffect(() => {
+    if (selectedLibrarySample) scrollToNoticeInput()
+  }, [selectedLibrarySample])
 
   return (
     <div className="w-full max-w-4xl space-y-6" data-testid="notice-analyzer">
@@ -272,6 +279,7 @@ export function NoticeAnalyzer({
         libraryOpen={libraryOpen}
         libraryTotal={libraryTotal}
         hasExistingInput={state.hasExistingWork}
+        workVersion={state.workVersion}
         selectedLibrarySample={selectedLibrarySample}
         onOpen={() => setLibraryOpen(true)}
         onClose={() => setLibraryOpen(false)}
@@ -280,12 +288,7 @@ export function NoticeAnalyzer({
           state.loadLibrarySample(item)
         }}
       />
-      <ProcessingConsentToggle
-        processing={state.processing}
-        onChange={next => {
-          state.setProcessing(next)
-        }}
-      />
+      <ProcessingConsentToggle processing={state.processing} onChange={state.setProcessing} />
       <NoticeInputCard
         noticeText={state.noticeText}
         setNoticeText={state.updatePastedOrEditedText}

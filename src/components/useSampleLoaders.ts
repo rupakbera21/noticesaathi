@@ -30,11 +30,15 @@ export function computeWorkFlags(params: {
   return { hasExistingWork, hasQuickWork }
 }
 
+function isInPlaceEdit(next: string, { inputType, data }: InputEvent) {
+  if (!next.trim()) return false
+  if (inputType === 'insertText' || inputType === 'insertCompositionText') {
+    return data != null && data.trim() !== next.trim()
+  }
+  return inputType === 'insertLineBreak' || inputType?.startsWith('delete')
+}
+
 export function useIntakeChangeHandler(params: {
-  noticeText: string
-  selectedSample: SampleKey | null
-  selectedLibrarySample: SelectedLibrarySample | null
-  uploadedFile: { name: string; chars: number } | null
   resetScan: () => void
   setNoticeText: (next: string) => void
   setUploadedFile: (file: { name: string; chars: number } | null) => void
@@ -44,10 +48,6 @@ export function useIntakeChangeHandler(params: {
   clearPendingQuick: () => void
 }) {
   const {
-    noticeText,
-    selectedSample,
-    selectedLibrarySample,
-    uploadedFile,
     resetScan,
     setNoticeText,
     setUploadedFile,
@@ -57,16 +57,10 @@ export function useIntakeChangeHandler(params: {
     clearPendingQuick,
   } = params
   return useCallback(
-    (next: string) => {
-      const prevTrim = noticeText.trim()
-      const nextTrim = next.trim()
-      const hadPreviousSource = Boolean(selectedSample || selectedLibrarySample || uploadedFile)
-      const isDifferentPaste =
-        hadPreviousSource &&
-        nextTrim.length > 0 &&
-        !nextTrim.includes(prevTrim.slice(0, 40)) &&
-        !prevTrim.includes(nextTrim.slice(0, 40))
-      if (isDifferentPaste) setProcessing('rules')
+    (next: string, edit: InputEvent) => {
+      // Pasted or dropped notices can share a complete header. Only ordinary
+      // edits within the current text may carry forward provider permission.
+      if (!isInPlaceEdit(next, edit)) setProcessing('rules')
       resetScan()
       setNoticeText(next)
       setUploadedFile(null)
@@ -75,10 +69,6 @@ export function useIntakeChangeHandler(params: {
       clearPendingQuick()
     },
     [
-      noticeText,
-      selectedSample,
-      selectedLibrarySample,
-      uploadedFile,
       resetScan,
       setNoticeText,
       setUploadedFile,
@@ -111,6 +101,7 @@ function useLoadSampleEvent(
 }
 
 interface UseSampleLoadersParams {
+  workVersion: symbol
   resetScan: () => void
   setNoticeText: (text: string) => void
   setSelectedSample: (key: SampleKey | null) => void
@@ -122,10 +113,17 @@ interface UseSampleLoadersParams {
 }
 
 export function useSampleLoaders(params: UseSampleLoadersParams) {
-  const [pendingQuickSample, setPendingQuickSample] = useState<{
+  const { workVersion } = params
+  const [pending, setPendingQuickSample] = useState<{
+    version: symbol
     key: SampleKey
     text: string
   } | null>(null)
+  const pendingQuickSample = pending?.version === workVersion ? pending : null
+  const requestReplacement = useCallback(
+    (key: SampleKey, text: string) => setPendingQuickSample({ key, text, version: workVersion }),
+    [workVersion]
+  )
   const commitQuickSample = useCallback(
     (key: SampleKey, text: string) => {
       params.resetScan()
@@ -149,8 +147,8 @@ export function useSampleLoaders(params: UseSampleLoadersParams) {
   const { hasQuickWorkToProtect } = params
   const loadSample = useCallback(
     (key: SampleKey, text: string) =>
-      hasQuickWorkToProtect() ? setPendingQuickSample({ key, text }) : commitQuickSample(key, text),
-    [hasQuickWorkToProtect, commitQuickSample]
+      hasQuickWorkToProtect() ? requestReplacement(key, text) : commitQuickSample(key, text),
+    [hasQuickWorkToProtect, requestReplacement, commitQuickSample]
   )
 
   const loadLibrarySample = useCallback(
@@ -166,7 +164,6 @@ export function useSampleLoaders(params: UseSampleLoadersParams) {
       params.setUploadedFile(null)
       params.setProcessing('rules')
       setPendingQuickSample(null)
-      params.onSampleLoaded()
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [
@@ -176,13 +173,12 @@ export function useSampleLoaders(params: UseSampleLoadersParams) {
       params.setSelectedLibrarySample,
       params.setUploadedFile,
       params.setProcessing,
-      params.onSampleLoaded,
     ]
   )
 
   useLoadSampleEvent(
     params.hasQuickWorkToProtect,
-    useCallback((key: SampleKey, text: string) => setPendingQuickSample({ key, text }), []),
+    requestReplacement,
     commitQuickSample,
     params.onSampleLoaded
   )

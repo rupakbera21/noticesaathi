@@ -9,6 +9,7 @@ interface SampleNoticeLibraryDialogProps {
   isOpen: boolean
   libraryTotal: number
   hasExistingInput: boolean
+  workVersion?: symbol
   onClose: () => void
   onUseNotice: (item: SampleCatalogueItem) => void
 }
@@ -135,6 +136,7 @@ export function SampleNoticeLibraryDialog({
   isOpen,
   libraryTotal,
   hasExistingInput,
+  workVersion,
   onClose,
   onUseNotice,
 }: SampleNoticeLibraryDialogProps) {
@@ -183,6 +185,7 @@ export function SampleNoticeLibraryDialog({
           <SampleLibraryWorkspace
             catalogue={catalogue}
             hasExistingInput={hasExistingInput}
+            workVersion={workVersion}
             onUseNotice={onUseNotice}
           />
         )}

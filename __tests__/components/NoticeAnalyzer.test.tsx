@@ -66,6 +66,8 @@ const mockAnalysisData = {
 
 describe('NoticeAnalyzer Component', () => {
   beforeEach(() => {
+    // jsdom lacks the scroll API used when the result animation finishes.
+    HTMLElement.prototype.scrollIntoView = jest.fn()
     global.fetch = jest.fn().mockImplementation((url: string) => {
       if (url.includes('/api/analyze')) {
         return Promise.resolve({

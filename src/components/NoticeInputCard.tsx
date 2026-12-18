@@ -202,7 +202,7 @@ export function NoticeInputCard({
   error,
 }: {
   noticeText: string
-  setNoticeText: (v: string) => void
+  setNoticeText: (v: string, edit: InputEvent) => void
   uploadedFile: { name: string; chars: number } | null
   onClearUpload: () => void
   scan: ScanUpload
@@ -239,7 +239,7 @@ export function NoticeInputCard({
           className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-raised)] p-4 font-mono text-xs text-[var(--text-primary)] placeholder-[var(--text-subtle)] focus:bg-[var(--surface)] focus:border-[var(--primary-action)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-subtle)]"
           placeholder="Paste notice text (e.g. FORM GST ASMT-10, DRC-01, GSTR-3A) or upload a PDF or photo above..."
           value={noticeText}
-          onChange={e => setNoticeText(e.target.value)}
+          onChange={e => setNoticeText(e.target.value, e.nativeEvent as InputEvent)}
           data-testid="notice-input-textarea"
         />
       )}

@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useMemo, useRef, useState } from 'react'
+import React, { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { SampleLibraryList, SampleLibraryToolbar } from './SampleLibraryList'
 import { SampleNoticePreview } from './SampleNoticePreview'
 import type { SampleCatalogueItem, SampleCatalogueResponse, SampleCategoryId } from './types'
@@ -115,22 +115,21 @@ function useMobilePaneFocus(
   listRef: React.RefObject<HTMLDivElement | null>,
   previewScrollRef: React.RefObject<HTMLDivElement | null>,
   savedScrollTopRef: React.RefObject<number>,
-  lastMobileRowIdRef: React.RefObject<string | null>
+  returnToRowRef: React.RefObject<string | null>
 ) {
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (mobilePreviewOpen) {
-      requestAnimationFrame(() => previewScrollRef.current?.focus())
+      // Only the single-pane layout hides the list when a row is chosen.
+      if (!listRef.current?.getClientRects().length) previewScrollRef.current?.focus()
       return
     }
-    const targetId = lastMobileRowIdRef.current
+    // Only Back requests a return to the row. Filtering keeps toolbar focus.
+    const targetId = returnToRowRef.current
     if (!targetId) return
-    lastMobileRowIdRef.current = null
-    requestAnimationFrame(() => {
-      if (listRef.current) listRef.current.scrollTop = savedScrollTopRef.current
-      const row = listRef.current?.querySelector<HTMLElement>(`[data-sample-id="${targetId}"]`)
-      row?.focus()
-    })
-  }, [mobilePreviewOpen, listRef, previewScrollRef, savedScrollTopRef, lastMobileRowIdRef])
+    returnToRowRef.current = null
+    if (listRef.current) listRef.current.scrollTop = savedScrollTopRef.current
+    listRef.current?.querySelector<HTMLElement>(`[data-sample-id="${targetId}"]`)?.focus()
+  }, [mobilePreviewOpen, listRef, previewScrollRef, savedScrollTopRef, returnToRowRef])
 }
 
 function useWorkspaceFilters(catalogue: SampleCatalogueResponse) {
@@ -139,7 +138,7 @@ function useWorkspaceFilters(catalogue: SampleCatalogueResponse) {
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [mobilePreviewOpen, setMobilePreviewOpen] = useState(false)
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
-  const [pendingConfirmId, setPendingConfirmId] = useState<string | null>(null)
+  const [pending, setPending] = useState<{ id: string; version: symbol | undefined } | null>(null)
 
   const { filtered, activeItem, visibleItems } = useFilteredCatalogue(
     catalogue,
@@ -156,8 +155,8 @@ function useWorkspaceFilters(catalogue: SampleCatalogueResponse) {
     setMobilePreviewOpen,
     visibleCount,
     setVisibleCount,
-    pendingConfirmId,
-    setPendingConfirmId,
+    pending,
+    setPending,
     setSelectedId,
     filtered,
     activeItem,
@@ -166,43 +165,47 @@ function useWorkspaceFilters(catalogue: SampleCatalogueResponse) {
       setQuery(next)
       setVisibleCount(PAGE_SIZE)
       setMobilePreviewOpen(false)
-      setPendingConfirmId(null)
+      setPending(null)
     },
     updateCategory: (next: SampleCategoryId) => {
       setCategory(next)
       setVisibleCount(PAGE_SIZE)
       setMobilePreviewOpen(false)
-      setPendingConfirmId(null)
+      setPending(null)
     },
     resetFilters: () => {
       setQuery('')
       setCategory('ALL')
       setVisibleCount(PAGE_SIZE)
-      setPendingConfirmId(null)
+      setPending(null)
     },
   }
 }
 
 export function SampleLibraryWorkspace(props: {
   catalogue: SampleCatalogueResponse
+  workVersion: symbol | undefined
   hasExistingInput: boolean
   onUseNotice: (item: SampleCatalogueItem) => void
 }) {
-  const { catalogue, hasExistingInput, onUseNotice } = props
+  const { catalogue, hasExistingInput, workVersion, onUseNotice } = props
   const listRef = useRef<HTMLDivElement | null>(null)
   const previewScrollRef = useRef<HTMLDivElement | null>(null)
   const savedScrollTopRef = useRef(0)
-  const lastMobileRowIdRef = useRef<string | null>(null)
+  const returnToRowRef = useRef<string | null>(null)
   const ws = useWorkspaceFilters(catalogue)
   const confirmingReplace = Boolean(
-    ws.activeItem && ws.pendingConfirmId === ws.activeItem.id && hasExistingInput
+    ws.activeItem &&
+    ws.pending?.id === ws.activeItem.id &&
+    ws.pending.version === workVersion &&
+    hasExistingInput
   )
   useMobilePaneFocus(
     ws.mobilePreviewOpen,
     listRef,
     previewScrollRef,
     savedScrollTopRef,
-    lastMobileRowIdRef
+    returnToRowRef
   )
 
   return (
@@ -230,21 +233,21 @@ export function SampleLibraryWorkspace(props: {
           hasExistingInput={hasExistingInput}
           onSelect={item => {
             if (listRef.current) savedScrollTopRef.current = listRef.current.scrollTop
-            lastMobileRowIdRef.current = item.id
             ws.setSelectedId(item.id)
-            ws.setPendingConfirmId(null)
+            ws.setPending(null)
             ws.setMobilePreviewOpen(true)
           }}
           onLoadMore={() => ws.setVisibleCount(c => c + PAGE_SIZE)}
           onBack={() => {
+            returnToRowRef.current = ws.activeItem?.id ?? null
             ws.setMobilePreviewOpen(false)
-            ws.setPendingConfirmId(null)
+            ws.setPending(null)
           }}
-          onRequestReplace={item => ws.setPendingConfirmId(item.id)}
-          onCancelReplace={() => ws.setPendingConfirmId(null)}
+          onRequestReplace={item => ws.setPending({ id: item.id, version: workVersion })}
+          onCancelReplace={() => ws.setPending(null)}
           onConfirmReplace={item => {
-            if (!ws.activeItem || ws.pendingConfirmId !== item.id || !hasExistingInput) return
-            ws.setPendingConfirmId(null)
+            if (!confirmingReplace || ws.activeItem?.id !== item.id) return
+            ws.setPending(null)
             onUseNotice(item)
           }}
           onUseNotice={onUseNotice}

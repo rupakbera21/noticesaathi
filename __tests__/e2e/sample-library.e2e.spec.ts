@@ -1,10 +1,5 @@
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
-import fs from 'node:fs/promises'
-import path from 'node:path'
-
-const SHOT_DIR =
-  'C:/Users/RUPAK/.gemini/antigravity/brain/83ce8ca4-9710-41b2-89b0-6500d008fda3/scratch/sample-library-final-shots'
 
 function buildSyntheticPdf(text: string): Buffer {
   const escaped = text.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)')
@@ -62,8 +57,7 @@ test.describe('Sample Notice Library E2E', () => {
     const browseBtn = page.getByTestId('browse-samples-btn')
     await expect(browseBtn).toContainText('Browse all 104 notices')
 
-    await fs.mkdir(SHOT_DIR, { recursive: true })
-    await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-light-button.png') })
+    await page.screenshot({ path: test.info().outputPath('desktop-light-button.png') })
 
     // Open library
     await browseBtn.click()
@@ -71,7 +65,7 @@ test.describe('Sample Notice Library E2E', () => {
     await expect(page.getByTestId('sample-library-count')).toContainText(
       'Showing 104 of 104 notices'
     )
-    await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-light-library.png') })
+    await page.screenshot({ path: test.info().outputPath('desktop-light-library.png') })
 
     // Filter DRC-01 vs DRC-01A
     await page.getByTestId('sample-filter-DRC_01').click()
@@ -121,7 +115,7 @@ test.describe('Sample Notice Library E2E', () => {
     await browseBtn.click()
     await page.getByTestId('sample-library-use-btn').click()
     await expect(page.getByTestId('sample-library-confirm-replace')).toBeVisible()
-    await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-light-overwrite.png') })
+    await page.screenshot({ path: test.info().outputPath('desktop-light-overwrite.png') })
     await page.getByRole('button', { name: 'Keep current' }).click()
     await expect(page.getByTestId('sample-library-confirm-replace')).toHaveCount(0)
     await page.getByTestId('sample-library-close').click()
@@ -139,7 +133,7 @@ test.describe('Sample Notice Library E2E', () => {
     await browseBtn.click()
     await page.getByTestId('sample-library-search').fill('nonexistent-xyz')
     await expect(page.getByTestId('sample-library-empty')).toBeVisible()
-    await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-light-empty.png') })
+    await page.screenshot({ path: test.info().outputPath('desktop-light-empty.png') })
     await page.getByTestId('sample-library-clear-filters').click()
     await expect(page.getByTestId('sample-library-count')).toContainText(
       'Showing 104 of 104 notices'
@@ -168,7 +162,7 @@ test.describe('Sample Notice Library E2E', () => {
     await page.goto('/')
     await page.getByTestId('browse-samples-btn').click()
     await expect(page.getByTestId('sample-library-error')).toBeVisible()
-    await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-light-error.png') })
+    await page.screenshot({ path: test.info().outputPath('desktop-light-error.png') })
     await page.getByTestId('sample-library-retry').click()
     await expect(page.getByTestId('sample-library-count')).toContainText(
       'Showing 104 of 104 notices'
@@ -209,11 +203,10 @@ test.describe('Sample Notice Library E2E', () => {
       expect(overflow).toBe(false)
 
       if (vp.name === 'mobile-390') {
-        await fs.mkdir(SHOT_DIR, { recursive: true })
-        await page.screenshot({ path: path.join(SHOT_DIR, 'mobile-dark-library.png') })
+        await page.screenshot({ path: test.info().outputPath('mobile-dark-library.png') })
         await page.getByTestId('sample-library-item').first().click()
         await expect(page.getByTestId('sample-library-back')).toBeVisible()
-        await page.screenshot({ path: path.join(SHOT_DIR, 'mobile-dark-preview.png') })
+        await page.screenshot({ path: test.info().outputPath('mobile-dark-preview.png') })
         await page.getByTestId('sample-library-back').click()
         await expect(page.getByTestId('sample-library-list')).toBeVisible()
       }
@@ -261,12 +254,21 @@ test.describe('Sample Notice Library E2E', () => {
     await page.getByTestId('sample-library-close').click()
     await expect(scanBox).toHaveValue('FORM GST ASMT-10 Edited PDF Transcript Rs 42,000')
 
+    // A quick-sample prompt must also expire on the next scan edit.
+    await page.getByTestId('sample-asmt10-btn').click()
+    const quickConfirm = page.getByTestId('quick-sample-confirm-replace')
+    await expect(quickConfirm).toBeVisible()
+    await scanBox.fill('FORM GST ASMT-10 Revised amount Rs 43,000')
+    await expect(quickConfirm).toHaveCount(0)
+    await expect(scanBox).toHaveValue('FORM GST ASMT-10 Revised amount Rs 43,000')
+
     // Replace notice clears scan and loads library sample
     await page.getByTestId('browse-samples-btn').click()
     await page.getByTestId('sample-library-use-btn').click()
     await page.getByTestId('sample-library-confirm-replace').click()
     await expect(page.getByTestId('sample-library-dialog')).toHaveCount(0)
     await expect(scanBox).toHaveCount(0)
+    await expect(page.getByTestId('notice-input-textarea')).toBeFocused()
     await expect(page.getByTestId('notice-input-textarea')).toHaveValue(/FORM GST ASMT-10/)
   })
 
@@ -387,16 +389,156 @@ test.describe('Sample Notice Library E2E', () => {
     await expect(scrollRegion).toBeFocused()
 
     // Repair F: PageDown scrolls preview while background stays stationary
+    await page.setViewportSize({ width: 320, height: 568 })
+    await expect
+      .poll(() => scrollRegion.evaluate(el => el.scrollHeight - el.clientHeight))
+      .toBeGreaterThan(0)
     const winYBefore = await page.evaluate(() => window.scrollY)
     await page.keyboard.press('PageDown')
-    const scrollState = await page.evaluate(() => ({
-      previewTop: document.querySelector('[data-testid="sample-preview-scroll"]')?.scrollTop ?? 0,
-      winY: window.scrollY,
-    }))
-    expect(scrollState.previewTop).toBeGreaterThanOrEqual(0)
-    expect(scrollState.winY).toBe(winYBefore)
+    await expect.poll(() => scrollRegion.evaluate(el => el.scrollTop)).toBeGreaterThan(0)
+    expect(await page.evaluate(() => window.scrollY)).toBe(winYBefore)
 
     await page.getByTestId('sample-library-back').click()
     await expect(page.getByTestId('sample-library-item').first()).toBeFocused()
   })
 })
+
+test('fresh consent is required after replacing text, even with identical form headers', async ({
+  page,
+  context,
+}) => {
+  const sent: { processing: string; noticeText: string }[] = []
+  await page.route('**/api/analyze', async route => {
+    sent.push(route.request().postDataJSON())
+    await route.fulfill({ status: 429, json: {} })
+  })
+  await page.goto('/')
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'], {
+    origin: new URL(page.url()).origin,
+  })
+  const input = page.getByTestId('notice-input-textarea')
+  const consent = page.getByRole('checkbox', { name: /Allow Gemini/i })
+  const paste = async (text: string) => {
+    await input.focus()
+    await page.evaluate(value => navigator.clipboard.writeText(value), text)
+    await input.press('ControlOrMeta+a')
+    await input.press('ControlOrMeta+v')
+    await expect(input).toHaveValue(text)
+  }
+  const review = async (processing: string) => {
+    const count = sent.length
+    await page.getByTestId('analyze-notice-btn').click()
+    const noticeText = await page.getByTestId('privacy-preview').textContent()
+    expect(noticeText?.trim()).toBeTruthy()
+    expect(sent).toHaveLength(count)
+    await page.getByTestId('privacy-confirm').click()
+    await expect(page.getByTestId('error-banner')).toBeVisible()
+    expect(sent).toHaveLength(count + 1)
+    expect(sent[count]).toMatchObject({ processing, noticeText })
+  }
+  const other = 'FORM GST DRC-01 Reference DRC/0098 Tax demand INR 23000 issued on 12/05/2025'
+  const variants = ['manual', 'clear', 'shared header', 'edited']
+  for (const [index, kind] of variants.entries()) {
+    await test.step(kind, async () => {
+      if (kind !== 'manual') await page.reload()
+      expect(sent).toHaveLength(index)
+      if (kind === 'manual') await paste('FORM GST ASMT-10 Reference 0123 Tax difference INR 54000')
+      else {
+        await page.getByTestId('browse-samples-btn').click()
+        await page.getByTestId('sample-library-use-btn').click()
+      }
+      const original = await input.inputValue()
+      await consent.check()
+      if (kind === 'clear') {
+        await input.press('ControlOrMeta+a')
+        await input.press('Backspace')
+        await expect(consent).not.toBeChecked()
+      }
+      if (kind === 'edited') {
+        await input.press('ControlOrMeta+End')
+        await input.pressSequentially(' note')
+        await expect(consent).toBeChecked()
+      }
+      await paste(
+        kind === 'shared header'
+          ? original.slice(0, 65) + ' Different taxpayer Ref 2222, demand INR 93000'
+          : other
+      )
+      await expect(consent).not.toBeChecked()
+      expect(sent).toHaveLength(index)
+      await review('rules')
+    })
+  }
+  await consent.check()
+  await review('providers')
+})
+
+for (const action of ['select row', 'open replacement']) {
+  test('search retains keyboard focus after ' + action, async ({ page }) => {
+    await page.goto('/')
+    await page
+      .getByTestId('notice-input-textarea')
+      .fill('Existing notice to protect from replacement')
+    await page.getByTestId('browse-samples-btn').click()
+    if (action === 'select row') await page.getByTestId('sample-library-item').first().click()
+    else {
+      await page.getByTestId('sample-library-use-btn').click()
+      await expect(page.getByTestId('sample-library-confirm-replace')).toBeVisible()
+    }
+    const search = page.getByTestId('sample-library-search')
+    await search.click()
+    await page.keyboard.type('Section', { delay: 60 })
+    await expect(search).toHaveValue('Section')
+    await expect(search).toBeFocused()
+    await expect(page.getByTestId('sample-library-confirm-replace')).toHaveCount(0)
+    await page.getByTestId('sample-library-use-btn').click()
+    await page.keyboard.press('Escape')
+    await expect(page.getByTestId('sample-library-use-btn')).toBeFocused()
+  })
+}
+
+for (const format of ['txt', 'pdf']) {
+  test(
+    'completed ' + format + ' upload invalidates an open replacement without losing the upload',
+    async ({ page }) => {
+      await page.goto('/')
+      await page.evaluate(() => {
+        const read = File.prototype.arrayBuffer
+        File.prototype.arrayBuffer = async function () {
+          File.prototype.arrayBuffer = read
+          document.body.dataset.readPending = 'yes'
+          await new Promise<void>(resolve =>
+            window.addEventListener('finish-read', () => resolve(), { once: true })
+          )
+          return read.call(this)
+        }
+      })
+      const text = 'FORM GST ASMT-10 Notice Date 10/08/2024 Section 61 Tax demand Rs 42000'
+      await page.getByTestId('pdf-file-input').setInputFiles({
+        name: 'pending.' + format,
+        mimeType: format === 'txt' ? 'text/plain' : 'application/pdf',
+        buffer: format === 'txt' ? Buffer.from(text) : buildSyntheticPdf(text),
+      })
+      await page.waitForFunction(() => document.body.dataset.readPending === 'yes')
+      await page.getByTestId('browse-samples-btn').click()
+      const use = page.getByTestId('sample-library-use-btn')
+      const confirm = page.getByTestId('sample-library-confirm-replace')
+      await use.click()
+      await expect(confirm).toBeVisible()
+      await page.evaluate(() => window.dispatchEvent(new Event('finish-read')))
+      const result = page.getByTestId(format === 'txt' ? 'upload-success-pill' : 'scan-review')
+      await expect(result).toBeVisible({ timeout: 15000 })
+      await expect(confirm).toHaveCount(0)
+      await expect(page.getByTestId('privacy-dialog')).toHaveCount(0)
+      await expect(use).toBeFocused()
+      await use.click()
+      await expect(confirm).toBeVisible()
+      await page.getByRole('button', { name: 'Keep current' }).click()
+      await expect(use).toBeFocused()
+      await page.getByTestId('sample-library-close').click()
+      await expect(result).toBeVisible()
+      if (format === 'txt')
+        await expect(page.getByTestId('notice-input-textarea')).toHaveValue(text)
+    }
+  )
+}

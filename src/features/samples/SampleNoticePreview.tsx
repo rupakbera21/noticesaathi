@@ -101,7 +101,9 @@ function usePreviewEffects(params: {
   useEffect(() => {
     if (confirmingReplace) {
       keepCurrentRef.current?.focus()
-    } else if (wasConfirmingRef.current) {
+    } else if (wasConfirmingRef.current && document.activeElement === document.body) {
+      // Restore focus when the focused confirmation button was removed.
+      // If the user is typing or filtering instead, leave focus there.
       useButtonRef.current?.focus()
     }
     wasConfirmingRef.current = confirmingReplace

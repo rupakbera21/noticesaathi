@@ -158,9 +158,8 @@ function useNoticeScan(params: {
   libraryOpen: boolean
   intake: ReturnType<typeof useCaseIntake>
   setProcessing: (next: 'rules' | 'providers') => void
-  clearPendingRef: React.RefObject<() => void>
 }) {
-  const { language, libraryOpen, intake, setProcessing, clearPendingRef } = params
+  const { language, libraryOpen, intake, setProcessing } = params
   const libraryOpenRef = useRef(libraryOpen)
   useEffect(() => {
     libraryOpenRef.current = libraryOpen
@@ -173,14 +172,12 @@ function useNoticeScan(params: {
       intake.setSelectedSample(null)
       intake.setSelectedLibrarySample(null)
       setProcessing('rules')
-      clearPendingRef.current()
     },
     onText: (text, name) => {
       intake.setNoticeText(text)
       intake.setUploadedFile({ name, chars: text.length })
       intake.setSelectedSample(null)
       intake.setSelectedLibrarySample(null)
-      clearPendingRef.current()
       if (!libraryOpenRef.current) intake.setReviewOpen(true)
     },
   })
@@ -191,10 +188,8 @@ export function useNoticeState(onSampleLoaded: () => void, libraryOpen = false) 
   const intake = useCaseIntake(request.invalidate)
   const [language, setLanguage] = useState<Language>('en')
   const [processing, setProcessing] = useState<'rules' | 'providers'>('rules')
-  const quickWorkRef = useRef(false)
-  const clearPendingRef = useRef<() => void>(() => {})
   const modals = useCaseModals(request.result?.masked.analysisId)
-  const scan = useNoticeScan({ language, libraryOpen, intake, setProcessing, clearPendingRef })
+  const scan = useNoticeScan({ language, libraryOpen, intake, setProcessing })
 
   const { hasExistingWork, hasQuickWork } = computeWorkFlags({
     ...intake,
@@ -202,12 +197,18 @@ export function useNoticeState(onSampleLoaded: () => void, libraryOpen = false) 
     hasResult: Boolean(request.result),
     isLoading: request.loading,
   })
-  useEffect(() => {
-    quickWorkRef.current = hasQuickWork
-  }, [hasQuickWork])
-
-  const hasQuickWorkToProtect = useCallback(() => quickWorkRef.current, [])
+  const hasQuickWorkToProtect = useCallback(() => hasQuickWork, [hasQuickWork])
+  // Bind both overwrite prompts to the current intake and scan review.
+  // Progress ticks within one read should not invalidate a choice.
+  const reading = Boolean(scan.progress)
+  const { noticeText, uploadedFile } = intake
+  const { edits } = scan
+  const { token: workVersion } = useMemo(
+    () => ({ noticeText, uploadedFile, edits, reading, token: Symbol('notice') }),
+    [noticeText, uploadedFile, edits, reading]
+  )
   const loaders = useSampleLoaders({
+    workVersion,
     resetScan: scan.reset,
     setNoticeText: intake.setNoticeText,
     setSelectedSample: intake.setSelectedSample,
@@ -217,10 +218,6 @@ export function useNoticeState(onSampleLoaded: () => void, libraryOpen = false) 
     onSampleLoaded,
     hasQuickWorkToProtect,
   })
-  useEffect(() => {
-    clearPendingRef.current = loaders.clearPendingQuick
-  }, [loaders.clearPendingQuick])
-
   const updatePastedOrEditedText = useIntakeChangeHandler({
     ...intake,
     resetScan: scan.reset,
@@ -262,6 +259,7 @@ export function useNoticeState(onSampleLoaded: () => void, libraryOpen = false) 
     loadSample: loaders.loadSample,
     loadLibrarySample: loaders.loadLibrarySample,
     hasExistingWork,
+    workVersion,
     pendingQuickSample: loaders.pendingQuickSample,
     confirmQuickSample: loaders.confirmQuickSample,
     cancelQuickSample: loaders.clearPendingQuick,
