@@ -64,12 +64,12 @@
       "notices": 60,
       "labelledIdentifiers": 348,
       "automatic": {
-        "suggestions": 346,
-        "correctSuggestions": 346,
+        "suggestions": 348,
+        "correctSuggestions": 348,
         "precisionPct": 100,
-        "detected": 346,
-        "recallPct": 99.4,
-        "labelledRemainingInOutbound": 2,
+        "detected": 348,
+        "recallPct": 100,
+        "labelledRemainingInOutbound": 0,
         "byCategory": {
           "REFERENCE": {
             "labelled": 26,
@@ -78,7 +78,7 @@
           },
           "NAME": {
             "labelled": 71,
-            "detected": 69,
+            "detected": 71,
             "incorrect": 0
           },
           "GSTIN": {
@@ -112,18 +112,7 @@
             "incorrect": 0
           }
         },
-        "missed": [
-          {
-            "notice": "ep-dev-ctx-5",
-            "category": "NAME",
-            "value": "Shalini Placeholder"
-          },
-          {
-            "notice": "ep-held-14",
-            "category": "NAME",
-            "value": "Malabar Mock Spice Co"
-          }
-        ],
+        "missed": [],
         "incorrectSuggestions": []
       },
       "afterManualCorrection": {
@@ -135,12 +124,12 @@
       "notices": 45,
       "labelledIdentifiers": 273,
       "automatic": {
-        "suggestions": 272,
-        "correctSuggestions": 272,
+        "suggestions": 273,
+        "correctSuggestions": 273,
         "precisionPct": 100,
-        "detected": 272,
-        "recallPct": 99.6,
-        "labelledRemainingInOutbound": 1,
+        "detected": 273,
+        "recallPct": 100,
+        "labelledRemainingInOutbound": 0,
         "byCategory": {
           "REFERENCE": {
             "labelled": 21,
@@ -149,7 +138,7 @@
           },
           "NAME": {
             "labelled": 53,
-            "detected": 52,
+            "detected": 53,
             "incorrect": 0
           },
           "GSTIN": {
@@ -183,13 +172,7 @@
             "incorrect": 0
           }
         },
-        "missed": [
-          {
-            "notice": "ep-dev-ctx-5",
-            "category": "NAME",
-            "value": "Shalini Placeholder"
-          }
-        ],
+        "missed": [],
         "incorrectSuggestions": []
       },
       "afterManualCorrection": {
@@ -201,16 +184,16 @@
       "notices": 15,
       "labelledIdentifiers": 75,
       "automatic": {
-        "suggestions": 74,
-        "correctSuggestions": 74,
+        "suggestions": 75,
+        "correctSuggestions": 75,
         "precisionPct": 100,
-        "detected": 74,
-        "recallPct": 98.7,
-        "labelledRemainingInOutbound": 1,
+        "detected": 75,
+        "recallPct": 100,
+        "labelledRemainingInOutbound": 0,
         "byCategory": {
           "NAME": {
             "labelled": 18,
-            "detected": 17,
+            "detected": 18,
             "incorrect": 0
           },
           "PAN": {
@@ -249,13 +232,7 @@
             "incorrect": 0
           }
         },
-        "missed": [
-          {
-            "notice": "ep-held-14",
-            "category": "NAME",
-            "value": "Malabar Mock Spice Co"
-          }
-        ],
+        "missed": [],
         "incorrectSuggestions": []
       },
       "afterManualCorrection": {

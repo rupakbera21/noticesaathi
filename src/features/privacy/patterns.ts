@@ -37,6 +37,7 @@ export const NAME_LABELS = [
   'trade name',
   'name of (?:the )?(?:taxpayer|business|firm|registered person|noticee|proprietor)',
   "(?:taxpayer|business|firm|proprietor)(?:’s|'s)? name",
+  'noticee',
   'करदाता का नाम',
   'व्यापार(?:ी)? का नाम',
   'व्यापारिक नाम',
