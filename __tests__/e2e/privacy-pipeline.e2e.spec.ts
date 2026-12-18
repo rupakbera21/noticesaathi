@@ -194,3 +194,56 @@ test('explains a rejected overlapping selection and preserves it for correction'
   ).toHaveCount(0)
   expect(await page.evaluate(() => window.getSelection()?.rangeCount)).toBe(0)
 })
+
+test('keeps canary identifiers out of console logs, source-verify payloads, and reset state', async ({
+  page,
+}) => {
+  const canaries = [gstin, name, reference, 'canary.user@example.test', '42 Canary Lane, Pune']
+  const consoleMessages: string[] = []
+  const postRequests: { url: string; body: string }[] = []
+
+  page.on('console', msg => consoleMessages.push(msg.text()))
+  page.on('pageerror', err => consoleMessages.push(err.message))
+  page.on('request', req => {
+    if (req.method() === 'POST') postRequests.push({ url: req.url(), body: req.postData() ?? '' })
+  })
+
+  await page.route('**/api/sources/verify', route =>
+    route.fulfill({
+      status: 200,
+      json: {
+        status: 'saved-reference',
+        sources: [],
+        checkedAt: '2026-01-15T00:00:00.000Z',
+      },
+    })
+  )
+
+  const richSource = `${source}\nAddress: 42 Canary Lane, Pune\nEmail: canary.user@example.test`
+  await page.goto('/')
+  await page.getByTestId('notice-input-textarea').fill(richSource)
+  await page.getByTestId('analyze-notice-btn').click()
+  await expect(page.getByTestId('privacy-preview')).toBeVisible()
+  expect(postRequests).toEqual([])
+
+  await page.getByTestId('privacy-confirm').click()
+  await expect(page.getByTestId('taxpayer-gstin')).toHaveText(gstin)
+
+  // Verify no POST payload (including /api/analyze and /api/sources/verify) or console log leaks canary PII
+  for (const req of postRequests) {
+    for (const c of canaries) expect(req.body).not.toContain(c)
+  }
+  for (const msg of consoleMessages) {
+    for (const c of canaries) expect(msg).not.toContain(c)
+  }
+
+  // Reset via edit-notice-btn and verify second notice has clean state
+  await page.getByTestId('edit-notice-btn').click()
+  await page
+    .getByTestId('notice-input-textarea')
+    .fill('FORM GSTR-3A\nSection 46 and Rule 68\nReply within 15 days.')
+  await page.getByTestId('analyze-notice-btn').click()
+  await expect(page.getByTestId('privacy-preview')).toBeVisible()
+  await page.getByTestId('privacy-confirm').click()
+  await expect(page.getByTestId('taxpayer-gstin')).toHaveText('Not Cited')
+})
