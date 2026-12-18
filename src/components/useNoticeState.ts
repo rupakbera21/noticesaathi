@@ -8,10 +8,15 @@ import type { ReviewedCase } from '@/features/privacy/session'
 import type { Mapping, ReviewChoices } from '@/features/privacy/types'
 import type { Language } from '@/features/privacy/strings'
 import type { AnalysisResponse } from './NoticeModalsAndResults'
-import { getSampleNoticeText, type SampleKey } from './SampleNoticeButtons'
-import type { SampleCatalogueItem } from '@/features/samples/types'
+import type { SampleKey } from './SampleNoticeButtons'
+import {
+  computeWorkFlags,
+  useIntakeChangeHandler,
+  useSampleLoaders,
+  type SelectedLibrarySample,
+} from './useSampleLoaders'
 
-export type SelectedLibrarySample = Pick<SampleCatalogueItem, 'id' | 'title' | 'categoryLabel'>
+export type { SelectedLibrarySample }
 
 type CaseResult = { masked: AnalysisResponse; reviewed: ReviewedCase }
 type Upload = { name: string; chars: number } | null
@@ -76,7 +81,6 @@ function useAnalysisRequest() {
   const updateMapping = (mapping: Mapping) => {
     const current = currentCase.current
     if (!current || current.masked !== result?.masked) return false
-    // Check and publish synchronously: two responses can complete before React renders.
     const merged = new Map(current.reviewed.mapping)
     for (const [token, value] of mapping) {
       if (merged.has(token) && merged.get(token) !== value) return false
@@ -149,124 +153,86 @@ function useCaseModals(caseId?: string) {
   }
 }
 
-function useSampleLoaders(params: {
-  resetScan: () => void
-  setNoticeText: (text: string) => void
-  setSelectedSample: (key: SampleKey | null) => void
-  setSelectedLibrarySample: (sample: SelectedLibrarySample | null) => void
-  setUploadedFile: (file: Upload) => void
-  onSampleLoaded: () => void
+function useNoticeScan(params: {
+  language: Language
+  libraryOpen: boolean
+  intake: ReturnType<typeof useCaseIntake>
+  setProcessing: (next: 'rules' | 'providers') => void
+  clearPendingRef: React.RefObject<() => void>
 }) {
-  const {
-    resetScan,
-    setNoticeText,
-    setSelectedSample,
-    setSelectedLibrarySample,
-    setUploadedFile,
-    onSampleLoaded,
-  } = params
-
-  const loadSample = useCallback(
-    (key: SampleKey, text: string) => {
-      resetScan()
-      setNoticeText(text)
-      setSelectedSample(key)
-      setSelectedLibrarySample(null)
-      setUploadedFile(null)
-    },
-    [resetScan, setNoticeText, setSelectedSample, setSelectedLibrarySample, setUploadedFile]
-  )
-
-  const loadLibrarySample = useCallback(
-    (item: SampleCatalogueItem) => {
-      resetScan()
-      setNoticeText(item.rawText)
-      setSelectedSample(null)
-      setSelectedLibrarySample({
-        id: item.id,
-        title: item.title,
-        categoryLabel: item.categoryLabel,
-      })
-      setUploadedFile(null)
-      onSampleLoaded()
-    },
-    [
-      resetScan,
-      setNoticeText,
-      setSelectedSample,
-      setSelectedLibrarySample,
-      setUploadedFile,
-      onSampleLoaded,
-    ]
-  )
-
+  const { language, libraryOpen, intake, setProcessing, clearPendingRef } = params
+  const libraryOpenRef = useRef(libraryOpen)
   useEffect(() => {
-    const load = (event: Event) => {
-      const key = (event as CustomEvent<SampleKey>).detail
-      const text = getSampleNoticeText(key)
-      if (text) {
-        loadSample(key, text)
-        onSampleLoaded()
-      }
-    }
-    window.addEventListener('noticesaathi:load-sample', load)
-    return () => window.removeEventListener('noticesaathi:load-sample', load)
-  }, [loadSample, onSampleLoaded])
+    libraryOpenRef.current = libraryOpen
+  }, [libraryOpen])
 
-  return { loadSample, loadLibrarySample }
-}
-
-export function useNoticeState(onSampleLoaded: () => void) {
-  const request = useAnalysisRequest()
-  const intake = useCaseIntake(request.invalidate)
-  const {
-    setNoticeText,
-    setUploadedFile,
-    setSelectedSample,
-    setSelectedLibrarySample,
-    setReviewOpen,
-  } = intake
-  const [language, setLanguage] = useState<Language>('en')
-  const [processing, setProcessing] = useState<'rules' | 'providers'>('rules')
-  const modals = useCaseModals(request.result?.masked.analysisId)
-  const scan = useScanUpload(language, {
+  return useScanUpload(language, {
     onStart: () => {
-      setNoticeText('')
-      setUploadedFile(null)
-      setSelectedSample(null)
-      setSelectedLibrarySample(null)
+      intake.setNoticeText('')
+      intake.setUploadedFile(null)
+      intake.setSelectedSample(null)
+      intake.setSelectedLibrarySample(null)
+      setProcessing('rules')
+      clearPendingRef.current()
     },
     onText: (text, name) => {
-      setNoticeText(text)
-      setUploadedFile({ name, chars: text.length })
-      setSelectedSample(null)
-      setSelectedLibrarySample(null)
-      setReviewOpen(true)
+      intake.setNoticeText(text)
+      intake.setUploadedFile({ name, chars: text.length })
+      intake.setSelectedSample(null)
+      intake.setSelectedLibrarySample(null)
+      clearPendingRef.current()
+      if (!libraryOpenRef.current) intake.setReviewOpen(true)
     },
   })
-  const { loadSample, loadLibrarySample } = useSampleLoaders({
+}
+
+export function useNoticeState(onSampleLoaded: () => void, libraryOpen = false) {
+  const request = useAnalysisRequest()
+  const intake = useCaseIntake(request.invalidate)
+  const [language, setLanguage] = useState<Language>('en')
+  const [processing, setProcessing] = useState<'rules' | 'providers'>('rules')
+  const quickWorkRef = useRef(false)
+  const clearPendingRef = useRef<() => void>(() => {})
+  const modals = useCaseModals(request.result?.masked.analysisId)
+  const scan = useNoticeScan({ language, libraryOpen, intake, setProcessing, clearPendingRef })
+
+  const { hasExistingWork, hasQuickWork } = computeWorkFlags({
+    ...intake,
+    scan,
+    hasResult: Boolean(request.result),
+    isLoading: request.loading,
+  })
+  useEffect(() => {
+    quickWorkRef.current = hasQuickWork
+  }, [hasQuickWork])
+
+  const hasQuickWorkToProtect = useCallback(() => quickWorkRef.current, [])
+  const loaders = useSampleLoaders({
     resetScan: scan.reset,
-    setNoticeText,
-    setSelectedSample,
-    setSelectedLibrarySample,
-    setUploadedFile,
+    setNoticeText: intake.setNoticeText,
+    setSelectedSample: intake.setSelectedSample,
+    setSelectedLibrarySample: intake.setSelectedLibrarySample,
+    setUploadedFile: intake.setUploadedFile,
+    setProcessing,
     onSampleLoaded,
+    hasQuickWorkToProtect,
+  })
+  useEffect(() => {
+    clearPendingRef.current = loaders.clearPendingQuick
+  }, [loaders.clearPendingQuick])
+
+  const updatePastedOrEditedText = useIntakeChangeHandler({
+    ...intake,
+    resetScan: scan.reset,
+    setProcessing,
+    clearPendingQuick: loaders.clearPendingQuick,
   })
   const displayAnalysis = useMemo(
     () =>
       request.result ? restoreDeep(request.result.masked, request.result.reviewed.mapping) : null,
     [request.result]
   )
-  const openReview = () => {
-    if (intake.noticeText.trim().length < 20)
-      return request.setError('Enter at least 20 characters.')
-    setReviewOpen(true)
-  }
-  const confirmReview = (reviewed: ReviewedCase) => {
-    if (reviewed.source !== intake.noticeText) return
-    setReviewOpen(false)
-    void request.submit(reviewed, language, processing)
-  }
+
   return {
     ...intake,
     ...modals,
@@ -284,9 +250,21 @@ export function useNoticeState(onSampleLoaded: () => void) {
     updateMapping: request.updateMapping,
     loading: request.loading,
     error: request.error,
-    openReview,
-    confirmReview,
-    loadSample,
-    loadLibrarySample,
+    openReview: () =>
+      intake.noticeText.trim().length < 20
+        ? request.setError('Enter at least 20 characters.')
+        : intake.setReviewOpen(true),
+    confirmReview: (reviewed: ReviewedCase) => {
+      if (reviewed.source !== intake.noticeText) return
+      intake.setReviewOpen(false)
+      void request.submit(reviewed, language, processing)
+    },
+    loadSample: loaders.loadSample,
+    loadLibrarySample: loaders.loadLibrarySample,
+    hasExistingWork,
+    pendingQuickSample: loaders.pendingQuickSample,
+    confirmQuickSample: loaders.confirmQuickSample,
+    cancelQuickSample: loaders.clearPendingQuick,
+    updatePastedOrEditedText,
   }
 }

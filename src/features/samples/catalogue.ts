@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import rawDataset from '../../../evals/dataset/synthetic-notices.json'
 import type {
   SampleCatalogueItem,
@@ -100,24 +101,41 @@ function buildNeutralTitle(
   return cue ? `${label} #${indexInCat} — ${cue}` : `${label} #${indexInCat}`
 }
 
+const PUBLIC_ID_NAMESPACE = 'noticesaathi:sample-catalogue:v1'
+
+function toPublicSampleId(internalId: string): string {
+  const digest = createHash('sha256')
+    .update(`${PUBLIC_ID_NAMESPACE}:${internalId}`)
+    .digest('hex')
+    .slice(0, 32)
+  return `sample-${digest}`
+}
+
 function buildCatalogue(): SampleCatalogueResponse {
   const notices = (rawDataset as { notices: RawNoticeRecord[] }).notices
-  const seenIds = new Set<string>()
+  const seenInternalIds = new Set<string>()
+  const seenPublicIds = new Set<string>()
   const catIndex = new Map<SampleNoticeCategory, number>()
 
   const items: SampleCatalogueItem[] = notices.map(entry => {
-    if (!entry.id || seenIds.has(entry.id)) {
+    if (!entry.id || seenInternalIds.has(entry.id)) {
       throw new Error(`Duplicate or missing sample notice id: ${entry.id}`)
     }
-    seenIds.add(entry.id)
+    seenInternalIds.add(entry.id)
+
+    const publicId = toPublicSampleId(entry.id)
+    if (seenPublicIds.has(publicId)) {
+      throw new Error(`Public sample id collision detected for: ${entry.id}`)
+    }
+    seenPublicIds.add(publicId)
 
     const category = mapNoticeTypeToCategory(entry.noticeType)
     const nextIdx = (catIndex.get(category) ?? 0) + 1
     catIndex.set(category, nextIdx)
 
-    // Explicit allowlist: only public display fields and untouched rawText are projected.
+    // Explicit allowlist: only opaque public IDs, neutral titles, and untouched rawText are projected.
     return {
-      id: entry.id,
+      id: publicId,
       category,
       categoryLabel: CATEGORY_LABEL_MAP[category],
       title: buildNeutralTitle(entry.title, category, entry.rawText, nextIdx),

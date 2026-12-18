@@ -14,19 +14,36 @@ const orchestrator = new AiOrchestrator({ kbChunks })
 const DEFAULT_CHOICES = { revealed: new Set<string>(), phrases: [] as string[] }
 
 describe('Sample Notice Library catalogue projection & deterministic analysis', () => {
-  it('exposes all 104 unique notices with exact rawText and reconciled category counts', () => {
+  it('exposes all 104 unique notices with neutral opaque public IDs, exact rawText, and reconciled category counts', () => {
     const catalogue = getSampleCatalogue()
+    const catalogue2 = getSampleCatalogue()
     expect(getSampleCatalogueTotal()).toBe(104)
     expect(catalogue.total).toBe(104)
     expect(catalogue.items).toHaveLength(104)
 
+    const internalIds = new Set(rawDataset.notices.map(n => n.id))
     const ids = catalogue.items.map(i => i.id)
     expect(new Set(ids).size).toBe(104)
+    expect(catalogue2.items.map(i => i.id)).toEqual(ids)
 
-    const rawById = new Map(rawDataset.notices.map(n => [n.id, n.rawText]))
     for (const item of catalogue.items) {
-      expect(item.rawText).toBe(rawById.get(item.id))
+      expect(item.id).toMatch(/^sample-[0-9a-f]{32}$/)
+      expect(internalIds.has(item.id)).toBe(false)
+      expect(item.title.toLowerCase()).not.toMatch(
+        /\b(?:heldout|dev|below-threshold|above-threshold|conflicting-reply-deadlines|invalid-calendar-date)\b/
+      )
     }
+
+    // One-to-one content multiset verification without relying on internal IDs in public output
+    const expectedMultiset = new Map<string, number>()
+    for (const n of rawDataset.notices) {
+      expectedMultiset.set(n.rawText, (expectedMultiset.get(n.rawText) ?? 0) + 1)
+    }
+    const actualMultiset = new Map<string, number>()
+    for (const item of catalogue.items) {
+      actualMultiset.set(item.rawText, (actualMultiset.get(item.rawText) ?? 0) + 1)
+    }
+    expect(actualMultiset).toEqual(expectedMultiset)
 
     const catMap = Object.fromEntries(catalogue.categories.map(c => [c.id, c.count]))
     expect(catMap).toEqual({

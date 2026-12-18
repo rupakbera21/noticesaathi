@@ -98,7 +98,7 @@ function SelectedLibrarySampleBanner({
       <button
         type="button"
         onClick={onBrowseAnother}
-        className="font-semibold text-[var(--color-primary)] underline-offset-2 hover:underline"
+        className="font-semibold text-[var(--color-primary-text)] underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary-action)] dark:text-[var(--accent)] dark:focus-visible:outline-[var(--accent)]"
       >
         Browse another
       </button>
@@ -141,17 +141,58 @@ function NoticeLibrarySection({
   )
 }
 
+function QuickSampleOverwriteBanner({
+  pending,
+  onKeep,
+  onConfirm,
+}: {
+  pending: { key: SampleKey; text: string }
+  onKeep: () => void
+  onConfirm: () => void
+}) {
+  return (
+    <div
+      role="alertdialog"
+      aria-label="Confirm replacing current notice"
+      className="flex flex-col gap-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-raised)] p-3.5 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p className="text-xs font-medium text-[var(--text-primary)]">
+        Replace your current notice or scan with the {pending.key.toUpperCase()} synthetic sample?
+      </p>
+      <div className="flex items-center gap-2">
+        <button
+          type="button"
+          onClick={onKeep}
+          className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary-action)]"
+        >
+          Keep current
+        </button>
+        <button
+          type="button"
+          onClick={onConfirm}
+          className="rounded-lg bg-[var(--primary-action)] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[var(--primary-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary-action)]"
+          data-testid="quick-sample-confirm-replace"
+        >
+          Replace notice
+        </button>
+      </div>
+    </div>
+  )
+}
+
 function NoticeResultsStage({
   state,
+  libraryOpen,
   speechProvider,
 }: {
   state: ReturnType<typeof useNoticeState>
+  libraryOpen: boolean
   speechProvider: SpeechProvider
 }) {
   const { uploadedFile, selectedSample, selectedLibrarySample, noticeText } = state
   return (
     <>
-      {state.reviewOpen && (
+      {state.reviewOpen && !libraryOpen && (
         <PrivacyReviewDialog
           source={state.noticeText}
           language={state.language}
@@ -208,9 +249,9 @@ export function NoticeAnalyzer({
   speechProvider: SpeechProvider
   libraryTotal?: number
 }) {
-  const state = useNoticeState(scrollToNoticeInput)
   const [libraryOpen, setLibraryOpen] = useState(false)
-  const { uploadedFile, selectedLibrarySample, noticeText } = state
+  const state = useNoticeState(scrollToNoticeInput, libraryOpen)
+  const { selectedLibrarySample } = state
 
   return (
     <div className="w-full max-w-4xl space-y-6" data-testid="notice-analyzer">
@@ -220,10 +261,17 @@ export function NoticeAnalyzer({
         libraryTotal={libraryTotal}
         onOpenLibrary={() => setLibraryOpen(true)}
       />
+      {state.pendingQuickSample && (
+        <QuickSampleOverwriteBanner
+          pending={state.pendingQuickSample}
+          onKeep={state.cancelQuickSample}
+          onConfirm={state.confirmQuickSample}
+        />
+      )}
       <NoticeLibrarySection
         libraryOpen={libraryOpen}
         libraryTotal={libraryTotal}
-        hasExistingInput={Boolean(uploadedFile || noticeText.trim().length > 0)}
+        hasExistingInput={state.hasExistingWork}
         selectedLibrarySample={selectedLibrarySample}
         onOpen={() => setLibraryOpen(true)}
         onClose={() => setLibraryOpen(false)}
@@ -240,19 +288,14 @@ export function NoticeAnalyzer({
       />
       <NoticeInputCard
         noticeText={state.noticeText}
-        setNoticeText={t => {
-          state.scan.reset()
-          state.setNoticeText(t)
-          state.setUploadedFile(null)
-          state.setSelectedSample(null)
-          state.setSelectedLibrarySample(null)
-        }}
+        setNoticeText={state.updatePastedOrEditedText}
         uploadedFile={state.uploadedFile}
         onClearUpload={() => {
           state.setUploadedFile(null)
           state.scan.reset()
           state.setNoticeText('')
           state.setSelectedLibrarySample(null)
+          state.setProcessing('rules')
         }}
         scan={state.scan}
         language={state.language}
@@ -261,7 +304,7 @@ export function NoticeAnalyzer({
         loading={state.loading}
         error={state.error}
       />
-      <NoticeResultsStage state={state} speechProvider={speechProvider} />
+      <NoticeResultsStage state={state} libraryOpen={libraryOpen} speechProvider={speechProvider} />
     </div>
   )
 }

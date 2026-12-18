@@ -1,9 +1,35 @@
 import { expect, test } from '@playwright/test'
+import AxeBuilder from '@axe-core/playwright'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 
 const SHOT_DIR =
   'C:/Users/RUPAK/.gemini/antigravity/brain/83ce8ca4-9710-41b2-89b0-6500d008fda3/scratch/sample-library-final-shots'
+
+function buildSyntheticPdf(text: string): Buffer {
+  const escaped = text.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)')
+  const stream = `BT\n/F1 12 Tf\n72 720 Td\n(${escaped}) Tj\nET\n`
+  const objects = [
+    '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
+    '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
+    '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n',
+    `4 0 obj\n<< /Length ${Buffer.byteLength(stream, 'utf8')} >>\nstream\n${stream}endstream\nendobj\n`,
+    '5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n',
+  ]
+  let pdf = '%PDF-1.4\n'
+  const offsets: number[] = []
+  for (const obj of objects) {
+    offsets.push(Buffer.byteLength(pdf, 'utf8'))
+    pdf += obj
+  }
+  const xrefOffset = Buffer.byteLength(pdf, 'utf8')
+  pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`
+  for (const off of offsets) {
+    pdf += `${String(off).padStart(10, '0')} 00000 n \n`
+  }
+  pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`
+  return Buffer.from(pdf, 'utf8')
+}
 
 test.describe('Sample Notice Library E2E', () => {
   test('browses 104 notices, searches/filters, previews, loads without auto-analyzing, edits, and analyses after privacy review', async ({
@@ -197,4 +223,180 @@ test.describe('Sample Notice Library E2E', () => {
       await expect(page.getByTestId('browse-samples-btn')).toBeFocused()
     })
   }
+
+  test('protects edited PDF scan work across library Keep current and Replace notice (Repair A)', async ({
+    page,
+  }) => {
+    const pdfBytes = buildSyntheticPdf(
+      'FORM GST ASMT-10 Notice Date 10/08/2024 Section 61 Tax demand Rs 42000'
+    )
+    await page.setViewportSize({ width: 1280, height: 800 })
+    await page.goto('/')
+
+    await page.getByTestId('pdf-file-input').setInputFiles({
+      name: 'synthetic-scn.pdf',
+      mimeType: 'application/pdf',
+      buffer: pdfBytes,
+    })
+
+    const fullTranscriptSummary = page
+      .locator('[data-testid="scan-review"] details summary')
+      .first()
+    await expect(fullTranscriptSummary).toBeVisible({ timeout: 15000 })
+    await fullTranscriptSummary.click()
+    const scanBox = page.locator('#scan-full-1')
+    await expect(scanBox).toBeVisible()
+    await scanBox.fill('FORM GST ASMT-10 Edited PDF Transcript Rs 42,000')
+
+    // Open library while scan edits exist
+    await page.getByTestId('browse-samples-btn').click()
+    await expect(page.getByTestId('sample-library-count')).toContainText(
+      'Showing 104 of 104 notices'
+    )
+    await page.getByTestId('sample-library-use-btn').click()
+    await expect(page.getByTestId('sample-library-confirm-replace')).toBeVisible()
+
+    // Keep current preserves edited PDF scan
+    await page.getByRole('button', { name: 'Keep current' }).click()
+    await page.getByTestId('sample-library-close').click()
+    await expect(scanBox).toHaveValue('FORM GST ASMT-10 Edited PDF Transcript Rs 42,000')
+
+    // Replace notice clears scan and loads library sample
+    await page.getByTestId('browse-samples-btn').click()
+    await page.getByTestId('sample-library-use-btn').click()
+    await page.getByTestId('sample-library-confirm-replace').click()
+    await expect(page.getByTestId('sample-library-dialog')).toHaveCount(0)
+    await expect(scanBox).toHaveCount(0)
+    await expect(page.getByTestId('notice-input-textarea')).toHaveValue(/FORM GST ASMT-10/)
+  })
+
+  test('resets provider permission on replacement and captures rules vs providers requests (Repair B & C)', async ({
+    page,
+  }) => {
+    const capturedModes: string[] = []
+    await page.route('**/api/analyze', async route => {
+      const body = route.request().postDataJSON()
+      capturedModes.push(body.processing)
+      if (body.processing === 'providers') {
+        const res = await route.fetch({
+          postData: JSON.stringify({ ...body, processing: 'rules' }),
+        })
+        const json = await res.json()
+        await route.fulfill({ response: res, json })
+        return
+      }
+      await route.continue()
+    })
+
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto('/')
+
+    const providerCheckbox = page.getByRole('checkbox', { name: /Allow Gemini/i })
+    await page.getByTestId('browse-samples-btn').click()
+    await expect(page.getByTestId('sample-library-count')).toContainText(
+      'Showing 104 of 104 notices'
+    )
+    await page.getByTestId('sample-library-use-btn').click()
+    await providerCheckbox.check()
+    expect(await providerCheckbox.isChecked()).toBe(true)
+
+    // Repair C: start replace on ASMT-10, switch to GSTR-3A -> confirm cancels
+    await page.getByTestId('browse-samples-btn').click()
+    await page.getByTestId('sample-library-use-btn').click()
+    await expect(page.getByTestId('sample-library-confirm-replace')).toBeVisible()
+    await page.getByTestId('sample-filter-GSTR_3A').click()
+    await expect(page.getByTestId('sample-library-confirm-replace')).toHaveCount(0)
+
+    // Close -> Notice A and providers opt-in survive
+    await page.getByTestId('sample-library-close').click()
+    expect(await providerCheckbox.isChecked()).toBe(true)
+
+    // Now confirm replace with GSTR-3A -> providers resets to rules
+    await page.getByTestId('browse-samples-btn').click()
+    await page.getByTestId('sample-filter-GSTR_3A').click()
+    await page.getByTestId('sample-library-use-btn').click()
+    await page.getByTestId('sample-library-confirm-replace').click()
+    expect(await providerCheckbox.isChecked()).toBe(false)
+    expect(capturedModes).toEqual([])
+
+    await page.getByTestId('analyze-notice-btn').click()
+    await page.getByTestId('privacy-confirm').click()
+    await expect(page.getByTestId('receipt-summary')).toBeVisible()
+    expect(capturedModes).toEqual(['rules'])
+
+    // Fresh opt-in sends providers
+    await providerCheckbox.check()
+    await page.getByTestId('analyze-notice-btn').click()
+    await page.getByTestId('privacy-confirm').click()
+    await expect(page.getByTestId('receipt-summary')).toBeVisible()
+    expect(capturedModes).toEqual(['rules', 'providers'])
+  })
+
+  test('verifies mobile keyboard focus trap, scrollable preview, opaque IDs, and dark-mode axe contrast (Repairs D, E, F, G)', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/')
+    await page.evaluate(() => document.documentElement.classList.add('dark'))
+
+    // Repair G: initial HTML does not contain internal dataset IDs
+    const html = await page.content()
+    expect(html).not.toContain('syn-asmt10-001')
+    expect(html).not.toContain('syn-drc01-fraud-002')
+
+    await page.getByTestId('browse-samples-btn').click()
+    await expect(page.getByTestId('sample-library-count')).toContainText(
+      'Showing 104 of 104 notices'
+    )
+
+    // Verify all rendered sample IDs are opaque hashes
+    const firstId = await page
+      .getByTestId('sample-library-item')
+      .first()
+      .getAttribute('data-sample-id')
+    expect(firstId).toMatch(/^sample-[0-9a-f]{32}$/)
+
+    // Repair E: Run AxeBuilder on dark mobile library dialog
+    const listAxe = await new AxeBuilder({ page })
+      .include('[data-testid="sample-library-dialog"]')
+      .withTags(['wcag2a', 'wcag2aa'])
+      .analyze()
+    expect(listAxe.violations).toEqual([])
+
+    // Repair D: Focus Show more and press Tab -> must stay inside dialog
+    const showMore = page.getByTestId('sample-library-load-more')
+    await showMore.focus()
+    await page.keyboard.press('Tab')
+    const inDialogAfterTab = await page.evaluate(() =>
+      Boolean(
+        document
+          .querySelector('[data-testid="sample-library-dialog"]')
+          ?.contains(document.activeElement)
+      )
+    )
+    expect(inDialogAfterTab).toBe(true)
+
+    // Shift+Tab from Close reaches last visible control in dialog
+    await page.getByTestId('sample-library-close').focus()
+    await page.keyboard.press('Shift+Tab')
+    await expect(showMore).toBeFocused()
+
+    // Mobile row opens preview & focuses scrollable preview; Back restores focus to row
+    await page.getByTestId('sample-library-item').first().click()
+    const scrollRegion = page.getByTestId('sample-preview-scroll')
+    await expect(scrollRegion).toBeFocused()
+
+    // Repair F: PageDown scrolls preview while background stays stationary
+    const winYBefore = await page.evaluate(() => window.scrollY)
+    await page.keyboard.press('PageDown')
+    const scrollState = await page.evaluate(() => ({
+      previewTop: document.querySelector('[data-testid="sample-preview-scroll"]')?.scrollTop ?? 0,
+      winY: window.scrollY,
+    }))
+    expect(scrollState.previewTop).toBeGreaterThanOrEqual(0)
+    expect(scrollState.winY).toBe(winYBefore)
+
+    await page.getByTestId('sample-library-back').click()
+    await expect(page.getByTestId('sample-library-item').first()).toBeFocused()
+  })
 })

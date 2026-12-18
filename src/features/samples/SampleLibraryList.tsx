@@ -52,9 +52,9 @@ export function SampleLibraryToolbar({
               type="button"
               onClick={() => onCategoryChange(cat.id)}
               aria-pressed={active}
-              className={`rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary-action)] ${
+              className={`rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary-action)] dark:focus-visible:outline-[var(--accent)] ${
                 active
-                  ? 'border-[var(--primary-action)] bg-[var(--color-primary-subtle)] text-[var(--color-primary)]'
+                  ? 'border-[var(--primary-action)] bg-[var(--color-primary-subtle)] text-[var(--color-primary-text)] dark:border-[var(--accent)]'
                   : 'border-[var(--border-subtle)] bg-[var(--surface-raised)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
               }`}
               data-testid={`sample-filter-${cat.id}`}
@@ -111,15 +111,16 @@ export function SampleLibraryList({
               key={item.id}
               type="button"
               onClick={() => onSelect(item)}
-              className={`group flex w-full items-start justify-between gap-2 rounded-xl border p-3 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary-action)] ${
+              className={`group flex w-full items-start justify-between gap-2 rounded-xl border p-3 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary-action)] dark:focus-visible:outline-[var(--accent)] ${
                 isSelected
-                  ? 'border-[var(--primary-action)] bg-[var(--color-primary-subtle)]'
+                  ? 'border-[var(--primary-action)] bg-[var(--color-primary-subtle)] dark:border-[var(--accent)]'
                   : 'border-[var(--border-subtle)] bg-[var(--surface-raised)] hover:border-[var(--border-strong)]'
               }`}
+              data-sample-id={item.id}
               data-testid="sample-library-item"
             >
               <div className="min-w-0 flex-1">
-                <span className="inline-block rounded border border-[var(--border-subtle)] bg-[var(--surface)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--color-primary)]">
+                <span className="inline-block rounded border border-[var(--border-subtle)] bg-[var(--surface)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--color-primary)] dark:text-[var(--accent)]">
                   {item.categoryLabel}
                 </span>
                 <p className="mt-1 truncate text-xs font-semibold text-[var(--text-primary)] sm:text-sm">
@@ -131,7 +132,7 @@ export function SampleLibraryList({
               </div>
               <span
                 aria-hidden="true"
-                className="mt-1 shrink-0 text-xs font-semibold text-[var(--text-secondary)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[var(--color-primary)]"
+                className="mt-1 shrink-0 text-xs font-semibold text-[var(--text-secondary)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[var(--color-primary)] dark:group-hover:text-[var(--accent)]"
               >
                 →
               </span>
@@ -144,7 +145,7 @@ export function SampleLibraryList({
           <button
             type="button"
             onClick={onLoadMore}
-            className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-raised)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-primary)] transition-colors duration-150 hover:border-[var(--primary-action)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary-action)]"
+            className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-raised)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-primary)] transition-colors duration-150 hover:border-[var(--primary-action)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary-action)] dark:text-[var(--accent)] dark:hover:border-[var(--accent)] dark:focus-visible:outline-[var(--accent)]"
             data-testid="sample-library-load-more"
           >
             Show more ({totalFiltered - visibleItems.length} remaining)

@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useMemo, useRef, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { SampleLibraryList, SampleLibraryToolbar } from './SampleLibraryList'
 import { SampleNoticePreview } from './SampleNoticePreview'
 import type { SampleCatalogueItem, SampleCatalogueResponse, SampleCategoryId } from './types'
@@ -19,7 +19,7 @@ function LibraryEmptyState({ onClear }: { onClear: () => void }) {
       <button
         type="button"
         onClick={onClear}
-        className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-raised)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-primary)] transition-colors duration-150 hover:border-[var(--primary-action)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary-action)]"
+        className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-raised)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-primary)] transition-colors duration-150 hover:border-[var(--primary-action)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary-action)] dark:text-[var(--accent)] dark:hover:border-[var(--accent)] dark:focus-visible:outline-[var(--accent)]"
         data-testid="sample-library-clear-filters"
       >
         Clear filters
@@ -60,6 +60,7 @@ function useFilteredCatalogue(
 
 function LibrarySplitView(props: {
   listRef: React.RefObject<HTMLDivElement | null>
+  previewScrollRef: React.RefObject<HTMLDivElement | null>
   visibleItems: SampleCatalogueItem[]
   totalFiltered: number
   activeItem: SampleCatalogueItem | null
@@ -69,8 +70,9 @@ function LibrarySplitView(props: {
   onSelect: (item: SampleCatalogueItem) => void
   onLoadMore: () => void
   onBack: () => void
-  onRequestReplace: () => void
+  onRequestReplace: (item: SampleCatalogueItem) => void
   onCancelReplace: () => void
+  onConfirmReplace: (item: SampleCatalogueItem) => void
   onUseNotice: (item: SampleCatalogueItem) => void
 }) {
   const { activeItem, mobilePreviewOpen } = props
@@ -92,11 +94,14 @@ function LibrarySplitView(props: {
           <SampleNoticePreview
             item={activeItem}
             confirmingReplace={props.confirmingReplace}
+            scrollContainerRef={props.previewScrollRef}
             onBack={props.onBack}
             onRequestUse={() =>
-              props.hasExistingInput ? props.onRequestReplace() : props.onUseNotice(activeItem)
+              props.hasExistingInput
+                ? props.onRequestReplace(activeItem)
+                : props.onUseNotice(activeItem)
             }
-            onConfirmReplace={() => props.onUseNotice(activeItem)}
+            onConfirmReplace={() => props.onConfirmReplace(activeItem)}
             onCancelReplace={props.onCancelReplace}
           />
         )}
@@ -105,20 +110,36 @@ function LibrarySplitView(props: {
   )
 }
 
-export function SampleLibraryWorkspace(props: {
-  catalogue: SampleCatalogueResponse
-  hasExistingInput: boolean
-  onUseNotice: (item: SampleCatalogueItem) => void
-}) {
-  const { catalogue, hasExistingInput, onUseNotice } = props
-  const listRef = useRef<HTMLDivElement | null>(null)
-  const savedScrollTop = useRef(0)
+function useMobilePaneFocus(
+  mobilePreviewOpen: boolean,
+  listRef: React.RefObject<HTMLDivElement | null>,
+  previewScrollRef: React.RefObject<HTMLDivElement | null>,
+  savedScrollTopRef: React.RefObject<number>,
+  lastMobileRowIdRef: React.RefObject<string | null>
+) {
+  useEffect(() => {
+    if (mobilePreviewOpen) {
+      requestAnimationFrame(() => previewScrollRef.current?.focus())
+      return
+    }
+    const targetId = lastMobileRowIdRef.current
+    if (!targetId) return
+    lastMobileRowIdRef.current = null
+    requestAnimationFrame(() => {
+      if (listRef.current) listRef.current.scrollTop = savedScrollTopRef.current
+      const row = listRef.current?.querySelector<HTMLElement>(`[data-sample-id="${targetId}"]`)
+      row?.focus()
+    })
+  }, [mobilePreviewOpen, listRef, previewScrollRef, savedScrollTopRef, lastMobileRowIdRef])
+}
+
+function useWorkspaceFilters(catalogue: SampleCatalogueResponse) {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState<SampleCategoryId>('ALL')
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [mobilePreviewOpen, setMobilePreviewOpen] = useState(false)
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
-  const [confirmingReplace, setConfirmingReplace] = useState(false)
+  const [pendingConfirmId, setPendingConfirmId] = useState<string | null>(null)
 
   const { filtered, activeItem, visibleItems } = useFilteredCatalogue(
     catalogue,
@@ -128,58 +149,104 @@ export function SampleLibraryWorkspace(props: {
     visibleCount
   )
 
+  return {
+    query,
+    category,
+    mobilePreviewOpen,
+    setMobilePreviewOpen,
+    visibleCount,
+    setVisibleCount,
+    pendingConfirmId,
+    setPendingConfirmId,
+    setSelectedId,
+    filtered,
+    activeItem,
+    visibleItems,
+    updateQuery: (next: string) => {
+      setQuery(next)
+      setVisibleCount(PAGE_SIZE)
+      setMobilePreviewOpen(false)
+      setPendingConfirmId(null)
+    },
+    updateCategory: (next: SampleCategoryId) => {
+      setCategory(next)
+      setVisibleCount(PAGE_SIZE)
+      setMobilePreviewOpen(false)
+      setPendingConfirmId(null)
+    },
+    resetFilters: () => {
+      setQuery('')
+      setCategory('ALL')
+      setVisibleCount(PAGE_SIZE)
+      setPendingConfirmId(null)
+    },
+  }
+}
+
+export function SampleLibraryWorkspace(props: {
+  catalogue: SampleCatalogueResponse
+  hasExistingInput: boolean
+  onUseNotice: (item: SampleCatalogueItem) => void
+}) {
+  const { catalogue, hasExistingInput, onUseNotice } = props
+  const listRef = useRef<HTMLDivElement | null>(null)
+  const previewScrollRef = useRef<HTMLDivElement | null>(null)
+  const savedScrollTopRef = useRef(0)
+  const lastMobileRowIdRef = useRef<string | null>(null)
+  const ws = useWorkspaceFilters(catalogue)
+  const confirmingReplace = Boolean(
+    ws.activeItem && ws.pendingConfirmId === ws.activeItem.id && hasExistingInput
+  )
+  useMobilePaneFocus(
+    ws.mobilePreviewOpen,
+    listRef,
+    previewScrollRef,
+    savedScrollTopRef,
+    lastMobileRowIdRef
+  )
+
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <SampleLibraryToolbar
-        query={query}
-        category={category}
+        query={ws.query}
+        category={ws.category}
         categories={catalogue.categories}
-        filteredCount={filtered.length}
+        filteredCount={ws.filtered.length}
         totalCount={catalogue.total}
-        onQueryChange={next => {
-          setQuery(next)
-          setVisibleCount(PAGE_SIZE)
-          setMobilePreviewOpen(false)
-        }}
-        onCategoryChange={next => {
-          setCategory(next)
-          setVisibleCount(PAGE_SIZE)
-          setMobilePreviewOpen(false)
-        }}
+        onQueryChange={ws.updateQuery}
+        onCategoryChange={ws.updateCategory}
       />
-      {filtered.length === 0 ? (
-        <LibraryEmptyState
-          onClear={() => {
-            setQuery('')
-            setCategory('ALL')
-            setVisibleCount(PAGE_SIZE)
-          }}
-        />
+      {ws.filtered.length === 0 ? (
+        <LibraryEmptyState onClear={ws.resetFilters} />
       ) : (
         <LibrarySplitView
           listRef={listRef}
-          visibleItems={visibleItems}
-          totalFiltered={filtered.length}
-          activeItem={activeItem}
-          mobilePreviewOpen={mobilePreviewOpen}
+          previewScrollRef={previewScrollRef}
+          visibleItems={ws.visibleItems}
+          totalFiltered={ws.filtered.length}
+          activeItem={ws.activeItem}
+          mobilePreviewOpen={ws.mobilePreviewOpen}
           confirmingReplace={confirmingReplace}
           hasExistingInput={hasExistingInput}
           onSelect={item => {
-            if (listRef.current) savedScrollTop.current = listRef.current.scrollTop
-            setSelectedId(item.id)
-            setConfirmingReplace(false)
-            setMobilePreviewOpen(true)
+            if (listRef.current) savedScrollTopRef.current = listRef.current.scrollTop
+            lastMobileRowIdRef.current = item.id
+            ws.setSelectedId(item.id)
+            ws.setPendingConfirmId(null)
+            ws.setMobilePreviewOpen(true)
           }}
-          onLoadMore={() => setVisibleCount(c => c + PAGE_SIZE)}
+          onLoadMore={() => ws.setVisibleCount(c => c + PAGE_SIZE)}
           onBack={() => {
-            setMobilePreviewOpen(false)
-            setConfirmingReplace(false)
-            requestAnimationFrame(() => {
-              if (listRef.current) listRef.current.scrollTop = savedScrollTop.current
-            })
+            ws.setMobilePreviewOpen(false)
+            ws.setPendingConfirmId(null)
           }}
-          onRequestReplace={() => setConfirmingReplace(true)}
-          onCancelReplace={() => setConfirmingReplace(false)}
+          onRequestReplace={item => ws.setPendingConfirmId(item.id)}
+          onCancelReplace={() => ws.setPendingConfirmId(null)}
+          onConfirmReplace={item => {
+            if (!ws.activeItem || ws.pendingConfirmId !== item.id || !hasExistingInput) return
+            ws.setPendingConfirmId(null)
+            onUseNotice(item)
+          }}
           onUseNotice={onUseNotice}
         />
       )}

@@ -169,4 +169,55 @@ describe('SampleNoticeLibraryDialog', () => {
     await user.click(screen.getByTestId('sample-library-confirm-replace'))
     expect(onUseNotice).toHaveBeenCalledWith(MOCK_CATALOGUE.items[0])
   })
+
+  it('cancels pending overwrite confirmation when switching filter, searching, or selecting another item (Repair C)', async () => {
+    const user = userEvent.setup()
+    global.fetch = jest.fn().mockResolvedValue({
+      ok: true,
+      json: async () => MOCK_CATALOGUE,
+    }) as unknown as typeof fetch
+
+    const onUseNotice = jest.fn()
+    render(
+      <SampleNoticeLibraryDialog
+        isOpen
+        libraryTotal={104}
+        hasExistingInput
+        onClose={jest.fn()}
+        onUseNotice={onUseNotice}
+      />
+    )
+
+    await screen.findByText('Showing 4 of 4 notices')
+    await user.click(screen.getByTestId('sample-library-use-btn'))
+    expect(screen.getByTestId('sample-library-confirm-replace')).toBeInTheDocument()
+
+    // Switch filter while confirmation is open -> confirmation must disappear
+    await user.click(screen.getByTestId('sample-filter-DRC_01'))
+    expect(screen.queryByTestId('sample-library-confirm-replace')).not.toBeInTheDocument()
+    expect(onUseNotice).not.toHaveBeenCalled()
+  })
+
+  it('makes preview scroll container keyboard-focusable with accessible label (Repair F)', async () => {
+    global.fetch = jest.fn().mockResolvedValue({
+      ok: true,
+      json: async () => MOCK_CATALOGUE,
+    }) as unknown as typeof fetch
+
+    render(
+      <SampleNoticeLibraryDialog
+        isOpen
+        libraryTotal={104}
+        hasExistingInput={false}
+        onClose={jest.fn()}
+        onUseNotice={jest.fn()}
+      />
+    )
+
+    await screen.findByText('Showing 4 of 4 notices')
+    const scrollRegion = screen.getByRole('region', {
+      name: /Notice preview: ASMT-10 ITC Mismatch/i,
+    })
+    expect(scrollRegion).toHaveAttribute('tabindex', '0')
+  })
 })

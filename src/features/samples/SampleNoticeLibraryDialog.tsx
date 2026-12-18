@@ -59,7 +59,7 @@ function LibraryHeader({ totalCount, onClose }: { totalCount: number; onClose: (
           >
             Sample Notice Library
           </h2>
-          <span className="inline-flex items-center rounded-full border border-[var(--border-subtle)] bg-[var(--color-primary-subtle)] px-2 py-0.5 text-[11px] font-semibold text-[var(--color-primary)]">
+          <span className="inline-flex items-center rounded-full border border-[var(--border-subtle)] bg-[var(--color-primary-subtle)] px-2 py-0.5 text-[11px] font-semibold text-[var(--color-primary-text)]">
             Synthetic data
           </span>
         </div>
@@ -74,7 +74,7 @@ function LibraryHeader({ totalCount, onClose }: { totalCount: number; onClose: (
         type="button"
         onClick={onClose}
         aria-label="Close sample notice library"
-        className="shrink-0 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text-secondary)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary-action)]"
+        className="shrink-0 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text-secondary)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary-action)] dark:focus-visible:outline-[var(--accent)]"
         data-testid="sample-library-close"
       >
         Close

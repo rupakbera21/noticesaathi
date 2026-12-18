@@ -98,7 +98,7 @@ function BrowseLibraryButton({
     <button
       type="button"
       onClick={onOpenLibrary}
-      className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-raised)] px-3 py-1.5 text-xs font-semibold text-[var(--color-primary)] transition-all duration-150 hover:border-[var(--primary-action)] hover:bg-[var(--color-primary-subtle)] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary-action)]"
+      className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-raised)] px-3 py-1.5 text-xs font-semibold text-[var(--color-primary)] transition-all duration-150 hover:border-[var(--primary-action)] hover:bg-[var(--color-primary-subtle)] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary-action)] dark:text-[var(--accent)] dark:hover:border-[var(--accent)] dark:focus-visible:outline-[var(--accent)]"
       data-testid="browse-samples-btn"
     >
       <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-3.5 w-3.5 shrink-0">
