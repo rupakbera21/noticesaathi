@@ -10,10 +10,16 @@ const RESPONSE_ACTION =
 const NON_REPLY_ACTION = /\b(?:pay|payment|deposit|remit|hearing|appeal)\b/i
 const NON_REPLY_EXT_SUBJECT =
   /\b(?:payment|pay|tax|deposit|hearing|personal\s+hearing|appeal|return|filing|challan)\b/i
-const WINDOW_END =
-  /[;!?,]|\.(?=\s|$)|(?<=[.!?;,])\s*\r?\n|\r?\n(?=\s*(?:\r?\n|(?:FORM\b|Notice\s+Date\b|Date\s+of\b|Reply\b|Tax\b|Interest\b|Penalty\b|Total\b|Subject\b|Dear\b|To\b)))/i
+const OBLIGATION_CONJUNCTION =
+  /\s+\b(?:and|while|whereas)\b(?=\s+(?:the\s+)?(?:payment|pay|hearing|personal\s+hearing|appeal|return|filing|challan|reply|response|show\s+cause)\b)/i
+const NEWLINE_OBLIGATION_SPLIT =
+  /\r?\n(?=\s*(?:\r?\n|(?:FORM\b|Notice\s+Date\b|Date\s+of\b|Reply\b|Payment\b|The\s+(?:payment|appeal|hearing|reply)\b|Tax\b|Interest\b|Penalty\b|Total\b|Subject\b|Dear\b|To\b)))/i
+const WINDOW_END = new RegExp(
+  `[;!?,]|\\.(?=\\s|$)|(?<=[.!?;,])\\s*\\r?\\n|${NEWLINE_OBLIGATION_SPLIT.source}|${OBLIGATION_CONJUNCTION.source}`,
+  'i'
+)
 
-/** Extracts the clause immediately surrounding [start, end), tolerating soft line wraps while splitting on sentence/comma boundaries. */
+/** Extracts the clause immediately surrounding [start, end), tolerating soft line wraps while splitting on sentence/comma/obligation boundaries. */
 function surroundingClause(text: string, start: number, end: number): string {
   const beforeSlice = text.slice(Math.max(0, start - 160), start)
   const beforeClause = beforeSlice.split(WINDOW_END).at(-1) ?? ''
