@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-11-22T08:57:23.081Z",
-  "totalChunks": 8,
+  "generatedAt": "2026-12-18T03:07:35.130Z",
+  "totalChunks": 11,
   "sourcesCount": 3,
   "chunks": [
     {
@@ -51,6 +51,24 @@
       "identifier": "Rule 99",
       "checksum": "2dc8982e9e6578ad34cd05d3648a04b35649974d4d3698f951c9941e4f0622dd",
       "charCount": 370
+    },
+    {
+      "id": "cgst-act-sec-62",
+      "identifier": "Section 62",
+      "checksum": "3457a463057d46a7aeadd8d8de6f899409c33c028747ff1474f8e178229dfa3c",
+      "charCount": 875
+    },
+    {
+      "id": "cgst-rules-rule-68",
+      "identifier": "Rule 68",
+      "checksum": "6bf5006eec5c52120a3860a24917362edb8cd9839f2499fc4281a4c7a866b3bb",
+      "charCount": 168
+    },
+    {
+      "id": "cgst-rules-rule-142",
+      "identifier": "Rule 142",
+      "checksum": "74a91fa5e6d5e0018f77b1c8d4dbda82f78ace5b62307211c2fd3fa2755d41f0",
+      "charCount": 371
     }
   ]
 }
