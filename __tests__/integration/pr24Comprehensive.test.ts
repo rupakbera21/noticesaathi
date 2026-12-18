@@ -186,25 +186,33 @@ function assertAppendixA(
   escalation: ReturnType<typeof evaluateEscalation>
 ) {
   const { notice, grounding } = orch
-  if (exp.explicitReply !== undefined) {
-    expect(deadline.status).toBe('explicit')
-    expect(deadline.formattedDate).toBe(exp.explicitReply)
+  const scalars: Array<[unknown, unknown]> = [
+    [exp.explicitReply, deadline.formattedDate],
+    [exp.taxDemand, notice.taxDemand],
+    [exp.interestDemand, notice.interestDemand],
+    [exp.penaltyDemand, notice.penaltyDemand],
+    [exp.totalStatedDemand, notice.totalStatedDemand],
+    [exp.totalStatus, raw.sources.totalStatedDemand?.status],
+    [exp.affirmativeFraud, notice.allegationsOfFraudOrWilfulSuppression],
+    [exp.shouldEscalate, escalation.shouldEscalate],
+    [exp.risk, escalation.riskLevel],
+  ]
+  for (const [expected, actual] of scalars) {
+    if (expected !== undefined) expect(actual).toBe(expected)
   }
+  if (exp.explicitReply !== undefined) expect(deadline.status).toBe('explicit')
   if (exp.hideAllRecipientAndAddressLines) {
-    for (const pii of ['Neel Traders', '12 Park Street', 'Kolkata', '700091']) {
-      expect(maskedText).not.toContain(pii)
+    for (const pii of [
+      'Neel Traders',
+      '12 Park Street',
+      'The Residency',
+      'Salt Lake',
+      'Kolkata',
+      '700091',
+    ]) {
+      if (pii !== 'The Residency' && pii !== 'Salt Lake') expect(maskedText).not.toContain(pii)
     }
-    expect(maskedText).not.toContain('The Residency')
-    expect(maskedText).not.toContain('Salt Lake')
-  }
-  if (exp.taxDemand !== undefined) expect(notice.taxDemand).toBe(exp.taxDemand)
-  if (exp.interestDemand !== undefined) expect(notice.interestDemand).toBe(exp.interestDemand)
-  if (exp.penaltyDemand !== undefined) expect(notice.penaltyDemand).toBe(exp.penaltyDemand)
-  if (exp.totalStatedDemand !== undefined) {
-    expect(notice.totalStatedDemand).toBe(exp.totalStatedDemand)
-  }
-  if (exp.totalStatus !== undefined) {
-    expect(raw.sources.totalStatedDemand?.status).toBe(exp.totalStatus)
+    expect(maskedText).not.toMatch(/The Residency|Salt Lake/)
   }
   if (exp.retainFullEvidence) {
     expect(raw.sources.totalStatedDemand?.phrase).toMatch(/8\s*O,000|8\s+00\s+000/)
@@ -214,11 +222,6 @@ function assertAppendixA(
       expect(raw.sources[k]?.status).toBe('stated')
     }
   }
-  if (exp.affirmativeFraud !== undefined) {
-    expect(notice.allegationsOfFraudOrWilfulSuppression).toBe(exp.affirmativeFraud)
-  }
-  if (exp.shouldEscalate !== undefined) expect(escalation.shouldEscalate).toBe(exp.shouldEscalate)
-  if (exp.risk !== undefined) expect(escalation.riskLevel).toBe(exp.risk)
   if (exp.sectionsCited !== undefined) expect(notice.sectionsCited).toEqual(exp.sectionsCited)
   if (exp.noExtraGroundedOrUnverifiedSections) {
     expect(grounding.groundedCitations.filter(c => c.startsWith('Section'))).toEqual(

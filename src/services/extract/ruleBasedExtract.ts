@@ -44,14 +44,10 @@ const CITE_BAD_SUFFIX =
   '(?![0-9A-Za-z]|,\\d{2,3}\\b|/\\d|\\.\\d|[ \\t]*%|[ \\t]*(?:rupees|rs\\.?|inr|lakhs?|crores?|percent)\\b)'
 const CITE_FIRST_ITEM = `\\d{1,4}[A-Za-z]?(?:\\s*\\(\\s*[0-9a-zA-Z]+\\s*\\))*${CITE_BAD_SUFFIX}`
 const CITE_CONT_ITEM = `(?!19\\d{2}\\b|20\\d{2}\\b)${CITE_FIRST_ITEM}`
-const SECTION_LIST_REGEX = new RegExp(
-  `\\b(?:Sections?|Secs?\\.?)\\s*(${CITE_FIRST_ITEM}(?:\\s*(?:,|and|&)\\s*${CITE_CONT_ITEM})*)`,
-  'gi'
-)
-const RULE_LIST_REGEX = new RegExp(
-  `\\bRules?\\s*(${CITE_FIRST_ITEM}(?:\\s*(?:,|and|&)\\s*${CITE_CONT_ITEM})*)`,
-  'gi'
-)
+const makeCiteListRegex = (head: string) =>
+  new RegExp(`\\b${head}\\s*(${CITE_FIRST_ITEM}(?:\\s*(?:,|and|&)\\s*${CITE_CONT_ITEM})*)`, 'gi')
+const SECTION_LIST_REGEX = makeCiteListRegex('(?:Sections?|Secs?\\.?)')
+const RULE_LIST_REGEX = makeCiteListRegex('Rules?')
 const CITE_TOKEN_REGEX = new RegExp(CITE_FIRST_ITEM, 'g')
 const FORM_REGEX =
   /\b(?:FORM\s+)?(ASMT[- ]?10|ASMT[- ]?11|DRC[- ]?01[A-Za-z]?|GSTR[- ]?3A|REG[- ]?17|RFD[- ]?08|GSTR[- ]?3B|GSTR[- ]?1|GSTR[- ]?9|DRC[- ]?03)\b/gi

@@ -18,16 +18,9 @@ export interface GeneratedCase {
   expected: GeneratedExpected
 }
 
-export function makeCases(): GeneratedCase[] {
-  const rows: GeneratedCase[] = []
-  const add = (group: string, text: string, expected: GeneratedExpected) =>
-    rows.push({
-      id: group + '-' + (rows.length + 1),
-      group,
-      input: 'FORM GST ' + (group === 'dates' ? 'ASMT-10' : 'DRC-01') + '\n' + text,
-      expected,
-    })
+type AddFn = (group: string, text: string, expected: GeneratedExpected) => void
 
+function addDateCases(add: AddFn) {
   const joiners = [' and ', ', ', '. ', '\n', '\r\n', '; ']
   for (const sep of joiners) {
     for (const what of [
@@ -47,7 +40,9 @@ export function makeCases(): GeneratedCase[] {
       }
     }
   }
+}
 
+function addFinancialAndUnreadableCases(add: AddFn) {
   for (const currency of ['Rs ', '₹', 'INR ']) {
     for (const sep of [', ', '. ', '; ', '\n', '\r\n']) {
       const parts = ['Tax: @2,100', 'Interest: @75.50', 'Penalty: @10', 'Total: @2,185.50']
@@ -65,7 +60,9 @@ export function makeCases(): GeneratedCase[] {
       }
     }
   }
+}
 
+function addAddressAndNegationCases(add: AddFn) {
   for (const sep of ['\n', '\r\n']) {
     for (const site of ['The Heights', 'The Orchid Apartments', 'Lake Residency', 'New Town']) {
       const privateLines = ['Amber Test Traders', '18 North Road', site, 'Kolkata 700091']
@@ -82,7 +79,6 @@ export function makeCases(): GeneratedCase[] {
       }
     }
   }
-
   for (const negative of [
     'No evidence of fraud was found',
     'Fraud was not alleged',
@@ -96,7 +92,9 @@ export function makeCases(): GeneratedCase[] {
       add('negation', yes + sep + negative + '.', { fraud: true, escalate: true })
     }
   }
+}
 
+function addReferenceAndCombinedCases(add: AddFn) {
   for (const [kind, id] of [
     ['Section', '61'],
     ['Rule', '99'],
@@ -118,7 +116,6 @@ export function makeCases(): GeneratedCase[] {
     refs: ['Section 61(2)', 'Rule 99(2)'],
     unverified: true,
   })
-
   for (const sep of ['\n', '\r\n']) {
     const privateLines = ['Seaside Test Traders', '17 North Road', 'The Heights', 'Kolkata 700091']
     const prose = 'Fraud was not alleged.'
@@ -141,6 +138,20 @@ export function makeCases(): GeneratedCase[] {
       reply: '12 Mar 2026',
     })
   }
+}
 
+export function makeCases(): GeneratedCase[] {
+  const rows: GeneratedCase[] = []
+  const add: AddFn = (group, text, expected) =>
+    rows.push({
+      id: group + '-' + (rows.length + 1),
+      group,
+      input: 'FORM GST ' + (group === 'dates' ? 'ASMT-10' : 'DRC-01') + '\n' + text,
+      expected,
+    })
+  addDateCases(add)
+  addFinancialAndUnreadableCases(add)
+  addAddressAndNegationCases(add)
+  addReferenceAndCombinedCases(add)
   return rows
 }
