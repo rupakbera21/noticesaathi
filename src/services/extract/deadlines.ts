@@ -10,7 +10,8 @@ const RESPONSE_ACTION =
 const NON_REPLY_ACTION = /\b(?:pay|payment|deposit|remit|hearing|appeal)\b/i
 const NON_REPLY_EXT_SUBJECT =
   /\b(?:payment|pay|tax|deposit|hearing|personal\s+hearing|appeal|return|filing|challan)\b/i
-const WINDOW_END = /[;!?,]|\.(?=\s|$)|(?<=[.!?;,])\s*\r?\n|\r?\n(?=\s*(?:\r?\n|(?:FORM\b|Notice\s+Date\b|Date\s+of\b|Reply\b|Tax\b|Interest\b|Penalty\b|Total\b|Subject\b|Dear\b|To\b)))/i
+const WINDOW_END =
+  /[;!?,]|\.(?=\s|$)|(?<=[.!?;,])\s*\r?\n|\r?\n(?=\s*(?:\r?\n|(?:FORM\b|Notice\s+Date\b|Date\s+of\b|Reply\b|Tax\b|Interest\b|Penalty\b|Total\b|Subject\b|Dear\b|To\b)))/i
 
 /** Extracts the clause immediately surrounding [start, end), tolerating soft line wraps while splitting on sentence/comma boundaries. */
 function surroundingClause(text: string, start: number, end: number): string {
@@ -158,8 +159,7 @@ function extractExplicitReplyCandidates(text: string) {
   // If an extension has no explicit "of <date>" clause (e.g. "The reply deadline is hereby revised to 24/01/2026"),
   // it supersedes an earlier single direct deadline in the same notice.
   const hasBlanketRevision = extensions.some(e => e.supersededIso === null)
-  const active =
-    hasBlanketRevision && direct.length <= 1 ? extensions : [...extensions, ...direct]
+  const active = hasBlanketRevision && direct.length <= 1 ? extensions : [...extensions, ...direct]
   return summarizeExplicitCandidates(active)
 }
 
