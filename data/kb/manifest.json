@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-18T03:07:35.130Z",
-  "totalChunks": 11,
+  "generatedAt": "2026-12-18T03:22:22.734Z",
+  "totalChunks": 22,
   "sourcesCount": 3,
   "chunks": [
     {
@@ -69,6 +69,72 @@
       "identifier": "Rule 142",
       "checksum": "74a91fa5e6d5e0018f77b1c8d4dbda82f78ace5b62307211c2fd3fa2755d41f0",
       "charCount": 371
+    },
+    {
+      "id": "cgst-act-sec-54",
+      "identifier": "Section 54",
+      "checksum": "c8b51e77c0149d3cc7be8e5a3ca4ed0e781c7685b8013a24709344bd9a065395",
+      "charCount": 342
+    },
+    {
+      "id": "cgst-act-sec-70",
+      "identifier": "Section 70",
+      "checksum": "5869c488e1a9fa71050cae3ecc4c4b12e16a8355a5a0b8b9dca63f8633bfe400",
+      "charCount": 353
+    },
+    {
+      "id": "cgst-act-sec-122",
+      "identifier": "Section 122",
+      "checksum": "7e86afa4d5a50e58ee0afd6decd1159c8738c2dd5e8e5fe47daf6ded657d2ca4",
+      "charCount": 389
+    },
+    {
+      "id": "cgst-act-sec-16-2-aa",
+      "identifier": "Section 16(2)(aa)",
+      "checksum": "ec7887bc232f80698d7025ad2e74fcdc6de4e934adcc3db9a831e38e0a41c858",
+      "charCount": 382
+    },
+    {
+      "id": "cgst-act-sec-73-5",
+      "identifier": "Section 73(5)",
+      "checksum": "789050c143626e2a88c567ad1c89c0dbac666afae044fb39668317fefbad5de7",
+      "charCount": 365
+    },
+    {
+      "id": "cgst-rules-rule-22-1",
+      "identifier": "Rule 22(1)",
+      "checksum": "4b47e4310a83d480ae2f756b6773cef04a3b9b25704701e0b87095217ce8691a",
+      "charCount": 347
+    },
+    {
+      "id": "cgst-rules-rule-92-3",
+      "identifier": "Rule 92(3)",
+      "checksum": "fc132f5e68520fc45c451cfd09bf92fbe5af062d0f566c1d100706a4a7fbe3c1",
+      "charCount": 366
+    },
+    {
+      "id": "cgst-rules-rule-99-1",
+      "identifier": "Rule 99(1)",
+      "checksum": "e969fa81bc10d355a259b236dc1c84fd6474bdad2f0e3ce113b3ddee512e4a1b",
+      "charCount": 411
+    },
+    {
+      "id": "cgst-rules-rule-142-1",
+      "identifier": "Rule 142(1)",
+      "checksum": "32892b3050c8455053492e73a909bfe1bf679f428bf48da6daae33b2201f098b",
+      "charCount": 242
+    },
+    {
+      "id": "cgst-rules-rule-142-1a",
+      "identifier": "Rule 142(1A)",
+      "checksum": "74f1ac1e980bb4571bf654dc56b92d0e6da3779096c07c6e7bf7d6f8cfda2b35",
+      "charCount": 398
+    },
+    {
+      "id": "cgst-rules-rule-139",
+      "identifier": "Rule 139",
+      "checksum": "ac7bde4b96a30d4cdbd82c66ac73027cb4506829b10cf1f5639a16c5ea48a95f",
+      "charCount": 356
     }
   ]
 }
