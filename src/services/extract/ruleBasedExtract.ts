@@ -1,4 +1,5 @@
 import { detectAmounts } from './amounts'
+import { detectDates } from './deadlines'
 import { ExtractedNotice, NoticeType } from '../../schemas/notice'
 
 export interface DiscrepancyFlag {
@@ -31,6 +32,8 @@ export interface RuleBasedExtractionResult {
   detectedPenaltyAmount: number | null
   detectedTotalAmount: number | null
   hasFraudAllegations: boolean
+  hasConflictingDeadlines: boolean
+  hasInvalidDeadlineDate: boolean
 }
 
 // Regex patterns for GST notices
@@ -42,11 +45,6 @@ const FORM_REGEX =
   /\b(?:FORM\s+)?(ASMT[- ]?10|DRC[- ]?01[A-Za-z]?|GSTR[- ]?3A|REG[- ]?17|RFD[- ]?08|GSTR[- ]?3B|GSTR[- ]?1|GSTR[- ]?9)\b/gi
 const DIN_REGEX =
   /\b(?:DIN|Document Identification Number)[\s:-]*(\[(?:REFERENCE|HIDDEN)_\d+\]|[0-9A-Z]{10,25})(?![0-9A-Z])/i
-const REPLY_WINDOW_REGEX =
-  /\b(?:within(?:\s+(?:a|the)\s+period\s+of)?|period\s+of)\s+(\d{1,2}|thirty|fifteen)\s+days\b/gi
-const RESPONSE_ACTION =
-  /\b(?:reply|respond|show\s+cause|(?:furnish|submit|file|provide)\s+(?:(?:an?|the|your|said|such|written|formal)\s+)*(?:explanation|response|reply|submission|return))\b/i
-const WINDOW_END = /[;!?\r\n]|\.(?=\s|$)/
 
 const FRAUD_KEYWORDS = [
   'fraud',
@@ -159,32 +157,6 @@ function detectNoticeType(
   return { noticeType: 'OTHER_GST_NOTICE', hasFraud }
 }
 
-function selectReplyWindow(text: string) {
-  const matches = Array.from(text.matchAll(REPLY_WINDOW_REGEX))
-  const windows = matches.map((match, index) => {
-    const start = match.index!
-    const end = start + match[0].length
-    const previous = matches[index - 1]
-    const contextStart = previous ? previous.index! + previous[0].length : 0
-    const clause = text.slice(contextStart, start).split(WINDOW_END).at(-1) ?? ''
-    const nextStart = matches[index + 1]?.index ?? text.length
-    // Keep the day count and its anchor in the same clause.
-    const suffix = text.slice(end, Math.min(end + 120, nextStart)).split(WINDOW_END)[0]!
-    const anchor = suffix.match(
-      /^\s+(?:of|from)\s+(?:the\s+)?(?:date\s+of\s+(?:(?:this|the)\s+)?notice|issue date|date of issue|(?:date\s+of\s+)?(?:receipt|service))\b/i
-    )
-    const count = match[1]!.toLowerCase()
-    return {
-      days: count === 'thirty' ? 30 : count === 'fifteen' ? 15 : Number(count),
-      phrase: (match[0] + (anchor?.[0] ?? '')).trim(),
-      response: RESPONSE_ACTION.test(clause),
-    }
-  })
-  const responses = windows.filter(window => window.response)
-  if (responses.length === 1) return responses[0]
-  if (responses.length === 0 && windows.length === 1) return windows[0]
-  return undefined
-}
 function detectIdentifiers(text: string) {
   const gstinMatch = text.match(GSTIN_REGEX)
   const dinMatch = text.match(DIN_REGEX)
@@ -193,36 +165,6 @@ function detectIdentifiers(text: string) {
     detectedDinOrRef: dinMatch?.[1] ?? null,
     ...detectDates(text),
   }
-}
-
-function detectDates(text: string) {
-  const detectedDates = Array.from(
-    text.matchAll(/\b(?:\d{4}[/-]\d{1,2}[/-]\d{1,2}|\d{1,2}[/-]\d{1,2}[/-]\d{4})\b/g)
-  ).map(m => m[0])
-  const serviceDateMatch = text.match(
-    /(?:served on|date of service|service date)[\s:]+((?:\d{4}[/-]\d{1,2}[/-]\d{1,2}|\d{1,2}[/-]\d{1,2}[/-]\d{4}))(?!\d)/i
-  )
-  const explicitDeadlineMatch = text.match(
-    /(?:reply (?:on or )?before|reply deadline|reply due date|furnish reply by)[\s:]+((?:\d{4}[/-]\d{1,2}[/-]\d{1,2}|\d{1,2}[/-]\d{1,2}[/-]\d{4}))(?!\d)/i
-  )
-  const window = selectReplyWindow(text)
-  const deadlinePhrase = explicitDeadlineMatch?.[0] ?? window?.phrase ?? null
-  return {
-    replyDaysAllowed: window?.days ?? null,
-    deadlinePhrase,
-    issueDate: extractIssueDate(text),
-    detectedDates,
-    detectedServiceDate: serviceDateMatch?.[1] ?? null,
-    detectedExplicitDeadline: explicitDeadlineMatch?.[1] ?? null,
-    isReceiptBased: /\b(?:receipt|service)\b/i.test(deadlinePhrase ?? ''),
-  }
-}
-function extractIssueDate(text: string) {
-  return (
-    text.match(
-      /(?:^|\n)\s*(?:notice date|date of issue|date)\s*:\s*(\d{1,4}[/-]\d{1,2}[/-]\d{1,4})/i
-    )?.[1] ?? null
-  )
 }
 
 /**

@@ -115,6 +115,8 @@ export class AiOrchestrator {
       deadlinePhrase: r.deadlinePhrase,
       replyDaysAllowed: r.replyDaysAllowed,
       isReceiptBased: r.isReceiptBased,
+      hasConflictingDeadlines: r.hasConflictingDeadlines,
+      hasInvalidDeadlineDate: r.hasInvalidDeadlineDate,
       documentsRequested: r.details.documents ? [r.details.documents] : [],
       suggestedDocuments: getSuggestedDocuments(r.detectedNoticeType),
       statedGrounds: r.details.grounds ? [r.details.grounds] : [],
@@ -205,9 +207,18 @@ export class AiOrchestrator {
         uncertain: 'শেষ তারিখ অনিশ্চিত',
       },
     }
+    const conflictNote =
+      notice.hasConflictingDeadlines || resolved?.reason === 'conflicting_deadlines'
+        ? {
+            en: '\nMultiple reply deadlines found. Please verify the applicable date on your notice or consult your CA.',
+            hi: '\nनोटिस में एक से अधिक उत्तर तिथियाँ मिली हैं। कृपया अपने नोटिस पर लागू तिथि सत्यापित करें या अपने CA से परामर्श लें।',
+            bn: '\nনোটিশে একাধিক জবাবের তারিখ পাওয়া গেছে। অনুগ্রহ করে আপনার নোটিশে প্রযোজ্য তারিখ যাচাই করুন অথবা আপনার CA-র সাথে পরামর্শ করুন।',
+          }[language]
+        : ''
     const deadlineNote =
       buildDeadlineNote(notice, language) +
-      (resolved ? '\n' + labels[language][resolved.status] + ': ' + (resolved.date ?? '—') : '')
+      (resolved ? '\n' + labels[language][resolved.status] + ': ' + (resolved.date ?? '—') : '') +
+      conflictNote
 
     if (language === 'hi') {
       return `यह नोटिस ${getNoticeTypeDesc(notice.noticeType, 'hi')} के संबंध में जारी किया गया है। विभाग ने कुल ${amount} की मांग की है। आधिकारिक प्रावधानों के अनुसार कृपया नियत समय सीमा में अपना विधिवत उत्तर प्रस्तुत करें।${deadlineNote}\n\nसमीक्षा एवं कानूनी प्रावधान:\n• ${plainCitations || citationsSummary}`

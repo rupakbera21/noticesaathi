@@ -47,10 +47,10 @@ function ReceiptHeader({
         </div>
         {isUncertain ? (
           <div
-            className="rounded-full px-3.5 py-1 text-xs font-semibold tracking-wide bg-slate-100 text-slate-700 border border-slate-300 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-600"
+            className="max-w-full rounded-2xl px-3.5 py-1.5 text-xs font-semibold tracking-wide whitespace-normal break-words bg-slate-100 text-slate-700 border border-slate-300 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-600"
             data-testid="deadline-badge-uncertain"
           >
-            Check the deadline on your notice
+            {deadline.message || 'Check the deadline on your notice'}
           </div>
         ) : (
           <div

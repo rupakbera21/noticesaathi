@@ -1,0 +1,163 @@
+import { parseDateIST } from '../../domain/dates'
+
+const DATE_LIT =
+  '(?:\\d{4}[/-]\\d{1,2}[/-]\\d{1,2}|\\d{1,2}[/-]\\d{1,2}[/-]\\d{4}|\\d{1,2}\\s+(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\\s+\\d{4})'
+
+const REPLY_WINDOW_REGEX =
+  /\b(?:within(?:\s+(?:a|the)\s+period\s+of)?|period\s+of)\s+(\d{1,2}|thirty|fifteen)\s+days\b/gi
+const RESPONSE_ACTION =
+  /\b(?:reply|respond|show\s+cause|(?:furnish|submit|file|provide)\s+(?:(?:an?|the|your|said|such|written|formal|final|preliminary|detailed|complete)\s+)*(?:explanation|response|reply|submission|return))\b/i
+const WINDOW_END = /[;!?\r\n]|\.(?=\s|$)/
+
+function toIsoKey(raw: string): string | null {
+  try {
+    const dt = parseDateIST(raw)
+    const y = dt.getUTCFullYear()
+    const m = String(dt.getUTCMonth() + 1).padStart(2, '0')
+    const d = String(dt.getUTCDate()).padStart(2, '0')
+    return `${y}-${m}-${d}`
+  } catch {
+    return null
+  }
+}
+
+function selectReplyWindow(text: string): {
+  window?: { days: number; phrase: string; anchor: 'receipt' | 'issue' | 'none' }
+  hasConflict: boolean
+} {
+  const matches = Array.from(text.matchAll(REPLY_WINDOW_REGEX))
+  const windows = matches.map((match, index) => {
+    const start = match.index!
+    const end = start + match[0].length
+    const previous = matches[index - 1]
+    const contextStart = previous ? previous.index! + previous[0].length : 0
+    const clause = text.slice(contextStart, start).split(WINDOW_END).at(-1) ?? ''
+    const nextStart = matches[index + 1]?.index ?? text.length
+    const suffix = text.slice(end, Math.min(end + 120, nextStart)).split(WINDOW_END)[0]!
+    const anchorMatch = suffix.match(
+      /^\s+(?:of|from)\s+(?:the\s+)?(?:date\s+of\s+(?:(?:this|the)\s+)?notice|issue date|date of issue|(?:date\s+of\s+)?(?:receipt|service))\b/i
+    )
+    const phrase = (match[0] + (anchorMatch?.[0] ?? '')).trim()
+    const count = match[1]!.toLowerCase()
+    const days = count === 'thirty' ? 30 : count === 'fifteen' ? 15 : Number(count)
+    const anchor: 'receipt' | 'issue' | 'none' = /\b(?:receipt|service)\b/i.test(phrase)
+      ? 'receipt'
+      : /\b(?:notice|issue)\b/i.test(phrase)
+        ? 'issue'
+        : 'none'
+    return { days, phrase, anchor, response: RESPONSE_ACTION.test(clause) }
+  })
+
+  const candidates = windows.some(w => w.response) ? windows.filter(w => w.response) : windows
+  if (candidates.length === 0) return { hasConflict: false }
+
+  const unique = new Map<string, (typeof candidates)[0]>()
+  for (const w of candidates) {
+    const key = `${w.days}:${w.anchor}`
+    if (!unique.has(key)) unique.set(key, w)
+  }
+  if (unique.size > 1) return { hasConflict: true }
+  return { window: Array.from(unique.values())[0], hasConflict: false }
+}
+
+function extractExplicitReplyCandidates(text: string) {
+  const directPattern = new RegExp(
+    `(?:reply\\s+(?:on\\s+or\\s+)?before|reply\\s+deadline|reply\\s+due\\s+date|furnish\\s+(?:your\\s+)?(?:explanation|reply|response|submission)\\s+(?:on\\s+or\\s+)?by|submit\\s+(?:your\\s+)?(?:reply|response|explanation)\\s+(?:on\\s+or\\s+)?(?:by|before)|response\\s+due\\s+(?:on\\s+or\\s+)?by|last\\s+date\\s+(?:for|to)\\s+(?:reply|submission|response)|show\\s+cause\\s+(?:on\\s+or\\s+)?by)[\\s:,-]+(${DATE_LIT})(?!\\d)`,
+    'gi'
+  )
+  const extensionPattern = new RegExp(
+    `(?:previous|earlier|original)?\\s*(?:reply\\s+)?(?:deadline|due\\s+date)(?:\\s+of\\s+${DATE_LIT})?\\s+(?:is|was|has\\s+been)\\s+(?:hereby\\s+)?(?:extended|revised|corrected|postponed|rescheduled)\\s+(?:to|till|until)\\s+(${DATE_LIT})(?!\\d)`,
+    'gi'
+  )
+
+  const candidates: Array<{ raw: string; phrase: string; iso: string | null; isExtension: boolean }> = []
+
+  for (const m of text.matchAll(extensionPattern)) {
+    const raw = m[1]!
+    candidates.push({ raw, phrase: m[0].trim(), iso: toIsoKey(raw), isExtension: true })
+  }
+
+  for (const m of text.matchAll(directPattern)) {
+    const idx = m.index!
+    const prefix = text.slice(Math.max(0, idx - 32), idx)
+    const suffix = text.slice(idx + m[0].length, Math.min(text.length, idx + m[0].length + 60))
+    const isSuperseded =
+      /\b(?:previous|earlier|original|erstwhile)\s*$/i.test(prefix) ||
+      /^\s*(?:is|was|has\s+been)\s+(?:hereby\s+)?(?:extended|revised|superseded|postponed|rescheduled)\s+(?:to|till|until)\b/i.test(
+        suffix
+      )
+    if (isSuperseded) continue
+    const raw = m[1]!
+    candidates.push({ raw, phrase: m[0].trim(), iso: toIsoKey(raw), isExtension: false })
+  }
+
+  const extensions = candidates.filter(c => c.isExtension)
+  const active = extensions.length > 0 ? extensions : candidates
+
+  const hasInvalid = active.some(c => c.iso === null)
+  const uniqueValid = new Map<string, { raw: string; phrase: string }>()
+  for (const c of active) {
+    if (c.iso && !uniqueValid.has(c.iso)) {
+      uniqueValid.set(c.iso, { raw: c.raw, phrase: c.phrase })
+    }
+  }
+
+  const hasConflict = uniqueValid.size > 1
+  const single = !hasConflict && !hasInvalid && uniqueValid.size === 1
+    ? Array.from(uniqueValid.values())[0]
+    : undefined
+
+  return {
+    detectedExplicitDeadline: single?.raw ?? null,
+    explicitPhrase: single?.phrase ?? null,
+    hasExplicitConflict: hasConflict,
+    hasInvalidDeadlineDate: hasInvalid,
+  }
+}
+
+export function extractIssueDate(text: string): string | null {
+  const pattern = new RegExp(
+    `(?:^|\\n|\\|)\\s*(?:notice date|date of issue|dated|date)\\s*(?::|-|[ \\t]+)\\s*(${DATE_LIT})(?!\\d)`,
+    'i'
+  )
+  return text.match(pattern)?.[1] ?? null
+}
+
+export function detectDates(text: string) {
+  const allDatesRegex = new RegExp(`\\b${DATE_LIT}\\b`, 'gi')
+  const detectedDates = Array.from(text.matchAll(allDatesRegex)).map(m => m[0])
+
+  const servicePattern = new RegExp(
+    `(?:served on|date of service|service date)[\\s:]+(${DATE_LIT})(?!\\d)`,
+    'gi'
+  )
+  const serviceMatches = Array.from(text.matchAll(servicePattern)).map(m => m[1]!)
+  const uniqueService = new Map<string, string>()
+  for (const s of serviceMatches) {
+    const iso = toIsoKey(s)
+    if (iso && !uniqueService.has(iso)) uniqueService.set(iso, s)
+  }
+  const hasServiceConflict = uniqueService.size > 1
+  const detectedServiceDate =
+    !hasServiceConflict && uniqueService.size === 1 ? Array.from(uniqueService.values())[0]! : null
+
+  const explicit = extractExplicitReplyCandidates(text)
+  const { window, hasConflict: hasWindowConflict } = selectReplyWindow(text)
+
+  const hasConflictingDeadlines =
+    explicit.hasExplicitConflict || hasWindowConflict || hasServiceConflict
+
+  const deadlinePhrase = explicit.explicitPhrase ?? window?.phrase ?? null
+
+  return {
+    replyDaysAllowed: hasWindowConflict ? null : (window?.days ?? null),
+    deadlinePhrase,
+    issueDate: extractIssueDate(text),
+    detectedDates,
+    detectedServiceDate,
+    detectedExplicitDeadline: explicit.detectedExplicitDeadline,
+    isReceiptBased: /\b(?:receipt|service)\b/i.test(deadlinePhrase ?? ''),
+    hasConflictingDeadlines,
+    hasInvalidDeadlineDate: explicit.hasInvalidDeadlineDate,
+  }
+}

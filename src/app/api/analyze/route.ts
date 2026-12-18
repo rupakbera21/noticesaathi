@@ -5,7 +5,7 @@ import { AiOrchestrator, type OrchestrationResult } from '@/services/ai/orchestr
 import { RetrievalEngine } from '@/services/retrieval/retrievalEngine'
 import { evaluateEscalation } from '@/domain/escalation'
 import { checkTotalsConsistency } from '@/domain/totals'
-import { resolveNoticeDeadline } from '@/domain/dates'
+import { resolveAnalysisDeadline } from '@/domain/dates'
 import { createSourceCheckToken } from '@/features/official-sources/analysisToken'
 import { KbChunk } from '@/schemas/kb'
 import chunksData from '../../../../data/kb/chunks.json'
@@ -88,14 +88,13 @@ async function analysisResponse(orchResult: OrchestrationResult, language: strin
   )
   // Keep the explanation and draft aligned with the window actually being resolved.
   n.isReceiptBased = receiptAnchor && !issueAnchor
-  const deadline = resolveNoticeDeadline({
-    ...n,
-    noticeDate: issueAnchor && !receiptAnchor ? n.noticeDate : null,
-    serviceDate: receiptAnchor && !issueAnchor ? n.serviceDate : null,
-    isReceiptBased: receiptAnchor,
-  })
+  const deadline = resolveAnalysisDeadline(n)
 
-  orchResult.notice.resolvedDeadline = { status: deadline.status, date: deadline.formattedDate }
+  orchResult.notice.resolvedDeadline = {
+    status: deadline.status,
+    date: deadline.formattedDate,
+    reason: deadline.reason,
+  }
   const escalation = evaluateEscalation(orchResult.notice)
   const totals = checkTotalsConsistency({
     taxDemand: orchResult.notice.taxDemand,

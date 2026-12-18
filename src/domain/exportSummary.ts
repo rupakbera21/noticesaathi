@@ -1,5 +1,5 @@
 import { ExtractedNotice } from '@/schemas/notice'
-import { resolveNoticeDeadline } from './dates'
+import { resolveAnalysisDeadline } from './dates'
 import type {
   DeadlineSnapshot,
   ExportAmountRow,
@@ -134,7 +134,7 @@ export function resolveReviewedDeadline(
     return { ...originalDeadline, status }
   }
 
-  const resolved = resolveNoticeDeadline({
+  const resolved = resolveAnalysisDeadline({
     ...notice,
     noticeDate: editedNotice || null,
     serviceDate: editedService || null,
@@ -169,12 +169,18 @@ export function buildDeadlineUncertainties(
 ): string[] {
   const notes: string[] = []
   if (deadline.status === 'uncertain' || !deadline.formattedDate) {
-    const missingReceipt = notice.isReceiptBased && !personalDetails.serviceDate.trim()
-    notes.push(
-      missingReceipt
-        ? `Reply window (${notice.replyDaysAllowed ?? 'unspecified'} days) runs from the date of receipt/service, which is not recorded on the notice. Do not assume a deadline from the notice issue date; verify the actual portal/postal receipt date.`
-        : 'Reply deadline could not be established with certainty from the extracted dates. Verify the due date directly on the original notice and GST portal.'
-    )
+    if (notice.hasConflictingDeadlines || deadline.message?.includes('Multiple reply deadlines')) {
+      notes.push(
+        'Multiple reply deadlines found. Please verify the applicable date on your notice or consult your CA.'
+      )
+    } else {
+      const missingReceipt = notice.isReceiptBased && !personalDetails.serviceDate.trim()
+      notes.push(
+        missingReceipt
+          ? `Reply window (${notice.replyDaysAllowed ?? 'unspecified'} days) runs from the date of receipt/service, which is not recorded on the notice. Do not assume a deadline from the notice issue date; verify the actual portal/postal receipt date.`
+          : 'Reply deadline could not be established with certainty from the extracted dates. Verify the due date directly on the original notice and GST portal.'
+      )
+    }
   } else if (deadline.status === 'derived') {
     const anchor = personalDetails.serviceDate.trim() ? 'date of receipt/service' : 'notice date'
     notes.push(

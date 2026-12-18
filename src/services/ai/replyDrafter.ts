@@ -49,8 +49,14 @@ export class ReplyDrafter {
 
 function deadlineLine(notice: ExtractedNotice) {
   const deadline = notice.resolvedDeadline
+  if (notice.hasConflictingDeadlines || deadline?.reason === 'conflicting_deadlines') {
+    return 'Reply deadline: uncertain — multiple reply deadlines found; verify the applicable date on the original notice or consult your CA.'
+  }
   if (!deadline && notice.replyDeadlineDate)
     return 'Reply deadline: uncertain; reported date: ' + notice.replyDeadlineDate
+  if (deadline?.status === 'uncertain') {
+    return 'Reply deadline: uncertain — verify against original notice.'
+  }
   return (
     'Reply deadline: ' +
     (deadline?.status ?? 'uncertain') +
