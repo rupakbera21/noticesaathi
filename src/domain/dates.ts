@@ -201,6 +201,49 @@ function resolveDerivedDeadline(
  * - 'derived': Stated reply window (e.g. 30 days) from date of service or notice date.
  * - 'uncertain': Missing dates or windows, conflicting data, or invalid dates; prompts user to check the notice.
  */
+function explicitConflictsWithDerived(
+  notice: {
+    noticeDate?: string | null
+    serviceDate?: string | null
+    replyDaysAllowed?: number | null
+    isReceiptBased?: boolean
+  },
+  explicitDate: Date,
+  clock: () => Date
+): boolean {
+  if (!notice.replyDaysAllowed || notice.replyDaysAllowed <= 0) return false
+  const anchorStr = notice.isReceiptBased ? notice.serviceDate : notice.serviceDate || notice.noticeDate
+  if (!anchorStr) return false
+  const derived = resolveDerivedDeadline(anchorStr, notice.replyDaysAllowed, clock)
+  return Boolean(derived?.deadlineDate && daysBetweenIST(explicitDate, derived.deadlineDate) !== 0)
+}
+
+function resolveExplicitBranch(
+  notice: Parameters<typeof resolveNoticeDeadline>[0],
+  clock: () => Date
+): DeadlineResolution {
+  const explicit = resolveExplicitDeadline(notice.replyDeadlineDate!, clock)
+  if (!explicit || !explicit.deadlineDate) return uncertainResolution('invalid_date')
+  if (explicitConflictsWithDerived(notice, explicit.deadlineDate, clock)) {
+    return uncertainResolution('conflicting_deadlines', CONFLICTING_DEADLINE_MESSAGE)
+  }
+  return explicit
+}
+
+function resolveDerivedBranch(
+  notice: Parameters<typeof resolveNoticeDeadline>[0],
+  clock: () => Date
+): DeadlineResolution {
+  const startDateStr = notice.serviceDate || (!notice.isReceiptBased ? notice.noticeDate : null)
+  if (startDateStr && notice.replyDaysAllowed && notice.replyDaysAllowed > 0) {
+    return (
+      resolveDerivedDeadline(startDateStr, notice.replyDaysAllowed, clock) ??
+      uncertainResolution('missing_dates')
+    )
+  }
+  return uncertainResolution('missing_dates')
+}
+
 export function resolveNoticeDeadline(
   notice: {
     noticeDate?: string | null
@@ -216,46 +259,10 @@ export function resolveNoticeDeadline(
   if (notice.hasConflictingDeadlines) {
     return uncertainResolution('conflicting_deadlines', CONFLICTING_DEADLINE_MESSAGE)
   }
-
-  if (notice.replyDeadlineDate) {
-    const explicit = resolveExplicitDeadline(notice.replyDeadlineDate, clock)
-    if (!explicit) {
-      return uncertainResolution('invalid_date')
-    }
-    // If a derived deadline also applies, verify they do not materially conflict.
-    if (notice.replyDaysAllowed && notice.replyDaysAllowed > 0) {
-      const anchorStr = notice.isReceiptBased
-        ? notice.serviceDate
-        : notice.serviceDate || notice.noticeDate
-      if (anchorStr) {
-        const derived = resolveDerivedDeadline(anchorStr, notice.replyDaysAllowed, clock)
-        if (
-          derived?.deadlineDate &&
-          explicit.deadlineDate &&
-          daysBetweenIST(explicit.deadlineDate, derived.deadlineDate) !== 0
-        ) {
-          return uncertainResolution('conflicting_deadlines', CONFLICTING_DEADLINE_MESSAGE)
-        }
-      }
-    }
-    return explicit
-  }
-
-  if (notice.hasInvalidDeadlineDate) {
-    return uncertainResolution('invalid_date')
-  }
-
-  if (notice.isReceiptBased && !notice.serviceDate) {
-    return uncertainResolution('missing_service_date')
-  }
-
-  const startDateStr = notice.serviceDate || (!notice.isReceiptBased ? notice.noticeDate : null)
-  if (startDateStr && notice.replyDaysAllowed && notice.replyDaysAllowed > 0) {
-    const derived = resolveDerivedDeadline(startDateStr, notice.replyDaysAllowed, clock)
-    if (derived) return derived
-  }
-
-  return uncertainResolution('missing_dates')
+  if (notice.replyDeadlineDate) return resolveExplicitBranch(notice, clock)
+  if (notice.hasInvalidDeadlineDate) return uncertainResolution('invalid_date')
+  if (notice.isReceiptBased && !notice.serviceDate) return uncertainResolution('missing_service_date')
+  return resolveDerivedBranch(notice, clock)
 }
 
 /**

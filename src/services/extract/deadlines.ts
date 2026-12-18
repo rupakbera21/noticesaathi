@@ -60,58 +60,81 @@ function selectReplyWindow(text: string): {
   return { window: Array.from(unique.values())[0], hasConflict: false }
 }
 
-function extractExplicitReplyCandidates(text: string) {
+function collectDirectMatches(text: string) {
   const directPattern = new RegExp(
     `(?:reply\\s+(?:on\\s+or\\s+)?before|reply\\s+deadline|reply\\s+due\\s+date|furnish\\s+(?:your\\s+)?(?:explanation|reply|response|submission)\\s+(?:on\\s+or\\s+)?by|submit\\s+(?:your\\s+)?(?:reply|response|explanation)\\s+(?:on\\s+or\\s+)?(?:by|before)|response\\s+due\\s+(?:on\\s+or\\s+)?by|last\\s+date\\s+(?:for|to)\\s+(?:reply|submission|response)|show\\s+cause\\s+(?:on\\s+or\\s+)?by)[\\s:,-]+(${DATE_LIT})(?!\\d)`,
     'gi'
   )
-  const extensionPattern = new RegExp(
-    `(?:previous|earlier|original)?\\s*(?:reply\\s+)?(?:deadline|due\\s+date)(?:\\s+of\\s+${DATE_LIT})?\\s+(?:is|was|has\\s+been)\\s+(?:hereby\\s+)?(?:extended|revised|corrected|postponed|rescheduled)\\s+(?:to|till|until)\\s+(${DATE_LIT})(?!\\d)`,
-    'gi'
-  )
-
-  const candidates: Array<{ raw: string; phrase: string; iso: string | null; isExtension: boolean }> = []
-
-  for (const m of text.matchAll(extensionPattern)) {
-    const raw = m[1]!
-    candidates.push({ raw, phrase: m[0].trim(), iso: toIsoKey(raw), isExtension: true })
-  }
-
+  const out: Array<{ raw: string; phrase: string; iso: string | null; isExtension: boolean }> = []
   for (const m of text.matchAll(directPattern)) {
     const idx = m.index!
     const prefix = text.slice(Math.max(0, idx - 32), idx)
     const suffix = text.slice(idx + m[0].length, Math.min(text.length, idx + m[0].length + 60))
-    const isSuperseded =
+    const superseded =
       /\b(?:previous|earlier|original|erstwhile)\s*$/i.test(prefix) ||
       /^\s*(?:is|was|has\s+been)\s+(?:hereby\s+)?(?:extended|revised|superseded|postponed|rescheduled)\s+(?:to|till|until)\b/i.test(
         suffix
       )
-    if (isSuperseded) continue
-    const raw = m[1]!
-    candidates.push({ raw, phrase: m[0].trim(), iso: toIsoKey(raw), isExtension: false })
+    if (!superseded) {
+      out.push({ raw: m[1]!, phrase: m[0].trim(), iso: toIsoKey(m[1]!), isExtension: false })
+    }
   }
+  return out
+}
 
-  const extensions = candidates.filter(c => c.isExtension)
-  const active = extensions.length > 0 ? extensions : candidates
-
+function summarizeExplicitCandidates(
+  active: Array<{ raw: string; phrase: string; iso: string | null }>
+) {
   const hasInvalid = active.some(c => c.iso === null)
   const uniqueValid = new Map<string, { raw: string; phrase: string }>()
   for (const c of active) {
-    if (c.iso && !uniqueValid.has(c.iso)) {
-      uniqueValid.set(c.iso, { raw: c.raw, phrase: c.phrase })
-    }
+    if (c.iso && !uniqueValid.has(c.iso)) uniqueValid.set(c.iso, { raw: c.raw, phrase: c.phrase })
   }
-
   const hasConflict = uniqueValid.size > 1
-  const single = !hasConflict && !hasInvalid && uniqueValid.size === 1
-    ? Array.from(uniqueValid.values())[0]
-    : undefined
-
+  const single =
+    !hasConflict && !hasInvalid && uniqueValid.size === 1
+      ? Array.from(uniqueValid.values())[0]
+      : undefined
   return {
     detectedExplicitDeadline: single?.raw ?? null,
-    explicitPhrase: single?.phrase ?? null,
+    explicitPhrase: single?.phrase ?? (active.length === 1 ? active[0]!.phrase : null),
     hasExplicitConflict: hasConflict,
     hasInvalidDeadlineDate: hasInvalid,
+  }
+}
+
+function extractExplicitReplyCandidates(text: string) {
+  const extensionPattern = new RegExp(
+    `(?:previous|earlier|original)?\\s*(?:reply\\s+)?(?:deadline|due\\s+date)(?:\\s+of\\s+${DATE_LIT})?\\s+(?:is|was|has\\s+been)\\s+(?:hereby\\s+)?(?:extended|revised|corrected|postponed|rescheduled)\\s+(?:to|till|until)\\s+(${DATE_LIT})(?!\\d)`,
+    'gi'
+  )
+  const extensions = Array.from(text.matchAll(extensionPattern), m => ({
+    raw: m[1]!,
+    phrase: m[0].trim(),
+    iso: toIsoKey(m[1]!),
+    isExtension: true,
+  }))
+  const active = extensions.length > 0 ? extensions : collectDirectMatches(text)
+  return summarizeExplicitCandidates(active)
+}
+
+function dedupeServiceDates(text: string) {
+  const servicePattern = new RegExp(
+    `(?:served on|date of service|service date)[\\s:]+(${DATE_LIT})(?!\\d)`,
+    'gi'
+  )
+  const uniqueService = new Map<string, string>()
+  for (const m of text.matchAll(servicePattern)) {
+    const iso = toIsoKey(m[1]!)
+    if (iso && !uniqueService.has(iso)) uniqueService.set(iso, m[1]!)
+  }
+  const hasServiceConflict = uniqueService.size > 1
+  return {
+    hasServiceConflict,
+    detectedServiceDate:
+      !hasServiceConflict && uniqueService.size === 1
+        ? Array.from(uniqueService.values())[0]!
+        : null,
   }
 }
 
@@ -126,27 +149,12 @@ export function extractIssueDate(text: string): string | null {
 export function detectDates(text: string) {
   const allDatesRegex = new RegExp(`\\b${DATE_LIT}\\b`, 'gi')
   const detectedDates = Array.from(text.matchAll(allDatesRegex)).map(m => m[0])
-
-  const servicePattern = new RegExp(
-    `(?:served on|date of service|service date)[\\s:]+(${DATE_LIT})(?!\\d)`,
-    'gi'
-  )
-  const serviceMatches = Array.from(text.matchAll(servicePattern)).map(m => m[1]!)
-  const uniqueService = new Map<string, string>()
-  for (const s of serviceMatches) {
-    const iso = toIsoKey(s)
-    if (iso && !uniqueService.has(iso)) uniqueService.set(iso, s)
-  }
-  const hasServiceConflict = uniqueService.size > 1
-  const detectedServiceDate =
-    !hasServiceConflict && uniqueService.size === 1 ? Array.from(uniqueService.values())[0]! : null
-
+  const { hasServiceConflict, detectedServiceDate } = dedupeServiceDates(text)
   const explicit = extractExplicitReplyCandidates(text)
   const { window, hasConflict: hasWindowConflict } = selectReplyWindow(text)
 
   const hasConflictingDeadlines =
     explicit.hasExplicitConflict || hasWindowConflict || hasServiceConflict
-
   const deadlinePhrase = explicit.explicitPhrase ?? window?.phrase ?? null
 
   return {

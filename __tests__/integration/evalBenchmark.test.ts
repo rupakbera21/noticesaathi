@@ -79,6 +79,56 @@ function evaluateSingleNotice(item: SyntheticEvalItem, orchestrator: AiOrchestra
 }
 void evaluateSingleNotice
 
+function scoreMissingVsZero(
+  finPairs: Array<[number | null | undefined, number | null | undefined]>
+) {
+  let mvzMatched = 0
+  let mvzTotal = 0
+  for (const [ext, gold] of finPairs) {
+    if (gold === null || gold === 0) {
+      mvzTotal++
+      if ((gold === null && (ext === null || ext === undefined)) || (gold === 0 && ext === 0)) {
+        mvzMatched++
+      }
+    }
+  }
+  return { mvzMatched, mvzTotal }
+}
+
+function scoreDeadline(
+  item: SyntheticEvalItem,
+  deadline: ReturnType<typeof resolveAnalysisDeadline>
+) {
+  const goldDeadline =
+    item.goldLabels.deadlineStatus !== undefined
+      ? {
+          status: item.goldLabels.deadlineStatus,
+          date: item.goldLabels.replyDeadlineDate ?? null,
+          conflict: Boolean(item.goldLabels.conflictingDeadlines),
+        }
+      : LEGACY_DEADLINE_GOLD[item.id] ?? { status: 'uncertain' as const, date: null, conflict: false }
+
+  const extractedIsoDate = toIsoDate(deadline.formattedDate)
+  return {
+    extractedDeadlineStatus: deadline.status,
+    extractedDeadlineDate: extractedIsoDate,
+    goldDeadlineStatus: goldDeadline.status,
+    goldDeadlineDate: goldDeadline.date,
+    isDeadlineStatusMatch: deadline.status === goldDeadline.status,
+    isExplicitDeadlineMatch:
+      goldDeadline.status === 'explicit'
+        ? deadline.status === 'explicit' && extractedIsoDate === goldDeadline.date
+        : null,
+    isDerivedDeadlineMatch:
+      goldDeadline.status === 'derived'
+        ? deadline.status === 'derived' && extractedIsoDate === goldDeadline.date
+        : null,
+    isConflictDetected: goldDeadline.conflict ? deadline.status === 'uncertain' : null,
+    isFalseConfidentDeadline:
+      goldDeadline.status === 'uncertain' && deadline.status !== 'uncertain',
+  }
+}
+
 async function evaluateItem(item: SyntheticEvalItem, orchestrator: AiOrchestrator) {
   const orch = await orchestrator.extractNoticeFacts(item.rawText)
   const n = orch.notice
@@ -90,94 +140,40 @@ async function evaluateItem(item: SyntheticEvalItem, orchestrator: AiOrchestrato
   }
 
   const escalation = evaluateEscalation(n)
-
-  const goldDeadline =
-    item.goldLabels.deadlineStatus !== undefined
-      ? {
-          status: item.goldLabels.deadlineStatus,
-          date: item.goldLabels.replyDeadlineDate ?? null,
-          conflict: Boolean(item.goldLabels.conflictingDeadlines),
-        }
-      : LEGACY_DEADLINE_GOLD[item.id] ?? { status: 'uncertain' as const, date: null, conflict: false }
-
-  const extractedIsoDate = toIsoDate(deadline.formattedDate)
-
-  const isTypeMatch = n.noticeType === item.goldLabels.noticeType
-  const isTaxMatch = amountMatch(n.taxDemand, item.goldLabels.taxDemand)
-  const isInterestMatch = amountMatch(n.interestDemand, item.goldLabels.interestDemand)
-  const isPenaltyMatch = amountMatch(n.penaltyDemand, item.goldLabels.penaltyDemand)
-  const isOtherMatch = amountMatch(n.otherDemand, item.goldLabels.otherDemand)
-  const isTotalMatch = amountMatch(n.totalStatedDemand, item.goldLabels.totalDemand)
-
-  // Missing-vs-zero checks across all 5 financial fields
-  const finPairs: Array<[number | null | undefined, number | null | undefined]> = [
+  const { mvzMatched, mvzTotal } = scoreMissingVsZero([
     [n.taxDemand, item.goldLabels.taxDemand],
     [n.interestDemand, item.goldLabels.interestDemand],
     [n.penaltyDemand, item.goldLabels.penaltyDemand],
     [n.otherDemand, item.goldLabels.otherDemand],
     [n.totalStatedDemand, item.goldLabels.totalDemand],
-  ]
-  let mvzMatched = 0
-  let mvzTotal = 0
-  for (const [ext, gold] of finPairs) {
-    if (gold === null || gold === 0) {
-      mvzTotal++
-      if ((gold === null && (ext === null || ext === undefined)) || (gold === 0 && ext === 0)) {
-        mvzMatched++
-      }
-    }
-  }
+  ])
 
-  const isEscalationMatch = escalation.shouldEscalate === item.goldLabels.shouldEscalateToCA
   const foundInGold = item.goldLabels.sectionsCited.filter(s => n.sectionsCited.includes(s)).length
-  const extraCitations = n.sectionsCited.filter(s => !item.goldLabels.sectionsCited.includes(s)).length
-
-  const isDeadlineStatusMatch = deadline.status === goldDeadline.status
-  const isExplicitDeadlineMatch =
-    goldDeadline.status === 'explicit'
-      ? deadline.status === 'explicit' && extractedIsoDate === goldDeadline.date
-      : null
-  const isDerivedDeadlineMatch =
-    goldDeadline.status === 'derived'
-      ? deadline.status === 'derived' && extractedIsoDate === goldDeadline.date
-      : null
-  const isConflictDetected = goldDeadline.conflict ? deadline.status === 'uncertain' : null
-  const isFalseConfidentDeadline =
-    goldDeadline.status === 'uncertain' && deadline.status !== 'uncertain'
-
   return {
     id: item.id,
     title: item.title,
     split: item.split ?? 'legacy',
     noticeType: item.goldLabels.noticeType,
     scenarioTags: item.scenarioTags ?? [],
-    isTypeMatch,
-    isTaxMatch,
-    isInterestMatch,
-    isPenaltyMatch,
-    isOtherMatch,
-    isTotalMatch,
+    isTypeMatch: n.noticeType === item.goldLabels.noticeType,
+    isTaxMatch: amountMatch(n.taxDemand, item.goldLabels.taxDemand),
+    isInterestMatch: amountMatch(n.interestDemand, item.goldLabels.interestDemand),
+    isPenaltyMatch: amountMatch(n.penaltyDemand, item.goldLabels.penaltyDemand),
+    isOtherMatch: amountMatch(n.otherDemand, item.goldLabels.otherDemand),
+    isTotalMatch: amountMatch(n.totalStatedDemand, item.goldLabels.totalDemand),
     mvzMatched,
     mvzTotal,
-    isEscalationMatch,
+    isEscalationMatch: escalation.shouldEscalate === item.goldLabels.shouldEscalateToCA,
     predictedEscalate: escalation.shouldEscalate,
     goldEscalate: item.goldLabels.shouldEscalateToCA,
     groundingScore: orch.grounding.groundingScore,
     foundInGold,
     goldSectionsCount: item.goldLabels.sectionsCited.length,
     extractedSectionsCount: n.sectionsCited.length,
-    extraCitations,
+    extraCitations: n.sectionsCited.length - foundInGold,
     extractedDemand: n.totalStatedDemand,
     goldDemand: item.goldLabels.totalDemand,
-    extractedDeadlineStatus: deadline.status,
-    extractedDeadlineDate: extractedIsoDate,
-    goldDeadlineStatus: goldDeadline.status,
-    goldDeadlineDate: goldDeadline.date,
-    isDeadlineStatusMatch,
-    isExplicitDeadlineMatch,
-    isDerivedDeadlineMatch,
-    isConflictDetected,
-    isFalseConfidentDeadline,
+    ...scoreDeadline(item, deadline),
   }
 }
 
