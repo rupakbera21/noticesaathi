@@ -5,7 +5,6 @@ import { KbChunk } from '@/schemas/kb'
 import { buildMask } from '@/features/privacy/mask'
 import { AiOrchestrator } from '@/services/ai/orchestrator'
 import { evaluateEscalation } from '@/domain/escalation'
-import { checkTotalsConsistency } from '@/domain/totals'
 import { resolveAnalysisDeadline } from '@/domain/dates'
 import { extractWithRules } from '@/services/extract/ruleBasedExtract'
 import { createInitialPersonalDetails, buildExportSummary } from '@/domain/exportSummary'
@@ -237,6 +236,45 @@ const FOCUS_CASES: FocusCase[] = [
   },
 ]
 
+function assertFocusExpected(
+  exp: FocusExpected,
+  inputText: string,
+  raw: ReturnType<typeof extractWithRules>,
+  orch: Awaited<ReturnType<typeof orchestrator.extractNoticeFacts>>,
+  deadline: ReturnType<typeof resolveAnalysisDeadline>,
+  escalation: ReturnType<typeof evaluateEscalation>
+) {
+  const { notice, grounding } = orch
+  const checks: Array<[unknown, unknown]> = [
+    [exp.f, notice.allegationsOfFraudOrWilfulSuppression],
+    [exp.risk, escalation.riskLevel],
+    [exp.escalate, escalation.shouldEscalate],
+    [exp.day, deadline.formattedDate],
+    [exp.status, deadline.status],
+    [exp.left, deadline.remainingDays],
+    [exp.reason, notice.resolvedDeadline?.reason ?? deadline.reason],
+    [exp.total, notice.totalStatedDemand],
+    [exp.source, raw.sources.totalStatedDemand?.status],
+    [exp.ground, grounding.isFullyGrounded],
+    [exp.type, notice.noticeType],
+  ]
+  for (const [expected, actual] of checks) {
+    if (expected !== undefined) expect(actual).toBe(expected)
+  }
+  if (exp.hidden !== undefined) expect(inputText).not.toContain('Neel Traders')
+  if (exp.amts !== undefined) {
+    expect([
+      notice.taxDemand,
+      notice.interestDemand,
+      notice.penaltyDemand,
+      notice.totalStatedDemand,
+    ]).toEqual(exp.amts)
+  }
+  if (exp.unver !== undefined)
+    expect(new Set(grounding.unverifiedCitations)).toEqual(new Set(exp.unver))
+  if (exp.forms !== undefined) expect(new Set(notice.formsCited)).toEqual(new Set(exp.forms))
+}
+
 describe('Appendix A — 30 focused checks (focus/*)', () => {
   test.each(FOCUS_CASES)('$id', async tc => {
     const maskRes = tc.mask ? buildMask(tc.text, DEFAULT_CHOICES) : null
@@ -244,61 +282,10 @@ describe('Appendix A — 30 focused checks (focus/*)', () => {
 
     const raw = extractWithRules(inputText)
     const orch = await orchestrator.extractNoticeFacts(inputText)
-    const notice = orch.notice
-    const deadline = resolveAnalysisDeadline(notice, fixedClock)
-    const escalation = evaluateEscalation(notice)
+    const deadline = resolveAnalysisDeadline(orch.notice, fixedClock)
+    const escalation = evaluateEscalation(orch.notice)
 
-    const exp = tc.expected
-    if (exp.hidden !== undefined) {
-      expect(inputText).not.toContain('Neel Traders')
-    }
-    if (exp.f !== undefined) {
-      expect(notice.allegationsOfFraudOrWilfulSuppression).toBe(exp.f)
-    }
-    if (exp.risk !== undefined) {
-      expect(escalation.riskLevel).toBe(exp.risk)
-    }
-    if (exp.escalate !== undefined) {
-      expect(escalation.shouldEscalate).toBe(exp.escalate)
-    }
-    if (exp.day !== undefined) {
-      expect(deadline.formattedDate).toBe(exp.day)
-    }
-    if (exp.status !== undefined) {
-      expect(deadline.status).toBe(exp.status)
-    }
-    if (exp.left !== undefined) {
-      expect(deadline.remainingDays).toBe(exp.left)
-    }
-    if (exp.reason !== undefined) {
-      expect(notice.resolvedDeadline?.reason ?? deadline.reason).toBe(exp.reason)
-    }
-    if (exp.amts !== undefined) {
-      expect([
-        notice.taxDemand,
-        notice.interestDemand,
-        notice.penaltyDemand,
-        notice.totalStatedDemand,
-      ]).toEqual(exp.amts)
-    }
-    if (exp.total !== undefined) {
-      expect(notice.totalStatedDemand).toBe(exp.total)
-    }
-    if (exp.source !== undefined) {
-      expect(raw.sources.totalStatedDemand?.status).toBe(exp.source)
-    }
-    if (exp.unver !== undefined) {
-      expect(new Set(orch.grounding.unverifiedCitations)).toEqual(new Set(exp.unver))
-    }
-    if (exp.ground !== undefined) {
-      expect(orch.grounding.isFullyGrounded).toBe(exp.ground)
-    }
-    if (exp.type !== undefined) {
-      expect(notice.noticeType).toBe(exp.type)
-    }
-    if (exp.forms !== undefined) {
-      expect(new Set(notice.formsCited)).toEqual(new Set(exp.forms))
-    }
+    assertFocusExpected(tc.expected, inputText, raw, orch, deadline, escalation)
   })
 })
 

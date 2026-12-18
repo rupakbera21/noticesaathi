@@ -219,32 +219,34 @@ function hasAddressAnchorAhead(text: string, from: number, maxLookahead = 3): bo
   return false
 }
 
+function shouldKeepRecipientLine(
+  text: string,
+  from: number,
+  part: string,
+  isAddress: boolean
+): boolean {
+  const trimmed = part.trim()
+  if (!trimmed || LOOKS_LIKE_LABEL.test(part) || STOP_ADDRESS_LINE.test(part)) return false
+  if (!isAddress) return true
+  if (INSTRUCTION_LINE.test(trimmed) || isProseSentence(trimmed)) return false
+  return isLikelyAddressLine(trimmed) || hasAddressAnchorAhead(text, from)
+}
+
 /** Recipient "To," blocks: first line is NAME, subsequent lines with address cues are ADDRESS. */
 function recipientBlockSpans(text: string): Span[] {
   const out: Span[] = []
   const pattern = /(?:^|\n)[ \t]*To[ \t]*[,:][ \t]*\r?\n/gi
   for (const match of text.matchAll(pattern)) {
     let from = match.index + match[0].length
-    let lineIdx = 0
-    while (from < text.length && lineIdx < 5) {
+    for (let lineIdx = 0; from < text.length && lineIdx < 5; lineIdx++) {
       const end = fieldEnd(text, from)
       const fullRaw = text.slice(from, end)
-      const addressPart = lineIdx > 0 ? splitMixedAddressLine(fullRaw) : fullRaw
-      const trimmed = addressPart.trim()
-      if (!trimmed || LOOKS_LIKE_LABEL.test(addressPart) || STOP_ADDRESS_LINE.test(addressPart)) {
-        break
-      }
-      if (lineIdx > 0) {
-        if (INSTRUCTION_LINE.test(trimmed) || isProseSentence(trimmed)) break
-        if (!isLikelyAddressLine(trimmed) && !hasAddressAnchorAhead(text, from)) break
-      }
-      const [a, b] = trimRange(text, from, from + addressPart.length)
-      if (b - a >= 2) {
-        out.push(span(a, b, lineIdx === 0 ? 'NAME' : 'ADDRESS', 'likely'))
-      }
-      if (addressPart.length !== fullRaw.length || end !== lineEnd(text, from)) break
+      const part = lineIdx > 0 ? splitMixedAddressLine(fullRaw) : fullRaw
+      if (!shouldKeepRecipientLine(text, from, part, lineIdx > 0)) break
+      const [a, b] = trimRange(text, from, from + part.length)
+      if (b - a >= 2) out.push(span(a, b, lineIdx === 0 ? 'NAME' : 'ADDRESS', 'likely'))
+      if (part.length !== fullRaw.length || end !== lineEnd(text, from)) break
       from = end + 1
-      lineIdx++
     }
   }
   return out
