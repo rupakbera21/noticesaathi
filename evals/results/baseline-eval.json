@@ -86,26 +86,88 @@
       "total": 223,
       "pct": 99.6
     },
+    "citationBreakdown": {
+      "sections": {
+        "tp": 222,
+        "fp": 1,
+        "fn": 1,
+        "precision": {
+          "matched": 222,
+          "total": 223,
+          "pct": 99.6
+        },
+        "recall": {
+          "matched": 222,
+          "total": 223,
+          "pct": 99.6
+        }
+      },
+      "rules": {
+        "tp": 93,
+        "fp": 5,
+        "fn": 7,
+        "precision": {
+          "matched": 93,
+          "total": 98,
+          "pct": 94.9
+        },
+        "recall": {
+          "matched": 93,
+          "total": 100,
+          "pct": 93
+        }
+      },
+      "forms": {
+        "tp": 130,
+        "fp": 76,
+        "fn": 0,
+        "precision": {
+          "matched": 130,
+          "total": 206,
+          "pct": 63.1
+        },
+        "recall": {
+          "matched": 130,
+          "total": 130,
+          "pct": 100
+        }
+      },
+      "combinedMicro": {
+        "tp": 445,
+        "fp": 82,
+        "fn": 8,
+        "precision": {
+          "matched": 445,
+          "total": 527,
+          "pct": 84.4
+        },
+        "recall": {
+          "matched": 445,
+          "total": 453,
+          "pct": 98.2
+        }
+      }
+    },
     "averageGroundingScorePct": 100,
     "evidenceDecisions": {
-      "correctlySupported": 506,
+      "correctlySupported": 527,
       "correctlyUnverified": 0,
       "falseConfirmations": 0,
       "missedSupported": 0,
       "precision": {
-        "matched": 506,
-        "total": 506,
+        "matched": 527,
+        "total": 527,
         "pct": 100
       },
       "recall": {
-        "matched": 506,
-        "total": 506,
+        "matched": 527,
+        "total": 527,
         "pct": 100
       },
       "noCitationNotices": 0,
       "distinctIdentifiers": {
-        "total": 29,
-        "grounded": 29
+        "total": 30,
+        "grounded": 30
       },
       "byKind": {
         "section": {
@@ -124,8 +186,8 @@
           "pct": 100
         },
         "form": {
-          "matched": 185,
-          "total": 185,
+          "matched": 206,
+          "total": 206,
           "pct": 100
         }
       }
@@ -227,26 +289,88 @@
         "total": 8,
         "pct": 87.5
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 1,
+          "precision": {
+            "matched": 7,
+            "total": 8,
+            "pct": 87.5
+          },
+          "recall": {
+            "matched": 7,
+            "total": 8,
+            "pct": 87.5
+          }
+        },
+        "rules": {
+          "tp": 0,
+          "fp": 5,
+          "fn": 0,
+          "precision": {
+            "matched": 0,
+            "total": 5,
+            "pct": 0
+          },
+          "recall": {
+            "matched": 0,
+            "total": 0,
+            "pct": null
+          }
+        },
+        "forms": {
+          "tp": 0,
+          "fp": 9,
+          "fn": 0,
+          "precision": {
+            "matched": 0,
+            "total": 9,
+            "pct": 0
+          },
+          "recall": {
+            "matched": 0,
+            "total": 0,
+            "pct": null
+          }
+        },
+        "combinedMicro": {
+          "tp": 7,
+          "fp": 15,
+          "fn": 1,
+          "precision": {
+            "matched": 7,
+            "total": 22,
+            "pct": 31.8
+          },
+          "recall": {
+            "matched": 7,
+            "total": 8,
+            "pct": 87.5
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
-        "correctlySupported": 21,
+        "correctlySupported": 22,
         "correctlyUnverified": 0,
         "falseConfirmations": 0,
         "missedSupported": 0,
         "precision": {
-          "matched": 21,
-          "total": 21,
+          "matched": 22,
+          "total": 22,
           "pct": 100
         },
         "recall": {
-          "matched": 21,
-          "total": 21,
+          "matched": 22,
+          "total": 22,
           "pct": 100
         },
         "noCitationNotices": 0,
         "distinctIdentifiers": {
-          "total": 17,
-          "grounded": 17
+          "total": 18,
+          "grounded": 18
         },
         "byKind": {
           "section": {
@@ -265,8 +389,8 @@
             "pct": 100
           },
           "form": {
-            "matched": 8,
-            "total": 8,
+            "matched": 9,
+            "total": 9,
             "pct": 100
           }
         }
@@ -367,26 +491,88 @@
         "total": 171,
         "pct": 100
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 171,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 171,
+            "total": 171,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 171,
+            "total": 171,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 73,
+          "fp": 0,
+          "fn": 7,
+          "precision": {
+            "matched": 73,
+            "total": 73,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 73,
+            "total": 80,
+            "pct": 91.3
+          }
+        },
+        "forms": {
+          "tp": 104,
+          "fp": 53,
+          "fn": 0,
+          "precision": {
+            "matched": 104,
+            "total": 157,
+            "pct": 66.2
+          },
+          "recall": {
+            "matched": 104,
+            "total": 104,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 348,
+          "fp": 53,
+          "fn": 7,
+          "precision": {
+            "matched": 348,
+            "total": 401,
+            "pct": 86.8
+          },
+          "recall": {
+            "matched": 348,
+            "total": 355,
+            "pct": 98
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
-        "correctlySupported": 385,
+        "correctlySupported": 401,
         "correctlyUnverified": 0,
         "falseConfirmations": 0,
         "missedSupported": 0,
         "precision": {
-          "matched": 385,
-          "total": 385,
+          "matched": 401,
+          "total": 401,
           "pct": 100
         },
         "recall": {
-          "matched": 385,
-          "total": 385,
+          "matched": 401,
+          "total": 401,
           "pct": 100
         },
         "noCitationNotices": 0,
         "distinctIdentifiers": {
-          "total": 28,
-          "grounded": 28
+          "total": 29,
+          "grounded": 29
         },
         "byKind": {
           "section": {
@@ -405,8 +591,8 @@
             "pct": 100
           },
           "form": {
-            "matched": 141,
-            "total": 141,
+            "matched": 157,
+            "total": 157,
             "pct": 100
           }
         }
@@ -507,26 +693,88 @@
         "total": 44,
         "pct": 100
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 44,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 44,
+            "total": 44,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 44,
+            "total": 44,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 20,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 20,
+            "total": 20,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 20,
+            "total": 20,
+            "pct": 100
+          }
+        },
+        "forms": {
+          "tp": 26,
+          "fp": 14,
+          "fn": 0,
+          "precision": {
+            "matched": 26,
+            "total": 40,
+            "pct": 65
+          },
+          "recall": {
+            "matched": 26,
+            "total": 26,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 90,
+          "fp": 14,
+          "fn": 0,
+          "precision": {
+            "matched": 90,
+            "total": 104,
+            "pct": 86.5
+          },
+          "recall": {
+            "matched": 90,
+            "total": 90,
+            "pct": 100
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
-        "correctlySupported": 100,
+        "correctlySupported": 104,
         "correctlyUnverified": 0,
         "falseConfirmations": 0,
         "missedSupported": 0,
         "precision": {
-          "matched": 100,
-          "total": 100,
+          "matched": 104,
+          "total": 104,
           "pct": 100
         },
         "recall": {
-          "matched": 100,
-          "total": 100,
+          "matched": 104,
+          "total": 104,
           "pct": 100
         },
         "noCitationNotices": 0,
         "distinctIdentifiers": {
-          "total": 28,
-          "grounded": 28
+          "total": 29,
+          "grounded": 29
         },
         "byKind": {
           "section": {
@@ -545,8 +793,8 @@
             "pct": 100
           },
           "form": {
-            "matched": 36,
-            "total": 36,
+            "matched": 40,
+            "total": 40,
             "pct": 100
           }
         }
@@ -649,26 +897,88 @@
         "total": 42,
         "pct": 100
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 42,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 42,
+            "total": 42,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 42,
+            "total": 42,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 20,
+          "fp": 2,
+          "fn": 0,
+          "precision": {
+            "matched": 20,
+            "total": 22,
+            "pct": 90.9
+          },
+          "recall": {
+            "matched": 20,
+            "total": 20,
+            "pct": 100
+          }
+        },
+        "forms": {
+          "tp": 40,
+          "fp": 46,
+          "fn": 0,
+          "precision": {
+            "matched": 40,
+            "total": 86,
+            "pct": 46.5
+          },
+          "recall": {
+            "matched": 40,
+            "total": 40,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 102,
+          "fp": 48,
+          "fn": 0,
+          "precision": {
+            "matched": 102,
+            "total": 150,
+            "pct": 68
+          },
+          "recall": {
+            "matched": 102,
+            "total": 102,
+            "pct": 100
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
-        "correctlySupported": 129,
+        "correctlySupported": 150,
         "correctlyUnverified": 0,
         "falseConfirmations": 0,
         "missedSupported": 0,
         "precision": {
-          "matched": 129,
-          "total": 129,
+          "matched": 150,
+          "total": 150,
           "pct": 100
         },
         "recall": {
-          "matched": 129,
-          "total": 129,
+          "matched": 150,
+          "total": 150,
           "pct": 100
         },
         "noCitationNotices": 0,
         "distinctIdentifiers": {
-          "total": 10,
-          "grounded": 10
+          "total": 11,
+          "grounded": 11
         },
         "byKind": {
           "section": {
@@ -687,8 +997,8 @@
             "pct": 100
           },
           "form": {
-            "matched": 65,
-            "total": 65,
+            "matched": 86,
+            "total": 86,
             "pct": 100
           }
         }
@@ -788,6 +1098,68 @@
         "matched": 32,
         "total": 32,
         "pct": 100
+      },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 32,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 32,
+            "total": 32,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 32,
+            "total": 32,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 12,
+          "fp": 1,
+          "fn": 3,
+          "precision": {
+            "matched": 12,
+            "total": 13,
+            "pct": 92.3
+          },
+          "recall": {
+            "matched": 12,
+            "total": 15,
+            "pct": 80
+          }
+        },
+        "forms": {
+          "tp": 15,
+          "fp": 5,
+          "fn": 0,
+          "precision": {
+            "matched": 15,
+            "total": 20,
+            "pct": 75
+          },
+          "recall": {
+            "matched": 15,
+            "total": 15,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 59,
+          "fp": 6,
+          "fn": 3,
+          "precision": {
+            "matched": 59,
+            "total": 65,
+            "pct": 90.8
+          },
+          "recall": {
+            "matched": 59,
+            "total": 62,
+            "pct": 95.2
+          }
+        }
       },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
@@ -929,6 +1301,68 @@
         "total": 47,
         "pct": 100
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 47,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 47,
+            "total": 47,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 47,
+            "total": 47,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 15,
+          "fp": 1,
+          "fn": 0,
+          "precision": {
+            "matched": 15,
+            "total": 16,
+            "pct": 93.8
+          },
+          "recall": {
+            "matched": 15,
+            "total": 15,
+            "pct": 100
+          }
+        },
+        "forms": {
+          "tp": 30,
+          "fp": 6,
+          "fn": 0,
+          "precision": {
+            "matched": 30,
+            "total": 36,
+            "pct": 83.3
+          },
+          "recall": {
+            "matched": 30,
+            "total": 30,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 92,
+          "fp": 7,
+          "fn": 0,
+          "precision": {
+            "matched": 92,
+            "total": 99,
+            "pct": 92.9
+          },
+          "recall": {
+            "matched": 92,
+            "total": 92,
+            "pct": 100
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
         "correctlySupported": 99,
@@ -1068,6 +1502,68 @@
         "matched": 19,
         "total": 20,
         "pct": 95
+      },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 19,
+          "fp": 1,
+          "fn": 1,
+          "precision": {
+            "matched": 19,
+            "total": 20,
+            "pct": 95
+          },
+          "recall": {
+            "matched": 19,
+            "total": 20,
+            "pct": 95
+          }
+        },
+        "rules": {
+          "tp": 9,
+          "fp": 1,
+          "fn": 0,
+          "precision": {
+            "matched": 9,
+            "total": 10,
+            "pct": 90
+          },
+          "recall": {
+            "matched": 9,
+            "total": 9,
+            "pct": 100
+          }
+        },
+        "forms": {
+          "tp": 9,
+          "fp": 5,
+          "fn": 0,
+          "precision": {
+            "matched": 9,
+            "total": 14,
+            "pct": 64.3
+          },
+          "recall": {
+            "matched": 9,
+            "total": 9,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 37,
+          "fp": 7,
+          "fn": 1,
+          "precision": {
+            "matched": 37,
+            "total": 44,
+            "pct": 84.1
+          },
+          "recall": {
+            "matched": 37,
+            "total": 38,
+            "pct": 97.4
+          }
+        }
       },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
@@ -1209,6 +1705,68 @@
         "total": 34,
         "pct": 100
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 34,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 34,
+            "total": 34,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 34,
+            "total": 34,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 3,
+          "precision": {
+            "matched": 13,
+            "total": 13,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 13,
+            "total": 16,
+            "pct": 81.3
+          }
+        },
+        "forms": {
+          "tp": 16,
+          "fp": 6,
+          "fn": 0,
+          "precision": {
+            "matched": 16,
+            "total": 22,
+            "pct": 72.7
+          },
+          "recall": {
+            "matched": 16,
+            "total": 16,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 63,
+          "fp": 6,
+          "fn": 3,
+          "precision": {
+            "matched": 63,
+            "total": 69,
+            "pct": 91.3
+          },
+          "recall": {
+            "matched": 63,
+            "total": 66,
+            "pct": 95.5
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
         "correctlySupported": 69,
@@ -1348,6 +1906,68 @@
         "matched": 16,
         "total": 16,
         "pct": 100
+      },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 16,
+            "total": 16,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 16,
+            "total": 16,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 10,
+            "total": 10,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 10,
+            "total": 10,
+            "pct": 100
+          }
+        },
+        "forms": {
+          "tp": 10,
+          "fp": 4,
+          "fn": 0,
+          "precision": {
+            "matched": 10,
+            "total": 14,
+            "pct": 71.4
+          },
+          "recall": {
+            "matched": 10,
+            "total": 10,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 36,
+          "fp": 4,
+          "fn": 0,
+          "precision": {
+            "matched": 36,
+            "total": 40,
+            "pct": 90
+          },
+          "recall": {
+            "matched": 36,
+            "total": 36,
+            "pct": 100
+          }
+        }
       },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
@@ -1489,6 +2109,68 @@
         "total": 21,
         "pct": 100
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 21,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 21,
+            "total": 21,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 21,
+            "total": 21,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 10,
+            "total": 10,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 10,
+            "total": 10,
+            "pct": 100
+          }
+        },
+        "forms": {
+          "tp": 10,
+          "fp": 2,
+          "fn": 0,
+          "precision": {
+            "matched": 10,
+            "total": 12,
+            "pct": 83.3
+          },
+          "recall": {
+            "matched": 10,
+            "total": 10,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 41,
+          "fp": 2,
+          "fn": 0,
+          "precision": {
+            "matched": 41,
+            "total": 43,
+            "pct": 95.3
+          },
+          "recall": {
+            "matched": 41,
+            "total": 41,
+            "pct": 100
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
         "correctlySupported": 43,
@@ -1628,6 +2310,68 @@
         "matched": 11,
         "total": 11,
         "pct": 100
+      },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 11,
+            "total": 11,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 11,
+            "total": 11,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 1,
+          "precision": {
+            "matched": 4,
+            "total": 4,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 4,
+            "total": 5,
+            "pct": 80
+          }
+        },
+        "forms": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "precision": {
+            "matched": 0,
+            "total": 2,
+            "pct": 0
+          },
+          "recall": {
+            "matched": 0,
+            "total": 0,
+            "pct": null
+          }
+        },
+        "combinedMicro": {
+          "tp": 15,
+          "fp": 2,
+          "fn": 1,
+          "precision": {
+            "matched": 15,
+            "total": 17,
+            "pct": 88.2
+          },
+          "recall": {
+            "matched": 15,
+            "total": 16,
+            "pct": 93.8
+          }
+        }
       },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
@@ -1771,26 +2515,88 @@
         "total": 10,
         "pct": 100
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 10,
+            "total": 10,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 10,
+            "total": 10,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          }
+        },
+        "forms": {
+          "tp": 10,
+          "fp": 7,
+          "fn": 0,
+          "precision": {
+            "matched": 10,
+            "total": 17,
+            "pct": 58.8
+          },
+          "recall": {
+            "matched": 10,
+            "total": 10,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 27,
+          "fp": 7,
+          "fn": 0,
+          "precision": {
+            "matched": 27,
+            "total": 34,
+            "pct": 79.4
+          },
+          "recall": {
+            "matched": 27,
+            "total": 27,
+            "pct": 100
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
-        "correctlySupported": 32,
+        "correctlySupported": 34,
         "correctlyUnverified": 0,
         "falseConfirmations": 0,
         "missedSupported": 0,
         "precision": {
-          "matched": 32,
-          "total": 32,
+          "matched": 34,
+          "total": 34,
           "pct": 100
         },
         "recall": {
-          "matched": 32,
-          "total": 32,
+          "matched": 34,
+          "total": 34,
           "pct": 100
         },
         "noCitationNotices": 0,
         "distinctIdentifiers": {
-          "total": 22,
-          "grounded": 22
+          "total": 23,
+          "grounded": 23
         },
         "byKind": {
           "section": {
@@ -1809,8 +2615,8 @@
             "pct": 100
           },
           "form": {
-            "matched": 15,
-            "total": 15,
+            "matched": 17,
+            "total": 17,
             "pct": 100
           }
         }
@@ -1911,26 +2717,88 @@
         "total": 16,
         "pct": 100
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 16,
+            "total": 16,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 16,
+            "total": 16,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 1,
+          "precision": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 7,
+            "total": 8,
+            "pct": 87.5
+          }
+        },
+        "forms": {
+          "tp": 10,
+          "fp": 18,
+          "fn": 0,
+          "precision": {
+            "matched": 10,
+            "total": 28,
+            "pct": 35.7
+          },
+          "recall": {
+            "matched": 10,
+            "total": 10,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 33,
+          "fp": 18,
+          "fn": 1,
+          "precision": {
+            "matched": 33,
+            "total": 51,
+            "pct": 64.7
+          },
+          "recall": {
+            "matched": 33,
+            "total": 34,
+            "pct": 97.1
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
-        "correctlySupported": 49,
+        "correctlySupported": 51,
         "correctlyUnverified": 0,
         "falseConfirmations": 0,
         "missedSupported": 0,
         "precision": {
-          "matched": 49,
-          "total": 49,
+          "matched": 51,
+          "total": 51,
           "pct": 100
         },
         "recall": {
-          "matched": 49,
-          "total": 49,
+          "matched": 51,
+          "total": 51,
           "pct": 100
         },
         "noCitationNotices": 0,
         "distinctIdentifiers": {
-          "total": 25,
-          "grounded": 25
+          "total": 26,
+          "grounded": 26
         },
         "byKind": {
           "section": {
@@ -1949,8 +2817,8 @@
             "pct": 100
           },
           "form": {
-            "matched": 26,
-            "total": 26,
+            "matched": 28,
+            "total": 28,
             "pct": 100
           }
         }
@@ -2051,26 +2919,88 @@
         "total": 32,
         "pct": 100
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 32,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 32,
+            "total": 32,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 32,
+            "total": 32,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 14,
+          "fp": 0,
+          "fn": 1,
+          "precision": {
+            "matched": 14,
+            "total": 14,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 14,
+            "total": 15,
+            "pct": 93.3
+          }
+        },
+        "forms": {
+          "tp": 19,
+          "fp": 33,
+          "fn": 0,
+          "precision": {
+            "matched": 19,
+            "total": 52,
+            "pct": 36.5
+          },
+          "recall": {
+            "matched": 19,
+            "total": 19,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 65,
+          "fp": 33,
+          "fn": 1,
+          "precision": {
+            "matched": 65,
+            "total": 98,
+            "pct": 66.3
+          },
+          "recall": {
+            "matched": 65,
+            "total": 66,
+            "pct": 98.5
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
-        "correctlySupported": 95,
+        "correctlySupported": 98,
         "correctlyUnverified": 0,
         "falseConfirmations": 0,
         "missedSupported": 0,
         "precision": {
-          "matched": 95,
-          "total": 95,
+          "matched": 98,
+          "total": 98,
           "pct": 100
         },
         "recall": {
-          "matched": 95,
-          "total": 95,
+          "matched": 98,
+          "total": 98,
           "pct": 100
         },
         "noCitationNotices": 0,
         "distinctIdentifiers": {
-          "total": 28,
-          "grounded": 28
+          "total": 29,
+          "grounded": 29
         },
         "byKind": {
           "section": {
@@ -2089,8 +3019,8 @@
             "pct": 100
           },
           "form": {
-            "matched": 49,
-            "total": 49,
+            "matched": 52,
+            "total": 52,
             "pct": 100
           }
         }
@@ -2191,26 +3121,88 @@
         "total": 39,
         "pct": 100
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 39,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 39,
+            "total": 39,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 39,
+            "total": 39,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 1,
+          "precision": {
+            "matched": 9,
+            "total": 9,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 9,
+            "total": 10,
+            "pct": 90
+          }
+        },
+        "forms": {
+          "tp": 12,
+          "fp": 7,
+          "fn": 0,
+          "precision": {
+            "matched": 12,
+            "total": 19,
+            "pct": 63.2
+          },
+          "recall": {
+            "matched": 12,
+            "total": 12,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 60,
+          "fp": 7,
+          "fn": 1,
+          "precision": {
+            "matched": 60,
+            "total": 67,
+            "pct": 89.6
+          },
+          "recall": {
+            "matched": 60,
+            "total": 61,
+            "pct": 98.4
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
-        "correctlySupported": 65,
+        "correctlySupported": 67,
         "correctlyUnverified": 0,
         "falseConfirmations": 0,
         "missedSupported": 0,
         "precision": {
-          "matched": 65,
-          "total": 65,
+          "matched": 67,
+          "total": 67,
           "pct": 100
         },
         "recall": {
-          "matched": 65,
-          "total": 65,
+          "matched": 67,
+          "total": 67,
           "pct": 100
         },
         "noCitationNotices": 0,
         "distinctIdentifiers": {
-          "total": 28,
-          "grounded": 28
+          "total": 29,
+          "grounded": 29
         },
         "byKind": {
           "section": {
@@ -2229,8 +3221,8 @@
             "pct": 100
           },
           "form": {
-            "matched": 17,
-            "total": 17,
+            "matched": 19,
+            "total": 19,
             "pct": 100
           }
         }
@@ -2331,26 +3323,88 @@
         "total": 14,
         "pct": 100
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 14,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 14,
+            "total": 14,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 14,
+            "total": 14,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 1,
+          "precision": {
+            "matched": 6,
+            "total": 6,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 6,
+            "total": 7,
+            "pct": 85.7
+          }
+        },
+        "forms": {
+          "tp": 9,
+          "fp": 5,
+          "fn": 0,
+          "precision": {
+            "matched": 9,
+            "total": 14,
+            "pct": 64.3
+          },
+          "recall": {
+            "matched": 9,
+            "total": 9,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 29,
+          "fp": 5,
+          "fn": 1,
+          "precision": {
+            "matched": 29,
+            "total": 34,
+            "pct": 85.3
+          },
+          "recall": {
+            "matched": 29,
+            "total": 30,
+            "pct": 96.7
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
-        "correctlySupported": 32,
+        "correctlySupported": 34,
         "correctlyUnverified": 0,
         "falseConfirmations": 0,
         "missedSupported": 0,
         "precision": {
-          "matched": 32,
-          "total": 32,
+          "matched": 34,
+          "total": 34,
           "pct": 100
         },
         "recall": {
-          "matched": 32,
-          "total": 32,
+          "matched": 34,
+          "total": 34,
           "pct": 100
         },
         "noCitationNotices": 0,
         "distinctIdentifiers": {
-          "total": 20,
-          "grounded": 20
+          "total": 21,
+          "grounded": 21
         },
         "byKind": {
           "section": {
@@ -2369,8 +3423,8 @@
             "pct": 100
           },
           "form": {
-            "matched": 12,
-            "total": 12,
+            "matched": 14,
+            "total": 14,
             "pct": 100
           }
         }
@@ -2471,26 +3525,88 @@
         "total": 18,
         "pct": 100
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 18,
+            "total": 18,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 18,
+            "total": 18,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 8,
+            "total": 8,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 8,
+            "total": 8,
+            "pct": 100
+          }
+        },
+        "forms": {
+          "tp": 10,
+          "fp": 4,
+          "fn": 0,
+          "precision": {
+            "matched": 10,
+            "total": 14,
+            "pct": 71.4
+          },
+          "recall": {
+            "matched": 10,
+            "total": 10,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 36,
+          "fp": 4,
+          "fn": 0,
+          "precision": {
+            "matched": 36,
+            "total": 40,
+            "pct": 90
+          },
+          "recall": {
+            "matched": 36,
+            "total": 36,
+            "pct": 100
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
-        "correctlySupported": 38,
+        "correctlySupported": 40,
         "correctlyUnverified": 0,
         "falseConfirmations": 0,
         "missedSupported": 0,
         "precision": {
-          "matched": 38,
-          "total": 38,
+          "matched": 40,
+          "total": 40,
           "pct": 100
         },
         "recall": {
-          "matched": 38,
-          "total": 38,
+          "matched": 40,
+          "total": 40,
           "pct": 100
         },
         "noCitationNotices": 0,
         "distinctIdentifiers": {
-          "total": 24,
-          "grounded": 24
+          "total": 25,
+          "grounded": 25
         },
         "byKind": {
           "section": {
@@ -2509,8 +3625,8 @@
             "pct": 100
           },
           "form": {
-            "matched": 12,
-            "total": 12,
+            "matched": 14,
+            "total": 14,
             "pct": 100
           }
         }
@@ -2611,26 +3727,88 @@
         "total": 15,
         "pct": 100
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 15,
+            "total": 15,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 15,
+            "total": 15,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          }
+        },
+        "forms": {
+          "tp": 10,
+          "fp": 6,
+          "fn": 0,
+          "precision": {
+            "matched": 10,
+            "total": 16,
+            "pct": 62.5
+          },
+          "recall": {
+            "matched": 10,
+            "total": 10,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 32,
+          "fp": 6,
+          "fn": 0,
+          "precision": {
+            "matched": 32,
+            "total": 38,
+            "pct": 84.2
+          },
+          "recall": {
+            "matched": 32,
+            "total": 32,
+            "pct": 100
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
-        "correctlySupported": 36,
+        "correctlySupported": 38,
         "correctlyUnverified": 0,
         "falseConfirmations": 0,
         "missedSupported": 0,
         "precision": {
-          "matched": 36,
-          "total": 36,
+          "matched": 38,
+          "total": 38,
           "pct": 100
         },
         "recall": {
-          "matched": 36,
-          "total": 36,
+          "matched": 38,
+          "total": 38,
           "pct": 100
         },
         "noCitationNotices": 0,
         "distinctIdentifiers": {
-          "total": 21,
-          "grounded": 21
+          "total": 22,
+          "grounded": 22
         },
         "byKind": {
           "section": {
@@ -2649,8 +3827,8 @@
             "pct": 100
           },
           "form": {
-            "matched": 14,
-            "total": 14,
+            "matched": 16,
+            "total": 16,
             "pct": 100
           }
         }
@@ -2751,26 +3929,88 @@
         "total": 16,
         "pct": 100
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 16,
+            "total": 16,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 16,
+            "total": 16,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          }
+        },
+        "forms": {
+          "tp": 10,
+          "fp": 4,
+          "fn": 0,
+          "precision": {
+            "matched": 10,
+            "total": 14,
+            "pct": 71.4
+          },
+          "recall": {
+            "matched": 10,
+            "total": 10,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 33,
+          "fp": 4,
+          "fn": 0,
+          "precision": {
+            "matched": 33,
+            "total": 37,
+            "pct": 89.2
+          },
+          "recall": {
+            "matched": 33,
+            "total": 33,
+            "pct": 100
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
-        "correctlySupported": 35,
+        "correctlySupported": 37,
         "correctlyUnverified": 0,
         "falseConfirmations": 0,
         "missedSupported": 0,
         "precision": {
-          "matched": 35,
-          "total": 35,
+          "matched": 37,
+          "total": 37,
           "pct": 100
         },
         "recall": {
-          "matched": 35,
-          "total": 35,
+          "matched": 37,
+          "total": 37,
           "pct": 100
         },
         "noCitationNotices": 0,
         "distinctIdentifiers": {
-          "total": 22,
-          "grounded": 22
+          "total": 23,
+          "grounded": 23
         },
         "byKind": {
           "section": {
@@ -2789,8 +4029,8 @@
             "pct": 100
           },
           "form": {
-            "matched": 12,
-            "total": 12,
+            "matched": 14,
+            "total": 14,
             "pct": 100
           }
         }
@@ -2891,26 +4131,88 @@
         "total": 19,
         "pct": 100
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 19,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 19,
+            "total": 19,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 19,
+            "total": 19,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 1,
+          "precision": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 7,
+            "total": 8,
+            "pct": 87.5
+          }
+        },
+        "forms": {
+          "tp": 11,
+          "fp": 6,
+          "fn": 0,
+          "precision": {
+            "matched": 11,
+            "total": 17,
+            "pct": 64.7
+          },
+          "recall": {
+            "matched": 11,
+            "total": 11,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 37,
+          "fp": 6,
+          "fn": 1,
+          "precision": {
+            "matched": 37,
+            "total": 43,
+            "pct": 86
+          },
+          "recall": {
+            "matched": 37,
+            "total": 38,
+            "pct": 97.4
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
-        "correctlySupported": 41,
+        "correctlySupported": 43,
         "correctlyUnverified": 0,
         "falseConfirmations": 0,
         "missedSupported": 0,
         "precision": {
-          "matched": 41,
-          "total": 41,
+          "matched": 43,
+          "total": 43,
           "pct": 100
         },
         "recall": {
-          "matched": 41,
-          "total": 41,
+          "matched": 43,
+          "total": 43,
           "pct": 100
         },
         "noCitationNotices": 0,
         "distinctIdentifiers": {
-          "total": 26,
-          "grounded": 26
+          "total": 27,
+          "grounded": 27
         },
         "byKind": {
           "section": {
@@ -2929,8 +4231,8 @@
             "pct": 100
           },
           "form": {
-            "matched": 15,
-            "total": 15,
+            "matched": 17,
+            "total": 17,
             "pct": 100
           }
         }
@@ -3031,26 +4333,88 @@
         "total": 14,
         "pct": 100
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 14,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 14,
+            "total": 14,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 14,
+            "total": 14,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          }
+        },
+        "forms": {
+          "tp": 10,
+          "fp": 4,
+          "fn": 0,
+          "precision": {
+            "matched": 10,
+            "total": 14,
+            "pct": 71.4
+          },
+          "recall": {
+            "matched": 10,
+            "total": 10,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 31,
+          "fp": 4,
+          "fn": 0,
+          "precision": {
+            "matched": 31,
+            "total": 35,
+            "pct": 88.6
+          },
+          "recall": {
+            "matched": 31,
+            "total": 31,
+            "pct": 100
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
-        "correctlySupported": 33,
+        "correctlySupported": 35,
         "correctlyUnverified": 0,
         "falseConfirmations": 0,
         "missedSupported": 0,
         "precision": {
-          "matched": 33,
-          "total": 33,
+          "matched": 35,
+          "total": 35,
           "pct": 100
         },
         "recall": {
-          "matched": 33,
-          "total": 33,
+          "matched": 35,
+          "total": 35,
           "pct": 100
         },
         "noCitationNotices": 0,
         "distinctIdentifiers": {
-          "total": 20,
-          "grounded": 20
+          "total": 21,
+          "grounded": 21
         },
         "byKind": {
           "section": {
@@ -3069,8 +4433,8 @@
             "pct": 100
           },
           "form": {
-            "matched": 12,
-            "total": 12,
+            "matched": 14,
+            "total": 14,
             "pct": 100
           }
         }
@@ -3171,26 +4535,88 @@
         "total": 29,
         "pct": 100
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 29,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 29,
+            "total": 29,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 29,
+            "total": 29,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 11,
+            "total": 11,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 11,
+            "total": 11,
+            "pct": 100
+          }
+        },
+        "forms": {
+          "tp": 17,
+          "fp": 8,
+          "fn": 0,
+          "precision": {
+            "matched": 17,
+            "total": 25,
+            "pct": 68
+          },
+          "recall": {
+            "matched": 17,
+            "total": 17,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 57,
+          "fp": 8,
+          "fn": 0,
+          "precision": {
+            "matched": 57,
+            "total": 65,
+            "pct": 87.7
+          },
+          "recall": {
+            "matched": 57,
+            "total": 57,
+            "pct": 100
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
-        "correctlySupported": 63,
+        "correctlySupported": 65,
         "correctlyUnverified": 0,
         "falseConfirmations": 0,
         "missedSupported": 0,
         "precision": {
-          "matched": 63,
-          "total": 63,
+          "matched": 65,
+          "total": 65,
           "pct": 100
         },
         "recall": {
-          "matched": 63,
-          "total": 63,
+          "matched": 65,
+          "total": 65,
           "pct": 100
         },
         "noCitationNotices": 0,
         "distinctIdentifiers": {
-          "total": 22,
-          "grounded": 22
+          "total": 23,
+          "grounded": 23
         },
         "byKind": {
           "section": {
@@ -3209,8 +4635,8 @@
             "pct": 100
           },
           "form": {
-            "matched": 23,
-            "total": 23,
+            "matched": 25,
+            "total": 25,
             "pct": 100
           }
         }
@@ -3311,26 +4737,88 @@
         "total": 17,
         "pct": 100
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 17,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 17,
+            "total": 17,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 17,
+            "total": 17,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 1,
+          "precision": {
+            "matched": 6,
+            "total": 6,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 6,
+            "total": 7,
+            "pct": 85.7
+          }
+        },
+        "forms": {
+          "tp": 11,
+          "fp": 4,
+          "fn": 0,
+          "precision": {
+            "matched": 11,
+            "total": 15,
+            "pct": 73.3
+          },
+          "recall": {
+            "matched": 11,
+            "total": 11,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 34,
+          "fp": 4,
+          "fn": 1,
+          "precision": {
+            "matched": 34,
+            "total": 38,
+            "pct": 89.5
+          },
+          "recall": {
+            "matched": 34,
+            "total": 35,
+            "pct": 97.1
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
-        "correctlySupported": 36,
+        "correctlySupported": 38,
         "correctlyUnverified": 0,
         "falseConfirmations": 0,
         "missedSupported": 0,
         "precision": {
-          "matched": 36,
-          "total": 36,
+          "matched": 38,
+          "total": 38,
           "pct": 100
         },
         "recall": {
-          "matched": 36,
-          "total": 36,
+          "matched": 38,
+          "total": 38,
           "pct": 100
         },
         "noCitationNotices": 0,
         "distinctIdentifiers": {
-          "total": 19,
-          "grounded": 19
+          "total": 20,
+          "grounded": 20
         },
         "byKind": {
           "section": {
@@ -3349,8 +4837,8 @@
             "pct": 100
           },
           "form": {
-            "matched": 13,
-            "total": 13,
+            "matched": 15,
+            "total": 15,
             "pct": 100
           }
         }
@@ -3451,26 +4939,88 @@
         "total": 16,
         "pct": 100
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 16,
+            "total": 16,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 16,
+            "total": 16,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 13,
+            "total": 13,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 13,
+            "total": 13,
+            "pct": 100
+          }
+        },
+        "forms": {
+          "tp": 15,
+          "fp": 8,
+          "fn": 0,
+          "precision": {
+            "matched": 15,
+            "total": 23,
+            "pct": 65.2
+          },
+          "recall": {
+            "matched": 15,
+            "total": 15,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 44,
+          "fp": 8,
+          "fn": 0,
+          "precision": {
+            "matched": 44,
+            "total": 52,
+            "pct": 84.6
+          },
+          "recall": {
+            "matched": 44,
+            "total": 44,
+            "pct": 100
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
-        "correctlySupported": 50,
+        "correctlySupported": 52,
         "correctlyUnverified": 0,
         "falseConfirmations": 0,
         "missedSupported": 0,
         "precision": {
-          "matched": 50,
-          "total": 50,
+          "matched": 52,
+          "total": 52,
           "pct": 100
         },
         "recall": {
-          "matched": 50,
-          "total": 50,
+          "matched": 52,
+          "total": 52,
           "pct": 100
         },
         "noCitationNotices": 0,
         "distinctIdentifiers": {
-          "total": 24,
-          "grounded": 24
+          "total": 25,
+          "grounded": 25
         },
         "byKind": {
           "section": {
@@ -3489,8 +5039,8 @@
             "pct": 100
           },
           "form": {
-            "matched": 21,
-            "total": 21,
+            "matched": 23,
+            "total": 23,
             "pct": 100
           }
         }
@@ -3591,26 +5141,88 @@
         "total": 16,
         "pct": 100
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 16,
+            "total": 16,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 16,
+            "total": 16,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 1,
+          "precision": {
+            "matched": 6,
+            "total": 6,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 6,
+            "total": 7,
+            "pct": 85.7
+          }
+        },
+        "forms": {
+          "tp": 10,
+          "fp": 4,
+          "fn": 0,
+          "precision": {
+            "matched": 10,
+            "total": 14,
+            "pct": 71.4
+          },
+          "recall": {
+            "matched": 10,
+            "total": 10,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 32,
+          "fp": 4,
+          "fn": 1,
+          "precision": {
+            "matched": 32,
+            "total": 36,
+            "pct": 88.9
+          },
+          "recall": {
+            "matched": 32,
+            "total": 33,
+            "pct": 97
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
-        "correctlySupported": 34,
+        "correctlySupported": 36,
         "correctlyUnverified": 0,
         "falseConfirmations": 0,
         "missedSupported": 0,
         "precision": {
-          "matched": 34,
-          "total": 34,
+          "matched": 36,
+          "total": 36,
           "pct": 100
         },
         "recall": {
-          "matched": 34,
-          "total": 34,
+          "matched": 36,
+          "total": 36,
           "pct": 100
         },
         "noCitationNotices": 0,
         "distinctIdentifiers": {
-          "total": 22,
-          "grounded": 22
+          "total": 23,
+          "grounded": 23
         },
         "byKind": {
           "section": {
@@ -3629,8 +5241,8 @@
             "pct": 100
           },
           "form": {
-            "matched": 12,
-            "total": 12,
+            "matched": 14,
+            "total": 14,
             "pct": 100
           }
         }
@@ -3731,26 +5343,88 @@
         "total": 15,
         "pct": 100
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 15,
+            "total": 15,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 15,
+            "total": 15,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 2,
+          "precision": {
+            "matched": 5,
+            "total": 5,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 5,
+            "total": 7,
+            "pct": 71.4
+          }
+        },
+        "forms": {
+          "tp": 9,
+          "fp": 4,
+          "fn": 0,
+          "precision": {
+            "matched": 9,
+            "total": 13,
+            "pct": 69.2
+          },
+          "recall": {
+            "matched": 9,
+            "total": 9,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 29,
+          "fp": 4,
+          "fn": 2,
+          "precision": {
+            "matched": 29,
+            "total": 33,
+            "pct": 87.9
+          },
+          "recall": {
+            "matched": 29,
+            "total": 31,
+            "pct": 93.5
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
-        "correctlySupported": 31,
+        "correctlySupported": 33,
         "correctlyUnverified": 0,
         "falseConfirmations": 0,
         "missedSupported": 0,
         "precision": {
-          "matched": 31,
-          "total": 31,
+          "matched": 33,
+          "total": 33,
           "pct": 100
         },
         "recall": {
-          "matched": 31,
-          "total": 31,
+          "matched": 33,
+          "total": 33,
           "pct": 100
         },
         "noCitationNotices": 0,
         "distinctIdentifiers": {
-          "total": 18,
-          "grounded": 18
+          "total": 19,
+          "grounded": 19
         },
         "byKind": {
           "section": {
@@ -3769,8 +5443,8 @@
             "pct": 100
           },
           "form": {
-            "matched": 11,
-            "total": 11,
+            "matched": 13,
+            "total": 13,
             "pct": 100
           }
         }
@@ -3871,26 +5545,88 @@
         "total": 14,
         "pct": 100
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 14,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 14,
+            "total": 14,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 14,
+            "total": 14,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          }
+        },
+        "forms": {
+          "tp": 9,
+          "fp": 2,
+          "fn": 0,
+          "precision": {
+            "matched": 9,
+            "total": 11,
+            "pct": 81.8
+          },
+          "recall": {
+            "matched": 9,
+            "total": 9,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 30,
+          "fp": 2,
+          "fn": 0,
+          "precision": {
+            "matched": 30,
+            "total": 32,
+            "pct": 93.8
+          },
+          "recall": {
+            "matched": 30,
+            "total": 30,
+            "pct": 100
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
-        "correctlySupported": 31,
+        "correctlySupported": 32,
         "correctlyUnverified": 0,
         "falseConfirmations": 0,
         "missedSupported": 0,
         "precision": {
-          "matched": 31,
-          "total": 31,
+          "matched": 32,
+          "total": 32,
           "pct": 100
         },
         "recall": {
-          "matched": 31,
-          "total": 31,
+          "matched": 32,
+          "total": 32,
           "pct": 100
         },
         "noCitationNotices": 0,
         "distinctIdentifiers": {
-          "total": 20,
-          "grounded": 20
+          "total": 21,
+          "grounded": 21
         },
         "byKind": {
           "section": {
@@ -3909,8 +5645,8 @@
             "pct": 100
           },
           "form": {
-            "matched": 10,
-            "total": 10,
+            "matched": 11,
+            "total": 11,
             "pct": 100
           }
         }
@@ -4011,26 +5747,88 @@
         "total": 16,
         "pct": 100
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 16,
+            "total": 16,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 16,
+            "total": 16,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          }
+        },
+        "forms": {
+          "tp": 7,
+          "fp": 5,
+          "fn": 0,
+          "precision": {
+            "matched": 7,
+            "total": 12,
+            "pct": 58.3
+          },
+          "recall": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 30,
+          "fp": 5,
+          "fn": 0,
+          "precision": {
+            "matched": 30,
+            "total": 35,
+            "pct": 85.7
+          },
+          "recall": {
+            "matched": 30,
+            "total": 30,
+            "pct": 100
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
-        "correctlySupported": 34,
+        "correctlySupported": 35,
         "correctlyUnverified": 0,
         "falseConfirmations": 0,
         "missedSupported": 0,
         "precision": {
-          "matched": 34,
-          "total": 34,
+          "matched": 35,
+          "total": 35,
           "pct": 100
         },
         "recall": {
-          "matched": 34,
-          "total": 34,
+          "matched": 35,
+          "total": 35,
           "pct": 100
         },
         "noCitationNotices": 0,
         "distinctIdentifiers": {
-          "total": 21,
-          "grounded": 21
+          "total": 22,
+          "grounded": 22
         },
         "byKind": {
           "section": {
@@ -4049,8 +5847,8 @@
             "pct": 100
           },
           "form": {
-            "matched": 11,
-            "total": 11,
+            "matched": 12,
+            "total": 12,
             "pct": 100
           }
         }
@@ -4151,26 +5949,88 @@
         "total": 16,
         "pct": 100
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 16,
+            "total": 16,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 16,
+            "total": 16,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          }
+        },
+        "forms": {
+          "tp": 9,
+          "fp": 15,
+          "fn": 0,
+          "precision": {
+            "matched": 9,
+            "total": 24,
+            "pct": 37.5
+          },
+          "recall": {
+            "matched": 9,
+            "total": 9,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 32,
+          "fp": 15,
+          "fn": 0,
+          "precision": {
+            "matched": 32,
+            "total": 47,
+            "pct": 68.1
+          },
+          "recall": {
+            "matched": 32,
+            "total": 32,
+            "pct": 100
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
-        "correctlySupported": 46,
+        "correctlySupported": 47,
         "correctlyUnverified": 0,
         "falseConfirmations": 0,
         "missedSupported": 0,
         "precision": {
-          "matched": 46,
-          "total": 46,
+          "matched": 47,
+          "total": 47,
           "pct": 100
         },
         "recall": {
-          "matched": 46,
-          "total": 46,
+          "matched": 47,
+          "total": 47,
           "pct": 100
         },
         "noCitationNotices": 0,
         "distinctIdentifiers": {
-          "total": 23,
-          "grounded": 23
+          "total": 24,
+          "grounded": 24
         },
         "byKind": {
           "section": {
@@ -4189,8 +6049,8 @@
             "pct": 100
           },
           "form": {
-            "matched": 23,
-            "total": 23,
+            "matched": 24,
+            "total": 24,
             "pct": 100
           }
         }
@@ -4291,26 +6151,88 @@
         "total": 16,
         "pct": 100
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 16,
+            "total": 16,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 16,
+            "total": 16,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          }
+        },
+        "forms": {
+          "tp": 7,
+          "fp": 5,
+          "fn": 0,
+          "precision": {
+            "matched": 7,
+            "total": 12,
+            "pct": 58.3
+          },
+          "recall": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 30,
+          "fp": 5,
+          "fn": 0,
+          "precision": {
+            "matched": 30,
+            "total": 35,
+            "pct": 85.7
+          },
+          "recall": {
+            "matched": 30,
+            "total": 30,
+            "pct": 100
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
-        "correctlySupported": 34,
+        "correctlySupported": 35,
         "correctlyUnverified": 0,
         "falseConfirmations": 0,
         "missedSupported": 0,
         "precision": {
-          "matched": 34,
-          "total": 34,
+          "matched": 35,
+          "total": 35,
           "pct": 100
         },
         "recall": {
-          "matched": 34,
-          "total": 34,
+          "matched": 35,
+          "total": 35,
           "pct": 100
         },
         "noCitationNotices": 0,
         "distinctIdentifiers": {
-          "total": 21,
-          "grounded": 21
+          "total": 22,
+          "grounded": 22
         },
         "byKind": {
           "section": {
@@ -4329,8 +6251,8 @@
             "pct": 100
           },
           "form": {
-            "matched": 11,
-            "total": 11,
+            "matched": 12,
+            "total": 12,
             "pct": 100
           }
         }
@@ -4431,26 +6353,88 @@
         "total": 17,
         "pct": 100
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 17,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 17,
+            "total": 17,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 17,
+            "total": 17,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 1,
+          "precision": {
+            "matched": 6,
+            "total": 6,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 6,
+            "total": 7,
+            "pct": 85.7
+          }
+        },
+        "forms": {
+          "tp": 8,
+          "fp": 4,
+          "fn": 0,
+          "precision": {
+            "matched": 8,
+            "total": 12,
+            "pct": 66.7
+          },
+          "recall": {
+            "matched": 8,
+            "total": 8,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 31,
+          "fp": 4,
+          "fn": 1,
+          "precision": {
+            "matched": 31,
+            "total": 35,
+            "pct": 88.6
+          },
+          "recall": {
+            "matched": 31,
+            "total": 32,
+            "pct": 96.9
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
-        "correctlySupported": 34,
+        "correctlySupported": 35,
         "correctlyUnverified": 0,
         "falseConfirmations": 0,
         "missedSupported": 0,
         "precision": {
-          "matched": 34,
-          "total": 34,
+          "matched": 35,
+          "total": 35,
           "pct": 100
         },
         "recall": {
-          "matched": 34,
-          "total": 34,
+          "matched": 35,
+          "total": 35,
           "pct": 100
         },
         "noCitationNotices": 0,
         "distinctIdentifiers": {
-          "total": 22,
-          "grounded": 22
+          "total": 23,
+          "grounded": 23
         },
         "byKind": {
           "section": {
@@ -4469,8 +6453,8 @@
             "pct": 100
           },
           "form": {
-            "matched": 11,
-            "total": 11,
+            "matched": 12,
+            "total": 12,
             "pct": 100
           }
         }
@@ -4571,26 +6555,88 @@
         "total": 16,
         "pct": 100
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 16,
+            "total": 16,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 16,
+            "total": 16,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 1,
+          "precision": {
+            "matched": 6,
+            "total": 6,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 6,
+            "total": 7,
+            "pct": 85.7
+          }
+        },
+        "forms": {
+          "tp": 9,
+          "fp": 2,
+          "fn": 0,
+          "precision": {
+            "matched": 9,
+            "total": 11,
+            "pct": 81.8
+          },
+          "recall": {
+            "matched": 9,
+            "total": 9,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 31,
+          "fp": 2,
+          "fn": 1,
+          "precision": {
+            "matched": 31,
+            "total": 33,
+            "pct": 93.9
+          },
+          "recall": {
+            "matched": 31,
+            "total": 32,
+            "pct": 96.9
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
-        "correctlySupported": 32,
+        "correctlySupported": 33,
         "correctlyUnverified": 0,
         "falseConfirmations": 0,
         "missedSupported": 0,
         "precision": {
-          "matched": 32,
-          "total": 32,
+          "matched": 33,
+          "total": 33,
           "pct": 100
         },
         "recall": {
-          "matched": 32,
-          "total": 32,
+          "matched": 33,
+          "total": 33,
           "pct": 100
         },
         "noCitationNotices": 0,
         "distinctIdentifiers": {
-          "total": 22,
-          "grounded": 22
+          "total": 23,
+          "grounded": 23
         },
         "byKind": {
           "section": {
@@ -4609,8 +6655,8 @@
             "pct": 100
           },
           "form": {
-            "matched": 10,
-            "total": 10,
+            "matched": 11,
+            "total": 11,
             "pct": 100
           }
         }
@@ -4711,26 +6757,88 @@
         "total": 18,
         "pct": 100
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 18,
+            "total": 18,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 18,
+            "total": 18,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 1,
+          "precision": {
+            "matched": 6,
+            "total": 6,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 6,
+            "total": 7,
+            "pct": 85.7
+          }
+        },
+        "forms": {
+          "tp": 10,
+          "fp": 4,
+          "fn": 0,
+          "precision": {
+            "matched": 10,
+            "total": 14,
+            "pct": 71.4
+          },
+          "recall": {
+            "matched": 10,
+            "total": 10,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 34,
+          "fp": 4,
+          "fn": 1,
+          "precision": {
+            "matched": 34,
+            "total": 38,
+            "pct": 89.5
+          },
+          "recall": {
+            "matched": 34,
+            "total": 35,
+            "pct": 97.1
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
-        "correctlySupported": 37,
+        "correctlySupported": 38,
         "correctlyUnverified": 0,
         "falseConfirmations": 0,
         "missedSupported": 0,
         "precision": {
-          "matched": 37,
-          "total": 37,
+          "matched": 38,
+          "total": 38,
           "pct": 100
         },
         "recall": {
-          "matched": 37,
-          "total": 37,
+          "matched": 38,
+          "total": 38,
           "pct": 100
         },
         "noCitationNotices": 0,
         "distinctIdentifiers": {
-          "total": 20,
-          "grounded": 20
+          "total": 21,
+          "grounded": 21
         },
         "byKind": {
           "section": {
@@ -4749,8 +6857,8 @@
             "pct": 100
           },
           "form": {
-            "matched": 13,
-            "total": 13,
+            "matched": 14,
+            "total": 14,
             "pct": 100
           }
         }
@@ -4851,26 +6959,88 @@
         "total": 14,
         "pct": 100
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 14,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 14,
+            "total": 14,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 14,
+            "total": 14,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 1,
+          "precision": {
+            "matched": 6,
+            "total": 6,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 6,
+            "total": 7,
+            "pct": 85.7
+          }
+        },
+        "forms": {
+          "tp": 9,
+          "fp": 2,
+          "fn": 0,
+          "precision": {
+            "matched": 9,
+            "total": 11,
+            "pct": 81.8
+          },
+          "recall": {
+            "matched": 9,
+            "total": 9,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 29,
+          "fp": 2,
+          "fn": 1,
+          "precision": {
+            "matched": 29,
+            "total": 31,
+            "pct": 93.5
+          },
+          "recall": {
+            "matched": 29,
+            "total": 30,
+            "pct": 96.7
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
-        "correctlySupported": 30,
+        "correctlySupported": 31,
         "correctlyUnverified": 0,
         "falseConfirmations": 0,
         "missedSupported": 0,
         "precision": {
-          "matched": 30,
-          "total": 30,
+          "matched": 31,
+          "total": 31,
           "pct": 100
         },
         "recall": {
-          "matched": 30,
-          "total": 30,
+          "matched": 31,
+          "total": 31,
           "pct": 100
         },
         "noCitationNotices": 0,
         "distinctIdentifiers": {
-          "total": 23,
-          "grounded": 23
+          "total": 24,
+          "grounded": 24
         },
         "byKind": {
           "section": {
@@ -4889,8 +7059,8 @@
             "pct": 100
           },
           "form": {
-            "matched": 10,
-            "total": 10,
+            "matched": 11,
+            "total": 11,
             "pct": 100
           }
         }
@@ -4991,26 +7161,88 @@
         "total": 17,
         "pct": 100
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 17,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 17,
+            "total": 17,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 17,
+            "total": 17,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          }
+        },
+        "forms": {
+          "tp": 9,
+          "fp": 4,
+          "fn": 0,
+          "precision": {
+            "matched": 9,
+            "total": 13,
+            "pct": 69.2
+          },
+          "recall": {
+            "matched": 9,
+            "total": 9,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 33,
+          "fp": 4,
+          "fn": 0,
+          "precision": {
+            "matched": 33,
+            "total": 37,
+            "pct": 89.2
+          },
+          "recall": {
+            "matched": 33,
+            "total": 33,
+            "pct": 100
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
-        "correctlySupported": 36,
+        "correctlySupported": 37,
         "correctlyUnverified": 0,
         "falseConfirmations": 0,
         "missedSupported": 0,
         "precision": {
-          "matched": 36,
-          "total": 36,
+          "matched": 37,
+          "total": 37,
           "pct": 100
         },
         "recall": {
-          "matched": 36,
-          "total": 36,
+          "matched": 37,
+          "total": 37,
           "pct": 100
         },
         "noCitationNotices": 0,
         "distinctIdentifiers": {
-          "total": 23,
-          "grounded": 23
+          "total": 24,
+          "grounded": 24
         },
         "byKind": {
           "section": {
@@ -5029,8 +7261,8 @@
             "pct": 100
           },
           "form": {
-            "matched": 12,
-            "total": 12,
+            "matched": 13,
+            "total": 13,
             "pct": 100
           }
         }
@@ -5131,26 +7363,88 @@
         "total": 15,
         "pct": 100
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 15,
+            "total": 15,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 15,
+            "total": 15,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          }
+        },
+        "forms": {
+          "tp": 9,
+          "fp": 2,
+          "fn": 0,
+          "precision": {
+            "matched": 9,
+            "total": 11,
+            "pct": 81.8
+          },
+          "recall": {
+            "matched": 9,
+            "total": 9,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 31,
+          "fp": 2,
+          "fn": 0,
+          "precision": {
+            "matched": 31,
+            "total": 33,
+            "pct": 93.9
+          },
+          "recall": {
+            "matched": 31,
+            "total": 31,
+            "pct": 100
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
-        "correctlySupported": 32,
+        "correctlySupported": 33,
         "correctlyUnverified": 0,
         "falseConfirmations": 0,
         "missedSupported": 0,
         "precision": {
-          "matched": 32,
-          "total": 32,
+          "matched": 33,
+          "total": 33,
           "pct": 100
         },
         "recall": {
-          "matched": 32,
-          "total": 32,
+          "matched": 33,
+          "total": 33,
           "pct": 100
         },
         "noCitationNotices": 0,
         "distinctIdentifiers": {
-          "total": 25,
-          "grounded": 25
+          "total": 26,
+          "grounded": 26
         },
         "byKind": {
           "section": {
@@ -5169,8 +7463,8 @@
             "pct": 100
           },
           "form": {
-            "matched": 10,
-            "total": 10,
+            "matched": 11,
+            "total": 11,
             "pct": 100
           }
         }
@@ -5271,26 +7565,88 @@
         "total": 12,
         "pct": 100
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 12,
+            "total": 12,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 12,
+            "total": 12,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 1,
+          "precision": {
+            "matched": 4,
+            "total": 4,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 4,
+            "total": 5,
+            "pct": 80
+          }
+        },
+        "forms": {
+          "tp": 6,
+          "fp": 2,
+          "fn": 0,
+          "precision": {
+            "matched": 6,
+            "total": 8,
+            "pct": 75
+          },
+          "recall": {
+            "matched": 6,
+            "total": 6,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 22,
+          "fp": 2,
+          "fn": 1,
+          "precision": {
+            "matched": 22,
+            "total": 24,
+            "pct": 91.7
+          },
+          "recall": {
+            "matched": 22,
+            "total": 23,
+            "pct": 95.7
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
-        "correctlySupported": 23,
+        "correctlySupported": 24,
         "correctlyUnverified": 0,
         "falseConfirmations": 0,
         "missedSupported": 0,
         "precision": {
-          "matched": 23,
-          "total": 23,
+          "matched": 24,
+          "total": 24,
           "pct": 100
         },
         "recall": {
-          "matched": 23,
-          "total": 23,
+          "matched": 24,
+          "total": 24,
           "pct": 100
         },
         "noCitationNotices": 0,
         "distinctIdentifiers": {
-          "total": 15,
-          "grounded": 15
+          "total": 16,
+          "grounded": 16
         },
         "byKind": {
           "section": {
@@ -5309,8 +7665,8 @@
             "pct": 100
           },
           "form": {
-            "matched": 7,
-            "total": 7,
+            "matched": 8,
+            "total": 8,
             "pct": 100
           }
         }
@@ -5411,26 +7767,88 @@
         "total": 16,
         "pct": 100
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 16,
+            "total": 16,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 16,
+            "total": 16,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          }
+        },
+        "forms": {
+          "tp": 8,
+          "fp": 2,
+          "fn": 0,
+          "precision": {
+            "matched": 8,
+            "total": 10,
+            "pct": 80
+          },
+          "recall": {
+            "matched": 8,
+            "total": 8,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 31,
+          "fp": 2,
+          "fn": 0,
+          "precision": {
+            "matched": 31,
+            "total": 33,
+            "pct": 93.9
+          },
+          "recall": {
+            "matched": 31,
+            "total": 31,
+            "pct": 100
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
-        "correctlySupported": 32,
+        "correctlySupported": 33,
         "correctlyUnverified": 0,
         "falseConfirmations": 0,
         "missedSupported": 0,
         "precision": {
-          "matched": 32,
-          "total": 32,
+          "matched": 33,
+          "total": 33,
           "pct": 100
         },
         "recall": {
-          "matched": 32,
-          "total": 32,
+          "matched": 33,
+          "total": 33,
           "pct": 100
         },
         "noCitationNotices": 0,
         "distinctIdentifiers": {
-          "total": 24,
-          "grounded": 24
+          "total": 25,
+          "grounded": 25
         },
         "byKind": {
           "section": {
@@ -5449,8 +7867,8 @@
             "pct": 100
           },
           "form": {
-            "matched": 9,
-            "total": 9,
+            "matched": 10,
+            "total": 10,
             "pct": 100
           }
         }
@@ -5551,26 +7969,88 @@
         "total": 17,
         "pct": 100
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 17,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 17,
+            "total": 17,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 17,
+            "total": 17,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          }
+        },
+        "forms": {
+          "tp": 9,
+          "fp": 4,
+          "fn": 0,
+          "precision": {
+            "matched": 9,
+            "total": 13,
+            "pct": 69.2
+          },
+          "recall": {
+            "matched": 9,
+            "total": 9,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 33,
+          "fp": 4,
+          "fn": 0,
+          "precision": {
+            "matched": 33,
+            "total": 37,
+            "pct": 89.2
+          },
+          "recall": {
+            "matched": 33,
+            "total": 33,
+            "pct": 100
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
-        "correctlySupported": 36,
+        "correctlySupported": 37,
         "correctlyUnverified": 0,
         "falseConfirmations": 0,
         "missedSupported": 0,
         "precision": {
-          "matched": 36,
-          "total": 36,
+          "matched": 37,
+          "total": 37,
           "pct": 100
         },
         "recall": {
-          "matched": 36,
-          "total": 36,
+          "matched": 37,
+          "total": 37,
           "pct": 100
         },
         "noCitationNotices": 0,
         "distinctIdentifiers": {
-          "total": 26,
-          "grounded": 26
+          "total": 27,
+          "grounded": 27
         },
         "byKind": {
           "section": {
@@ -5589,8 +8069,8 @@
             "pct": 100
           },
           "form": {
-            "matched": 12,
-            "total": 12,
+            "matched": 13,
+            "total": 13,
             "pct": 100
           }
         }
@@ -5691,26 +8171,88 @@
         "total": 12,
         "pct": 100
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 12,
+            "total": 12,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 12,
+            "total": 12,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          }
+        },
+        "forms": {
+          "tp": 8,
+          "fp": 2,
+          "fn": 0,
+          "precision": {
+            "matched": 8,
+            "total": 10,
+            "pct": 80
+          },
+          "recall": {
+            "matched": 8,
+            "total": 8,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 27,
+          "fp": 2,
+          "fn": 0,
+          "precision": {
+            "matched": 27,
+            "total": 29,
+            "pct": 93.1
+          },
+          "recall": {
+            "matched": 27,
+            "total": 27,
+            "pct": 100
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
-        "correctlySupported": 28,
+        "correctlySupported": 29,
         "correctlyUnverified": 0,
         "falseConfirmations": 0,
         "missedSupported": 0,
         "precision": {
-          "matched": 28,
-          "total": 28,
+          "matched": 29,
+          "total": 29,
           "pct": 100
         },
         "recall": {
-          "matched": 28,
-          "total": 28,
+          "matched": 29,
+          "total": 29,
           "pct": 100
         },
         "noCitationNotices": 0,
         "distinctIdentifiers": {
-          "total": 22,
-          "grounded": 22
+          "total": 23,
+          "grounded": 23
         },
         "byKind": {
           "section": {
@@ -5729,8 +8271,8 @@
             "pct": 100
           },
           "form": {
-            "matched": 9,
-            "total": 9,
+            "matched": 10,
+            "total": 10,
             "pct": 100
           }
         }
@@ -5831,26 +8373,88 @@
         "total": 15,
         "pct": 100
       },
+      "citationBreakdown": {
+        "sections": {
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "precision": {
+            "matched": 15,
+            "total": 15,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 15,
+            "total": 15,
+            "pct": 100
+          }
+        },
+        "rules": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 2,
+          "precision": {
+            "matched": 5,
+            "total": 5,
+            "pct": 100
+          },
+          "recall": {
+            "matched": 5,
+            "total": 7,
+            "pct": 71.4
+          }
+        },
+        "forms": {
+          "tp": 8,
+          "fp": 2,
+          "fn": 0,
+          "precision": {
+            "matched": 8,
+            "total": 10,
+            "pct": 80
+          },
+          "recall": {
+            "matched": 8,
+            "total": 8,
+            "pct": 100
+          }
+        },
+        "combinedMicro": {
+          "tp": 28,
+          "fp": 2,
+          "fn": 2,
+          "precision": {
+            "matched": 28,
+            "total": 30,
+            "pct": 93.3
+          },
+          "recall": {
+            "matched": 28,
+            "total": 30,
+            "pct": 93.3
+          }
+        }
+      },
       "averageGroundingScorePct": 100,
       "evidenceDecisions": {
-        "correctlySupported": 29,
+        "correctlySupported": 30,
         "correctlyUnverified": 0,
         "falseConfirmations": 0,
         "missedSupported": 0,
         "precision": {
-          "matched": 29,
-          "total": 29,
+          "matched": 30,
+          "total": 30,
           "pct": 100
         },
         "recall": {
-          "matched": 29,
-          "total": 29,
+          "matched": 30,
+          "total": 30,
           "pct": 100
         },
         "noCitationNotices": 0,
         "distinctIdentifiers": {
-          "total": 23,
-          "grounded": 23
+          "total": 24,
+          "grounded": 24
         },
         "byKind": {
           "section": {
@@ -5869,8 +8473,8 @@
             "pct": 100
           },
           "form": {
-            "matched": 9,
-            "total": 9,
+            "matched": 10,
+            "total": 10,
             "pct": 100
           }
         }
@@ -5918,9 +8522,25 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": ["Section 61", "Section 50", "Rule 99(1)", "Rule 99", "ASMT-10", "GSTR-3B"],
-      "groundedCites": ["Section 61", "Section 50", "Rule 99(1)", "Rule 99", "ASMT-10", "GSTR-3B"],
-      "evTP": 6,
+      "allCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "Rule 99",
+        "ASMT-10",
+        "GSTR-3B",
+        "ASMT-11"
+      ],
+      "groundedCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "Rule 99",
+        "ASMT-10",
+        "GSTR-3B",
+        "ASMT-11"
+      ],
+      "evTP": 7,
       "evTN": 0,
       "evFP": 0,
       "evFN": 0,
@@ -5928,6 +8548,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 0,
+      "goldRulesCount": 0,
+      "extractedRulesCount": 2,
+      "formsFound": 0,
+      "goldFormsCount": 0,
+      "extractedFormsCount": 3,
       "extractedDemand": 45500,
       "goldDemand": 45500,
       "extractedDeadlineStatus": "uncertain",
@@ -5969,6 +8595,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 0,
+      "goldRulesCount": 0,
+      "extractedRulesCount": 1,
+      "formsFound": 0,
+      "goldFormsCount": 0,
+      "extractedFormsCount": 1,
       "extractedDemand": 1472000,
       "goldDemand": 1472000,
       "extractedDeadlineStatus": "uncertain",
@@ -6010,6 +8642,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 0,
+      "goldRulesCount": 0,
+      "extractedRulesCount": 1,
+      "formsFound": 0,
+      "goldFormsCount": 0,
+      "extractedFormsCount": 2,
       "extractedDemand": null,
       "goldDemand": 0,
       "extractedDeadlineStatus": "uncertain",
@@ -6058,6 +8696,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 1,
+      "rulesFound": 0,
+      "goldRulesCount": 0,
+      "extractedRulesCount": 1,
+      "formsFound": 0,
+      "goldFormsCount": 0,
+      "extractedFormsCount": 3,
       "extractedDemand": 168000,
       "goldDemand": 168000,
       "extractedDeadlineStatus": "uncertain",
@@ -6102,6 +8746,7 @@
         "ASMT-10",
         "GSTR-3B",
         "GSTR-1",
+        "ASMT-11",
         "DRC-03"
       ],
       "groundedCites": [
@@ -6112,9 +8757,10 @@
         "ASMT-10",
         "GSTR-3B",
         "GSTR-1",
+        "ASMT-11",
         "DRC-03"
       ],
-      "evTP": 8,
+      "evTP": 9,
       "evTN": 0,
       "evFP": 0,
       "evFN": 0,
@@ -6122,6 +8768,12 @@
       "goldSectionsCount": 3,
       "extractedSectionsCount": 3,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 2,
+      "goldFormsCount": 2,
+      "extractedFormsCount": 5,
       "extractedDemand": 84000,
       "goldDemand": 84000,
       "extractedDeadlineStatus": "explicit",
@@ -6153,9 +8805,25 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
-      "groundedCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
-      "evTP": 6,
+      "allCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1",
+        "ASMT-11"
+      ],
+      "groundedCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1",
+        "ASMT-11"
+      ],
+      "evTP": 7,
       "evTN": 0,
       "evFP": 0,
       "evFN": 0,
@@ -6163,6 +8831,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 2,
+      "goldFormsCount": 2,
+      "extractedFormsCount": 4,
       "extractedDemand": 143500,
       "goldDemand": 143500,
       "extractedDeadlineStatus": "explicit",
@@ -6194,9 +8868,25 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
-      "groundedCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
-      "evTP": 6,
+      "allCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1",
+        "ASMT-11"
+      ],
+      "groundedCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1",
+        "ASMT-11"
+      ],
+      "evTP": 7,
       "evTN": 0,
       "evFP": 0,
       "evFN": 0,
@@ -6204,6 +8894,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 2,
+      "goldFormsCount": 2,
+      "extractedFormsCount": 4,
       "extractedDemand": 300000,
       "goldDemand": 300000,
       "extractedDeadlineStatus": "uncertain",
@@ -6235,9 +8931,25 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
-      "groundedCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
-      "evTP": 6,
+      "allCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1",
+        "ASMT-11"
+      ],
+      "groundedCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1",
+        "ASMT-11"
+      ],
+      "evTP": 7,
       "evTN": 0,
       "evFP": 0,
       "evFN": 0,
@@ -6245,6 +8957,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 2,
+      "goldFormsCount": 2,
+      "extractedFormsCount": 4,
       "extractedDemand": 61500,
       "goldDemand": 61500,
       "extractedDeadlineStatus": "explicit",
@@ -6276,9 +8994,25 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
-      "groundedCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
-      "evTP": 6,
+      "allCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1",
+        "ASMT-11"
+      ],
+      "groundedCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1",
+        "ASMT-11"
+      ],
+      "evTP": 7,
       "evTN": 0,
       "evFP": 0,
       "evFN": 0,
@@ -6286,6 +9020,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 2,
+      "goldFormsCount": 2,
+      "extractedFormsCount": 4,
       "extractedDemand": 0,
       "goldDemand": 0,
       "extractedDeadlineStatus": "explicit",
@@ -6317,9 +9057,9 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": ["Section 61", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
-      "groundedCites": ["Section 61", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
-      "evTP": 5,
+      "allCites": ["Section 61", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1", "ASMT-11"],
+      "groundedCites": ["Section 61", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1", "ASMT-11"],
+      "evTP": 6,
       "evTN": 0,
       "evFP": 0,
       "evFN": 0,
@@ -6327,6 +9067,12 @@
       "goldSectionsCount": 1,
       "extractedSectionsCount": 1,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 2,
+      "goldFormsCount": 2,
+      "extractedFormsCount": 4,
       "extractedDemand": null,
       "goldDemand": null,
       "extractedDeadlineStatus": "explicit",
@@ -6358,9 +9104,25 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
-      "groundedCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
-      "evTP": 6,
+      "allCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1",
+        "ASMT-11"
+      ],
+      "groundedCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1",
+        "ASMT-11"
+      ],
+      "evTP": 7,
       "evTN": 0,
       "evFP": 0,
       "evFN": 0,
@@ -6368,6 +9130,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 2,
+      "goldFormsCount": 2,
+      "extractedFormsCount": 4,
       "extractedDemand": null,
       "goldDemand": null,
       "extractedDeadlineStatus": "derived",
@@ -6411,6 +9179,7 @@
         "ASMT-10",
         "GSTR-3B",
         "GSTR-1",
+        "ASMT-11",
         "DRC-03"
       ],
       "groundedCites": [
@@ -6420,9 +9189,10 @@
         "ASMT-10",
         "GSTR-3B",
         "GSTR-1",
+        "ASMT-11",
         "DRC-03"
       ],
-      "evTP": 7,
+      "evTP": 8,
       "evTN": 0,
       "evFP": 0,
       "evFN": 0,
@@ -6430,6 +9200,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 2,
+      "goldFormsCount": 2,
+      "extractedFormsCount": 5,
       "extractedDemand": 140000,
       "goldDemand": 140000,
       "extractedDeadlineStatus": "uncertain",
@@ -6461,9 +9237,25 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
-      "groundedCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
-      "evTP": 6,
+      "allCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1",
+        "ASMT-11"
+      ],
+      "groundedCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1",
+        "ASMT-11"
+      ],
+      "evTP": 7,
       "evTN": 0,
       "evFP": 0,
       "evFN": 0,
@@ -6471,6 +9263,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 2,
+      "goldFormsCount": 2,
+      "extractedFormsCount": 4,
       "extractedDemand": 48535.75,
       "goldDemand": 48535.75,
       "extractedDeadlineStatus": "derived",
@@ -6502,9 +9300,25 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
-      "groundedCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
-      "evTP": 6,
+      "allCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1",
+        "ASMT-11"
+      ],
+      "groundedCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1",
+        "ASMT-11"
+      ],
+      "evTP": 7,
       "evTN": 0,
       "evFP": 0,
       "evFN": 0,
@@ -6512,6 +9326,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 2,
+      "goldFormsCount": 2,
+      "extractedFormsCount": 4,
       "extractedDemand": 499999,
       "goldDemand": 499999,
       "extractedDeadlineStatus": "uncertain",
@@ -6543,9 +9363,25 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
-      "groundedCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
-      "evTP": 6,
+      "allCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1",
+        "ASMT-11"
+      ],
+      "groundedCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1",
+        "ASMT-11"
+      ],
+      "evTP": 7,
       "evTN": 0,
       "evFP": 0,
       "evFN": 0,
@@ -6553,6 +9389,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 2,
+      "goldFormsCount": 2,
+      "extractedFormsCount": 4,
       "extractedDemand": 500000,
       "goldDemand": 500000,
       "extractedDeadlineStatus": "derived",
@@ -6592,7 +9434,8 @@
         "Rule 99(1)",
         "ASMT-10",
         "GSTR-3B",
-        "GSTR-1"
+        "GSTR-1",
+        "ASMT-11"
       ],
       "groundedCites": [
         "Section 61",
@@ -6602,9 +9445,10 @@
         "Rule 99(1)",
         "ASMT-10",
         "GSTR-3B",
-        "GSTR-1"
+        "GSTR-1",
+        "ASMT-11"
       ],
-      "evTP": 8,
+      "evTP": 9,
       "evTN": 0,
       "evFP": 0,
       "evFN": 0,
@@ -6612,6 +9456,12 @@
       "goldSectionsCount": 4,
       "extractedSectionsCount": 4,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 2,
+      "goldFormsCount": 2,
+      "extractedFormsCount": 4,
       "extractedDemand": 500001,
       "goldDemand": 500001,
       "extractedDeadlineStatus": "derived",
@@ -6643,9 +9493,25 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
-      "groundedCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
-      "evTP": 6,
+      "allCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1",
+        "ASMT-11"
+      ],
+      "groundedCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1",
+        "ASMT-11"
+      ],
+      "evTP": 7,
       "evTN": 0,
       "evFP": 0,
       "evFN": 0,
@@ -6653,6 +9519,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 2,
+      "goldFormsCount": 2,
+      "extractedFormsCount": 4,
       "extractedDemand": 1573023,
       "goldDemand": 1573023,
       "extractedDeadlineStatus": "uncertain",
@@ -6684,9 +9556,9 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": ["Section 61", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
-      "groundedCites": ["Section 61", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
-      "evTP": 5,
+      "allCites": ["Section 61", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1", "ASMT-11"],
+      "groundedCites": ["Section 61", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1", "ASMT-11"],
+      "evTP": 6,
       "evTN": 0,
       "evFP": 0,
       "evFN": 0,
@@ -6694,6 +9566,12 @@
       "goldSectionsCount": 1,
       "extractedSectionsCount": 1,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 2,
+      "goldFormsCount": 2,
+      "extractedFormsCount": 4,
       "extractedDemand": 84000,
       "goldDemand": 84000,
       "extractedDeadlineStatus": "explicit",
@@ -6732,6 +9610,7 @@
         "ASMT-10",
         "GSTR-3B",
         "GSTR-1",
+        "ASMT-11",
         "DRC-03"
       ],
       "groundedCites": [
@@ -6741,9 +9620,10 @@
         "ASMT-10",
         "GSTR-3B",
         "GSTR-1",
+        "ASMT-11",
         "DRC-03"
       ],
-      "evTP": 7,
+      "evTP": 8,
       "evTN": 0,
       "evFP": 0,
       "evFN": 0,
@@ -6751,6 +9631,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 2,
+      "goldFormsCount": 2,
+      "extractedFormsCount": 5,
       "extractedDemand": 143500,
       "goldDemand": 143500,
       "extractedDeadlineStatus": "explicit",
@@ -6782,9 +9668,25 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
-      "groundedCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
-      "evTP": 6,
+      "allCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1",
+        "ASMT-11"
+      ],
+      "groundedCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1",
+        "ASMT-11"
+      ],
+      "evTP": 7,
       "evTN": 0,
       "evFP": 0,
       "evFN": 0,
@@ -6792,6 +9694,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 2,
+      "goldFormsCount": 2,
+      "extractedFormsCount": 4,
       "extractedDemand": 300000,
       "goldDemand": 300000,
       "extractedDeadlineStatus": "explicit",
@@ -6823,9 +9731,25 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
-      "groundedCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
-      "evTP": 6,
+      "allCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1",
+        "ASMT-11"
+      ],
+      "groundedCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1",
+        "ASMT-11"
+      ],
+      "evTP": 7,
       "evTN": 0,
       "evFP": 0,
       "evFN": 0,
@@ -6833,6 +9757,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 2,
+      "goldFormsCount": 2,
+      "extractedFormsCount": 4,
       "extractedDemand": 61500,
       "goldDemand": 61500,
       "extractedDeadlineStatus": "uncertain",
@@ -6864,9 +9794,25 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
-      "groundedCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
-      "evTP": 6,
+      "allCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1",
+        "ASMT-11"
+      ],
+      "groundedCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1",
+        "ASMT-11"
+      ],
+      "evTP": 7,
       "evTN": 0,
       "evFP": 0,
       "evFN": 0,
@@ -6874,6 +9820,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 2,
+      "goldFormsCount": 2,
+      "extractedFormsCount": 4,
       "extractedDemand": 0,
       "goldDemand": 0,
       "extractedDeadlineStatus": "explicit",
@@ -6905,9 +9857,9 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": ["Section 61", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
-      "groundedCites": ["Section 61", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
-      "evTP": 5,
+      "allCites": ["Section 61", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1", "ASMT-11"],
+      "groundedCites": ["Section 61", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1", "ASMT-11"],
+      "evTP": 6,
       "evTN": 0,
       "evFP": 0,
       "evFN": 0,
@@ -6915,6 +9867,12 @@
       "goldSectionsCount": 1,
       "extractedSectionsCount": 1,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 2,
+      "goldFormsCount": 2,
+      "extractedFormsCount": 4,
       "extractedDemand": null,
       "goldDemand": null,
       "extractedDeadlineStatus": "explicit",
@@ -6946,9 +9904,25 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
-      "groundedCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
-      "evTP": 6,
+      "allCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1",
+        "ASMT-11"
+      ],
+      "groundedCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1",
+        "ASMT-11"
+      ],
+      "evTP": 7,
       "evTN": 0,
       "evFP": 0,
       "evFN": 0,
@@ -6956,6 +9930,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 2,
+      "goldFormsCount": 2,
+      "extractedFormsCount": 4,
       "extractedDemand": null,
       "goldDemand": null,
       "extractedDeadlineStatus": "explicit",
@@ -6997,6 +9977,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 140000,
       "goldDemand": 140000,
       "extractedDeadlineStatus": "derived",
@@ -7042,6 +10028,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 3,
       "extractedDemand": 48535.75,
       "goldDemand": 48535.75,
       "extractedDeadlineStatus": "uncertain",
@@ -7083,6 +10075,12 @@
       "goldSectionsCount": 4,
       "extractedSectionsCount": 4,
       "extraCitations": 0,
+      "rulesFound": 0,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 0,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 499999,
       "goldDemand": 499999,
       "extractedDeadlineStatus": "derived",
@@ -7124,6 +10122,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 500000,
       "goldDemand": 500000,
       "extractedDeadlineStatus": "uncertain",
@@ -7165,6 +10169,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 500001,
       "goldDemand": 500001,
       "extractedDeadlineStatus": "derived",
@@ -7206,6 +10216,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 1573023,
       "goldDemand": 1573023,
       "extractedDeadlineStatus": "derived",
@@ -7247,6 +10263,12 @@
       "goldSectionsCount": 1,
       "extractedSectionsCount": 1,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 84000,
       "goldDemand": 84000,
       "extractedDeadlineStatus": "uncertain",
@@ -7288,6 +10310,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 0,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 0,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 143500,
       "goldDemand": 143500,
       "extractedDeadlineStatus": "explicit",
@@ -7333,6 +10361,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 3,
       "extractedDemand": 300000,
       "goldDemand": 300000,
       "extractedDeadlineStatus": "explicit",
@@ -7374,6 +10408,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 61500,
       "goldDemand": 61500,
       "extractedDeadlineStatus": "explicit",
@@ -7415,6 +10455,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 0,
       "goldDemand": 0,
       "extractedDeadlineStatus": "uncertain",
@@ -7456,6 +10502,12 @@
       "goldSectionsCount": 1,
       "extractedSectionsCount": 1,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": null,
       "goldDemand": null,
       "extractedDeadlineStatus": "explicit",
@@ -7497,6 +10549,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 0,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 0,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": null,
       "goldDemand": null,
       "extractedDeadlineStatus": "explicit",
@@ -7557,6 +10615,12 @@
       "goldSectionsCount": 4,
       "extractedSectionsCount": 4,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 140000,
       "goldDemand": 140000,
       "extractedDeadlineStatus": "explicit",
@@ -7598,6 +10662,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 48535.75,
       "goldDemand": 48535.75,
       "extractedDeadlineStatus": "derived",
@@ -7643,6 +10713,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 3,
       "extractedDemand": 499999,
       "goldDemand": 499999,
       "extractedDeadlineStatus": "uncertain",
@@ -7684,6 +10760,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 500000,
       "goldDemand": 500000,
       "extractedDeadlineStatus": "derived",
@@ -7725,6 +10807,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 0,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 0,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 500001,
       "goldDemand": 500001,
       "extractedDeadlineStatus": "uncertain",
@@ -7766,6 +10854,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 1573023,
       "goldDemand": 1573023,
       "extractedDeadlineStatus": "derived",
@@ -7807,6 +10901,12 @@
       "goldSectionsCount": 1,
       "extractedSectionsCount": 1,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 84000,
       "goldDemand": 84000,
       "extractedDeadlineStatus": "derived",
@@ -7848,6 +10948,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 143500,
       "goldDemand": 143500,
       "extractedDeadlineStatus": "uncertain",
@@ -7889,6 +10995,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 300000,
       "goldDemand": 300000,
       "extractedDeadlineStatus": "explicit",
@@ -7934,6 +11046,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 0,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 0,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 3,
       "extractedDemand": 61500,
       "goldDemand": 61500,
       "extractedDeadlineStatus": "explicit",
@@ -7975,6 +11093,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 0,
       "goldDemand": 0,
       "extractedDeadlineStatus": "explicit",
@@ -8016,6 +11140,12 @@
       "goldSectionsCount": 3,
       "extractedSectionsCount": 3,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": null,
       "goldDemand": null,
       "extractedDeadlineStatus": "uncertain",
@@ -8057,6 +11187,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": null,
       "goldDemand": null,
       "extractedDeadlineStatus": "explicit",
@@ -8098,6 +11234,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 140000,
       "goldDemand": 140000,
       "extractedDeadlineStatus": "explicit",
@@ -8139,6 +11281,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 0,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 0,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 48535.75,
       "goldDemand": 48535.75,
       "extractedDeadlineStatus": "explicit",
@@ -8180,6 +11328,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 499999,
       "goldDemand": 499999,
       "extractedDeadlineStatus": "derived",
@@ -8225,6 +11379,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 3,
       "extractedDemand": 500000,
       "goldDemand": 500000,
       "extractedDeadlineStatus": "uncertain",
@@ -8266,6 +11426,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 500001,
       "goldDemand": 500001,
       "extractedDeadlineStatus": "derived",
@@ -8307,6 +11473,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 1573023,
       "goldDemand": 1573023,
       "extractedDeadlineStatus": "uncertain",
@@ -8348,6 +11520,12 @@
       "goldSectionsCount": 1,
       "extractedSectionsCount": 1,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 84000,
       "goldDemand": 84000,
       "extractedDeadlineStatus": "derived",
@@ -8389,6 +11567,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 143500,
       "goldDemand": 143500,
       "extractedDeadlineStatus": "derived",
@@ -8430,6 +11614,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 300000,
       "goldDemand": 300000,
       "extractedDeadlineStatus": "uncertain",
@@ -8485,6 +11675,12 @@
       "goldSectionsCount": 4,
       "extractedSectionsCount": 4,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 61500,
       "goldDemand": 61500,
       "extractedDeadlineStatus": "explicit",
@@ -8533,6 +11729,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 3,
       "extractedDemand": 0,
       "goldDemand": 0,
       "extractedDeadlineStatus": "explicit",
@@ -8574,6 +11776,12 @@
       "goldSectionsCount": 1,
       "extractedSectionsCount": 1,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": null,
       "goldDemand": null,
       "extractedDeadlineStatus": "explicit",
@@ -8615,6 +11823,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": null,
       "goldDemand": null,
       "extractedDeadlineStatus": "uncertain",
@@ -8656,6 +11870,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 140000,
       "goldDemand": 140000,
       "extractedDeadlineStatus": "explicit",
@@ -8697,6 +11917,12 @@
       "goldSectionsCount": 3,
       "extractedSectionsCount": 3,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 2,
+      "goldFormsCount": 2,
+      "extractedFormsCount": 2,
       "extractedDemand": 0,
       "goldDemand": 0,
       "extractedDeadlineStatus": "explicit",
@@ -8738,6 +11964,12 @@
       "goldSectionsCount": 3,
       "extractedSectionsCount": 3,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 2,
+      "goldFormsCount": 2,
+      "extractedFormsCount": 2,
       "extractedDemand": 499999,
       "goldDemand": 499999,
       "extractedDeadlineStatus": "explicit",
@@ -8779,6 +12011,12 @@
       "goldSectionsCount": 3,
       "extractedSectionsCount": 3,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 2,
+      "goldFormsCount": 2,
+      "extractedFormsCount": 2,
       "extractedDemand": 500000,
       "goldDemand": 500000,
       "extractedDeadlineStatus": "derived",
@@ -8842,6 +12080,12 @@
       "goldSectionsCount": 3,
       "extractedSectionsCount": 3,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 2,
+      "goldFormsCount": 2,
+      "extractedFormsCount": 4,
       "extractedDemand": 0,
       "goldDemand": 0,
       "extractedDeadlineStatus": "uncertain",
@@ -8883,6 +12127,12 @@
       "goldSectionsCount": 3,
       "extractedSectionsCount": 3,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 2,
+      "goldFormsCount": 2,
+      "extractedFormsCount": 2,
       "extractedDemand": 1573023,
       "goldDemand": 1573023,
       "extractedDeadlineStatus": "derived",
@@ -8924,6 +12174,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 2,
+      "goldFormsCount": 2,
+      "extractedFormsCount": 2,
       "extractedDemand": 84000,
       "goldDemand": 84000,
       "extractedDeadlineStatus": "uncertain",
@@ -8983,6 +12239,12 @@
       "goldSectionsCount": 5,
       "extractedSectionsCount": 5,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 2,
+      "goldFormsCount": 2,
+      "extractedFormsCount": 2,
       "extractedDemand": 0,
       "goldDemand": 0,
       "extractedDeadlineStatus": "derived",
@@ -9024,6 +12286,12 @@
       "goldSectionsCount": 3,
       "extractedSectionsCount": 3,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 2,
+      "goldFormsCount": 2,
+      "extractedFormsCount": 2,
       "extractedDemand": 300000,
       "goldDemand": 300000,
       "extractedDeadlineStatus": "derived",
@@ -9065,6 +12333,12 @@
       "goldSectionsCount": 3,
       "extractedSectionsCount": 3,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 2,
+      "goldFormsCount": 2,
+      "extractedFormsCount": 2,
       "extractedDemand": 61500,
       "goldDemand": 61500,
       "extractedDeadlineStatus": "uncertain",
@@ -9106,6 +12380,12 @@
       "goldSectionsCount": 3,
       "extractedSectionsCount": 3,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 2,
+      "goldFormsCount": 2,
+      "extractedFormsCount": 2,
       "extractedDemand": 0,
       "goldDemand": 0,
       "extractedDeadlineStatus": "explicit",
@@ -9155,6 +12435,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 2,
+      "goldFormsCount": 2,
+      "extractedFormsCount": 4,
       "extractedDemand": null,
       "goldDemand": null,
       "extractedDeadlineStatus": "explicit",
@@ -9196,6 +12482,12 @@
       "goldSectionsCount": 3,
       "extractedSectionsCount": 3,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 2,
+      "goldFormsCount": 2,
+      "extractedFormsCount": 2,
       "extractedDemand": null,
       "goldDemand": null,
       "extractedDeadlineStatus": "explicit",
@@ -9237,6 +12529,12 @@
       "goldSectionsCount": 3,
       "extractedSectionsCount": 3,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 2,
+      "goldFormsCount": 2,
+      "extractedFormsCount": 2,
       "extractedDemand": 0,
       "goldDemand": 0,
       "extractedDeadlineStatus": "uncertain",
@@ -9278,6 +12576,12 @@
       "goldSectionsCount": 3,
       "extractedSectionsCount": 3,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 2,
+      "goldFormsCount": 2,
+      "extractedFormsCount": 2,
       "extractedDemand": 48535.75,
       "goldDemand": 48535.75,
       "extractedDeadlineStatus": "explicit",
@@ -9319,6 +12623,12 @@
       "goldSectionsCount": 3,
       "extractedSectionsCount": 3,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 2,
+      "goldFormsCount": 2,
+      "extractedFormsCount": 2,
       "extractedDemand": 499999,
       "goldDemand": 499999,
       "extractedDeadlineStatus": "explicit",
@@ -9360,6 +12670,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 500000,
       "goldDemand": 500000,
       "extractedDeadlineStatus": "explicit",
@@ -9401,6 +12717,12 @@
       "goldSectionsCount": 1,
       "extractedSectionsCount": 1,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": null,
       "goldDemand": null,
       "extractedDeadlineStatus": "derived",
@@ -9465,6 +12787,12 @@
       "goldSectionsCount": 4,
       "extractedSectionsCount": 4,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 3,
       "extractedDemand": 1573023,
       "goldDemand": 1573023,
       "extractedDeadlineStatus": "uncertain",
@@ -9506,6 +12834,12 @@
       "goldSectionsCount": 1,
       "extractedSectionsCount": 1,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": null,
       "goldDemand": null,
       "extractedDeadlineStatus": "derived",
@@ -9547,6 +12881,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 143500,
       "goldDemand": 143500,
       "extractedDeadlineStatus": "uncertain",
@@ -9588,6 +12928,12 @@
       "goldSectionsCount": 1,
       "extractedSectionsCount": 1,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": null,
       "goldDemand": null,
       "extractedDeadlineStatus": "derived",
@@ -9629,6 +12975,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 61500,
       "goldDemand": 61500,
       "extractedDeadlineStatus": "derived",
@@ -9670,6 +13022,12 @@
       "goldSectionsCount": 1,
       "extractedSectionsCount": 1,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": null,
       "goldDemand": null,
       "extractedDeadlineStatus": "uncertain",
@@ -9711,6 +13069,12 @@
       "goldSectionsCount": 1,
       "extractedSectionsCount": 1,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": null,
       "goldDemand": null,
       "extractedDeadlineStatus": "explicit",
@@ -9752,6 +13116,12 @@
       "goldSectionsCount": 1,
       "extractedSectionsCount": 1,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 3,
       "extractedDemand": null,
       "goldDemand": null,
       "extractedDeadlineStatus": "explicit",
@@ -9793,6 +13163,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 140000,
       "goldDemand": 140000,
       "extractedDeadlineStatus": "explicit",
@@ -9834,6 +13210,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 48535.75,
       "goldDemand": 48535.75,
       "extractedDeadlineStatus": "uncertain",
@@ -9875,6 +13257,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 499999,
       "goldDemand": 499999,
       "extractedDeadlineStatus": "explicit",
@@ -9930,6 +13318,12 @@
       "goldSectionsCount": 4,
       "extractedSectionsCount": 4,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 500000,
       "goldDemand": 500000,
       "extractedDeadlineStatus": "explicit",
@@ -9971,6 +13365,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 500001,
       "goldDemand": 500001,
       "extractedDeadlineStatus": "explicit",
@@ -10012,6 +13412,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 1573023,
       "goldDemand": 1573023,
       "extractedDeadlineStatus": "derived",
@@ -10053,6 +13459,12 @@
       "goldSectionsCount": 1,
       "extractedSectionsCount": 1,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 3,
       "extractedDemand": 84000,
       "goldDemand": 84000,
       "extractedDeadlineStatus": "uncertain",
@@ -10094,6 +13506,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 143500,
       "goldDemand": 143500,
       "extractedDeadlineStatus": "derived",
@@ -10135,6 +13553,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 300000,
       "goldDemand": 300000,
       "extractedDeadlineStatus": "uncertain",
@@ -10176,6 +13600,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 1,
+      "goldFormsCount": 1,
+      "extractedFormsCount": 1,
       "extractedDemand": 61500,
       "goldDemand": 61500,
       "extractedDeadlineStatus": "derived",
@@ -10217,6 +13647,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 0,
+      "goldFormsCount": 0,
+      "extractedFormsCount": 0,
       "extractedDemand": 0,
       "goldDemand": 0,
       "extractedDeadlineStatus": "derived",
@@ -10258,6 +13694,12 @@
       "goldSectionsCount": 1,
       "extractedSectionsCount": 1,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 0,
+      "goldFormsCount": 0,
+      "extractedFormsCount": 0,
       "extractedDemand": null,
       "goldDemand": null,
       "extractedDeadlineStatus": "uncertain",
@@ -10299,6 +13741,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 0,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 0,
+      "formsFound": 0,
+      "goldFormsCount": 0,
+      "extractedFormsCount": 0,
       "extractedDemand": null,
       "goldDemand": null,
       "extractedDeadlineStatus": "explicit",
@@ -10345,6 +13793,12 @@
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 0,
+      "goldFormsCount": 0,
+      "extractedFormsCount": 2,
       "extractedDemand": 140000,
       "goldDemand": 140000,
       "extractedDeadlineStatus": "explicit",
@@ -10386,6 +13840,12 @@
       "goldSectionsCount": 4,
       "extractedSectionsCount": 4,
       "extraCitations": 0,
+      "rulesFound": 1,
+      "goldRulesCount": 1,
+      "extractedRulesCount": 1,
+      "formsFound": 0,
+      "goldFormsCount": 0,
+      "extractedFormsCount": 0,
       "extractedDemand": 48535.75,
       "goldDemand": 48535.75,
       "extractedDeadlineStatus": "explicit",

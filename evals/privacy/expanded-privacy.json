@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "2.0.0",
   "notices": [
     {
       "id": "ep-dev-01",
@@ -191,25 +191,25 @@
       "id": "ep-dev-ctx-2",
       "split": "dev",
       "tags": ["contextual-names"],
-      "markedText": "To,\n[[NAME:Arvind Placeholder]]\n[[ADDRESS:22 River View]]\n[[ADDRESS:Pune 411004]]\n\nNotice served on Ms [[NAME:Leela Nobody]].\nIssued by [[NAME:K. P. Tester]], Superintendent.\nTax: Rs 25,000\n\nYours faithfully,\n[[NAME:Rohan Sample]]"
+      "markedText": "OFFICE OF THE SUPERINTENDENT\nTo:\n[[NAME:Banyan Synthetic Mills]]\n[[ADDRESS:Plot 14, Industrial Estate]]\n[[ADDRESS:Vadodara 390010]]\nSubject: Non-filing of GSTR-3B.\nIssued by [[NAME:M. S. Sample]], Superintendent.\nTax: Rs 18,000"
     },
     {
       "id": "ep-dev-ctx-3",
       "split": "dev",
       "tags": ["contextual-names"],
-      "markedText": "To,\n[[NAME:Arvind Placeholder]]\n[[ADDRESS:22 River View]]\n[[ADDRESS:Pune 411004]]\n\nNotice served on Ms [[NAME:Leela Nobody]].\nIssued by [[NAME:K. P. Tester]], Superintendent.\nTax: Rs 25,000\n\nYours faithfully,\n[[NAME:Rohan Sample]]"
+      "markedText": "Notice served on Smt. [[NAME:Kavita Mock]] regarding return scrutiny.\nLegal Name [[NAME:Sunrise Dummy Logistics]]\nRegistered Address: [[ADDRESS:90 Harbor Road, Kochi 682001]]\nTax: Rs 31,000\nRegards,\n[[NAME:P. K. Fictional]]"
     },
     {
       "id": "ep-dev-ctx-4",
       "split": "dev",
       "tags": ["contextual-names"],
-      "markedText": "To,\n[[NAME:Arvind Placeholder]]\n[[ADDRESS:22 River View]]\n[[ADDRESS:Pune 411004]]\n\nNotice served on Ms [[NAME:Leela Nobody]].\nIssued by [[NAME:K. P. Tester]], Superintendent.\nTax: Rs 25,000\n\nYours faithfully,\n[[NAME:Rohan Sample]]"
+      "markedText": "FORM GST DRC-01\nTo,\n[[NAME:Emerald Pretend Works]]\nThe department alleges wilful suppression of facts.\nGSTIN: [[GSTIN:07DUMMY1234A1Z5]]\nTax: Rs 1,000\nSigned by [[NAME:A. B. Tester]], Deputy Commissioner."
     },
     {
       "id": "ep-dev-ctx-5",
       "split": "dev",
       "tags": ["contextual-names"],
-      "markedText": "To,\n[[NAME:Arvind Placeholder]]\n[[ADDRESS:22 River View]]\n[[ADDRESS:Pune 411004]]\n\nNotice served on Ms [[NAME:Leela Nobody]].\nIssued by [[NAME:K. P. Tester]], Superintendent.\nTax: Rs 25,000\n\nYours faithfully,\n[[NAME:Rohan Sample]]"
+      "markedText": "Dear [[NAME:Shalini Placeholder]],\nReference No: [[REFERENCE:ASMT/RJ/2026/041]]\nPlease contact Dr. [[NAME:Rajesh Sample]] at [[PHONE:+91 98111 22334]] or [[EMAIL:rajesh.sample@mock.example]].\nTax: Rs 9,500"
     },
     {
       "id": "ep-dev-ind-1",
@@ -227,19 +227,19 @@
       "id": "ep-dev-ind-3",
       "split": "dev",
       "tags": ["multilingual"],
-      "markedText": "करदाता का नाम: [[NAME:रवि सैंपल स्टोर]]\nपता: [[ADDRESS:12 बाजार रोड, जयपुर]]\nफोन: [[PHONE:९८७६५४३२१०]]\nकर: ₹15,000"
+      "markedText": "जीएसटी नोटिस (ASMT-10)\nव्यापारिक नाम: [[NAME:कमल सैंपल ट्रेडर्स]]\nपंजीकृत पता: [[ADDRESS:44 स्टेशन रोड, लखनऊ 226001]]\nमोबाइल नंबर: [[PHONE:९८१२३४५६७८]]\nईमेल: [[EMAIL:kamal@sample.example]]\nकर: ₹22,000"
     },
     {
       "id": "ep-dev-ind-4",
       "split": "dev",
       "tags": ["multilingual"],
-      "markedText": "করদাতার নাম: [[NAME:অমিত মক ট্রেডার্স]]\nঠিকানা: [[ADDRESS:45 কলেজ স্ট্রিট, কলকাতা]]\nফোন নম্বর: [[PHONE:৯৮৭৬৫৪৩২১১]]\nকর: ₹18,000"
+      "markedText": "বাণিজ্যিক নোটিশ (GSTR-3A)\nপ্রতিষ্ঠানের নাম: [[NAME:পদ্মা মক এন্টারপ্রাইজ]]\nব্যবসার ঠিকানা: [[ADDRESS:18 পার্ক স্ট্রিট, কলকাতা 700016]]\nমোবাইল: [[PHONE:৯৮৩০১২৩৪৫৬]]\nদাবিকৃত কর: ₹14,500"
     },
     {
       "id": "ep-dev-ind-5",
       "split": "dev",
       "tags": ["multilingual"],
-      "markedText": "करदाता का नाम: [[NAME:रवि सैंपल स्टोर]]\nपता: [[ADDRESS:12 बाजार रोड, जयपुर]]\nफोन: [[PHONE:९८७६५४३२१०]]\nकर: ₹15,000"
+      "markedText": "कारण बताओ नोटिस\nफर्म का नाम: [[NAME:नर्मदा डमी इंडस्ट्रीज]]\nकार्यालय पता: [[ADDRESS:7 इंडस्ट्रियल एरिया, इंदौर 452001]]\nबैंक खाता संख्या: [[BANK:112233445566]]\nफोन: [[PHONE:9826012345]]\nकर: ₹45,000"
     },
     {
       "id": "ep-dev-ocr-1",
@@ -353,13 +353,13 @@
       "id": "ep-held-14",
       "split": "heldout",
       "tags": ["heldout-prose"],
-      "markedText": "Show Cause Notice to Shri [[NAME:Ananya Pretend Logistics]] (PAN [[PAN:DUMMY5005D]], Phone [[PHONE:(022) 4123 4567]], Email [[EMAIL:info [at] test [dot] example]]).\nIssued by [[NAME:S. K. Dummy]], Assistant Commissioner.\nTax: Rs 1,20,000"
+      "markedText": "=== STATE TAX INTIMATION ===\nReference: [[REFERENCE:INT/KL/2026/778]]\nNoticee: [[NAME:Malabar Mock Spice Co]]\nBusiness Address: [[ADDRESS:19 Spice Market Lane]]\n[[ADDRESS:Kozhikode 673001]]\nPAN: [[PAN:MOCKY-7788-Z]]\nPhone: [[PHONE:(0495) 270 1234]]\nTax Demand: Rs 52,000"
     },
     {
       "id": "ep-held-15",
       "split": "heldout",
       "tags": ["heldout-table"],
-      "markedText": "Field | Value\nLegal Name | [[NAME:Vikram Synthetic Foods]]\nGSTIN | [[GSTIN:07TESTU1001R1Z5]]\nAddress | [[ADDRESS:88 Sample Marg, Noida 201301]]\nAccount No | [[BANK:MOCK0004321]]\nTotal Stated Demand | Rs 60,000"
+      "markedText": "GOVERNMENT OF INDIA — CGST\nTo,\n[[NAME:Deccan Fictional Polymers]]\n[[ADDRESS:Suite 502 Tech Towers]]\n[[ADDRESS:Near Metro Station, Hyderabad 500081]]\nGSTIN: [[GSTIN:36FICTN8899K1Z4]]\nEmail: [[EMAIL:tax (at) deccan-mock.example]]\nTotal Stated Demand: Rs 1,40,000"
     }
   ]
 }

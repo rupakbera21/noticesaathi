@@ -31,6 +31,8 @@ interface SyntheticEvalItem {
     conflictingDeadlines?: boolean
     shouldEscalateToCA: boolean
     sectionsCited: string[]
+    rulesCited?: string[]
+    formsCited?: string[]
   }
 }
 
@@ -233,6 +235,10 @@ async function evaluateItem(item: SyntheticEvalItem, orchestrator: AiOrchestrato
   ])
 
   const foundInGold = item.goldLabels.sectionsCited.filter(s => n.sectionsCited.includes(s)).length
+  const rulesGold = item.goldLabels.rulesCited ?? []
+  const formsGold = item.goldLabels.formsCited ?? []
+  const rulesFound = rulesGold.filter(r => n.rulesCited.includes(r)).length
+  const formsFound = formsGold.filter(f => n.formsCited.includes(f)).length
   const totalOutcome = classifyMonetary(n.totalStatedDemand, item.goldLabels.totalDemand)
   const groundedSet = new Set(orch.grounding.groundedCitations)
   const allCites = [...n.sectionsCited, ...n.rulesCited, ...n.formsCited]
@@ -278,6 +284,12 @@ async function evaluateItem(item: SyntheticEvalItem, orchestrator: AiOrchestrato
     goldSectionsCount: item.goldLabels.sectionsCited.length,
     extractedSectionsCount: n.sectionsCited.length,
     extraCitations: n.sectionsCited.length - foundInGold,
+    rulesFound,
+    goldRulesCount: rulesGold.length,
+    extractedRulesCount: n.rulesCited.length,
+    formsFound,
+    goldFormsCount: formsGold.length,
+    extractedFormsCount: n.formsCited.length,
     extractedDemand: n.totalStatedDemand,
     goldDemand: item.goldLabels.totalDemand,
     ...scoreDeadline(item, deadline),
@@ -306,6 +318,15 @@ function summarizeGroup(rows: EvalRow[]) {
   const citeTP = rows.reduce((s, r) => s + r.foundInGold, 0)
   const citeGold = rows.reduce((s, r) => s + r.goldSectionsCount, 0)
   const citePred = rows.reduce((s, r) => s + r.extractedSectionsCount, 0)
+  const ruleTP = rows.reduce((s, r) => s + r.rulesFound, 0)
+  const ruleGold = rows.reduce((s, r) => s + r.goldRulesCount, 0)
+  const rulePred = rows.reduce((s, r) => s + r.extractedRulesCount, 0)
+  const formTP = rows.reduce((s, r) => s + r.formsFound, 0)
+  const formGold = rows.reduce((s, r) => s + r.goldFormsCount, 0)
+  const formPred = rows.reduce((s, r) => s + r.extractedFormsCount, 0)
+  const combTP = citeTP + ruleTP + formTP
+  const combGold = citeGold + ruleGold + formGold
+  const combPred = citePred + rulePred + formPred
 
   const dlStatusCorrect = rows.filter(r => r.isDeadlineStatusMatch).length
   const explicitRows = rows.filter(r => r.isExplicitDeadlineMatch !== null)
@@ -362,6 +383,36 @@ function summarizeGroup(rows: EvalRow[]) {
     escalationRecall: ratio(escTP, escGoldPos),
     citationPrecision: ratio(citeTP, citePred),
     citationRecall: ratio(citeTP, citeGold),
+    citationBreakdown: {
+      sections: {
+        tp: citeTP,
+        fp: citePred - citeTP,
+        fn: citeGold - citeTP,
+        precision: ratio(citeTP, citePred),
+        recall: ratio(citeTP, citeGold),
+      },
+      rules: {
+        tp: ruleTP,
+        fp: rulePred - ruleTP,
+        fn: ruleGold - ruleTP,
+        precision: ratio(ruleTP, rulePred),
+        recall: ratio(ruleTP, ruleGold),
+      },
+      forms: {
+        tp: formTP,
+        fp: formPred - formTP,
+        fn: formGold - formTP,
+        precision: ratio(formTP, formPred),
+        recall: ratio(formTP, formGold),
+      },
+      combinedMicro: {
+        tp: combTP,
+        fp: combPred - combTP,
+        fn: combGold - combTP,
+        precision: ratio(combTP, combPred),
+        recall: ratio(combTP, combGold),
+      },
+    },
     averageGroundingScorePct: avgGrounding,
     evidenceDecisions: {
       correctlySupported: evTP,
@@ -591,16 +642,58 @@ describe('Automated Benchmark Evaluation Suite', () => {
       }
     })
 
-    it('scores the frozen independent challenge set (without tuning)', async () => {
+    it('scores the frozen independent challenge set (without tuning) with strict per-case assertions', async () => {
       const challengePath = path.join(process.cwd(), 'evals', 'dataset', 'challenge-notices.json')
       const challenge = JSON.parse(fs.readFileSync(challengePath, 'utf8'))
+      const expectedIds = [
+        'chal-01',
+        'chal-02',
+        'chal-03',
+        'chal-04',
+        'chal-05',
+        'chal-06',
+        'chal-07',
+        'chal-08',
+        'chal-09',
+        'chal-10',
+      ]
+      const notices = challenge.notices as SyntheticEvalItem[]
+      expect(notices.map(n => n.id)).toEqual(expectedIds)
+
       const rows: EvalRow[] = []
-      for (const item of challenge.notices as SyntheticEvalItem[]) {
+      for (const item of notices) {
+        const orch = await orchestrator.extractNoticeFacts(item.rawText)
+        const n = orch.notice
+        const deadline = resolveAnalysisDeadline(n)
+        const escalation = evaluateEscalation(n)
+
+        expect(n.noticeType).toBe(item.goldLabels.noticeType)
+        expect(toPaise(n.taxDemand)).toBe(toPaise(item.goldLabels.taxDemand))
+        expect(toPaise(n.interestDemand)).toBe(toPaise(item.goldLabels.interestDemand))
+        expect(toPaise(n.penaltyDemand)).toBe(toPaise(item.goldLabels.penaltyDemand))
+        expect(toPaise(n.otherDemand ?? null)).toBe(toPaise(item.goldLabels.otherDemand ?? null))
+        expect(toPaise(n.totalStatedDemand)).toBe(toPaise(item.goldLabels.totalDemand))
+        expect(escalation.shouldEscalate).toBe(item.goldLabels.shouldEscalateToCA)
+        expect(deadline.status).toBe(item.goldLabels.deadlineStatus)
+        if (item.goldLabels.conflictingDeadlines) {
+          expect(deadline.reason).toBe('conflicting_deadlines')
+          expect(deadline.formattedDate).toBeNull()
+        } else {
+          expect(toIsoDate(deadline.formattedDate)).toBe(item.goldLabels.replyDeadlineDate)
+        }
+        expect([...n.sectionsCited].sort()).toEqual([...item.goldLabels.sectionsCited].sort())
+        expect([...n.rulesCited].sort()).toEqual([...(item.goldLabels.rulesCited ?? [])].sort())
+        expect([...n.formsCited].sort()).toEqual([...(item.goldLabels.formsCited ?? [])].sort())
+
         rows.push(await evaluateItem(item, orchestrator))
       }
       const summary = summarizeGroup(rows)
       console.log('FROZEN CHALLENGE SET SUMMARY:', JSON.stringify(summary))
       expect(summary.count).toBe(10)
+
+      // Negative control through real scoring helpers
+      expect(() => expect(toPaise(10000)).toBe(toPaise(null))).toThrow()
+      expect(() => expect(toIsoDate('15 Jan 2026')).toBe('2026-01-20')).toThrow()
     })
 
     it('scores the frozen independent grounding positive/negative challenge set once', async () => {

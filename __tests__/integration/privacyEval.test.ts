@@ -203,6 +203,10 @@ describe('synthetic privacy evaluation', () => {
   })
 
   it('achieves >= 98% recall and >= 99% precision on expanded privacy benchmark (dev & heldout)', () => {
+    const normalized = expanded.notices.map(n =>
+      parse(n.markedText).text.replace(/\s+/g, ' ').trim()
+    )
+    expect(new Set(normalized).size).toBe(expanded.notices.length)
     expect(expandedAll.notices).toBeGreaterThanOrEqual(50)
     expect(expandedAll.labelledIdentifiers).toBeGreaterThanOrEqual(200)
     expect(expandedAll.automatic.recallPct).toBeGreaterThanOrEqual(98)
