@@ -1,6 +1,7 @@
 import React from 'react'
 import { connection } from 'next/server'
 import { getSpeechProvider } from '@/services/tts'
+import { getSampleCatalogueTotal } from '@/features/samples/catalogue'
 import { NoticeAnalyzer } from '@/components/NoticeAnalyzer'
 import { Header, Footer } from '@/components/HomeHeaderFooter'
 import { HomeHero } from '@/components/HomeHero'
@@ -30,7 +31,10 @@ export default async function HomePage() {
         <HomeHero />
 
         <div id="analyzer-workspace" className="w-full flex justify-center">
-          <NoticeAnalyzer speechProvider={getSpeechProvider()} />
+          <NoticeAnalyzer
+            speechProvider={getSpeechProvider()}
+            libraryTotal={getSampleCatalogueTotal()}
+          />
         </div>
 
         <HowItWorksSection />

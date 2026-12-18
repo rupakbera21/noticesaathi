@@ -8,7 +8,15 @@ import type { ReviewedCase } from '@/features/privacy/session'
 import type { Mapping, ReviewChoices } from '@/features/privacy/types'
 import type { Language } from '@/features/privacy/strings'
 import type { AnalysisResponse } from './NoticeModalsAndResults'
-import { getSampleNoticeText, type SampleKey } from './SampleNoticeButtons'
+import type { SampleKey } from './SampleNoticeButtons'
+import {
+  computeWorkFlags,
+  useIntakeChangeHandler,
+  useSampleLoaders,
+  type SelectedLibrarySample,
+} from './useSampleLoaders'
+
+export type { SelectedLibrarySample }
 
 type CaseResult = { masked: AnalysisResponse; reviewed: ReviewedCase }
 type Upload = { name: string; chars: number } | null
@@ -73,7 +81,6 @@ function useAnalysisRequest() {
   const updateMapping = (mapping: Mapping) => {
     const current = currentCase.current
     if (!current || current.masked !== result?.masked) return false
-    // Check and publish synchronously: two responses can complete before React renders.
     const merged = new Map(current.reviewed.mapping)
     for (const [token, value] of mapping) {
       if (merged.has(token) && merged.get(token) !== value) return false
@@ -91,6 +98,9 @@ function useCaseIntake(invalidate: () => void) {
   const [noticeText, setText] = useState('')
   const [uploadedFile, setUploadedFile] = useState<Upload>(null)
   const [selectedSample, setSelectedSample] = useState<SampleKey | null>(null)
+  const [selectedLibrarySample, setSelectedLibrarySample] = useState<SelectedLibrarySample | null>(
+    null
+  )
   const [reviewOpen, setReviewOpen] = useState(false)
   const [choices, setChoices] = useState<ReviewChoices>(NO_CHOICES)
   const setNoticeText = useCallback(
@@ -109,6 +119,8 @@ function useCaseIntake(invalidate: () => void) {
     setUploadedFile,
     selectedSample,
     setSelectedSample,
+    selectedLibrarySample,
+    setSelectedLibrarySample,
     reviewOpen,
     setReviewOpen,
     choices,
@@ -141,63 +153,83 @@ function useCaseModals(caseId?: string) {
   }
 }
 
-export function useNoticeState(onSampleLoaded: () => void) {
+function useNoticeScan(params: {
+  language: Language
+  libraryOpen: boolean
+  intake: ReturnType<typeof useCaseIntake>
+  setProcessing: (next: 'rules' | 'providers') => void
+}) {
+  const { language, libraryOpen, intake, setProcessing } = params
+  const libraryOpenRef = useRef(libraryOpen)
+  useEffect(() => {
+    libraryOpenRef.current = libraryOpen
+  }, [libraryOpen])
+
+  return useScanUpload(language, {
+    onStart: () => {
+      intake.setNoticeText('')
+      intake.setUploadedFile(null)
+      intake.setSelectedSample(null)
+      intake.setSelectedLibrarySample(null)
+      setProcessing('rules')
+    },
+    onText: (text, name) => {
+      intake.setNoticeText(text)
+      intake.setUploadedFile({ name, chars: text.length })
+      intake.setSelectedSample(null)
+      intake.setSelectedLibrarySample(null)
+      if (!libraryOpenRef.current) intake.setReviewOpen(true)
+    },
+  })
+}
+
+export function useNoticeState(onSampleLoaded: () => void, libraryOpen = false) {
   const request = useAnalysisRequest()
   const intake = useCaseIntake(request.invalidate)
-  const { setNoticeText, setUploadedFile, setSelectedSample, setReviewOpen } = intake
   const [language, setLanguage] = useState<Language>('en')
   const [processing, setProcessing] = useState<'rules' | 'providers'>('rules')
   const modals = useCaseModals(request.result?.masked.analysisId)
-  const scan = useScanUpload(language, {
-    onStart: () => {
-      setNoticeText('')
-      setUploadedFile(null)
-      setSelectedSample(null)
-    },
-    onText: (text, name) => {
-      setNoticeText(text)
-      setUploadedFile({ name, chars: text.length })
-      setSelectedSample(null)
-      setReviewOpen(true)
-    },
+  const scan = useNoticeScan({ language, libraryOpen, intake, setProcessing })
+
+  const { hasExistingWork, hasQuickWork } = computeWorkFlags({
+    ...intake,
+    scan,
+    hasResult: Boolean(request.result),
+    isLoading: request.loading,
   })
-  const resetScan = scan.reset
-  const loadSample = useCallback(
-    (key: SampleKey, text: string) => {
-      resetScan()
-      setNoticeText(text)
-      setSelectedSample(key)
-      setUploadedFile(null)
-    },
-    [resetScan, setNoticeText, setSelectedSample, setUploadedFile]
+  const hasQuickWorkToProtect = useCallback(() => hasQuickWork, [hasQuickWork])
+  // Bind both overwrite prompts to the current intake and scan review.
+  // Progress ticks within one read should not invalidate a choice.
+  const reading = Boolean(scan.progress)
+  const { noticeText, uploadedFile } = intake
+  const { edits } = scan
+  const { token: workVersion } = useMemo(
+    () => ({ noticeText, uploadedFile, edits, reading, token: Symbol('notice') }),
+    [noticeText, uploadedFile, edits, reading]
   )
-  useEffect(() => {
-    const load = (event: Event) => {
-      const key = (event as CustomEvent<SampleKey>).detail
-      const text = getSampleNoticeText(key)
-      if (text) {
-        loadSample(key, text)
-        onSampleLoaded()
-      }
-    }
-    window.addEventListener('noticesaathi:load-sample', load)
-    return () => window.removeEventListener('noticesaathi:load-sample', load)
-  }, [loadSample, onSampleLoaded])
+  const loaders = useSampleLoaders({
+    workVersion,
+    resetScan: scan.reset,
+    setNoticeText: intake.setNoticeText,
+    setSelectedSample: intake.setSelectedSample,
+    setSelectedLibrarySample: intake.setSelectedLibrarySample,
+    setUploadedFile: intake.setUploadedFile,
+    setProcessing,
+    onSampleLoaded,
+    hasQuickWorkToProtect,
+  })
+  const updatePastedOrEditedText = useIntakeChangeHandler({
+    ...intake,
+    resetScan: scan.reset,
+    setProcessing,
+    clearPendingQuick: loaders.clearPendingQuick,
+  })
   const displayAnalysis = useMemo(
     () =>
       request.result ? restoreDeep(request.result.masked, request.result.reviewed.mapping) : null,
     [request.result]
   )
-  const openReview = () => {
-    if (intake.noticeText.trim().length < 20)
-      return request.setError('Enter at least 20 characters.')
-    setReviewOpen(true)
-  }
-  const confirmReview = (reviewed: ReviewedCase) => {
-    if (reviewed.source !== intake.noticeText) return
-    setReviewOpen(false)
-    void request.submit(reviewed, language, processing)
-  }
+
   return {
     ...intake,
     ...modals,
@@ -215,8 +247,22 @@ export function useNoticeState(onSampleLoaded: () => void) {
     updateMapping: request.updateMapping,
     loading: request.loading,
     error: request.error,
-    openReview,
-    confirmReview,
-    loadSample,
+    openReview: () =>
+      intake.noticeText.trim().length < 20
+        ? request.setError('Enter at least 20 characters.')
+        : intake.setReviewOpen(true),
+    confirmReview: (reviewed: ReviewedCase) => {
+      if (reviewed.source !== intake.noticeText) return
+      intake.setReviewOpen(false)
+      void request.submit(reviewed, language, processing)
+    },
+    loadSample: loaders.loadSample,
+    loadLibrarySample: loaders.loadLibrarySample,
+    hasExistingWork,
+    workVersion,
+    pendingQuickSample: loaders.pendingQuickSample,
+    confirmQuickSample: loaders.confirmQuickSample,
+    cancelQuickSample: loaders.clearPendingQuick,
+    updatePastedOrEditedText,
   }
 }
