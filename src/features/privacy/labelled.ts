@@ -171,7 +171,7 @@ const LOOKS_LIKE_LABEL = /^[^:\r\n]{1,40}:|^\s*(?:FORM\b|GSTIN\b|PAN\b|Dear\b|Si
 const STOP_ADDRESS_LINE =
   /^\s*(?:Tax\b|Interest\b|Penalty\b|Total\b|Reply\b|Section\b|Rule\b|Due\b|Deadline\b|Amount\b|Demand\b|GSTIN\b|PAN\b|Date\b|Dated\b|Reference\b|Ref\.?\b|Phone\b|Mobile\b|Email\b|E-mail\b)/i
 const INSTRUCTION_LINE =
-  /^\s*(?:The|You|Your|We|It|This|Please|Kindly|Notice|Under|Whereas|As|In|Subject|Dear|Sir|Madam|Reply|Submit|Furnish|Show\s+cause|Pay|However|Although|Fraud|Alleged|Proceedings|No\s+fraud)\b/i
+  /^\s*(?:The\s+(?:department|proper\s+officer|officer|revenue|authority|taxpayer|noticee|appellant|assessee|deadline|due\s+date|payment|hearing|appeal|reply|above|following|said|amount|tax)\b|You\b|Your\b|We\b|It\b|This\b|Please\b|Kindly\b|Notice\b|Under\b|Whereas\b|As\b|In\b|Subject\b|Dear\b|Sir\b|Madam\b|Reply\b|Submit\b|Furnish\b|Show\s+cause\b|Pay\b|However\b|Although\b|Fraud\b|Alleged\b|Proceedings\b|No\s+fraud\b)/i
 const PROSE_CLAUSE =
   /\b(?:is|are|was|were|has|have|had|shall|will|must|should|can|could|may|alleged|alleges|found|denied|claimed|required|directed|requested|submitted|furnished|paid|made|issued|extended|postponed|revised)\b/i
 const ADDRESS_CONTINUATION =
