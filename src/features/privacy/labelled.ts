@@ -9,7 +9,7 @@ import {
 } from './patterns'
 import { Category, Confidence, Span } from './types'
 
-const SEPARATOR = '[ \\t]*(?::|：|=|[ \\t][-–—])[ \\t]*'
+const SEPARATOR = '[ \\t]*(?::|：|=|\\||[ \\t][-–—])[ \\t]*'
 
 function labelRegex(labels: string[], separator = SEPARATOR): RegExp {
   // A label must not be the tail of a longer word ("Taluka address", "ADIN").
@@ -43,6 +43,9 @@ function fieldEnd(text: string, from: number): number {
 const startsLine = (text: string, index: number) =>
   /(?:^|\n)[ \t]*$/.test(text.slice(Math.max(0, index - 80), index))
 
+const NAME_STOPWORD =
+  /^(?:of|is|was|are|were|the|for|under|in|on|to|by|as|and|or|shall|has|have|not|cited|stated)\b/i
+
 function nameSpans(text: string, labels: string[], confidence: Confidence) {
   const out: Span[] = []
   for (const match of text.matchAll(labelRegex(labels))) {
@@ -52,6 +55,77 @@ function nameSpans(text: string, labels: string[], confidence: Confidence) {
     from += /^M\/s\.?\s*/i.exec(text.slice(from))?.[0].length ?? 0
     const [start, end] = trimRange(text, from, fieldEnd(text, from))
     if (end - start >= 2 && end - start <= 120) out.push(span(start, end, 'NAME', confidence))
+  }
+  return out
+}
+
+/** Strong name labels without a colon, e.g. "Legal Name Indigo Newt Sample Works". */
+function colonlessNameSpans(text: string): Span[] {
+  const out: Span[] = []
+  for (const match of text.matchAll(labelRegex(NAME_LABELS, '[ \\t]+'))) {
+    let from = match.index + match[0].length
+    if (/^[:：=|\-–—]/.test(text.slice(from))) continue
+    from += /^M\/s\.?[ \t]*/i.exec(text.slice(from))?.[0].length ?? 0
+    const rest = text.slice(from, fieldEnd(text, from))
+    if (NAME_STOPWORD.test(rest) || !/^[\p{Lu}\p{Lo}]/u.test(rest)) continue
+    const [start, end] = trimRange(text, from, from + rest.length)
+    if (end - start >= 2 && end - start <= 120) out.push(span(start, end, 'NAME', 'likely'))
+  }
+  return out
+}
+
+/** Names after honorifics (Shri, Smt, Mr, Mrs, Ms, Dr), including initials like R. K. */
+function honorificNameSpans(text: string): Span[] {
+  const out: Span[] = []
+  const pattern =
+    /(?<![\p{L}\p{N}])(?:Shri|Smt\.?|Mr\.?|Mrs\.?|Ms\.?|Dr\.?)[ \t]+((?:[A-Z]\.[ \t]*)*[A-Z][a-zA-Z'’-]+(?:[ \t]+(?:[A-Z]\.[ \t]*)*[A-Z][a-zA-Z'’-]+){0,3})(?![\p{L}\p{N}])/gu
+  for (const match of text.matchAll(pattern)) {
+    const value = match[1] ?? ''
+    if (!/[a-z]/.test(value)) continue
+    const from = match.index + match[0].length - value.length
+    const [start, end] = trimRange(text, from, from + value.length)
+    if (end - start >= 2) out.push(span(start, end, 'NAME', 'likely'))
+  }
+  return out
+}
+
+const DESIGNATION_SUFFIX =
+  /,[ \t]*(?:Superintendent|Assistant Commissioner|Deputy Commissioner|Joint Commissioner|Additional Commissioner|Commissioner|Proper Officer|Inspector|Tax Officer|CGST|SGST|IGST|GST)\b/i
+
+/** Officer/issuer names after "Issued by", stopping before designation suffixes. */
+function issuedBySpans(text: string): Span[] {
+  const out: Span[] = []
+  const pattern = /(?<![\p{L}\p{N}])(?:issued|signed|ordered)[ \t]+by[ \t]*(?::|：|=|\|)?[ \t]*/giu
+  for (const match of text.matchAll(pattern)) {
+    const from = match.index + match[0].length
+    const rawLine = text.slice(from, fieldEnd(text, from))
+    const desig = DESIGNATION_SUFFIX.exec(rawLine)
+    const sliceEnd = desig ? from + desig.index : from + rawLine.length
+    const [start, end] = trimRange(text, from, sliceEnd)
+    const val = text.slice(start, end)
+    if (end - start >= 3 && end - start <= 100 && /^[\p{Lu}\p{Lo}]/u.test(val) && !NAME_STOPWORD.test(val)) {
+      out.push(span(start, end, 'NAME', 'likely'))
+    }
+  }
+  return out
+}
+
+const NON_NAME_LINE =
+  /^(?:FORM\b|GSTIN\b|PAN\b|Date\b|Dated\b|Subject\b|Phone\b|Mobile\b|Email\b|E-mail\b|Superintendent\b|Proper Officer\b|Commissioner\b|Assistant\b|Deputy\b|Tax\b)/i
+
+/** Names on the line immediately following a closing salutation ("Yours faithfully,"). */
+function closingNameSpans(text: string): Span[] {
+  const out: Span[] = []
+  const pattern =
+    /(?:^|\n)[ \t]*(?:Yours faithfully|Yours sincerely|Faithfully|Sincerely|Regards)[ \t]*,[ \t]*\n[ \t]*([^\n]{2,80})/giu
+  for (const match of text.matchAll(pattern)) {
+    const raw = match[1] ?? ''
+    const from = match.index + match[0].length - raw.length
+    const [start, end] = trimRange(text, from, from + raw.length)
+    const val = text.slice(start, end)
+    if (end - start >= 2 && !NON_NAME_LINE.test(val) && /^[\p{Lu}\p{Lo}]/u.test(val)) {
+      out.push(span(start, end, 'NAME', 'likely'))
+    }
   }
   return out
 }
@@ -69,14 +143,43 @@ function msSpans(text: string): Span[] {
 }
 
 const LOOKS_LIKE_LABEL = /^[^:\n]{1,40}:|^\s*(?:FORM\b|GSTIN\b|PAN\b|Dear\b|Sir\b|Subject\b)/i
+const STOP_ADDRESS_LINE =
+  /^\s*(?:Tax\b|Interest\b|Penalty\b|Total\b|Reply\b|Section\b|Rule\b|Due\b|Deadline\b|Amount\b|Demand\b|GSTIN\b|PAN\b|Date\b|Dated\b|Reference\b|Ref\.?\b|Phone\b|Mobile\b|Email\b|E-mail\b)/i
+const ADDRESS_CONTINUATION =
+  /(?:\b\d{6}\b|^(?:Behind|Near|Opp(?:osite)?|Adjacent|Beside|Flat|Plot|House|H\.?\s*No|Door|Floor|Block|Sector|Phase|Tower|Towers|Street|St\.?|Road|Rd\.?|Lane|Marg|Nagar|Colony|Vihar|Enclave|Market|Industrial|Area|Estate|District|Dist\.?|Taluka|Tehsil|Village|Post|P\.?O\.?)\b)/i
 
-/** An address may continue onto further lines while each line ends with a comma. */
+/** Recipient "To," blocks: first line is NAME, subsequent lines before a boundary are ADDRESS. */
+function recipientBlockSpans(text: string): Span[] {
+  const out: Span[] = []
+  const pattern = /(?:^|\n)[ \t]*To[ \t]*[,:][ \t]*\n/gi
+  for (const match of text.matchAll(pattern)) {
+    let from = match.index + match[0].length
+    let lineIdx = 0
+    while (from < text.length && lineIdx < 5) {
+      const end = fieldEnd(text, from)
+      const raw = text.slice(from, end)
+      if (!raw.trim() || LOOKS_LIKE_LABEL.test(raw) || STOP_ADDRESS_LINE.test(raw)) break
+      const [a, b] = trimRange(text, from, end)
+      if (b - a >= 2) {
+        out.push(span(a, b, lineIdx === 0 ? 'NAME' : 'ADDRESS', 'likely'))
+      }
+      if (end !== lineEnd(text, from)) break
+      from = end + 1
+      lineIdx++
+    }
+  }
+  return out
+}
+
+/** An address may continue onto further lines while comma-terminated or matching address cues. */
 function addressEnd(text: string, from: number): number {
   let end = fieldEnd(text, from)
-  for (let extra = 0; extra < 3 && end === lineEnd(text, from) && end < text.length; extra++) {
+  for (let extra = 0; extra < 4 && end === lineEnd(text, from) && end < text.length; extra++) {
     const line = text.slice(from, end).trimEnd()
     const next = text.slice(end + 1, fieldEnd(text, end + 1))
-    if ((line && !line.endsWith(',')) || !next.trim() || LOOKS_LIKE_LABEL.test(next)) break
+    const nextTrimmed = next.trim()
+    if (!nextTrimmed || LOOKS_LIKE_LABEL.test(next) || STOP_ADDRESS_LINE.test(next)) break
+    if (!line.endsWith(',') && !ADDRESS_CONTINUATION.test(nextTrimmed)) break
     from = end + 1
     end = fieldEnd(text, from)
   }
@@ -101,7 +204,7 @@ function addressSpans(text: string): Span[] {
 
 function tokenSpans(text: string, labels: string[], token: RegExp, category: Category): Span[] {
   const out: Span[] = []
-  const separator = '[ \\t]*(?:[:：=#.–—-][ \\t]*)?'
+  const separator = '[ \\t]*(?:[:：=#.–—\\|-][ \\t]*)?'
   for (const match of text.matchAll(labelRegex(labels, separator))) {
     const from = match.index + match[0].length
     const found = token.exec(text.slice(from, lineEnd(text, from)))
@@ -116,6 +219,11 @@ export function labelledSpans(text: string): Span[] {
   return [
     ...nameSpans(text, NAME_LABELS, 'likely'),
     ...nameSpans(text, WEAK_NAME_LABELS, 'possible'),
+    ...colonlessNameSpans(text),
+    ...honorificNameSpans(text),
+    ...issuedBySpans(text),
+    ...closingNameSpans(text),
+    ...recipientBlockSpans(text),
     ...msSpans(text),
     ...addressSpans(text),
     ...tokenSpans(
