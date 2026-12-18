@@ -392,7 +392,7 @@ for (const vp of [
     await page.getByTestId('privacy-confirm').click()
     expect((await req1).postDataJSON().noticeText).toBe(preview1)
     await expect(page.getByTestId('deadline-badge')).toContainText('12 Mar 2026')
-    await expect(page.getByTestId('escalation-card')).toContainText('LOW')
+    await expect(page.getByTestId('escalation-card')).toHaveCount(0)
 
     // 2. Genuine reply extension
     await page.getByTestId('edit-notice-btn').click()
