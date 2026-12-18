@@ -177,6 +177,33 @@ const APPENDIX_A_CASES: AppendixACase[] = [
   },
 ]
 
+function assertAppendixAPrivacyAndAmounts(
+  exp: AppendixAExpected,
+  maskedText: string,
+  raw: ReturnType<typeof extractWithRules>
+) {
+  if (exp.hideAllRecipientAndAddressLines) {
+    for (const pii of [
+      'Neel Traders',
+      '12 Park Street',
+      'The Residency',
+      'Salt Lake',
+      'Kolkata',
+      '700091',
+    ]) {
+      expect(maskedText).not.toContain(pii)
+    }
+  }
+  if (exp.retainFullEvidence) {
+    expect(raw.sources.totalStatedDemand?.phrase).toMatch(/8\s*O,000|8\s+00\s+000/)
+  }
+  if (exp.allFourStated) {
+    for (const k of ['taxDemand', 'interestDemand', 'penaltyDemand', 'totalStatedDemand']) {
+      expect(raw.sources[k]?.status).toBe('stated')
+    }
+  }
+}
+
 function assertAppendixA(
   exp: AppendixAExpected,
   maskedText: string,
@@ -201,27 +228,7 @@ function assertAppendixA(
     if (expected !== undefined) expect(actual).toBe(expected)
   }
   if (exp.explicitReply !== undefined) expect(deadline.status).toBe('explicit')
-  if (exp.hideAllRecipientAndAddressLines) {
-    for (const pii of [
-      'Neel Traders',
-      '12 Park Street',
-      'The Residency',
-      'Salt Lake',
-      'Kolkata',
-      '700091',
-    ]) {
-      if (pii !== 'The Residency' && pii !== 'Salt Lake') expect(maskedText).not.toContain(pii)
-    }
-    expect(maskedText).not.toMatch(/The Residency|Salt Lake/)
-  }
-  if (exp.retainFullEvidence) {
-    expect(raw.sources.totalStatedDemand?.phrase).toMatch(/8\s*O,000|8\s+00\s+000/)
-  }
-  if (exp.allFourStated) {
-    for (const k of ['taxDemand', 'interestDemand', 'penaltyDemand', 'totalStatedDemand']) {
-      expect(raw.sources[k]?.status).toBe('stated')
-    }
-  }
+  assertAppendixAPrivacyAndAmounts(exp, maskedText, raw)
   if (exp.sectionsCited !== undefined) expect(notice.sectionsCited).toEqual(exp.sectionsCited)
   if (exp.noExtraGroundedOrUnverifiedSections) {
     expect(grounding.groundedCitations.filter(c => c.startsWith('Section'))).toEqual(
