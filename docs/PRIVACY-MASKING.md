@@ -1,87 +1,51 @@
 # Guided privacy masking
 
-Before any AI request, the user reviews suggested identifying details, hides or shows them, and sees
-the exact notice text that will be submitted. These are suggestions. They can miss details and do
-not show that an identifier is valid or that a notice is genuine.
+**Before you confirm, read the entire preview.** Anything still visible can reach the server. For example, hiding a GSTIN does not hide an unlabelled signature. Select the signature or enter the exact words to hide matching occurrences. Check that the tax figures, dates and references you need are still legible.
 
-## Data flow
+## From input to receipt
 
-| Step                                    | Where it runs                                 | What leaves the browser                                         |
-| --------------------------------------- | --------------------------------------------- | --------------------------------------------------------------- |
-| Paste, sample, PDF, image or TXT intake | Browser, with same-origin worker/model assets | Nothing from the document                                       |
-| OCR correction and privacy review       | Browser                                       | Nothing                                                         |
-| Analysis                                | /api/analyze                                  | Exactly the approved noticeText, language and processing choice |
-| Optional AI extraction/comparison       | Server, only with provider consent            | Approved masked text and fixed instructions                     |
-| Draft reply                             | /api/draft-reply                              | Masked notice fields and separately reviewed notes              |
-| Audio, on confirmation                  | /api/tts                                      | Masked explanation for the selected language                    |
-| Export draft refresh                    | /api/draft-reply                              | Redacted reviewed notice fields                                 |
-| Display, copy, download, printing       | Browser                                       | No request needed for local restoration                         |
+1. Paste text, select a synthetic sample, or [read a document](SCANNED-NOTICES.md). The normal file picker reads the file in the browser. Correct OCR errors before reviewing privacy. Direct clients of the legacy `/api/parse-pdf` route send a PDF to the server. The picker does not call it.
+2. The browser suggests details to hide. It can recognize GSTINs, PANs, email addresses, phone numbers, names, addresses, notice references and banking details. It checks repeated values, some spaced or hyphenated identifiers, some Hindi and Bengali labels and regional digits. Recognition does not validate an identifier.
+3. Hide or reveal suggestions and add manual masks. Check names in signatures, unfamiliar labels, split table cells and OCR mistakes carefully. Context matters. A number next to “invoice” or “amount” may be intentionally skipped by the phone detector.
+4. Confirm the preview to submit `noticeText`, `language` and `processing` to `/api/analyze`. The app does not attach a second copy of the original, file bytes, filename or restoration map. If nothing is hidden, the approved text can be the entire transcript.
+5. The default `rules` path runs on the server. Selecting `providers` separately allows Gemini and, if needed, Groq to receive the approved text with extraction instructions. The server can refuse that mode if quota is unavailable. Neither mode disables the [identifier-only source check](OLOSTEP-SOURCE-CHECK.md) on supported results.
 
-The older server PDF parsing endpoint remains available to direct clients; the normal upload UI never calls it. Anything deliberately shown, missed by detection, and left visible in the preview can be sent. OCR and masking are assistance, not a privacy guarantee or legal verification. Draft replies currently use server templates. The current source-check route receives catalogue identifiers and a signed analysis token, not original documents.
+## Placeholders and case changes
 
-## What is detected
+The browser keeps a mapping such as `[GSTIN_1]` to the hidden value. Manual masks use placeholders such as `[HIDDEN_1]`. Existing placeholder numbers in the source are reserved. The display copy restores only exact known tokens. Inspect any unresolved or altered tokens before sharing.
 
-- GSTIN (a GSTIN match covers the PAN inside it) and PAN
-- Email addresses
-- Indian mobile numbers (+91, 91 or 0 prefix; solid, 5+5 or 3+3+4); bare numbers are marked
-  "please check", and are skipped next to words such as invoice, challan, amount or `Rs`
-- Names after labels such as "Legal Name", "Trade Name" or "M/s"
-- Addresses after labels such as "Address" or "Principal Place of Business"
-- Notice references, DINs, ARNs and case IDs after their labels
-- Bank account numbers and IFSC codes after their labels
-- Some Hindi and Bengali labels, and Devanagari or Bengali digits
+Editing invalidates the old result and review, cancels the active analysis request and requires review again. An ordinary typed correction can keep the AI checkbox selected. Clearing the text, pasting, dropping new text, loading another sample or starting a file resets it to rules-only. After an upload finishes or scan edits change, an old replacement prompt cannot authorize overwriting the new work. Cancel a replacement to keep the current notice.
 
-A value found once is hidden wherever it repeats.
+The active case and mapping live in React state. Reloading loses them. Browser theme settings and cached public worker assets are separate. Upstash tracks request budgets. The normal analysis path does not cache private results for reuse. Clearing a case cannot retract information already sent, copied or downloaded. Hosting logs and third-party retention depend on deployment and account settings.
 
-## Known gaps
+## Drafts, exports and local copies
 
-- Names and addresses without a label, including "To," blocks and signature blocks
-- Labels without a separator, table layouts using `|`, and addresses wrapped without commas
-- Identifiers broken up by spaces, hyphens or "(at)"
-- Most landline and foreign numbers without a recognised label
-- Hindi and Bengali label coverage is partial
-- Dates, amounts, tax periods and the issuing office are deliberately left visible
+- **Prepare a reply.** Review any additional notes separately. The browser sends redacted structured notice fields and the approved notes to `/api/draft-reply`. The server fills a template. The browser restores matching placeholders in the displayed draft.
+- **Refresh Structured Draft.** The export dialog builds a revised notice from the reviewed fields and redacts it again before requesting another draft. Newly entered identity fields receive protection, but details you revealed or the detector missed can remain visible.
+- **Share a copy.** Copying, printing and downloading use the browser. These outputs may include restored personal details. Check the final content and intended recipient.
 
-Manual masking (select text, or type the exact words) hides every matching occurrence.
+## Speech and provider changes
 
-## Placeholders, mapping and clearing
+**Listen to explanation** has its own provider consent. The player uses the selected language's explanation before local restoration. It sends `text`, `language` and `speechProvider` to `/api/tts`. The server normalizes speech for the configured provider, ElevenLabs or Google Cloud Text-to-Speech. For example, `[GSTIN_1]` can be spoken as “GSTIN hidden”. Normalization cannot hide a visible name or number.
 
-Placeholders look like `[GSTIN_1]`; manual selections use `[HIDDEN_1]`. Numbers already present in
-the user's text are skipped. The mapping from placeholder to original is held in React state and is
-never put into a request. Results and drafts are restored in the browser by exact match only.
-Altered or unknown placeholders stay visible and are flagged.
-
-Clearing the notice, choosing another sample or file, or reloading discards the case. Editing the
-text discards the review, cancels any request in flight, and requires a new review. A displayed
-result keeps its own mapping until it is replaced or cleared. Closing the page discards everything.
-
-## Persistence, caching, logging
-
-Case text and mappings live in React state and are not written to browser storage. OCR model caching in browser storage is disabled; public worker/model assets can be cached by HTTP. Existing theme preferences remain separate. Private analysis/audio response caching stays disabled. Existing Redis admission and quota counters remain active and do not store notice content. Hosting and provider retention remain outside this repository and unverified.
+Consent for one cloud provider does not authorize another. If the server returns `409 TTS_PROVIDER_CHANGED`, review the new provider before playing. If the client and server versions disagree and the player asks for a reload, save needed work first. Reloading clears the current notice. When available, **Use browser voice** uses the browser or operating system, which may contact a remote service. Cloud audio responses use `private, no-store`.
 
 ## Synthetic evaluation
 
-Run `npm run eval:privacy`. Input: `evals/privacy/synthetic-privacy.json`. Report:
-`evals/results/privacy-eval.json`. A labelled identifier counts as detected only if all its letters
-and digits are hidden. A suggestion counts as correct only if its letters and digits lie inside
-labelled identifiers.
+Run `npm run eval:privacy`. The [test](../__tests__/integration/privacyEval.test.ts) compares computed results with the [committed report](../evals/results/privacy-eval.json). Each cell below gives **automatically detected / labelled**, before any manual correction.
 
-| Category  | Labelled | Detected automatically |
-| --------- | -------- | ---------------------- |
-| GSTIN     | 12       | 11                     |
-| PAN       | 5        | 4                      |
-| Email     | 5        | 4                      |
-| Phone     | 12       | 10                     |
-| Name      | 21       | 14                     |
-| Address   | 10       | 5                      |
-| Reference | 8        | 8                      |
-| Bank      | 3        | 3                      |
-| **Total** | **76**   | **59**                 |
+| Identifier | [Original, 24 notices](../evals/privacy/synthetic-privacy.json) | [Expanded, 60 notices](../evals/privacy/expanded-privacy.json) |
+| ---------- | --------------------------------------------------------------: | -------------------------------------------------------------: |
+| GSTIN      |                                                           12/12 |                                                          45/45 |
+| PAN        |                                                             5/5 |                                                          30/30 |
+| Email      |                                                             5/5 |                                                          32/32 |
+| Phone      |                                                           12/12 |                                                          36/36 |
+| Name       |                                                           21/21 |                                                          71/71 |
+| Address    |                                                           10/10 |                                                          79/79 |
+| Reference  |                                                             8/8 |                                                          26/26 |
+| Bank       |                                                             3/3 |                                                          29/29 |
+| **Total**  |                                                       **76/76** |                                                    **348/348** |
 
-- Automatic: recall 77.6%, precision 100% (59 of 59 suggestions); 17 labelled identifiers remained
-  in outbound text across 24 synthetic test notices.
-- After adding each missed value by hand: 0 labelled identifiers leaked across 24 synthetic test
-  notices. This follows from the method and says nothing about automatic detection.
-- Extraction invariants on 4 benchmark and 24 privacy notices: no changes to notice type, amounts, dates, sections, rules or forms in the current synthetic evaluation. Identifiers are expected to become placeholders.
+The historical result was 59/76 on the original set. The current detector covers all labelled letters and digits in both sets. All 76 and 348 suggestions respectively fell within labelled spans. The outbound check counted zero remaining labelled values on each set. It counts missed spans and also looks for exact raw values of at least five characters in the masked string. The separate manual-correction step adds missed phrases, so its result does not measure automatic detection.
 
-The set is small and was written alongside the detector, so it is not an independent measure.
+The before/after comparison found no changes to the tested business facts across the 104 benchmark notices and both privacy sets. It checks notice type, references, amounts, reply timing and fraud indicators. These are synthetic examples with known labels. They cannot show that every detail of a real notice will be hidden.

@@ -5,195 +5,128 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-blue)](https://www.typescriptlang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> **NoticeSaathi** turns complex, intimidating Indian GST notices into an itemized demand breakdown in **`₹`**, plain-language explanations in English, Hindi, and Bengali, related statutory references, clear Chartered Accountant (CA) escalation advisories, and an review draft with placeholders.
+NoticeSaathi helps small businesses read a GST notice, check the amounts and reply dates it states, and prepare a summary or draft for a chartered accountant (CA). Read or listen to the explanation in English, Hindi or Bengali.
 
----
+[Try NoticeSaathi](https://noticesaathi.vercel.app/) · [Privacy review](docs/PRIVACY-MASKING.md) · [Evaluation results](docs/FACTS.md) · [Local setup](#local-setup)
 
-## The Problem & The $15-an-Hour Expert
+Built for **Homingo Hack Days 2026**, LLM Apps track, Problem Statement C1, “The $15-an-hour expert”. The aim is to help a trader identify what needs attention and bring specific questions to a CA. NoticeSaathi cannot establish liability, file a response or act on your behalf.
 
-Built for **Homingo Hack Days 2026 (Track: LLM Apps — Problem Statement C1: "The $15-an-hour expert")**.
+## Try a sample or use your own notice
 
-In India, millions of micro, small, and medium enterprises (MSMEs), kirana store owners, and independent traders receive GST notices such as **ASMT-10** (scrutiny of returns), **DRC-01** (show-cause notice of demand), or **GSTR-3A** (notice to return defaulters).
+1. Choose one of the four quick samples or select **Browse all 104 notices**. Search by form or text, preview a synthetic notice and select **Use this notice**. Browsing and selecting samples do not start analysis.
+2. If you prefer to use your own notice instead, paste text or choose a PDF, JPEG, PNG, WebP or UTF-8 TXT file. [Document reading and OCR](docs/SCANNED-NOTICES.md) run in the browser. Compare the transcript with every page and correct any errors.
+3. Leave the Gemini/Groq checkbox unchecked for **rules-only analysis**. Select **Analyze GST notice** to open the privacy review. Hide details the app missed and keep amounts and reply instructions visible. Check the exact preview before confirming, or select **Back to edit** to return without submitting.
+4. Compare the receipt and reply date with the original. Review any warnings with a CA. You can edit a draft and export a summary for review.
 
-For an ordinary business owner:
+## What leaves your browser
 
-1. **The Credential Bottleneck**: A Chartered Accountant (CA) or tax lawyer charges thousands of rupees per consultation and is often unavailable on short notice.
-2. **The Countdown Trap**: GST notices have strict statutory deadlines (typically 15 to 30 days). Missing a deadline causes ex-parte penalty assessment or bank attachment.
-3. **The Calculation Maze**: Demands mix basic tax, Section 50 interest (18%–24% p.a.), Section 47 late fees, and Section 73/74 penalties.
-4. **The Language Barrier**: Notices are drafted in dense statutory English legalese that small traders and clerks cannot easily interpret.
+**Confirmation sends the approved text to the NoticeSaathi server, even in rules-only mode.** Anything visible in the preview can be sent, including identifiers that detection missed. Masking reduces exposure but cannot guarantee anonymity.
 
-**NoticeSaathi removes the credential bottleneck** by acting as a 24/7 expert copilot. It computes liabilities deterministically in code, retrieves official CBIC gazettes, explains the implications in regional languages, and drafts an official legal reply—while strictly alerting the user when a high-risk case requires a qualified human CA.
+| Action                      | What happens                                                                                                                                                                                                                 |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Read and review             | The browser reads files, suggests identifiers and replaces hidden values with placeholders such as `[GSTIN_1]`. The original file and restoration map stay in the browser during normal intake.                              |
+| Confirm analysis            | `/api/analyze` receives `noticeText`, `language` and `processing`. The server runs rules. If you opted in and quota permits, it can also send the approved text to Gemini or Groq for comparison.                            |
+| View a supported result     | The app automatically checks up to eight statutory identifiers. [Official-source checks](docs/OLOSTEP-SOURCE-CHECK.md) can run even in rules-only mode. Olostep receives public URLs and a format request, never the notice. |
+| Generate or refresh a draft | `/api/draft-reply` receives redacted notice fields. Notes have their own review. **Refresh Structured Draft** in the export dialog makes another server request using reviewed fields.                                       |
+| Listen                      | Cloud audio requires separate consent. `/api/tts` receives the selected explanation before local restoration, its language and the selected provider. The provider receives speech-normalized text.                          |
+| Copy, download or print     | The browser can restore exact placeholders. Review the output for personal details before sharing it.                                                                                                                        |
 
----
+Editing a notice requires another privacy review. Replacing it, pasting text or clearing the field resets provider permission. Ordinary typing within the same text can keep the checkbox selected. [How masking, local restoration and consent work](docs/PRIVACY-MASKING.md).
 
-## Traceability to Hackathon Statement
+## How to read a result
 
-| Hackathon Core Idea                       | NoticeSaathi Implementation                                                                                                                                                                   |
-| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Ordinary worker empowered**             | A shop clerk or small business owner pastes or uploads a notice and immediately gets an itemized receipt in **`₹`**, a deadline countdown, a document checklist, and an official draft reply. |
-| **Credential bottleneck removed**         | Automated triage, statutory cross-checking, and factual draft reply preparation without waiting for an expensive specialist.                                                                  |
-| **Clear boundary for human escalation**   | Deterministic escalation flags for fraud allegations (§74), high demands (> ₹5,00,000), search/inspection (§67), or cancellation of registration.                                             |
-| **Built with rigor and verifiable proof** | Automated evaluation benchmark suite verifying extraction accuracy, demand calculations, citation recall, and grounding against official CBIC knowledge chunks.                               |
+- **Amounts.** An explicit ₹0 differs from a missing value. Unreadable or conflicting amounts require review. The app checks a complete itemized sum against the stated total with a ₹1 rounding tolerance. It does not independently estimate interest or late fees.
+- **Reply dates.** The app separates stated dates from dates calculated using a specified starting point. A receipt-based period needs evidence of service to calculate a date. For example, if a reply is due on 15 January and **payment** is extended to 28 January, the reply date stays 15 January. Conflicting reply dates without a clear revision give an uncertain result and no countdown.
+- **When to ask a CA.** Flags include suspected fraud, inspection or cancellation, uncertain amounts, unclassified notices and a stated total or tax demand of **₹5,00,000 or more**. An unflagged result still needs review. See [safety and limits](docs/SAFETY.md).
 
----
+## How the system works
 
-## End-to-End Architecture & Processing Pipeline
+```mermaid
+flowchart TD
+    A["Browser: read and correct notice"] --> B["Review what to hide"]
+    B -->|Confirm preview| C["NoticeSaathi server"]
+    C --> D["Rules extract the displayed facts"]
+    C -.->|Opt-in and quota| E["Gemini or Groq comparison"]
+    D --> F["Receipt, deadlines and explanations"]
+    E -.->|Discrepancy flags| F
+    F -->|Supported citations| G["Official-source check"]
+    F -->|Request draft| H["Reply template"]
+    F -->|Cloud speech consent| I["Speech provider"]
+```
 
-![NoticeSaathi architecture diagram showing the seven stages from notice intake to response synthesis](Assets/NoticeSaathi_Architecture.png)
+| Responsibility           | Implementation                                                                                                                                                                                                                                                       |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Displayed facts          | [Rule extraction](src/services/extract/ruleBasedExtract.ts) supplies the fields in both modes. Server code checks dates, totals and CA escalation.                                                                                                                   |
+| Optional AI comparison   | [AiOrchestrator](src/services/ai/orchestrator.ts) tries configured Gemini first, then Groq if needed. Differences can produce flags. The model cannot replace the rule-derived fields.                                                                               |
+| Explanations and replies | The [analysis route](src/app/api/analyze/route.ts) uses the rules instance for all three languages. [ReplyDrafter](src/services/ai/replyDrafter.ts) fills a server-side template with notice fields and reviewed notes. Speech synthesis only reads the explanation. |
+| References               | Local search suggests related passages. [GroundingValidator](src/services/ai/groundingValidator.ts) checks identifiers against bundled entries and known forms. A match alone cannot establish whether a law applies.                                                |
 
----
+If the provider request is denied before processing, the server can return HTTP 429. Retry later or choose rules-only processing. If an admitted comparison cannot get a usable extraction from either provider, the rule result can still be returned.
 
-## Phase Gates Summary
+## Evaluation on synthetic notices
 
-| Phase       | Description                            | Deliverables                                                                                                  | Status                |
-| ----------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------- | --------------------- |
-| **Phase 0** | Scaffold, Licensing & Brand Assets     | MIT License, README, UI design token system (`docs/DESIGN.md`), custom brand SVG assets                       | **Done**              |
-| **Phase 1** | Project Foundations & Infrastructure   | Next.js 16, React 19, strict TypeScript, Tailwind v4, security proxy (`src/proxy.ts`), Playwright test suite  | **Done**              |
-| **Phase 2** | Deterministic Engines & Knowledge Base | Financial calculation engines (`src/domain/`), CBIC knowledge base (`data/kb/`), deterministic rule extractor | **Done**              |
-| **Phase 3** | AI Layer & Grounded Legal Drafting     | Gemini 3.5 & Groq fallback ladder, circuit breaker, grounding validator, factual draft generator              | **Done**              |
-| **Phase 4** | Hardening, Rate Limiting & Benchmarks  | Automated eval runner (`scripts/eval.mjs`), Upstash Redis sliding window, prompt injection testing            | **Done**              |
-| **Phase 5** | User Interface & Multi-Viewport Layout | Paper bill receipt in **`₹`**, CA alert card, multilingual tabs (EN/HI/BN), full Playwright visual test pass  | **Done**              |
-| **Phase 6** | Production Readiness & Verification    | Optional provider smoke checks, local quality gate (`npm run verify`), deployment documentation               | Deployment unverified |
+The library exposes the **104 synthetic notices** used for the primary evaluation, including 4 legacy, 80 development and 20 held-out examples. The held-out split is part of this public dataset.
 
----
+| Measure                                           | Result                                                     |
+| ------------------------------------------------- | ---------------------------------------------------------- |
+| Notice classification and CA escalation decisions | 104/104 each                                               |
+| Reply date status and exact dates                 | 104/104 statuses, 72/72 dated cases                        |
+| Conflicting reply dates                           | 14/14 detected, zero false confident deadlines in this set |
+| Strict stated total, including absent values      | 103/104                                                    |
+| Recall against labelled sections, rules and forms | 222/223 sections, 93/100 rules, 130/130 forms              |
+| Automatic masking on two separate privacy sets    | 76/76 and 348/348 labelled identifiers hidden              |
 
-## Evaluation and processing boundaries
+These tests do not measure accuracy on real taxpayer documents. [Benchmark methodology and known misses](docs/FACTS.md) explain why every extracted identifier can match the local catalogue even when extraction misses a reference. See [masking results by category](docs/PRIVACY-MASKING.md#synthetic-evaluation).
 
-The synthetic evaluation exercises selected form, amount and escalation cases. It does not establish accuracy on taxpayer documents or verify current legal rules. Independent interest and late-fee estimates are unavailable. Rules-only processing is the default. Optional provider comparison sends unmasked notice text to Gemini and can retry with Groq. Distributed quota admission is required for provider work. Guided masking depends on the separate scanning/review integration; no masking is performed here.
+## Local setup
 
-## AI Tools, Models, and Libraries
-
-| Name                      | Type                                     | Purpose                                                                   |
-| ------------------------- | ---------------------------------------- | ------------------------------------------------------------------------- |
-| **Antigravity**           | AI Coding Assistant                      | Primary tool for architecting, building, and verifying the application    |
-| **Gemini**                | Language Model (`gemini-3.5-flash-lite`) | Primary extraction, multilingual summarization, and reply drafting engine |
-| **Groq**                  | Language Model (`openai/gpt-oss-120b`)   | Multi-tier fallback provider when Gemini is rate-limited or unavailable   |
-| **Olostep**               | Web Data API                             | Fetching approved CBIC references for the ASMT-10 source check            |
-| **Upstash Redis**         | Managed Redis Service                    | Distributed sliding window request budgets; no private response caching   |
-| **Next.js**               | React Framework (`^16.4.6`)              | React Server Components, App Router, and Edge/Node API route handlers     |
-| **React**                 | UI Library (`^19.0.0`)                   | Declarative component model and state management                          |
-| **react-dom**             | React Rendering (`^19.0.0`)              | DOM rendering engine for React 19                                         |
-| **@google/generative-ai** | Google Gen AI SDK (`^0.21.0`)            | Official client SDK for Google Gemini models                              |
-| **groq-sdk**              | Groq SDK (`^0.9.1`)                      | High-performance inference client for fallback models                     |
-| **Zod**                   | Schema Validation (`^4.6.7`)             | Strict schema validation for API inputs, outputs, and notice models       |
-| **Zustand**               | State Management (`^5.0.2`)              | In-browser state for notice history and user preferences                  |
-| **MiniSearch**            | Full-Text Search Engine (`^7.1.1`)       | In-memory lexical search across CBIC knowledge base chunks                |
-| **pdf-parse**             | Document Extraction (`^1.1.1`)           | Text extraction from uploaded official GST notice PDFs                    |
-| **@upstash/ratelimit**    | Rate Limiting (`^2.0.5`)                 | Distributed per-IP and per-route rate limiting                            |
-| **@upstash/redis**        | Redis Client (`^1.34.3`)                 | Serverless HTTP Redis client for edge environments                        |
-| **fast-check**            | Property Testing (`^3.23.2`)             | Property-based testing for interest and late fee calculation engines      |
-| **jest-axe**              | Accessibility Testing (`^9.0.0`)         | Automated WCAG AA accessibility compliance verification                   |
-| **@playwright/test**      | End-to-End Testing (`^1.49.1`)           | Multi-viewport visual and interaction testing across 4 viewports          |
-| **patch-package**         | Package Patch Tool (`^8.0.1`)            | Post-install patch support for npm dependencies                           |
-
----
-
-## Safety, Privacy, and Guardrails
-
-1. **Not Legal Advice**: NoticeSaathi is an assistive tool for understanding and drafting; it does not represent taxpayers before tax authorities or file replies directly.
-2. **Deterministic Financial Math**: Models are never permitted to do arithmetic. Amounts are extracted from the notice; complete totals are checked in `src/domain/`.
-3. **Mandatory Human CA Escalation**: Clear visual banners mandate engaging a human professional whenever:
-   - Allegations of fraud, wilful misstatement, or suppression of facts (§74) are detected.
-   - Demands exceed ₹5,00,000.
-   - Enforcement actions like search, seizure (§67), or cancellation of registration are threatened.
-4. **Data Privacy & Processing**: Notice text is sent to our server for analysis and may be processed in-memory by Google Gemini or Groq. No taxpayer profiles or persistent records are written to an application database. Provider retention and upstream logging are unverified. Notice history resides in the user's client session.
-5. **Synthetic Evaluation Data**: All testing and evaluation samples use fictional taxpayer names, synthetic business entities, and deliberate test-pattern GSTINs.
-
----
-
-## Local Development & Setup
-
-### Prerequisites
-
-- Node.js 20.x or higher
-- npm 10.x or higher
-
-### Installation
+Use Node.js 22.13+ on the 22.x line or Node.js 24, with npm. No provider keys are needed for local rules-only analysis.
 
 ```bash
-# 1. Clone repository
 git clone https://github.com/rupakbera21/noticesaathi.git
 cd noticesaathi
-
-# 2. Install dependencies
 npm ci
-
-# 3. Configure environment variables
 cp .env.example .env.local
-
-# 4. Run local development server
 npm run dev
 ```
 
-Visit `http://localhost:3000` to interact with NoticeSaathi.
+Open [localhost:3000](http://localhost:3000). Keep secrets in your local environment or deployment settings. Never commit `.env.local`.
 
-### Environment Variables
+### Optional services
 
-| Variable                   | Required | Description                                                                                                                                                             | Default                 |
-| -------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
-| `GEMINI_API_KEY`           | **Yes**  | Google AI Studio API key                                                                                                                                                | —                       |
-| `GROQ_API_KEY`             | **Yes**  | Groq Cloud API key                                                                                                                                                      | —                       |
-| `UPSTASH_REDIS_REST_URL`   | **Yes**  | Upstash Redis REST URL                                                                                                                                                  | —                       |
-| `UPSTASH_REDIS_REST_TOKEN` | **Yes**  | Upstash Redis REST Token                                                                                                                                                | —                       |
-| `OLOSTEP_API_KEY`          | Optional | Olostep API key for the owner-run source refresh                                                                                                                        | —                       |
-| `GEMINI_MODEL`             | Optional | Custom Gemini model                                                                                                                                                     | `gemini-3.5-flash-lite` |
-| `GROQ_MODEL`               | Optional | Custom Groq model                                                                                                                                                       | `openai/gpt-oss-120b`   |
-| `TTS_PROVIDER`             | Optional | Select `elevenlabs` or `google`; leave unset to keep Google when configured or use ElevenLabs when only ElevenLabs is configured (unsupported values disable cloud TTS) | —                       |
-| `ELEVENLABS_API_KEY`       | Optional | ElevenLabs API key for multilingual audio                                                                                                                               | —                       |
-| `ELEVENLABS_MODEL_ID`      | Optional | ElevenLabs model ID                                                                                                                                                     | `eleven_v3`             |
-| `ELEVENLABS_VOICE_ID_EN`   | Optional | ElevenLabs voice ID for English                                                                                                                                         | —                       |
-| `ELEVENLABS_VOICE_ID_HI`   | Optional | ElevenLabs voice ID for Hindi                                                                                                                                           | —                       |
-| `ELEVENLABS_VOICE_ID_BN`   | Optional | ElevenLabs voice ID for Bengali                                                                                                                                         | —                       |
-| `GOOGLE_CLOUD_TTS_API_KEY` | Optional | Google Cloud TTS API key (when `TTS_PROVIDER=google`)                                                                                                                   | —                       |
+| Variables                                                                                           | When to configure them                                                                                                                                                                                                                |
+| --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`                                                | Distributed request budgets for provider comparisons, cloud audio and new live source fetches. Basic rules-only analysis can use an in-process limit.                                                                                 |
+| `GEMINI_API_KEY`, `GROQ_API_KEY`                                                                    | Enable the corresponding comparison providers. The current analysis route uses constructor defaults `gemini-3.5-flash-lite` and `openai/gpt-oss-120b`. It does not pass through `GEMINI_MODEL` or `GROQ_MODEL` from the example file. |
+| `OLOSTEP_API_KEY`                                                                                   | Live public-source retrieval and the separate [owner refresh](docs/OLOSTEP-SOURCE-CHECK.md#owner-refresh). Saved snapshots can be read without a key.                                                                                 |
+| `TTS_PROVIDER`, `GOOGLE_CLOUD_TTS_API_KEY`, `ELEVENLABS_API_KEY`                                    | Choose `google` or `elevenlabs` with the corresponding key. If unset, configured Google takes precedence over ElevenLabs. Unsupported values disable cloud speech.                                                                    |
+| `ELEVENLABS_MODEL_ID`, `ELEVENLABS_VOICE_ID_EN`, `ELEVENLABS_VOICE_ID_HI`, `ELEVENLABS_VOICE_ID_BN` | Optional overrides for the default `eleven_v3` model and language-specific voices.                                                                                                                                                    |
 
----
+Cloud narration has its own quota and supports up to 8,000 characters in at most eight chunks. A provider change requires fresh consent. A synthesis error does not automatically send the text to another provider. A matching browser voice may be available instead. Browser or operating-system speech services may use a network connection. See [audio privacy and provider changes](docs/PRIVACY-MASKING.md#speech-and-provider-changes).
 
-## ASMT-10 official-source check
+### Tools and libraries
 
-Open the synthetic ASMT-10 sample and expand **Verify ASMT-10 against official GST sources**. The panel distinguishes saved references from passages fetched via Olostep, and flags differences without choosing a legal deadline. No notice text is sent to Olostep. See [refresh and demo instructions](docs/OLOSTEP-SOURCE-CHECK.md).
+| Area                             | Tools                                                                                                                                                        |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Application                      | Next.js (package `next`), `react`, `react-dom`, TypeScript, Tailwind CSS and `zod` for schema checks                                                         |
+| Document intake                  | `pdfjs-dist`, `tesseract.js`, `@tesseract.js-data/eng`, `@tesseract.js-data/hin`, `@tesseract.js-data/ben`. The separate legacy PDF worker uses `pdf-parse`. |
+| Providers, retrieval and budgets | `@google/generative-ai`, `groq-sdk`, `minisearch`, `@upstash/ratelimit`, `@upstash/redis`                                                                    |
+| Other declared packages          | `zustand` and `patch-package`. The active notice and its mapping use React state.                                                                            |
+| Development and testing          | Antigravity assisted development. Jest, `fast-check`, `jest-axe`, `@axe-core/playwright` and `@playwright/test` cover rules and UI workflows.                |
 
-## Explanation Audio Narration
-
-NoticeSaathi includes an optional **Listen to explanation** control (`src/components/ExplanationAudioPlayer.tsx`) for the displayed plain-language explanation in **English (`en-IN`)**, **Hindi (`hi-IN`)**, and **Bengali (`bn-IN`)**:
-
-- **Speech Provider & Voices**: Server-side synthesis via `POST /api/tts` (`src/app/api/tts/route.ts`) using **ElevenLabs** (`eleven_v3`, `mp3_44100_128`) mapped to configured English, Hindi, and Bengali voice IDs (`ELEVENLABS_VOICE_ID_EN`, `ELEVENLABS_VOICE_ID_HI`, `ELEVENLABS_VOICE_ID_BN`). Requires `ELEVENLABS_API_KEY` and Upstash Redis rate limiting; keys remain strictly server-side. Cloud narration has its own distributed quota, separate from provider-backed analysis.
-- **Privacy & Omitted Details**: Before the first cloud request, users are told which configured provider receives the displayed explanation after speech normalization. Normalization reads placeholders such as `[GSTIN_1]` as hidden labels (e.g., `"GSTIN hidden"`) and does not mask unmasked personal details that appear in the explanation. The narration request does not include raw notice files, uploaded PDFs, or identifier mappings. Audio is kept only in browser memory for the active case and returned with `Cache-Control: private, no-store`.
-- **Provider Retention**: ElevenLabs retention is governed by the deployment's server-side ElevenLabs account plan (not guaranteed to be zero-retention). Google Cloud Text-to-Speech does not log customer TTS text or audio.
-- **Browser Fallback**: When cloud TTS is unconfigured or unavailable, users can opt into their browser's `speechSynthesis` API (updated via `voiceschanged`) only if a matching language voice is installed. Browser/OS voices may use remote speech services depending on the user's device.
-- **Limits**: Requests are capped at 8,000 characters (chunked at 1,000-character sentence/paragraph boundaries, max 8 chunks) and bounded by rate limits and server concurrency.
-- **Configuration, upgrade migration, and rollback**: When `TTS_PROVIDER` is unset and Google credentials are configured, NoticeSaathi stays on Google even if `ELEVENLABS_API_KEY` is added, so operators can stage and verify credentials before setting `TTS_PROVIDER=elevenlabs`. If `TTS_PROVIDER` is unset and only ElevenLabs is configured, narration uses ElevenLabs. Unsupported `TTS_PROVIDER` values disable cloud TTS (`503 TTS_UNAVAILABLE`) rather than silently falling back to ElevenLabs. To pin a provider, set `TTS_PROVIDER` to `elevenlabs` or `google` and keep its credentials. There is no fallback to another provider after a synthesis error. When a server provider switch returns `409 TTS_PROVIDER_CHANGED` with the active provider, the player refreshes its consent card in place without reloading the page or carrying over prior consent. During rollout from pre-`speechProvider` clients, already-open legacy tabs receive `400` until reloaded, preventing unconsented synthesis. During a rollback to an older `/api/tts` schema (`400`), the player prompts the user with **Reload page** (noting that reloading clears the current notice) and **Use browser voice** when available. Both providers require Upstash Redis for cloud narration.
-
-## Verification & Quality Gates
-
-Run the complete suite of quality checks:
+## Verification
 
 ```bash
-# Run all gates: secret-scan, lint, typecheck, kb-check, validate-dataset, eval, unit tests, and production build
 npm run verify
-
-# Run live provider smoke test
-node --env-file=.env.local scripts/smoke.mjs
-
-# Run Playwright multi-viewport layout tests
-npm run test:layout
+npm run format:check
+npm run eval:privacy
+npx playwright test --workers=2
 ```
 
----
+`npm run verify` runs secret scanning, lint, type checks, documentation and data checks, the notice benchmark, source-refresh tests, Jest coverage and a production build. Playwright uses installed Chrome or `PLAYWRIGHT_CHROME_PATH`. Run `npm run test:layout` or `npm run test:e2e` for a subset. The browser suite uses synthetic notices and mocked external services.
+
+`GET /api/health` reports configuration presence. For a separate live Gemini, Groq and Redis smoke test, run `node --env-file=.env.local scripts/smoke.mjs` with credentials. This contacts external services and may consume quota.
 
 ## License
 
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
-
-### Local document reading and privacy review
-
-PDF, JPEG, PNG, WebP and TXT inputs are read on the device. Correct extracted text, acknowledge flagged issues, then review the exact masked text before submitting it. Detection can miss details; use manual masking. Optional provider processing remains opt-in.
-
-| Library                | Purpose                                 |
-| ---------------------- | --------------------------------------- |
-| pdfjs-dist             | Local PDF text extraction and rendering |
-| tesseract.js           | Local OCR in a worker                   |
-| @tesseract.js-data/eng | English OCR model                       |
-| @tesseract.js-data/hin | Hindi OCR model                         |
-| @tesseract.js-data/ben | Bengali OCR model                       |
-
-See [scanned notices](docs/SCANNED-NOTICES.md) and [privacy masking](docs/PRIVACY-MASKING.md).
+This project is licensed under the MIT License. See [LICENSE](LICENSE).

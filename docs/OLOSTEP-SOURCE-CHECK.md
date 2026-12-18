@@ -1,55 +1,51 @@
-# ASMT-10 official-source check
+# Official-source checks
 
-The feature displays three CBIC public references: the ASMT-10 to ASMT-11 reply workflow and two public versions of scrutiny-of-returns wording. The web copy is undated and the other is an April 2019 compilation. The panel also links the original notification separately so readers can distinguish it from the undated web copy. These references do not establish which provision, amendment, or service date applies. The feature does not modify notice analysis, tax calculations, or deadline computation. It currently covers ASMT-10 only and displays the sources in English.
+A reference can match a catalogue entry even if the linked document is unreachable or the provision does not apply. Use the link and date to review the source with a CA. The panel cannot verify private payments, filings, amounts, the date of service or the correct legal deadline.
 
-## Owner refresh and demo
+## What triggers each check
 
-1. On the feature branch, run `npm ci` and `npm run ingest`. The latter is a dry run: it prints the three known public URLs and sends no requests.
-2. Put the key in your local, gitignored `.env.local` as `OLOSTEP_API_KEY`. Do not add a `NEXT_PUBLIC_` prefix or include the key in a recording.
-3. Run `node --env-file=.env.local scripts/ingest.mjs --refresh` (Node 22+). With a key already exported in your shell, use `npm run ingest -- --refresh`. The command makes up to three standard Markdown scrapes, stops on rejected authorization or rate limit, and does not retry automatically. The local artifact enforces a one-hour cooldown. The refresh is not exposed as a public route.
-4. Run `npm run dev`, choose **Return mismatch (ASMT-10)**, then expand **Verify ASMT-10 against official GST sources**. The synthetic example works without another AI provider key. When the app has an ASMT-10 analysis result, the panel appears alongside its citations instead.
-5. A successful fetch with a matching passage shows the excerpt and UTC collection time. If a page is unreachable or text cannot be matched, the panel labels the saved reference. Older matching snapshots are labeled after seven days. Follow the source links and confirm the exact wording before showing any result as evidence.
+| Action                                          | What the app does                                                                                                                                                                                                                                                                                                           |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Browse the sample library                       | Loads a public catalogue from `/api/samples`. Previewing a sample does not start analysis or source verification.                                                                                                                                                                                                           |
+| Expand a quick sample's source panel            | Reads a saved, same-origin JSON snapshot. A sample alone has no analysis ID. Opening the panel does not request a paid refresh.                                                                                                                                                                                             |
+| Confirm analysis and receive a supported result | [The result screen](../src/components/NoticeModalsAndResults.tsx) mounts the panel for ASMT-10, DRC-01, GSTR-3A or DRC-01A. With an analysis ID and citations, the [panel](../src/features/official-sources/OfficialSourceCheck.tsx) automatically requests a check, even when collapsed and even with rules-only analysis. |
+| Expand the result panel                         | Shows available evidence and loads the saved snapshot on first expansion. Saved evidence and automatic lookup results can differ.                                                                                                                                                                                           |
 
-The refresh writes `public/asmt10-sources.json`. Only source excerpts and collection metadata are saved. Open it and inspect the excerpt and official links before publishing a generated snapshot. The checked-in default intentionally has no live fetch claims. Do not republish a provider response from a fake or test key.
+The [local grounding score](FACTS.md#extraction-and-grounding-answer-different-questions) is separate from these checks. The ordinary UI requests evidence for identifiers. It does not send generated claims for sentence-by-sentence validation.
 
-## Privacy and limits
+## What goes where
 
-<!-- coderabbit-ai-generated:v1 -->
+1. **Browser to NoticeSaathi.** The UI posts an analysis ID, notice key and up to eight citation identifiers to [`/api/sources/verify`](../src/app/api/sources/verify/route.ts), taking sections, rules and forms in that order. When available it includes the source-check token in the body and `X-Source-Check-Token` header. The UI leaves out notice text, taxpayer details, files and the restoration map.
+2. **Registry lookup.** The server deduplicates identifiers and looks for exact base provisions in the [registry](../src/features/official-sources/registry.ts). It covers Sections 29, 46, 47, 50, 61, 62, 73 and 74, Rules 68, 99 and 142, and the four forms above. Partial or unknown matches and subdivisions need review. For example, matching Rule 99 alone cannot confirm Rule 99(1).
+3. **NoticeSaathi to Olostep.** For eligible matches the server selects at most three distinct allowlisted public URLs. With credentials and available quota, the [client](../src/features/official-sources/olostepClient.ts) requests Markdown for those URLs. The scrape payload contains only `url_to_scrape` and `formats`. The app keeps the analysis ID, token, citation list and private notice content out of that payload.
 
-<!-- coderabbit-ai-generated-section:v1:b31ed412bb38e21a0406c3d39ee0bef888ba0ae622f62be723ba71071c375198 -->
+## Reading the evidence
 
-The browser reads a same-origin saved snapshot when the panel opens. The owner command refreshes that snapshot separately. The result screen can also call the public lookup at `/api/sources/verify` with statutory identifiers. Its analysis ID correlates the response with the current screen and does not grant access or prove that an analysis ran.
+- **Reference matched** means a local summary was available without a live service key. **Supporting passage found** means a configured pattern matched text retrieved from a public page. Check whether the panel says live or cached.
+- **Needs review** includes unsupported identifiers and subdivisions. **Sources temporarily unavailable** or **Some source checks unavailable** means the service could not establish all requested evidence. A successful HTTP response alone does not establish support.
+- Saved references show a fetch time when available. An older matching snapshot is marked after seven days. Unmatched, unavailable and unrefreshed entries can still provide a public link. For ASMT-10 the two saved versions may give different periods. Neither selects a deadline for a particular notice.
 
-<!-- coderabbit-ai-generated:v1 -->
+## Request budgets
 
-<!-- coderabbit-ai-generated-section:v1:a5c6368bcda2fcdd2922f372039984ac1e38fb6b331cc009ce46bd6e7cc14315 -->
+A signed token binds a completed analysis, its identifiers and the server's client key for ten minutes. An analysis ID alone grants no reserved capacity. Without a valid proof, public requests use a separate budget. A valid header proof paired with mismatched request data is rejected.
 
-<!-- coderabbit-ai-generated:v1 -->
+The [Redis limits](../src/services/rateLimit.ts) allow up to seven analysis fetch attempts globally, three per analysis and three per client per 60 seconds. Standalone public lookups have three global attempts per 60 seconds. Outside Vercel the client key is shared. New fetches require confirmation of capacity. If confirmation fails, the server tries to cancel a delayed debit, which may otherwise remain until expiry. Process-local cache hits and reuse of in-flight work avoid extra fetches. The public URL cache defaults to one hour, configurable with `OFFICIAL_SOURCE_CACHE_TTL_MS`.
 
-<!-- coderabbit-ai-generated-section:v1:869122342e1956b248f329dc0d7a6a6540ff991cdad58effeefd55f6fbbbc26f -->
+## Owner refresh
 
-<!-- coderabbit-ai-generated:v1 -->
+Anyone can inspect the targets offline. The default key is `asmt10`.
 
-<!-- coderabbit-ai-generated-section:v1:ac2161bafd5f6a2bed91e4e0c7ffe04501761d5fbd45f1da653f4e02e04c74d4 -->
+```bash
+npm run ingest
+npm run ingest -- --notice=asmt10,drc01,gstr3a,drc01a --dry-run
+```
 
-Across application instances sharing Redis, Olostep attempts are limited to seven per 60 seconds for completed analyses and three per 60 seconds for standalone public lookups. A short-lived server-signed token ties reserved capacity to the analysis, its cited identifiers, and the trusted client key. Each analysis and client may use up to three attempts per 60 seconds, with all three limits checked together in Redis. Outside Vercel the client key is shared because client-provided forwarding headers are not trusted. Requests without a valid token use the public quota. Each new fetch needs a slot; process-local cache hits and successfully admitted work already in flight use no additional slots. If Redis cannot confirm an analysis slot, the lookup skips the live fetch and attempts to cancel the debit. A cancellation marker prevents a delayed debit from reappearing. If Redis cannot confirm the cancellation, a debit can remain until the window expires. Local admission gives source lookups separate buckets so they do not consume the notice analysis fallback budget.
+Only an owner intending to spend provider credits should set `OLOSTEP_API_KEY` in a private `.env.local` and run the following command for a selected catalogue.
 
-<!-- /coderabbit-ai-generated:v1 -->
+```bash
+node --env-file=.env.local scripts/ingest.mjs --refresh --notice=asmt10
+```
 
-<!-- /coderabbit-ai-generated:v1 -->
+The script checks up to three references per catalogue. An authorization or rate-limit error stops that catalogue. It enforces a one-hour cooldown per saved file. Inspect the excerpts, links and timestamps in [ASMT-10](../public/asmt10-sources.json), [DRC-01](../public/drc01-sources.json), [GSTR-3A](../public/gstr3a-sources.json) or [DRC-01A](../public/drc01a-sources.json) before publishing changes.
 
-<!-- /coderabbit-ai-generated:v1 -->
-
-Olostep requests contain an allowlisted public CBIC URL and the Markdown format. Uploaded notices, sample input, user queries, amounts, and taxpayer identifiers are not sent to Olostep. The app does not use paid extraction, discovery, crawling, or automatic retries.
-
-<!-- /coderabbit-ai-generated:v1 -->
-
-A provider may bill attempts according to its plan; compare the dashboard balance before and after the demo, and stop after the first refresh if billing differs from the published standard-scrape rate. See [Olostep scrape docs](https://docs.olostep.com/features/scrapes).
-
-The matching code looks for ASMT-10 and ASMT-11 reply language and the specific Rule 99 wording from these references. This is evidence extraction, not authentication or legal research automation. A successful web fetch alone does not prove legal currency, applicability, or that a deadline is known.
-
-## Verify
-
-- `npm run test:source-refresh` tests outbound request shape, evidence matching, and failure behavior using an injected mock transport.
-- `npm run test:e2e -- official-sources` checks the collapsed and expanded flow, mobile themes, matched/fallback states, and no notice transmission while opening the evidence.
-- For a sponsor demo, capture a real refresh, open the three links, and show one synthetic notice. Keep the API key and any real notices out of the frame. If Olostep does not return matching public content, show the fallback honestly and diagnose the source before posting.
+For offline checks, run `npm run test:source-refresh`. After a build, run `npm run test:e2e -- official-sources status-ui-auto-sources`. These tests use synthetic data and controlled network responses. They do not verify live availability.
