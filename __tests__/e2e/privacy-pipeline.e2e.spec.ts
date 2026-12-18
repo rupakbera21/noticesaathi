@@ -326,7 +326,7 @@ for (const vp of [
     const payload1 = (await req1).postDataJSON()
     expect(payload1.noticeText).toBe(preview1)
     await expect(page.getByTestId('escalation-card')).toContainText('CRITICAL')
-    await expect(page.getByTestId('deadline-badge-explicit')).toContainText('15 Jan 2026')
+    await expect(page.getByTestId('deadline-badge')).toContainText('15 Jan 2026')
 
     // Reset and test mixed address/reply line with conflicting deadlines
     await page.getByTestId('edit-notice-btn').click()
