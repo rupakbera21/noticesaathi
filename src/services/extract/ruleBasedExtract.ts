@@ -40,11 +40,19 @@ export interface RuleBasedExtractionResult {
 // Regex patterns for GST notices
 const GSTIN_REGEX =
   /\bGSTIN[\s:-]*(\[HIDDEN_\d+\])|(\[GSTIN_\d+\]|\b\d{2}[A-Z]{5}\d{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}\b)/i
-const SECTION_LIST_REGEX =
-  /\b(?:Sections?|Secs?\.?)\s*(\d{1,4}[A-Za-z]?(?:\s*\(\s*[0-9a-zA-Z]+\s*\))*(?![0-9A-Za-z]|,\d{2,3}\b)(?:\s*(?:,|and|&)\s*\d{1,4}[A-Za-z]?(?:\s*\(\s*[0-9a-zA-Z]+\s*\))*(?![0-9A-Za-z]|,\d{2,3}\b|[ \t]*(?:rupees|rs\.?|inr|lakhs?|crores?|%)\b))*)/gi
-const RULE_LIST_REGEX =
-  /\bRules?\s*(\d{1,4}[A-Za-z]?(?:\s*\(\s*[0-9a-zA-Z]+\s*\))*(?![0-9A-Za-z]|,\d{2,3}\b)(?:\s*(?:,|and|&)\s*\d{1,4}[A-Za-z]?(?:\s*\(\s*[0-9a-zA-Z]+\s*\))*(?![0-9A-Za-z]|,\d{2,3}\b|[ \t]*(?:rupees|rs\.?|inr|lakhs?|crores?|%)\b))*)/gi
-const CITE_TOKEN_REGEX = /\d{1,4}[A-Za-z]?(?:\s*\(\s*[0-9a-zA-Z]+\s*\))*(?![0-9A-Za-z]|,\d{2,3}\b)/g
+const CITE_BAD_SUFFIX =
+  '(?![0-9A-Za-z]|,\\d{2,3}\\b|/\\d|\\.\\d|[ \\t]*%|[ \\t]*(?:rupees|rs\\.?|inr|lakhs?|crores?|percent)\\b)'
+const CITE_FIRST_ITEM = `\\d{1,4}[A-Za-z]?(?:\\s*\\(\\s*[0-9a-zA-Z]+\\s*\\))*${CITE_BAD_SUFFIX}`
+const CITE_CONT_ITEM = `(?!19\\d{2}\\b|20\\d{2}\\b)${CITE_FIRST_ITEM}`
+const SECTION_LIST_REGEX = new RegExp(
+  `\\b(?:Sections?|Secs?\\.?)\\s*(${CITE_FIRST_ITEM}(?:\\s*(?:,|and|&)\\s*${CITE_CONT_ITEM})*)`,
+  'gi'
+)
+const RULE_LIST_REGEX = new RegExp(
+  `\\bRules?\\s*(${CITE_FIRST_ITEM}(?:\\s*(?:,|and|&)\\s*${CITE_CONT_ITEM})*)`,
+  'gi'
+)
+const CITE_TOKEN_REGEX = new RegExp(CITE_FIRST_ITEM, 'g')
 const FORM_REGEX =
   /\b(?:FORM\s+)?(ASMT[- ]?10|ASMT[- ]?11|DRC[- ]?01[A-Za-z]?|GSTR[- ]?3A|REG[- ]?17|RFD[- ]?08|GSTR[- ]?3B|GSTR[- ]?1|GSTR[- ]?9|DRC[- ]?03)\b/gi
 const DIN_REGEX =
@@ -60,7 +68,7 @@ const FRAUD_KEYWORDS = [
 ]
 
 const FRAUD_NEGATION =
-  /\b(?:no|without(?:\s+any)?|not\s+involving|other\s+than|devoid\s+of|absence\s+of)\s+(?:any\s+)?(?:allegation(?:s)?\s+(?:of\s+)?|element\s+of\s+)?(?:fraud|wilful|suppression)\b|\b(?:no\s+fraud\s+(?:is|was|has\s+been)\s+(?:alleged|found)|fraud\s+is\s+not\s+(?:alleged|found)|neither\s+fraud\s+nor)\b|\b(?:(?:has|have|had|did|does|do|is|are|was|were)\s+)?not\s+(?:alleged?|found|established|proved|proven|involving|involved)\s+(?:any\s+)?(?:allegation(?:s)?\s+of\s+)?(?:fraud|wilful|suppression)\b/i
+  /\b(?:no|without(?:\s+any)?|not\s+involving|other\s+than|devoid\s+of|absence\s+of)\s+(?:any\s+)?(?:(?:allegation(?:s)?|evidence|proof|indication|finding)\s+(?:of\s+)?|element\s+of\s+)?(?:fraud|wilful|suppression)\b|\b(?:no\s+fraud\s+(?:is|was|has\s+been)\s+(?:alleged|found)|(?:fraud|wilful\s+misstatement|wilful\s+suppression|suppression\s+of\s+facts)\s+(?:is|was|are|were|has\s+been|have\s+been)\s+not\s+(?:alleged|found|established|proved|proven)|neither\s+fraud\s+nor)\b|\b(?:(?:has|have|had|did|does|do|is|are|was|were)\s+)?not\s+(?:alleged?|found|established|proved|proven|involving|involved)\s+(?:any\s+)?(?:allegation(?:s)?\s+of\s+)?(?:fraud|wilful|suppression)\b/i
 
 const TAXPAYER_DENIAL =
   /\b(?:taxpayer|noticee|appellant|assessee|you)\s+(?:den(?:y|ies|ied)|disput(?:e|es|ed)|refut(?:e|es|ed)|rebut(?:s|ted)?|contended\s+(?:that\s+)?(?:there\s+was\s+)?no|claimed\s+(?:that\s+)?(?:there\s+was\s+)?no|submitted\s+(?:that\s+)?no|argued\s+(?:that\s+)?no)\b/i
