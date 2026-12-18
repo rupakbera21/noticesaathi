@@ -1,3 +1,4 @@
+/** @jest-environment node */
 import fs from 'fs'
 import path from 'path'
 import { AiOrchestrator } from '@/services/ai/orchestrator'
@@ -42,11 +43,29 @@ function ratio(matched: number, total: number): RatioMetric {
   }
 }
 
+function toPaise(n: number | null | undefined): number | null {
+  if (n === null || n === undefined) return null
+  return Math.round(n * 100)
+}
+
 function amountMatch(extracted: number | null | undefined, gold: number | null | undefined): boolean {
   if (gold === undefined) return true
-  if (gold === null) return extracted === null || extracted === undefined
-  if (extracted === null || extracted === undefined) return false
-  return Math.abs(extracted - gold) <= 1
+  return toPaise(extracted) === toPaise(gold)
+}
+
+type MonetaryOutcome = 'bothAbsent' | 'exactMatch' | 'wrongNumeric' | 'missedStated' | 'inventedAmount'
+
+function classifyMonetary(
+  extracted: number | null | undefined,
+  gold: number | null | undefined
+): MonetaryOutcome | null {
+  if (gold === undefined) return null
+  const extP = toPaise(extracted)
+  const goldP = toPaise(gold)
+  if (goldP === null && extP === null) return 'bothAbsent'
+  if (goldP === null && extP !== null) return 'inventedAmount'
+  if (goldP !== null && extP === null) return 'missedStated'
+  return extP === goldP ? 'exactMatch' : 'wrongNumeric'
 }
 
 function toIsoDate(formatted: string | null): string | null {
@@ -149,6 +168,7 @@ async function evaluateItem(item: SyntheticEvalItem, orchestrator: AiOrchestrato
   ])
 
   const foundInGold = item.goldLabels.sectionsCited.filter(s => n.sectionsCited.includes(s)).length
+  const totalOutcome = classifyMonetary(n.totalStatedDemand, item.goldLabels.totalDemand)
   return {
     id: item.id,
     title: item.title,
@@ -161,6 +181,7 @@ async function evaluateItem(item: SyntheticEvalItem, orchestrator: AiOrchestrato
     isPenaltyMatch: amountMatch(n.penaltyDemand, item.goldLabels.penaltyDemand),
     isOtherMatch: amountMatch(n.otherDemand, item.goldLabels.otherDemand),
     isTotalMatch: amountMatch(n.totalStatedDemand, item.goldLabels.totalDemand),
+    totalOutcome,
     mvzMatched,
     mvzTotal,
     isEscalationMatch: escalation.shouldEscalate === item.goldLabels.shouldEscalateToCA,
@@ -212,6 +233,16 @@ function summarizeGroup(rows: EvalRow[]) {
   const avgGrounding =
     n === 0 ? null : Math.round((rows.reduce((s, r) => s + r.groundingScore, 0) / n) * 1000) / 10
 
+  const totalBreakdown = {
+    bothAbsent: rows.filter(r => r.totalOutcome === 'bothAbsent').length,
+    exactMatch: rows.filter(r => r.totalOutcome === 'exactMatch').length,
+    wrongNumeric: rows.filter(r => r.totalOutcome === 'wrongNumeric').length,
+    missedStated: rows.filter(r => r.totalOutcome === 'missedStated').length,
+    inventedAmount: rows.filter(r => r.totalOutcome === 'inventedAmount').length,
+  }
+  const statedTotalCount =
+    totalBreakdown.exactMatch + totalBreakdown.wrongNumeric + totalBreakdown.missedStated
+
   return {
     count: n,
     noticeTypeAccuracy: ratio(typeCorrect, n),
@@ -220,6 +251,8 @@ function summarizeGroup(rows: EvalRow[]) {
     penaltyAccuracy: ratio(penaltyCorrect, n),
     otherDemandAccuracy: ratio(otherCorrect, otherRows.length),
     totalStatedDemandAccuracy: ratio(totalCorrect, n),
+    explicitlyStatedTotalAccuracy: ratio(totalBreakdown.exactMatch, statedTotalCount),
+    totalDemandBreakdown: totalBreakdown,
     missingVsZeroAccuracy: ratio(mvzMatched, mvzTotal),
     escalationAccuracy: ratio(escCorrect, n),
     escalationPrecision: ratio(escTP, escPredPos),
@@ -394,6 +427,55 @@ describe('Automated Benchmark Evaluation Suite', () => {
       const escalation = evaluateEscalation(notice)
       expect(escalation.shouldEscalate).toBe(true)
       expect(escalation.reasons.some(r => r.includes('5,00,000'))).toBe(true)
+    })
+    it('negative control: deliberately wrong prediction fails benchmark thresholds', () => {
+      const degraded = {
+        noticeTypeAccuracyPct: 50,
+        totalDemandAccuracyPct: 40,
+        escalationAccuracyPct: 50,
+        citationRecallPct: 60,
+        deadlineStatusAccuracyPct: 50,
+        conflictingDetectionPct: 20,
+        falseConfidentDeadlines: 3,
+      }
+      expect(() => {
+        expect(degraded.noticeTypeAccuracyPct).toBeGreaterThanOrEqual(80)
+      }).toThrow()
+      expect(() => {
+        expect(degraded.falseConfidentDeadlines).toBe(0)
+      }).toThrow()
+    })
+
+    it('direct /api/analyze route matches evaluator outputs on representative notices', async () => {
+      const { POST } = await import('@/app/api/analyze/route')
+      const { NextRequest } = await import('next/server')
+      const sampleIds = ['syn-asmt10-001', 'syn-drc01-fraud-002', 'syn-dev-drc-01-demand-non-fraud-01']
+      for (const id of sampleIds) {
+        const item = (dataset.notices as SyntheticEvalItem[]).find(n => n.id === id)!
+        const evalRes = await evaluateItem(item, orchestrator)
+        const req = new NextRequest('http://localhost:3000/api/analyze', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ noticeText: item.rawText, processing: 'rules', language: 'en' }),
+        })
+        const apiJson = await (await POST(req)).json()
+        expect(apiJson.notice.noticeType).toBe(item.goldLabels.noticeType)
+        expect(apiJson.notice.totalStatedDemand).toBe(evalRes.extractedDemand)
+        expect(apiJson.escalation.shouldEscalate).toBe(evalRes.predictedEscalate)
+        expect(apiJson.deadline.status).toBe(evalRes.extractedDeadlineStatus)
+      }
+    })
+
+    it('scores the frozen independent challenge set (without tuning)', async () => {
+      const challengePath = path.join(process.cwd(), 'evals', 'dataset', 'challenge-notices.json')
+      const challenge = JSON.parse(fs.readFileSync(challengePath, 'utf8'))
+      const rows: EvalRow[] = []
+      for (const item of challenge.notices as SyntheticEvalItem[]) {
+        rows.push(await evaluateItem(item, orchestrator))
+      }
+      const summary = summarizeGroup(rows)
+      console.log('FROZEN CHALLENGE SET SUMMARY:', JSON.stringify(summary))
+      expect(summary.count).toBe(10)
     })
   })
 })

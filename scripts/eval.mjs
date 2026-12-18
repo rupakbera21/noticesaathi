@@ -2,13 +2,16 @@ import { execSync } from 'child_process'
 import fs from 'fs'
 import path from 'path'
 
+const latestPath = path.join(process.cwd(), 'evals', 'results', 'latest-eval.json')
+if (fs.existsSync(latestPath)) fs.unlinkSync(latestPath)
+
 console.log('Running NoticeSaathi Automated Benchmark Evaluation...')
 try {
   execSync('npx jest __tests__/integration/evalBenchmark.test.ts', { stdio: 'inherit' })
-  const latestPath = path.join(process.cwd(), 'evals', 'results', 'latest-eval.json')
-  const reportPath = fs.existsSync(latestPath)
-    ? latestPath
-    : path.join(process.cwd(), 'evals', 'results', 'baseline-eval.json')
+  if (!fs.existsSync(latestPath)) {
+    throw new Error(`Fresh evaluation report was not generated at ${latestPath}`)
+  }
+  const reportPath = latestPath
 
   if (fs.existsSync(reportPath)) {
     const report = JSON.parse(fs.readFileSync(reportPath, 'utf8'))
