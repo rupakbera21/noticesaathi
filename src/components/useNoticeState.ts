@@ -9,6 +9,9 @@ import type { Mapping, ReviewChoices } from '@/features/privacy/types'
 import type { Language } from '@/features/privacy/strings'
 import type { AnalysisResponse } from './NoticeModalsAndResults'
 import { getSampleNoticeText, type SampleKey } from './SampleNoticeButtons'
+import type { SampleCatalogueItem } from '@/features/samples/types'
+
+export type SelectedLibrarySample = Pick<SampleCatalogueItem, 'id' | 'title' | 'categoryLabel'>
 
 type CaseResult = { masked: AnalysisResponse; reviewed: ReviewedCase }
 type Upload = { name: string; chars: number } | null
@@ -91,6 +94,9 @@ function useCaseIntake(invalidate: () => void) {
   const [noticeText, setText] = useState('')
   const [uploadedFile, setUploadedFile] = useState<Upload>(null)
   const [selectedSample, setSelectedSample] = useState<SampleKey | null>(null)
+  const [selectedLibrarySample, setSelectedLibrarySample] = useState<SelectedLibrarySample | null>(
+    null
+  )
   const [reviewOpen, setReviewOpen] = useState(false)
   const [choices, setChoices] = useState<ReviewChoices>(NO_CHOICES)
   const setNoticeText = useCallback(
@@ -109,6 +115,8 @@ function useCaseIntake(invalidate: () => void) {
     setUploadedFile,
     selectedSample,
     setSelectedSample,
+    selectedLibrarySample,
+    setSelectedLibrarySample,
     reviewOpen,
     setReviewOpen,
     choices,
@@ -141,36 +149,57 @@ function useCaseModals(caseId?: string) {
   }
 }
 
-export function useNoticeState(onSampleLoaded: () => void) {
-  const request = useAnalysisRequest()
-  const intake = useCaseIntake(request.invalidate)
-  const { setNoticeText, setUploadedFile, setSelectedSample, setReviewOpen } = intake
-  const [language, setLanguage] = useState<Language>('en')
-  const [processing, setProcessing] = useState<'rules' | 'providers'>('rules')
-  const modals = useCaseModals(request.result?.masked.analysisId)
-  const scan = useScanUpload(language, {
-    onStart: () => {
-      setNoticeText('')
-      setUploadedFile(null)
-      setSelectedSample(null)
-    },
-    onText: (text, name) => {
-      setNoticeText(text)
-      setUploadedFile({ name, chars: text.length })
-      setSelectedSample(null)
-      setReviewOpen(true)
-    },
-  })
-  const resetScan = scan.reset
+function useSampleLoaders(params: {
+  resetScan: () => void
+  setNoticeText: (text: string) => void
+  setSelectedSample: (key: SampleKey | null) => void
+  setSelectedLibrarySample: (sample: SelectedLibrarySample | null) => void
+  setUploadedFile: (file: Upload) => void
+  onSampleLoaded: () => void
+}) {
+  const {
+    resetScan,
+    setNoticeText,
+    setSelectedSample,
+    setSelectedLibrarySample,
+    setUploadedFile,
+    onSampleLoaded,
+  } = params
+
   const loadSample = useCallback(
     (key: SampleKey, text: string) => {
       resetScan()
       setNoticeText(text)
       setSelectedSample(key)
+      setSelectedLibrarySample(null)
       setUploadedFile(null)
     },
-    [resetScan, setNoticeText, setSelectedSample, setUploadedFile]
+    [resetScan, setNoticeText, setSelectedSample, setSelectedLibrarySample, setUploadedFile]
   )
+
+  const loadLibrarySample = useCallback(
+    (item: SampleCatalogueItem) => {
+      resetScan()
+      setNoticeText(item.rawText)
+      setSelectedSample(null)
+      setSelectedLibrarySample({
+        id: item.id,
+        title: item.title,
+        categoryLabel: item.categoryLabel,
+      })
+      setUploadedFile(null)
+      onSampleLoaded()
+    },
+    [
+      resetScan,
+      setNoticeText,
+      setSelectedSample,
+      setSelectedLibrarySample,
+      setUploadedFile,
+      onSampleLoaded,
+    ]
+  )
+
   useEffect(() => {
     const load = (event: Event) => {
       const key = (event as CustomEvent<SampleKey>).detail
@@ -183,6 +212,46 @@ export function useNoticeState(onSampleLoaded: () => void) {
     window.addEventListener('noticesaathi:load-sample', load)
     return () => window.removeEventListener('noticesaathi:load-sample', load)
   }, [loadSample, onSampleLoaded])
+
+  return { loadSample, loadLibrarySample }
+}
+
+export function useNoticeState(onSampleLoaded: () => void) {
+  const request = useAnalysisRequest()
+  const intake = useCaseIntake(request.invalidate)
+  const {
+    setNoticeText,
+    setUploadedFile,
+    setSelectedSample,
+    setSelectedLibrarySample,
+    setReviewOpen,
+  } = intake
+  const [language, setLanguage] = useState<Language>('en')
+  const [processing, setProcessing] = useState<'rules' | 'providers'>('rules')
+  const modals = useCaseModals(request.result?.masked.analysisId)
+  const scan = useScanUpload(language, {
+    onStart: () => {
+      setNoticeText('')
+      setUploadedFile(null)
+      setSelectedSample(null)
+      setSelectedLibrarySample(null)
+    },
+    onText: (text, name) => {
+      setNoticeText(text)
+      setUploadedFile({ name, chars: text.length })
+      setSelectedSample(null)
+      setSelectedLibrarySample(null)
+      setReviewOpen(true)
+    },
+  })
+  const { loadSample, loadLibrarySample } = useSampleLoaders({
+    resetScan: scan.reset,
+    setNoticeText,
+    setSelectedSample,
+    setSelectedLibrarySample,
+    setUploadedFile,
+    onSampleLoaded,
+  })
   const displayAnalysis = useMemo(
     () =>
       request.result ? restoreDeep(request.result.masked, request.result.reviewed.mapping) : null,
@@ -218,5 +287,6 @@ export function useNoticeState(onSampleLoaded: () => void) {
     openReview,
     confirmReview,
     loadSample,
+    loadLibrarySample,
   }
 }

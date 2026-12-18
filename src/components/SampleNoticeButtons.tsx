@@ -87,12 +87,45 @@ export function getSampleNoticeText(key: SampleKey): string {
   }
 }
 
+function BrowseLibraryButton({
+  libraryTotal,
+  onOpenLibrary,
+}: {
+  libraryTotal: number
+  onOpenLibrary: () => void
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onOpenLibrary}
+      className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-raised)] px-3 py-1.5 text-xs font-semibold text-[var(--color-primary)] transition-all duration-150 hover:border-[var(--primary-action)] hover:bg-[var(--color-primary-subtle)] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary-action)]"
+      data-testid="browse-samples-btn"
+    >
+      <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-3.5 w-3.5 shrink-0">
+        <path
+          d="M2 3.5A1.5 1.5 0 0 1 3.5 2h3.17a1.5 1.5 0 0 1 1.06.44l.83.83c.14.14.33.23.53.23H12.5A1.5 1.5 0 0 1 14 5v7.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 12.5v-9Z"
+          stroke="currentColor"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+      <span>Browse all {libraryTotal} notices</span>
+      <span aria-hidden="true">→</span>
+    </button>
+  )
+}
+
 export function SampleNoticeButtons({
   selectedSample,
   onSelect,
+  libraryTotal = 104,
+  onOpenLibrary,
 }: {
   selectedSample: SampleKey | null
   onSelect: (key: SampleKey, text: string) => void
+  libraryTotal?: number
+  onOpenLibrary?: () => void
 }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
@@ -151,6 +184,9 @@ export function SampleNoticeButtons({
       >
         Pre-SCN intimation (DRC-01A)
       </button>
+      {onOpenLibrary && (
+        <BrowseLibraryButton libraryTotal={libraryTotal} onOpenLibrary={onOpenLibrary} />
+      )}
     </div>
   )
 }

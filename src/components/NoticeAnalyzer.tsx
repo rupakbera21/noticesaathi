@@ -1,8 +1,9 @@
 'use client'
 
 import type { SpeechProvider } from '@/services/tts/providerDisclosure'
-import React from 'react'
-import { useNoticeState } from './useNoticeState'
+import React, { useState } from 'react'
+import dynamic from 'next/dynamic'
+import { useNoticeState, type SelectedLibrarySample } from './useNoticeState'
 import { PrivacyReviewDialog } from '@/features/privacy/PrivacyReviewDialog'
 import { SampleNoticeButtons, SampleKey } from './SampleNoticeButtons'
 import { NoticeInputCard } from './NoticeInputCard'
@@ -10,11 +11,18 @@ import { NoticeModalsAndResults, AnalysisResponse } from './NoticeModalsAndResul
 import { DocumentPrinterScene } from './DocumentPrinterScene'
 import { OfficialSourceCheck } from '@/features/official-sources/OfficialSourceCheck'
 
+const SampleNoticeLibraryDialog = dynamic(
+  () =>
+    import('@/features/samples/SampleNoticeLibraryDialog').then(m => m.SampleNoticeLibraryDialog),
+  { ssr: false }
+)
+
 export type { AnalysisResponse }
 
 function getNoticeContextLabel(
   uploadedFile: { name: string; chars: number } | null,
   selectedSample: SampleKey | null,
+  selectedLibrarySample: SelectedLibrarySample | null,
   noticeTextLength: number
 ) {
   if (uploadedFile) {
@@ -22,6 +30,9 @@ function getNoticeContextLabel(
   }
   if (selectedSample) {
     return `Synthetic Sample: ${selectedSample.toUpperCase()} (${noticeTextLength.toLocaleString('en-IN')} chars)`
+  }
+  if (selectedLibrarySample) {
+    return `Synthetic Sample: ${selectedLibrarySample.categoryLabel} (${noticeTextLength.toLocaleString('en-IN')} chars)`
   }
   return `Notice Input (${noticeTextLength.toLocaleString('en-IN')} chars)`
 }
@@ -69,40 +80,77 @@ function ProcessingConsentToggle({
   )
 }
 
-export function NoticeAnalyzer({ speechProvider }: { speechProvider: SpeechProvider }) {
-  const state = useNoticeState(scrollToNoticeInput)
-  const { uploadedFile, selectedSample, noticeText } = state
-
+function SelectedLibrarySampleBanner({
+  sample,
+  onBrowseAnother,
+}: {
+  sample: SelectedLibrarySample
+  onBrowseAnother: () => void
+}) {
   return (
-    <div className="w-full max-w-4xl space-y-6" data-testid="notice-analyzer">
-      <SampleNoticeButtons selectedSample={state.selectedSample} onSelect={state.loadSample} />
-      <ProcessingConsentToggle
-        processing={state.processing}
-        onChange={next => {
-          state.setProcessing(next)
-        }}
-      />
-      <NoticeInputCard
-        noticeText={state.noticeText}
-        setNoticeText={t => {
-          state.scan.reset()
-          state.setNoticeText(t)
-          state.setUploadedFile(null)
-          state.setSelectedSample(null)
-        }}
-        uploadedFile={state.uploadedFile}
-        onClearUpload={() => {
-          state.setUploadedFile(null)
-          state.scan.reset()
-          state.setNoticeText('')
-        }}
-        scan={state.scan}
-        language={state.language}
-        onLanguageChange={state.setLanguage}
-        onAnalyze={state.openReview}
-        loading={state.loading}
-        error={state.error}
-      />
+    <div
+      className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--color-primary-subtle)] px-3.5 py-2 text-xs text-[var(--color-primary-text)] dark:text-[var(--text-primary)]"
+      data-testid="selected-library-sample-badge"
+    >
+      <span>
+        <strong>Synthetic sample selected:</strong> {sample.title} ({sample.categoryLabel})
+      </span>
+      <button
+        type="button"
+        onClick={onBrowseAnother}
+        className="font-semibold text-[var(--color-primary)] underline-offset-2 hover:underline"
+      >
+        Browse another
+      </button>
+    </div>
+  )
+}
+
+function NoticeLibrarySection({
+  libraryOpen,
+  libraryTotal,
+  hasExistingInput,
+  selectedLibrarySample,
+  onOpen,
+  onClose,
+  onUseNotice,
+}: {
+  libraryOpen: boolean
+  libraryTotal: number
+  hasExistingInput: boolean
+  selectedLibrarySample: SelectedLibrarySample | null
+  onOpen: () => void
+  onClose: () => void
+  onUseNotice: (item: import('@/features/samples/types').SampleCatalogueItem) => void
+}) {
+  return (
+    <>
+      {libraryOpen && (
+        <SampleNoticeLibraryDialog
+          isOpen={libraryOpen}
+          libraryTotal={libraryTotal}
+          hasExistingInput={hasExistingInput}
+          onClose={onClose}
+          onUseNotice={onUseNotice}
+        />
+      )}
+      {selectedLibrarySample && (
+        <SelectedLibrarySampleBanner sample={selectedLibrarySample} onBrowseAnother={onOpen} />
+      )}
+    </>
+  )
+}
+
+function NoticeResultsStage({
+  state,
+  speechProvider,
+}: {
+  state: ReturnType<typeof useNoticeState>
+  speechProvider: SpeechProvider
+}) {
+  const { uploadedFile, selectedSample, selectedLibrarySample, noticeText } = state
+  return (
+    <>
       {state.reviewOpen && (
         <PrivacyReviewDialog
           source={state.noticeText}
@@ -129,7 +177,12 @@ export function NoticeAnalyzer({ speechProvider }: { speechProvider: SpeechProvi
         analysis={state.analysis}
         reviewed={state.reviewed}
         onMappingChange={state.updateMapping}
-        noticeContextLabel={getNoticeContextLabel(uploadedFile, selectedSample, noticeText.length)}
+        noticeContextLabel={getNoticeContextLabel(
+          uploadedFile,
+          selectedSample,
+          selectedLibrarySample,
+          noticeText.length
+        )}
         isDocumentExtraction={Boolean(uploadedFile)}
         onEditNotice={scrollToNoticeInput}
         language={state.language}
@@ -144,6 +197,71 @@ export function NoticeAnalyzer({ speechProvider }: { speechProvider: SpeechProvi
         onCloseExportModal={() => state.setIsExportModalOpen(false)}
         onDraftReplyTextChange={state.updateDraftForCurrent}
       />
+    </>
+  )
+}
+
+export function NoticeAnalyzer({
+  speechProvider,
+  libraryTotal = 104,
+}: {
+  speechProvider: SpeechProvider
+  libraryTotal?: number
+}) {
+  const state = useNoticeState(scrollToNoticeInput)
+  const [libraryOpen, setLibraryOpen] = useState(false)
+  const { uploadedFile, selectedLibrarySample, noticeText } = state
+
+  return (
+    <div className="w-full max-w-4xl space-y-6" data-testid="notice-analyzer">
+      <SampleNoticeButtons
+        selectedSample={state.selectedSample}
+        onSelect={state.loadSample}
+        libraryTotal={libraryTotal}
+        onOpenLibrary={() => setLibraryOpen(true)}
+      />
+      <NoticeLibrarySection
+        libraryOpen={libraryOpen}
+        libraryTotal={libraryTotal}
+        hasExistingInput={Boolean(uploadedFile || noticeText.trim().length > 0)}
+        selectedLibrarySample={selectedLibrarySample}
+        onOpen={() => setLibraryOpen(true)}
+        onClose={() => setLibraryOpen(false)}
+        onUseNotice={item => {
+          setLibraryOpen(false)
+          state.loadLibrarySample(item)
+        }}
+      />
+      <ProcessingConsentToggle
+        processing={state.processing}
+        onChange={next => {
+          state.setProcessing(next)
+        }}
+      />
+      <NoticeInputCard
+        noticeText={state.noticeText}
+        setNoticeText={t => {
+          state.scan.reset()
+          state.setNoticeText(t)
+          state.setUploadedFile(null)
+          state.setSelectedSample(null)
+          state.setSelectedLibrarySample(null)
+        }}
+        uploadedFile={state.uploadedFile}
+        onClearUpload={() => {
+          state.setUploadedFile(null)
+          state.scan.reset()
+          state.setNoticeText('')
+          state.setSelectedLibrarySample(null)
+        }}
+        scan={state.scan}
+        language={state.language}
+        onLanguageChange={state.setLanguage}
+        onAnalyze={state.openReview}
+        loading={state.loading}
+        error={state.error}
+      />
+      <NoticeResultsStage state={state} speechProvider={speechProvider} />
     </div>
   )
 }

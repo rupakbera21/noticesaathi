@@ -1,0 +1,142 @@
+import { expect, test } from '@playwright/test'
+import fs from 'node:fs/promises'
+import path from 'node:path'
+
+const SHOT_DIR =
+  'C:/Users/RUPAK/.gemini/antigravity/brain/83ce8ca4-9710-41b2-89b0-6500d008fda3/scratch/sample-library-screenshots'
+
+test.describe('Sample Notice Library E2E', () => {
+  test('browses 104 notices, searches/filters, previews, loads without auto-analyzing, edits, and analyses after privacy review', async ({
+    page,
+  }) => {
+    const consoleErrors: string[] = []
+    page.on('console', msg => {
+      if (msg.type() === 'error') consoleErrors.push(msg.text())
+    })
+
+    const apiCalls: string[] = []
+    page.on('request', req => {
+      if (
+        req.url().includes('/api/analyze') ||
+        req.url().includes('/api/tts') ||
+        req.url().includes('/api/sources/verify')
+      ) {
+        apiCalls.push(req.url())
+      }
+    })
+
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto('/')
+
+    // Existing 4 quick-access buttons remain intact + Browse button shows 104
+    await expect(page.getByTestId('sample-asmt10-btn')).toBeVisible()
+    await expect(page.getByTestId('sample-drc01-btn')).toBeVisible()
+    await expect(page.getByTestId('sample-gstr3a-btn')).toBeVisible()
+    await expect(page.getByTestId('sample-drc01a-btn')).toBeVisible()
+    const browseBtn = page.getByTestId('browse-samples-btn')
+    await expect(browseBtn).toContainText('Browse all 104 notices')
+
+    await fs.mkdir(SHOT_DIR, { recursive: true })
+    await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-light-button.png') })
+
+    // Open library
+    await browseBtn.click()
+    await expect(page.getByTestId('sample-library-dialog')).toBeVisible()
+    await expect(page.getByTestId('sample-library-count')).toContainText(
+      'Showing 104 of 104 notices'
+    )
+    await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-light-library.png') })
+
+    // Filter DRC-01 vs DRC-01A
+    await page.getByTestId('sample-filter-DRC_01').click()
+    await expect(page.getByTestId('sample-library-count')).toContainText(
+      'Showing 32 of 104 notices'
+    )
+    await page.getByTestId('sample-filter-DRC_01A').click()
+    await expect(page.getByTestId('sample-library-count')).toContainText(
+      'Showing 10 of 104 notices'
+    )
+
+    // Search
+    await page.getByTestId('sample-filter-ALL').click()
+    await page.getByTestId('sample-library-search').fill('RFD-08')
+    await expect(page.getByTestId('sample-library-count')).toContainText(
+      'Showing 10 of 104 notices'
+    )
+
+    // Preview & verify no analysis/AI/TTS/Olostep requests were fired
+    await page.getByTestId('sample-library-item').first().click()
+    await expect(page.getByTestId('sample-library-preview')).toBeVisible()
+    expect(apiCalls).toEqual([])
+
+    // Use this notice
+    await page.getByTestId('sample-library-use-btn').click()
+    await expect(page.getByTestId('sample-library-dialog')).toHaveCount(0)
+    await expect(page.getByTestId('selected-library-sample-badge')).toBeVisible()
+    expect(apiCalls).toEqual([])
+
+    // Edit loaded sample and go through mandatory privacy review
+    const textarea = page.getByTestId('notice-input-textarea')
+    const loadedVal = await textarea.inputValue()
+    expect(loadedVal).toContain('RFD-08')
+    await textarea.fill(`${loadedVal}\nAdditional taxpayer note.`)
+
+    await page.getByTestId('analyze-notice-btn').click()
+    await expect(page.getByTestId('privacy-preview')).toBeVisible()
+    expect(apiCalls).toEqual([])
+
+    const previewText = await page.getByTestId('privacy-preview').textContent()
+    const sent = page.waitForRequest('**/api/analyze')
+    await page.getByTestId('privacy-confirm').click()
+    expect((await sent).postDataJSON().noticeText).toBe(previewText)
+    await expect(page.getByTestId('receipt-summary')).toBeVisible()
+
+    // Selecting another notice with existing input triggers replace confirmation and clears stale details
+    await browseBtn.click()
+    await page.getByTestId('sample-library-use-btn').click()
+    await expect(page.getByTestId('sample-library-confirm-replace')).toBeVisible()
+    await page.getByTestId('sample-library-confirm-replace').click()
+    await expect(page.getByTestId('receipt-summary')).toHaveCount(0)
+
+    expect(consoleErrors).toEqual([])
+  })
+
+  for (const vp of [
+    { name: 'mobile-320', width: 320, height: 640 },
+    { name: 'mobile-390', width: 390, height: 844 },
+    { name: 'tablet-768', width: 768, height: 1024 },
+  ]) {
+    test(`responsive library and dark mode at ${vp.name} with zero horizontal overflow`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: vp.width, height: vp.height })
+      await page.goto('/')
+      await page.evaluate(() => document.documentElement.classList.add('dark'))
+
+      await page.getByTestId('browse-samples-btn').click()
+      await expect(page.getByTestId('sample-library-dialog')).toBeVisible()
+      await expect(page.getByTestId('sample-library-count')).toContainText(
+        'Showing 104 of 104 notices'
+      )
+
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+      )
+      expect(overflow).toBe(false)
+
+      if (vp.name === 'mobile-390') {
+        await fs.mkdir(SHOT_DIR, { recursive: true })
+        await page.screenshot({ path: path.join(SHOT_DIR, 'mobile-dark-library.png') })
+        await page.getByTestId('sample-library-item').first().click()
+        await expect(page.getByTestId('sample-library-back')).toBeVisible()
+        await page.screenshot({ path: path.join(SHOT_DIR, 'mobile-dark-preview.png') })
+        await page.getByTestId('sample-library-back').click()
+        await expect(page.getByTestId('sample-library-list')).toBeVisible()
+      }
+
+      await page.keyboard.press('Escape')
+      await expect(page.getByTestId('sample-library-dialog')).toHaveCount(0)
+      await expect(page.getByTestId('browse-samples-btn')).toBeFocused()
+    })
+  }
+})
