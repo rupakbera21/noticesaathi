@@ -42,14 +42,15 @@ function afterQualifier(text: string, start: number, key: AmountKey): number | n
 }
 
 function readAmount(text: string, index: number) {
-  const match = /^(?:nil\b|zero\b|\d+(?:,\d{2,3})*(?:\.\d{1,2})?)/i.exec(text.slice(index))
+  const match =
+    /^(?:nil\b|zero\b|(?:\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})*,\d{3}|\d+)(?:\.\d{1,2})?)/i.exec(
+      text.slice(index)
+    )
   if (!match) return null
   const end = index + match[0].length
-  const nextChar = text[end] ?? ''
-  const followedByBadToken =
-    /[A-Za-z0-9]/.test(nextChar) ||
-    (/[.,]/.test(nextChar) && /[A-Za-z0-9]/.test(text[end + 1] ?? ''))
-  if (followedByBadToken || /^[ \t]*(?:%|per\s+cent\b|percent\b)/i.test(text.slice(end))) {
+  const rest = text.slice(end)
+  const followedByBadToken = /^[A-Za-z0-9]|^[.,]+[ \t]*[A-Za-z0-9]|^,,|^\.\./.test(rest)
+  if (followedByBadToken || /^[ \t]*(?:%|per\s+cent\b|percent\b)/i.test(rest)) {
     return null
   }
   const value = /^(?:nil|zero)$/i.test(match[0]) ? 0 : Number.parseFloat(match[0].replace(/,/g, ''))
@@ -116,6 +117,7 @@ function collectColumnarTables(text: string) {
     otherDemand: [],
     totalStatedDemand: [],
   }
+  const unreadableByKey: Partial<Record<AmountKey, string>> = {}
   const headerLines = new Set<number>()
   const lines = text.split(/\r?\n/)
 
@@ -132,19 +134,38 @@ function collectColumnarTables(text: string) {
     let rowIdx = i + 1
     if (rowIdx < lines.length && /^[\s|:-]+$/.test(lines[rowIdx]!)) rowIdx++
     while (rowIdx < lines.length && lines[rowIdx]!.includes('|')) {
-      const rowCells = splitPipeRow(lines[rowIdx]!, stripLeft, stripRight)
+      const rowLine = lines[rowIdx]!
+      const rowStripLeft = rowLine.trimStart().startsWith('|')
+      const rowStripRight = rowLine.trimEnd().endsWith('|')
+      const rawCells = splitPipeRow(rowLine, stripLeft, stripRight)
+      const altCells =
+        rowStripLeft !== stripLeft || rowStripRight !== stripRight
+          ? splitPipeRow(rowLine, rowStripLeft, rowStripRight)
+          : rawCells
+      const rowCells = rawCells.length === mapped.length ? rawCells : altCells
       if (rowCells.length === mapped.length) {
         mapped.forEach((key, col) => {
           if (!key) return
           const cell = rowCells[col] ?? ''
-          const parsed = cell ? parseCellAmount(cell) : null
-          if (parsed) byKey[key].push({ value: parsed.value, phrase: `${cells[col]}: ${cell}` })
+          if (!cell || /^[-–—]+$|^n\/a$/i.test(cell)) return
+          const parsed = parseCellAmount(cell)
+          if (parsed) {
+            byKey[key].push({ value: parsed.value, phrase: `${cells[col]}: ${cell}` })
+          } else if (unreadableByKey[key] === undefined) {
+            unreadableByKey[key] = `${cells[col]}: ${cell}`
+          }
+        })
+      } else {
+        mapped.forEach(key => {
+          if (key && unreadableByKey[key] === undefined) {
+            unreadableByKey[key] = rowLine.trim().slice(0, 256)
+          }
         })
       }
       rowIdx++
     }
   }
-  return { byKey, headerLines }
+  return { byKey, unreadableByKey, headerLines }
 }
 
 function lineNumberAt(text: string, index: number): number {
@@ -159,7 +180,7 @@ function collectAmounts(
   columnar: ReturnType<typeof collectColumnarTables>
 ) {
   const found: Array<{ value: number; phrase: string }> = [...columnar.byKey[key]]
-  let unreadable: string | undefined
+  let unreadable: string | undefined = columnar.unreadableByKey[key]
   for (const match of text.matchAll(LABELS[key])) {
     if (columnar.headerLines.has(lineNumberAt(text, match.index!))) continue
     const parsed = valueAfterLabel(text, match.index! + match[0].length, key)
