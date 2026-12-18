@@ -247,3 +247,38 @@ test('keeps canary identifiers out of console logs, source-verify payloads, and 
   await page.getByTestId('privacy-confirm').click()
   await expect(page.getByTestId('taxpayer-gstin')).toHaveText('Not Cited')
 })
+
+test('recipient To block masking preserves fraud allegation and conflicting deadlines end-to-end', async ({
+  page,
+}) => {
+  const noticeText = [
+    'FORM GST DRC-01',
+    'To,',
+    'Neel Traders',
+    'The department alleges fraud and wilful suppression of facts.',
+    'Tax: Rs 1,000',
+    'You are directed to submit your reply by 15/01/2026.',
+    'Reply deadline: 28/01/2026',
+  ].join('\n')
+
+  await page.goto('/')
+  await page.getByTestId('notice-input-textarea').fill(noticeText)
+  await page.getByTestId('analyze-notice-btn').click()
+  const preview = await page.getByTestId('privacy-preview').textContent()
+  expect(preview).not.toContain('Neel Traders')
+  expect(preview).toContain('The department alleges fraud and wilful suppression of facts.')
+  expect(preview).toContain('You are directed to submit your reply by 15/01/2026.')
+
+  const sent = page.waitForRequest('**/api/analyze')
+  await page.getByTestId('privacy-confirm').click()
+  const payload = (await sent).postDataJSON()
+  expect(payload.noticeText).not.toContain('Neel Traders')
+  expect(payload.noticeText).toContain(
+    'The department alleges fraud and wilful suppression of facts.'
+  )
+
+  await expect(page.getByTestId('deadline-badge-uncertain')).toContainText(
+    'Multiple reply deadlines found. Please verify the applicable date on your notice or consult your CA.'
+  )
+  await expect(page.getByTestId('escalation-card')).toContainText('CRITICAL')
+})

@@ -150,10 +150,20 @@ function msSpans(text: string): Span[] {
 const LOOKS_LIKE_LABEL = /^[^:\n]{1,40}:|^\s*(?:FORM\b|GSTIN\b|PAN\b|Dear\b|Sir\b|Subject\b)/i
 const STOP_ADDRESS_LINE =
   /^\s*(?:Tax\b|Interest\b|Penalty\b|Total\b|Reply\b|Section\b|Rule\b|Due\b|Deadline\b|Amount\b|Demand\b|GSTIN\b|PAN\b|Date\b|Dated\b|Reference\b|Ref\.?\b|Phone\b|Mobile\b|Email\b|E-mail\b)/i
+const INSTRUCTION_LINE =
+  /^\s*(?:The|You|Your|We|It|This|Please|Kindly|Notice|Under|Whereas|As|In|Subject|Dear|Sir|Madam|Reply|Submit|Furnish|Show\s+cause|Pay|However|Although)\b/i
 const ADDRESS_CONTINUATION =
-  /(?:\b\d{6}\b|^(?:Behind|Near|Opp(?:osite)?|Adjacent|Beside|Flat|Plot|House|H\.?\s*No|Door|Floor|Block|Sector|Phase|Tower|Towers|Street|St\.?|Road|Rd\.?|Lane|Marg|Nagar|Colony|Vihar|Enclave|Market|Industrial|Area|Estate|District|Dist\.?|Taluka|Tehsil|Village|Post|P\.?O\.?)\b)/i
+  /(?:\b\d{6}\b|\b(?:Behind|Near|Opp(?:osite)?|Adjacent|Beside|Flat|Plot|House|H\.?\s*No|Door|Floor|Block|Sector|Phase|Tower|Towers|Street|St\.?|Road|Rd\.?|Lane|Marg|Nagar|Colony|Vihar|Enclave|Market|Industrial|Area|Estate|District|Dist\.?|Taluka|Tehsil|Village|Post|P\.?O\.?)\b)/i
 
-/** Recipient "To," blocks: first line is NAME, subsequent lines before a boundary are ADDRESS. */
+function isLikelyAddressLine(trimmed: string): boolean {
+  if (!trimmed || LOOKS_LIKE_LABEL.test(trimmed) || STOP_ADDRESS_LINE.test(trimmed)) return false
+  if (INSTRUCTION_LINE.test(trimmed)) return false
+  if (ADDRESS_CONTINUATION.test(trimmed)) return true
+  if (trimmed.endsWith('.') && !/\b\d{6}\b/.test(trimmed)) return false
+  return /^\d+[\s,/]+[A-Z]/.test(trimmed) || trimmed.includes(',')
+}
+
+/** Recipient "To," blocks: first line is NAME, subsequent lines with address cues are ADDRESS. */
 function recipientBlockSpans(text: string): Span[] {
   const out: Span[] = []
   const pattern = /(?:^|\n)[ \t]*To[ \t]*[,:][ \t]*\n/gi
@@ -163,7 +173,9 @@ function recipientBlockSpans(text: string): Span[] {
     while (from < text.length && lineIdx < 5) {
       const end = fieldEnd(text, from)
       const raw = text.slice(from, end)
-      if (!raw.trim() || LOOKS_LIKE_LABEL.test(raw) || STOP_ADDRESS_LINE.test(raw)) break
+      const trimmed = raw.trim()
+      if (!trimmed || LOOKS_LIKE_LABEL.test(raw) || STOP_ADDRESS_LINE.test(raw)) break
+      if (lineIdx > 0 && !isLikelyAddressLine(trimmed)) break
       const [a, b] = trimRange(text, from, end)
       if (b - a >= 2) {
         out.push(span(a, b, lineIdx === 0 ? 'NAME' : 'ADDRESS', 'likely'))

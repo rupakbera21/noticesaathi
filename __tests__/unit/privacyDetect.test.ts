@@ -181,4 +181,32 @@ describe('contextual and formatted identifier regressions', () => {
     const elapsed = performance.now() - t0
     expect(elapsed).toBeLessThan(500)
   })
+
+  it('preserves fraud allegation and tax amount after To, recipient name', () => {
+    const text = [
+      'FORM GST DRC-01',
+      'To,',
+      'Neel Traders',
+      'The department alleges fraud and wilful suppression of facts.',
+      'Tax: Rs 1,000',
+    ].join('\n')
+    const masked = buildMask(text).maskedText
+    expect(masked).not.toContain('Neel Traders')
+    expect(masked).toContain('The department alleges fraud and wilful suppression of facts.')
+    expect(masked).toContain('Tax: Rs 1,000')
+  })
+
+  it('preserves conflicting reply instructions after To, recipient name', () => {
+    const text = [
+      'FORM GST ASMT-10',
+      'To,',
+      'Neel Traders',
+      'You are directed to submit your reply by 15/01/2026.',
+      'Reply deadline: 28/01/2026',
+    ].join('\n')
+    const masked = buildMask(text).maskedText
+    expect(masked).not.toContain('Neel Traders')
+    expect(masked).toContain('You are directed to submit your reply by 15/01/2026.')
+    expect(masked).toContain('Reply deadline: 28/01/2026')
+  })
 })
