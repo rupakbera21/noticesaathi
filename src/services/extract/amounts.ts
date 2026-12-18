@@ -49,7 +49,10 @@ function readAmount(text: string, index: number) {
   if (!match) return null
   const end = index + match[0].length
   const rest = text.slice(end)
-  const followedByBadToken = /^[A-Za-z0-9]|^[.,]+[ \t]*[A-Za-z0-9]|^,,|^\.\./.test(rest)
+  const followedByBadToken =
+    /^[A-Za-z0-9]|^[.,]+[ \t]*(?:\d|[OoIl](?:[,\.]?\d|\b))|^,,|^\.\.|^[ \t]+(?:\d|[OoIl](?:[,\.]?\d|\b))/.test(
+      rest
+    )
   if (followedByBadToken || /^[ \t]*(?:%|per\s+cent\b|percent\b)/i.test(rest)) {
     return null
   }
