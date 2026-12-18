@@ -52,7 +52,8 @@ describe('table layouts, currency variants, and conflict handling', () => {
   })
 
   it('parses pipe-delimited rows without outer pipes', () => {
-    const text = 'Particulars | Amount\n--- | ---\nTax | ₹4,50,000\nInterest | ₹50,000\nPenalty | Nil\nTotal Stated Demand | ₹5,00,000'
+    const text =
+      'Particulars | Amount\n--- | ---\nTax | ₹4,50,000\nInterest | ₹50,000\nPenalty | Nil\nTotal Stated Demand | ₹5,00,000'
     const res = detectAmounts(text)
     expect(res.detectedTaxAmount).toBe(450000)
     expect(res.detectedInterestAmount).toBe(50000)

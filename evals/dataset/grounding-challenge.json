@@ -24,7 +24,14 @@
       "id": "gchal-pos-subsec-rules",
       "description": "Supported exact subsections and sub-rules",
       "sectionsCited": ["Section 16(2)(aa)", "Section 73(5)"],
-      "rulesCited": ["Rule 22(1)", "Rule 92(3)", "Rule 99(1)", "Rule 142(1)", "Rule 142(1A)", "Rule 139"],
+      "rulesCited": [
+        "Rule 22(1)",
+        "Rule 92(3)",
+        "Rule 99(1)",
+        "Rule 142(1)",
+        "Rule 142(1A)",
+        "Rule 139"
+      ],
       "formsCited": [],
       "expectedGrounded": [
         "Section 16(2)(aa)",

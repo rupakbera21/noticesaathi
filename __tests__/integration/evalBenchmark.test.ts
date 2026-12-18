@@ -3,7 +3,12 @@ import fs from 'fs'
 import path from 'path'
 import { AiOrchestrator } from '@/services/ai/orchestrator'
 import { evaluateEscalation } from '@/domain/escalation'
-import { resolveAnalysisDeadline, resolveNoticeDeadline, formatDateIST, parseDateIST } from '@/domain/dates'
+import {
+  resolveAnalysisDeadline,
+  resolveNoticeDeadline,
+  formatDateIST,
+  parseDateIST,
+} from '@/domain/dates'
 import { checkTotalsConsistency } from '@/domain/totals'
 import { KbChunk } from '@/schemas/kb'
 
@@ -48,12 +53,16 @@ function toPaise(n: number | null | undefined): number | null {
   return Math.round(n * 100)
 }
 
-function amountMatch(extracted: number | null | undefined, gold: number | null | undefined): boolean {
+function amountMatch(
+  extracted: number | null | undefined,
+  gold: number | null | undefined
+): boolean {
   if (gold === undefined) return true
   return toPaise(extracted) === toPaise(gold)
 }
 
-type MonetaryOutcome = 'bothAbsent' | 'exactMatch' | 'wrongNumeric' | 'missedStated' | 'inventedAmount'
+type MonetaryOutcome =
+  'bothAbsent' | 'exactMatch' | 'wrongNumeric' | 'missedStated' | 'inventedAmount'
 
 function classifyMonetary(
   extracted: number | null | undefined,
@@ -131,7 +140,10 @@ function classifyCitationKind(cite: string): 'section' | 'subsection' | 'rule' |
 }
 
 // Legacy 4 notices keep their JSON objects untouched; map their known deadline expectations here.
-const LEGACY_DEADLINE_GOLD: Record<string, { status: 'explicit' | 'derived' | 'uncertain'; date: string | null; conflict: boolean }> = {
+const LEGACY_DEADLINE_GOLD: Record<
+  string,
+  { status: 'explicit' | 'derived' | 'uncertain'; date: string | null; conflict: boolean }
+> = {
   'syn-asmt10-001': { status: 'uncertain', date: null, conflict: false },
   'syn-drc01-fraud-002': { status: 'uncertain', date: null, conflict: false },
   'syn-gstr3a-003': { status: 'uncertain', date: null, conflict: false },
@@ -174,7 +186,11 @@ function scoreDeadline(
           date: item.goldLabels.replyDeadlineDate ?? null,
           conflict: Boolean(item.goldLabels.conflictingDeadlines),
         }
-      : LEGACY_DEADLINE_GOLD[item.id] ?? { status: 'uncertain' as const, date: null, conflict: false }
+      : (LEGACY_DEADLINE_GOLD[item.id] ?? {
+          status: 'uncertain' as const,
+          date: null,
+          conflict: false,
+        })
 
   const extractedIsoDate = toIsoDate(deadline.formattedDate)
   return {
@@ -554,7 +570,11 @@ describe('Automated Benchmark Evaluation Suite', () => {
     it('direct /api/analyze route matches evaluator outputs on representative notices', async () => {
       const { POST } = await import('@/app/api/analyze/route')
       const { NextRequest } = await import('next/server')
-      const sampleIds = ['syn-asmt10-001', 'syn-drc01-fraud-002', 'syn-dev-drc-01-demand-non-fraud-01']
+      const sampleIds = [
+        'syn-asmt10-001',
+        'syn-drc01-fraud-002',
+        'syn-dev-drc-01-demand-non-fraud-01',
+      ]
       for (const id of sampleIds) {
         const item = (dataset.notices as SyntheticEvalItem[]).find(n => n.id === id)!
         const evalRes = await evaluateItem(item, orchestrator)
@@ -622,7 +642,9 @@ describe('Automated Benchmark Evaluation Suite', () => {
         tp += res.groundedCitations.length
         tn += res.unverifiedCitations.length
         fp += res.groundedCitations.filter((x: string) => !c.expectedGrounded.includes(x)).length
-        fn += res.unverifiedCitations.filter((x: string) => !c.expectedUnverified.includes(x)).length
+        fn += res.unverifiedCitations.filter(
+          (x: string) => !c.expectedUnverified.includes(x)
+        ).length
       }
       expect(fp).toBe(0)
       expect(fn).toBe(0)

@@ -5,7 +5,20 @@
 
 export const IST_OFFSET_MS = (5 * 60 + 30) * 60 * 1000
 
-const SHORT_MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
+const SHORT_MONTHS = [
+  'jan',
+  'feb',
+  'mar',
+  'apr',
+  'may',
+  'jun',
+  'jul',
+  'aug',
+  'sep',
+  'oct',
+  'nov',
+  'dec',
+]
 const FULL_MONTHS = [
   'january',
   'february',
@@ -117,10 +130,7 @@ export function formatDateIST(date: Date): string {
 }
 
 export type DeadlineUncertaintyReason =
-  | 'conflicting_deadlines'
-  | 'missing_service_date'
-  | 'missing_dates'
-  | 'invalid_date'
+  'conflicting_deadlines' | 'missing_service_date' | 'missing_dates' | 'invalid_date'
 
 export interface DeadlineResolution {
   status: 'explicit' | 'derived' | 'uncertain'
@@ -212,7 +222,9 @@ function explicitConflictsWithDerived(
   clock: () => Date
 ): boolean {
   if (!notice.replyDaysAllowed || notice.replyDaysAllowed <= 0) return false
-  const anchorStr = notice.isReceiptBased ? notice.serviceDate : notice.serviceDate || notice.noticeDate
+  const anchorStr = notice.isReceiptBased
+    ? notice.serviceDate
+    : notice.serviceDate || notice.noticeDate
   if (!anchorStr) return false
   const derived = resolveDerivedDeadline(anchorStr, notice.replyDaysAllowed, clock)
   return Boolean(derived?.deadlineDate && daysBetweenIST(explicitDate, derived.deadlineDate) !== 0)
@@ -261,7 +273,8 @@ export function resolveNoticeDeadline(
   }
   if (notice.replyDeadlineDate) return resolveExplicitBranch(notice, clock)
   if (notice.hasInvalidDeadlineDate) return uncertainResolution('invalid_date')
-  if (notice.isReceiptBased && !notice.serviceDate) return uncertainResolution('missing_service_date')
+  if (notice.isReceiptBased && !notice.serviceDate)
+    return uncertainResolution('missing_service_date')
   return resolveDerivedBranch(notice, clock)
 }
 

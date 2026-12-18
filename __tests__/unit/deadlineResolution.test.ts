@@ -108,9 +108,7 @@ describe('Phase 5: Context-aware multiple reply deadline resolution', () => {
   })
 
   it('10. ignores a payment date preceding the reply date', () => {
-    const { deadline } = resolveFromText(
-      'Payment due date: 14/01/2026\nReply deadline: 02/02/2026'
-    )
+    const { deadline } = resolveFromText('Payment due date: 14/01/2026\nReply deadline: 02/02/2026')
     expect(deadline.status).toBe('explicit')
     expect(deadline.formattedDate).toBe('02 Feb 2026')
   })
@@ -269,23 +267,15 @@ describe('Phase 5: Context-aware multiple reply deadline resolution', () => {
       serviceDate: '',
       maskSensitiveFields: false,
     }
-    const reviewed = resolveReviewedDeadline(
-      res.notice,
-      details,
-      {
-        status: resolved.status,
-        formattedDate: resolved.formattedDate,
-        remainingDays: resolved.remainingDays,
-        isExpired: resolved.isExpired,
-        message: resolved.message,
-      }
-    )
+    const reviewed = resolveReviewedDeadline(res.notice, details, {
+      status: resolved.status,
+      formattedDate: resolved.formattedDate,
+      remainingDays: resolved.remainingDays,
+      isExpired: resolved.isExpired,
+      message: resolved.message,
+    })
     expect(reviewed.status).toBe('uncertain')
-    const uncertainties = buildDeadlineUncertainties(
-      res.notice,
-      details,
-      reviewed
-    )
+    const uncertainties = buildDeadlineUncertainties(res.notice, details, reviewed)
     expect(uncertainties.some(u => u.includes('Multiple reply deadlines found'))).toBe(true)
 
     for (const lang of ['en', 'hi', 'bn'] as const) {

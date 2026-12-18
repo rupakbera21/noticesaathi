@@ -18,7 +18,9 @@ try {
     const fmt = m => (m ? `${m.matched}/${m.total} (${m.pct ?? 'N/A'}%)` : 'N/A')
     const o = report.overall
     console.log('\n--- EVALUATION BENCHMARK SCORECARD ---')
-    console.log(`Evaluated Notices : ${report.totalEvaluated} (legacy=${report.splits?.legacy?.count ?? 0}, dev=${report.splits?.dev?.count ?? 0}, heldout=${report.splits?.heldout?.count ?? 0})`)
+    console.log(
+      `Evaluated Notices : ${report.totalEvaluated} (legacy=${report.splits?.legacy?.count ?? 0}, dev=${report.splits?.dev?.count ?? 0}, heldout=${report.splits?.heldout?.count ?? 0})`
+    )
     if (o) {
       console.log(`Notice Type Acc   : ${fmt(o.noticeTypeAccuracy)}`)
       console.log(`Tax Demand Acc    : ${fmt(o.taxAccuracy)}`)
@@ -27,8 +29,12 @@ try {
       console.log(`Other Demand Acc  : ${fmt(o.otherDemandAccuracy)}`)
       console.log(`Total Stated Acc  : ${fmt(o.totalStatedDemandAccuracy)}`)
       console.log(`Missing vs Zero   : ${fmt(o.missingVsZeroAccuracy)}`)
-      console.log(`Escalation Acc    : ${fmt(o.escalationAccuracy)} (P=${fmt(o.escalationPrecision)}, R=${fmt(o.escalationRecall)})`)
-      console.log(`Citation Recall   : ${fmt(o.citationRecall)} | Precision: ${fmt(o.citationPrecision)}`)
+      console.log(
+        `Escalation Acc    : ${fmt(o.escalationAccuracy)} (P=${fmt(o.escalationPrecision)}, R=${fmt(o.escalationRecall)})`
+      )
+      console.log(
+        `Citation Recall   : ${fmt(o.citationRecall)} | Precision: ${fmt(o.citationPrecision)}`
+      )
       console.log(`Grounding Rate    : ${o.averageGroundingScorePct}%`)
       console.log(`Deadline Status   : ${fmt(o.deadlineStatusAccuracy)}`)
       console.log(`Explicit Deadline : ${fmt(o.explicitDeadlineAccuracy)}`)

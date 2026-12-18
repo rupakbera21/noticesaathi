@@ -5918,22 +5918,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 61",
-        "Section 50",
-        "Rule 99(1)",
-        "Rule 99",
-        "ASMT-10",
-        "GSTR-3B"
-      ],
-      "groundedCites": [
-        "Section 61",
-        "Section 50",
-        "Rule 99(1)",
-        "Rule 99",
-        "ASMT-10",
-        "GSTR-3B"
-      ],
+      "allCites": ["Section 61", "Section 50", "Rule 99(1)", "Rule 99", "ASMT-10", "GSTR-3B"],
+      "groundedCites": ["Section 61", "Section 50", "Rule 99(1)", "Rule 99", "ASMT-10", "GSTR-3B"],
       "evTP": 6,
       "evTN": 0,
       "evFP": 0,
@@ -5973,18 +5959,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 74",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
-      "groundedCites": [
-        "Section 74",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
+      "allCites": ["Section 74", "Section 50", "Rule 142(1)", "DRC-01"],
+      "groundedCites": ["Section 74", "Section 50", "Rule 142(1)", "DRC-01"],
       "evTP": 4,
       "evTN": 0,
       "evFP": 0,
@@ -6024,20 +6000,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 46",
-        "Section 62",
-        "Rule 68",
-        "GSTR-3A",
-        "GSTR-3B"
-      ],
-      "groundedCites": [
-        "Section 46",
-        "Section 62",
-        "Rule 68",
-        "GSTR-3A",
-        "GSTR-3B"
-      ],
+      "allCites": ["Section 46", "Section 62", "Rule 68", "GSTR-3A", "GSTR-3B"],
+      "groundedCites": ["Section 46", "Section 62", "Rule 68", "GSTR-3A", "GSTR-3B"],
       "evTP": 5,
       "evTN": 0,
       "evFP": 0,
@@ -6077,14 +6041,7 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 73(5)",
-        "Section 50",
-        "Rule 142(1A)",
-        "DRC-01A",
-        "GSTR-1",
-        "GSTR-3B"
-      ],
+      "allCites": ["Section 73(5)", "Section 50", "Rule 142(1A)", "DRC-01A", "GSTR-1", "GSTR-3B"],
       "groundedCites": [
         "Section 73(5)",
         "Section 50",
@@ -6182,10 +6139,7 @@
       "title": "ASMT-10 Scrutiny (tax-and-interest, repeated-identical-deadline)",
       "split": "dev",
       "noticeType": "ASMT_10_SCRUTINY",
-      "scenarioTags": [
-        "tax-and-interest",
-        "repeated-identical-deadline"
-      ],
+      "scenarioTags": ["tax-and-interest", "repeated-identical-deadline"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -6199,22 +6153,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 61",
-        "Section 50",
-        "Rule 99(1)",
-        "ASMT-10",
-        "GSTR-3B",
-        "GSTR-1"
-      ],
-      "groundedCites": [
-        "Section 61",
-        "Section 50",
-        "Rule 99(1)",
-        "ASMT-10",
-        "GSTR-3B",
-        "GSTR-1"
-      ],
+      "allCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
+      "groundedCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
       "evTP": 6,
       "evTN": 0,
       "evFP": 0,
@@ -6240,10 +6180,7 @@
       "title": "ASMT-10 Scrutiny (tax-interest-penalty, conflicting-reply-deadlines)",
       "split": "dev",
       "noticeType": "ASMT_10_SCRUTINY",
-      "scenarioTags": [
-        "tax-interest-penalty",
-        "conflicting-reply-deadlines"
-      ],
+      "scenarioTags": ["tax-interest-penalty", "conflicting-reply-deadlines"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -6257,22 +6194,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 61",
-        "Section 50",
-        "Rule 99(1)",
-        "ASMT-10",
-        "GSTR-3B",
-        "GSTR-1"
-      ],
-      "groundedCites": [
-        "Section 61",
-        "Section 50",
-        "Rule 99(1)",
-        "ASMT-10",
-        "GSTR-3B",
-        "GSTR-1"
-      ],
+      "allCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
+      "groundedCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
       "evTP": 6,
       "evTN": 0,
       "evFP": 0,
@@ -6298,10 +6221,7 @@
       "title": "ASMT-10 Scrutiny (with-other-charges, extended-deadline)",
       "split": "dev",
       "noticeType": "ASMT_10_SCRUTINY",
-      "scenarioTags": [
-        "with-other-charges",
-        "extended-deadline"
-      ],
+      "scenarioTags": ["with-other-charges", "extended-deadline"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -6315,22 +6235,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 61",
-        "Section 50",
-        "Rule 99(1)",
-        "ASMT-10",
-        "GSTR-3B",
-        "GSTR-1"
-      ],
-      "groundedCites": [
-        "Section 61",
-        "Section 50",
-        "Rule 99(1)",
-        "ASMT-10",
-        "GSTR-3B",
-        "GSTR-1"
-      ],
+      "allCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
+      "groundedCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
       "evTP": 6,
       "evTN": 0,
       "evFP": 0,
@@ -6356,10 +6262,7 @@
       "title": "ASMT-10 Scrutiny (explicit-zero, hearing-before-reply)",
       "split": "dev",
       "noticeType": "ASMT_10_SCRUTINY",
-      "scenarioTags": [
-        "explicit-zero",
-        "hearing-before-reply"
-      ],
+      "scenarioTags": ["explicit-zero", "hearing-before-reply"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -6373,22 +6276,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 61",
-        "Section 50",
-        "Rule 99(1)",
-        "ASMT-10",
-        "GSTR-3B",
-        "GSTR-1"
-      ],
-      "groundedCites": [
-        "Section 61",
-        "Section 50",
-        "Rule 99(1)",
-        "ASMT-10",
-        "GSTR-3B",
-        "GSTR-1"
-      ],
+      "allCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
+      "groundedCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
       "evTP": 6,
       "evTN": 0,
       "evFP": 0,
@@ -6414,10 +6303,7 @@
       "title": "ASMT-10 Scrutiny (missing-amounts, payment-before-reply)",
       "split": "dev",
       "noticeType": "ASMT_10_SCRUTINY",
-      "scenarioTags": [
-        "missing-amounts",
-        "payment-before-reply"
-      ],
+      "scenarioTags": ["missing-amounts", "payment-before-reply"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -6431,20 +6317,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 61",
-        "Rule 99(1)",
-        "ASMT-10",
-        "GSTR-3B",
-        "GSTR-1"
-      ],
-      "groundedCites": [
-        "Section 61",
-        "Rule 99(1)",
-        "ASMT-10",
-        "GSTR-3B",
-        "GSTR-1"
-      ],
+      "allCites": ["Section 61", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
+      "groundedCites": ["Section 61", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
       "evTP": 5,
       "evTN": 0,
       "evFP": 0,
@@ -6470,10 +6344,7 @@
       "title": "ASMT-10 Scrutiny (missing-total, receipt-with-service-date)",
       "split": "dev",
       "noticeType": "ASMT_10_SCRUTINY",
-      "scenarioTags": [
-        "missing-total",
-        "receipt-with-service-date"
-      ],
+      "scenarioTags": ["missing-total", "receipt-with-service-date"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -6487,22 +6358,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 61",
-        "Section 50",
-        "Rule 99(1)",
-        "ASMT-10",
-        "GSTR-3B",
-        "GSTR-1"
-      ],
-      "groundedCites": [
-        "Section 61",
-        "Section 50",
-        "Rule 99(1)",
-        "ASMT-10",
-        "GSTR-3B",
-        "GSTR-1"
-      ],
+      "allCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
+      "groundedCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
       "evTP": 6,
       "evTN": 0,
       "evFP": 0,
@@ -6590,10 +6447,7 @@
       "title": "ASMT-10 Scrutiny (paise-decimal, issue-based-period)",
       "split": "dev",
       "noticeType": "ASMT_10_SCRUTINY",
-      "scenarioTags": [
-        "paise-decimal",
-        "issue-based-period"
-      ],
+      "scenarioTags": ["paise-decimal", "issue-based-period"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -6607,22 +6461,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 61",
-        "Section 50",
-        "Rule 99(1)",
-        "ASMT-10",
-        "GSTR-3B",
-        "GSTR-1"
-      ],
-      "groundedCites": [
-        "Section 61",
-        "Section 50",
-        "Rule 99(1)",
-        "ASMT-10",
-        "GSTR-3B",
-        "GSTR-1"
-      ],
+      "allCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
+      "groundedCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
       "evTP": 6,
       "evTN": 0,
       "evFP": 0,
@@ -6648,10 +6488,7 @@
       "title": "ASMT-10 Scrutiny (below-threshold-499999, invalid-calendar-date)",
       "split": "dev",
       "noticeType": "ASMT_10_SCRUTINY",
-      "scenarioTags": [
-        "below-threshold-499999",
-        "invalid-calendar-date"
-      ],
+      "scenarioTags": ["below-threshold-499999", "invalid-calendar-date"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -6665,22 +6502,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 61",
-        "Section 50",
-        "Rule 99(1)",
-        "ASMT-10",
-        "GSTR-3B",
-        "GSTR-1"
-      ],
-      "groundedCites": [
-        "Section 61",
-        "Section 50",
-        "Rule 99(1)",
-        "ASMT-10",
-        "GSTR-3B",
-        "GSTR-1"
-      ],
+      "allCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
+      "groundedCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
       "evTP": 6,
       "evTN": 0,
       "evFP": 0,
@@ -6706,10 +6529,7 @@
       "title": "ASMT-10 Scrutiny (at-threshold-500000, leap-year-derived)",
       "split": "dev",
       "noticeType": "ASMT_10_SCRUTINY",
-      "scenarioTags": [
-        "at-threshold-500000",
-        "leap-year-derived"
-      ],
+      "scenarioTags": ["at-threshold-500000", "leap-year-derived"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -6723,22 +6543,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 61",
-        "Section 50",
-        "Rule 99(1)",
-        "ASMT-10",
-        "GSTR-3B",
-        "GSTR-1"
-      ],
-      "groundedCites": [
-        "Section 61",
-        "Section 50",
-        "Rule 99(1)",
-        "ASMT-10",
-        "GSTR-3B",
-        "GSTR-1"
-      ],
+      "allCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
+      "groundedCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
       "evTP": 6,
       "evTN": 0,
       "evFP": 0,
@@ -6764,11 +6570,7 @@
       "title": "ASMT-10 Scrutiny (above-threshold-500001, year-end-boundary)",
       "split": "dev",
       "noticeType": "ASMT_10_SCRUTINY",
-      "scenarioTags": [
-        "above-threshold-500001",
-        "year-end-boundary",
-        "extra-sections"
-      ],
+      "scenarioTags": ["above-threshold-500001", "year-end-boundary", "extra-sections"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -6827,10 +6629,7 @@
       "title": "ASMT-10 Scrutiny (high-value-indian-format, conflicting-relative-periods)",
       "split": "dev",
       "noticeType": "ASMT_10_SCRUTINY",
-      "scenarioTags": [
-        "high-value-indian-format",
-        "conflicting-relative-periods"
-      ],
+      "scenarioTags": ["high-value-indian-format", "conflicting-relative-periods"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -6844,22 +6643,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 61",
-        "Section 50",
-        "Rule 99(1)",
-        "ASMT-10",
-        "GSTR-3B",
-        "GSTR-1"
-      ],
-      "groundedCites": [
-        "Section 61",
-        "Section 50",
-        "Rule 99(1)",
-        "ASMT-10",
-        "GSTR-3B",
-        "GSTR-1"
-      ],
+      "allCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
+      "groundedCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
       "evTP": 6,
       "evTN": 0,
       "evFP": 0,
@@ -6885,10 +6670,7 @@
       "title": "ASMT-10 Scrutiny (tax-only, multipage-dates)",
       "split": "dev",
       "noticeType": "ASMT_10_SCRUTINY",
-      "scenarioTags": [
-        "tax-only",
-        "multipage-dates"
-      ],
+      "scenarioTags": ["tax-only", "multipage-dates"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -6902,20 +6684,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 61",
-        "Rule 99(1)",
-        "ASMT-10",
-        "GSTR-3B",
-        "GSTR-1"
-      ],
-      "groundedCites": [
-        "Section 61",
-        "Rule 99(1)",
-        "ASMT-10",
-        "GSTR-3B",
-        "GSTR-1"
-      ],
+      "allCites": ["Section 61", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
+      "groundedCites": ["Section 61", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
       "evTP": 5,
       "evTN": 0,
       "evFP": 0,
@@ -6941,11 +6711,7 @@
       "title": "ASMT-10 Scrutiny (tax-and-interest, single-explicit-deadline)",
       "split": "dev",
       "noticeType": "ASMT_10_SCRUTINY",
-      "scenarioTags": [
-        "tax-and-interest",
-        "single-explicit-deadline",
-        "unrelated-monetary-values"
-      ],
+      "scenarioTags": ["tax-and-interest", "single-explicit-deadline", "unrelated-monetary-values"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -7002,10 +6768,7 @@
       "title": "ASMT-10 Scrutiny (tax-interest-penalty, repeated-identical-deadline)",
       "split": "dev",
       "noticeType": "ASMT_10_SCRUTINY",
-      "scenarioTags": [
-        "tax-interest-penalty",
-        "repeated-identical-deadline"
-      ],
+      "scenarioTags": ["tax-interest-penalty", "repeated-identical-deadline"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -7019,22 +6782,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 61",
-        "Section 50",
-        "Rule 99(1)",
-        "ASMT-10",
-        "GSTR-3B",
-        "GSTR-1"
-      ],
-      "groundedCites": [
-        "Section 61",
-        "Section 50",
-        "Rule 99(1)",
-        "ASMT-10",
-        "GSTR-3B",
-        "GSTR-1"
-      ],
+      "allCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
+      "groundedCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
       "evTP": 6,
       "evTN": 0,
       "evFP": 0,
@@ -7060,10 +6809,7 @@
       "title": "ASMT-10 Scrutiny (with-other-charges, conflicting-reply-deadlines)",
       "split": "heldout",
       "noticeType": "ASMT_10_SCRUTINY",
-      "scenarioTags": [
-        "with-other-charges",
-        "conflicting-reply-deadlines"
-      ],
+      "scenarioTags": ["with-other-charges", "conflicting-reply-deadlines"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -7077,22 +6823,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 61",
-        "Section 50",
-        "Rule 99(1)",
-        "ASMT-10",
-        "GSTR-3B",
-        "GSTR-1"
-      ],
-      "groundedCites": [
-        "Section 61",
-        "Section 50",
-        "Rule 99(1)",
-        "ASMT-10",
-        "GSTR-3B",
-        "GSTR-1"
-      ],
+      "allCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
+      "groundedCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
       "evTP": 6,
       "evTN": 0,
       "evFP": 0,
@@ -7118,10 +6850,7 @@
       "title": "ASMT-10 Scrutiny (explicit-zero, extended-deadline)",
       "split": "heldout",
       "noticeType": "ASMT_10_SCRUTINY",
-      "scenarioTags": [
-        "explicit-zero",
-        "extended-deadline"
-      ],
+      "scenarioTags": ["explicit-zero", "extended-deadline"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -7135,22 +6864,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 61",
-        "Section 50",
-        "Rule 99(1)",
-        "ASMT-10",
-        "GSTR-3B",
-        "GSTR-1"
-      ],
-      "groundedCites": [
-        "Section 61",
-        "Section 50",
-        "Rule 99(1)",
-        "ASMT-10",
-        "GSTR-3B",
-        "GSTR-1"
-      ],
+      "allCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
+      "groundedCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
       "evTP": 6,
       "evTN": 0,
       "evFP": 0,
@@ -7176,10 +6891,7 @@
       "title": "ASMT-10 Scrutiny (missing-amounts, hearing-before-reply)",
       "split": "heldout",
       "noticeType": "ASMT_10_SCRUTINY",
-      "scenarioTags": [
-        "missing-amounts",
-        "hearing-before-reply"
-      ],
+      "scenarioTags": ["missing-amounts", "hearing-before-reply"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -7193,20 +6905,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 61",
-        "Rule 99(1)",
-        "ASMT-10",
-        "GSTR-3B",
-        "GSTR-1"
-      ],
-      "groundedCites": [
-        "Section 61",
-        "Rule 99(1)",
-        "ASMT-10",
-        "GSTR-3B",
-        "GSTR-1"
-      ],
+      "allCites": ["Section 61", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
+      "groundedCites": ["Section 61", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
       "evTP": 5,
       "evTN": 0,
       "evFP": 0,
@@ -7232,10 +6932,7 @@
       "title": "ASMT-10 Scrutiny (missing-total, payment-before-reply)",
       "split": "heldout",
       "noticeType": "ASMT_10_SCRUTINY",
-      "scenarioTags": [
-        "missing-total",
-        "payment-before-reply"
-      ],
+      "scenarioTags": ["missing-total", "payment-before-reply"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -7249,22 +6946,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 61",
-        "Section 50",
-        "Rule 99(1)",
-        "ASMT-10",
-        "GSTR-3B",
-        "GSTR-1"
-      ],
-      "groundedCites": [
-        "Section 61",
-        "Section 50",
-        "Rule 99(1)",
-        "ASMT-10",
-        "GSTR-3B",
-        "GSTR-1"
-      ],
+      "allCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
+      "groundedCites": ["Section 61", "Section 50", "Rule 99(1)", "ASMT-10", "GSTR-3B", "GSTR-1"],
       "evTP": 6,
       "evTN": 0,
       "evFP": 0,
@@ -7290,11 +6973,7 @@
       "title": "DRC-01 Non-Fraud Demand (incorrect-stated-total, receipt-with-service-date)",
       "split": "dev",
       "noticeType": "DRC_01_DEMAND_NON_FRAUD",
-      "scenarioTags": [
-        "incorrect-stated-total",
-        "receipt-with-service-date",
-        "incorrect-total"
-      ],
+      "scenarioTags": ["incorrect-stated-total", "receipt-with-service-date", "incorrect-total"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -7308,18 +6987,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 73",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
-      "groundedCites": [
-        "Section 73",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
+      "allCites": ["Section 73", "Section 50", "Rule 142(1)", "DRC-01"],
+      "groundedCites": ["Section 73", "Section 50", "Rule 142(1)", "DRC-01"],
       "evTP": 4,
       "evTN": 0,
       "evFP": 0,
@@ -7363,22 +7032,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 73",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01",
-        "GSTR-1",
-        "DRC-03"
-      ],
-      "groundedCites": [
-        "Section 73",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01",
-        "GSTR-1",
-        "DRC-03"
-      ],
+      "allCites": ["Section 73", "Section 50", "Rule 142(1)", "DRC-01", "GSTR-1", "DRC-03"],
+      "groundedCites": ["Section 73", "Section 50", "Rule 142(1)", "DRC-01", "GSTR-1", "DRC-03"],
       "evTP": 6,
       "evTN": 0,
       "evFP": 0,
@@ -7404,11 +7059,7 @@
       "title": "DRC-01 Non-Fraud Demand (below-threshold-499999, issue-based-period)",
       "split": "dev",
       "noticeType": "DRC_01_DEMAND_NON_FRAUD",
-      "scenarioTags": [
-        "below-threshold-499999",
-        "issue-based-period",
-        "extra-sections"
-      ],
+      "scenarioTags": ["below-threshold-499999", "issue-based-period", "extra-sections"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -7422,20 +7073,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 73",
-        "Section 50",
-        "Section 16(2)(aa)",
-        "Section 122",
-        "DRC-01"
-      ],
-      "groundedCites": [
-        "Section 73",
-        "Section 50",
-        "Section 16(2)(aa)",
-        "Section 122",
-        "DRC-01"
-      ],
+      "allCites": ["Section 73", "Section 50", "Section 16(2)(aa)", "Section 122", "DRC-01"],
+      "groundedCites": ["Section 73", "Section 50", "Section 16(2)(aa)", "Section 122", "DRC-01"],
       "evTP": 5,
       "evTN": 0,
       "evFP": 0,
@@ -7461,10 +7100,7 @@
       "title": "DRC-01 Non-Fraud Demand (at-threshold-500000, invalid-calendar-date)",
       "split": "dev",
       "noticeType": "DRC_01_DEMAND_NON_FRAUD",
-      "scenarioTags": [
-        "at-threshold-500000",
-        "invalid-calendar-date"
-      ],
+      "scenarioTags": ["at-threshold-500000", "invalid-calendar-date"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -7478,18 +7114,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 73",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
-      "groundedCites": [
-        "Section 73",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
+      "allCites": ["Section 73", "Section 50", "Rule 142(1)", "DRC-01"],
+      "groundedCites": ["Section 73", "Section 50", "Rule 142(1)", "DRC-01"],
       "evTP": 4,
       "evTN": 0,
       "evFP": 0,
@@ -7515,10 +7141,7 @@
       "title": "DRC-01 Non-Fraud Demand (above-threshold-500001, leap-year-derived)",
       "split": "dev",
       "noticeType": "DRC_01_DEMAND_NON_FRAUD",
-      "scenarioTags": [
-        "above-threshold-500001",
-        "leap-year-derived"
-      ],
+      "scenarioTags": ["above-threshold-500001", "leap-year-derived"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -7532,18 +7155,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 73",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
-      "groundedCites": [
-        "Section 73",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
+      "allCites": ["Section 73", "Section 50", "Rule 142(1)", "DRC-01"],
+      "groundedCites": ["Section 73", "Section 50", "Rule 142(1)", "DRC-01"],
       "evTP": 4,
       "evTN": 0,
       "evFP": 0,
@@ -7569,10 +7182,7 @@
       "title": "DRC-01 Non-Fraud Demand (high-value-indian-format, year-end-boundary)",
       "split": "dev",
       "noticeType": "DRC_01_DEMAND_NON_FRAUD",
-      "scenarioTags": [
-        "high-value-indian-format",
-        "year-end-boundary"
-      ],
+      "scenarioTags": ["high-value-indian-format", "year-end-boundary"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -7586,18 +7196,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 73",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
-      "groundedCites": [
-        "Section 73",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
+      "allCites": ["Section 73", "Section 50", "Rule 142(1)", "DRC-01"],
+      "groundedCites": ["Section 73", "Section 50", "Rule 142(1)", "DRC-01"],
       "evTP": 4,
       "evTN": 0,
       "evFP": 0,
@@ -7623,10 +7223,7 @@
       "title": "DRC-01 Non-Fraud Demand (tax-only, conflicting-relative-periods)",
       "split": "dev",
       "noticeType": "DRC_01_DEMAND_NON_FRAUD",
-      "scenarioTags": [
-        "tax-only",
-        "conflicting-relative-periods"
-      ],
+      "scenarioTags": ["tax-only", "conflicting-relative-periods"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -7640,16 +7237,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 73",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
-      "groundedCites": [
-        "Section 73",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
+      "allCites": ["Section 73", "Rule 142(1)", "DRC-01"],
+      "groundedCites": ["Section 73", "Rule 142(1)", "DRC-01"],
       "evTP": 3,
       "evTN": 0,
       "evFP": 0,
@@ -7675,10 +7264,7 @@
       "title": "DRC-01 Non-Fraud Demand (tax-and-interest, multipage-dates)",
       "split": "dev",
       "noticeType": "DRC_01_DEMAND_NON_FRAUD",
-      "scenarioTags": [
-        "tax-and-interest",
-        "multipage-dates"
-      ],
+      "scenarioTags": ["tax-and-interest", "multipage-dates"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -7692,16 +7278,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 73",
-        "Section 50",
-        "DRC-01"
-      ],
-      "groundedCites": [
-        "Section 73",
-        "Section 50",
-        "DRC-01"
-      ],
+      "allCites": ["Section 73", "Section 50", "DRC-01"],
+      "groundedCites": ["Section 73", "Section 50", "DRC-01"],
       "evTP": 3,
       "evTN": 0,
       "evFP": 0,
@@ -7745,22 +7323,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 73",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01",
-        "GSTR-1",
-        "DRC-03"
-      ],
-      "groundedCites": [
-        "Section 73",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01",
-        "GSTR-1",
-        "DRC-03"
-      ],
+      "allCites": ["Section 73", "Section 50", "Rule 142(1)", "DRC-01", "GSTR-1", "DRC-03"],
+      "groundedCites": ["Section 73", "Section 50", "Rule 142(1)", "DRC-01", "GSTR-1", "DRC-03"],
       "evTP": 6,
       "evTN": 0,
       "evFP": 0,
@@ -7786,10 +7350,7 @@
       "title": "DRC-01 Non-Fraud Demand (with-other-charges, repeated-identical-deadline)",
       "split": "dev",
       "noticeType": "DRC_01_DEMAND_NON_FRAUD",
-      "scenarioTags": [
-        "with-other-charges",
-        "repeated-identical-deadline"
-      ],
+      "scenarioTags": ["with-other-charges", "repeated-identical-deadline"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -7803,18 +7364,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 73",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
-      "groundedCites": [
-        "Section 73",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
+      "allCites": ["Section 73", "Section 50", "Rule 142(1)", "DRC-01"],
+      "groundedCites": ["Section 73", "Section 50", "Rule 142(1)", "DRC-01"],
       "evTP": 4,
       "evTN": 0,
       "evFP": 0,
@@ -7840,10 +7391,7 @@
       "title": "DRC-01 Non-Fraud Demand (explicit-zero, conflicting-reply-deadlines)",
       "split": "dev",
       "noticeType": "DRC_01_DEMAND_NON_FRAUD",
-      "scenarioTags": [
-        "explicit-zero",
-        "conflicting-reply-deadlines"
-      ],
+      "scenarioTags": ["explicit-zero", "conflicting-reply-deadlines"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -7857,18 +7405,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 73",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
-      "groundedCites": [
-        "Section 73",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
+      "allCites": ["Section 73", "Section 50", "Rule 142(1)", "DRC-01"],
+      "groundedCites": ["Section 73", "Section 50", "Rule 142(1)", "DRC-01"],
       "evTP": 4,
       "evTN": 0,
       "evFP": 0,
@@ -7894,10 +7432,7 @@
       "title": "DRC-01 Non-Fraud Demand (missing-amounts, extended-deadline)",
       "split": "dev",
       "noticeType": "DRC_01_DEMAND_NON_FRAUD",
-      "scenarioTags": [
-        "missing-amounts",
-        "extended-deadline"
-      ],
+      "scenarioTags": ["missing-amounts", "extended-deadline"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -7911,16 +7446,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 73",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
-      "groundedCites": [
-        "Section 73",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
+      "allCites": ["Section 73", "Rule 142(1)", "DRC-01"],
+      "groundedCites": ["Section 73", "Rule 142(1)", "DRC-01"],
       "evTP": 3,
       "evTN": 0,
       "evFP": 0,
@@ -7946,10 +7473,7 @@
       "title": "DRC-01 Non-Fraud Demand (missing-total, hearing-before-reply)",
       "split": "dev",
       "noticeType": "DRC_01_DEMAND_NON_FRAUD",
-      "scenarioTags": [
-        "missing-total",
-        "hearing-before-reply"
-      ],
+      "scenarioTags": ["missing-total", "hearing-before-reply"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -7963,16 +7487,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 73",
-        "Section 50",
-        "DRC-01"
-      ],
-      "groundedCites": [
-        "Section 73",
-        "Section 50",
-        "DRC-01"
-      ],
+      "allCites": ["Section 73", "Section 50", "DRC-01"],
+      "groundedCites": ["Section 73", "Section 50", "DRC-01"],
       "evTP": 3,
       "evTN": 0,
       "evFP": 0,
@@ -8058,10 +7574,7 @@
       "title": "DRC-01 Non-Fraud Demand (paise-decimal, receipt-with-service-date)",
       "split": "heldout",
       "noticeType": "DRC_01_DEMAND_NON_FRAUD",
-      "scenarioTags": [
-        "paise-decimal",
-        "receipt-with-service-date"
-      ],
+      "scenarioTags": ["paise-decimal", "receipt-with-service-date"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -8075,18 +7588,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 73",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
-      "groundedCites": [
-        "Section 73",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
+      "allCites": ["Section 73", "Section 50", "Rule 142(1)", "DRC-01"],
+      "groundedCites": ["Section 73", "Section 50", "Rule 142(1)", "DRC-01"],
       "evTP": 4,
       "evTN": 0,
       "evFP": 0,
@@ -8130,22 +7633,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 73",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01",
-        "GSTR-1",
-        "DRC-03"
-      ],
-      "groundedCites": [
-        "Section 73",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01",
-        "GSTR-1",
-        "DRC-03"
-      ],
+      "allCites": ["Section 73", "Section 50", "Rule 142(1)", "DRC-01", "GSTR-1", "DRC-03"],
+      "groundedCites": ["Section 73", "Section 50", "Rule 142(1)", "DRC-01", "GSTR-1", "DRC-03"],
       "evTP": 6,
       "evTN": 0,
       "evFP": 0,
@@ -8171,10 +7660,7 @@
       "title": "DRC-01 Fraud / Suppression (at-threshold-500000, issue-based-period)",
       "split": "dev",
       "noticeType": "DRC_01_DEMAND_FRAUD",
-      "scenarioTags": [
-        "at-threshold-500000",
-        "issue-based-period"
-      ],
+      "scenarioTags": ["at-threshold-500000", "issue-based-period"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -8188,18 +7674,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 74",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
-      "groundedCites": [
-        "Section 74",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
+      "allCites": ["Section 74", "Section 50", "Rule 142(1)", "DRC-01"],
+      "groundedCites": ["Section 74", "Section 50", "Rule 142(1)", "DRC-01"],
       "evTP": 4,
       "evTN": 0,
       "evFP": 0,
@@ -8225,10 +7701,7 @@
       "title": "DRC-01 Fraud / Suppression (above-threshold-500001, invalid-calendar-date)",
       "split": "dev",
       "noticeType": "DRC_01_DEMAND_FRAUD",
-      "scenarioTags": [
-        "above-threshold-500001",
-        "invalid-calendar-date"
-      ],
+      "scenarioTags": ["above-threshold-500001", "invalid-calendar-date"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -8242,16 +7715,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 74",
-        "Section 50",
-        "DRC-01"
-      ],
-      "groundedCites": [
-        "Section 74",
-        "Section 50",
-        "DRC-01"
-      ],
+      "allCites": ["Section 74", "Section 50", "DRC-01"],
+      "groundedCites": ["Section 74", "Section 50", "DRC-01"],
       "evTP": 3,
       "evTN": 0,
       "evFP": 0,
@@ -8277,10 +7742,7 @@
       "title": "DRC-01 Fraud / Suppression (high-value-indian-format, leap-year-derived)",
       "split": "dev",
       "noticeType": "DRC_01_DEMAND_FRAUD",
-      "scenarioTags": [
-        "high-value-indian-format",
-        "leap-year-derived"
-      ],
+      "scenarioTags": ["high-value-indian-format", "leap-year-derived"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -8294,18 +7756,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 74",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
-      "groundedCites": [
-        "Section 74",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
+      "allCites": ["Section 74", "Section 50", "Rule 142(1)", "DRC-01"],
+      "groundedCites": ["Section 74", "Section 50", "Rule 142(1)", "DRC-01"],
       "evTP": 4,
       "evTN": 0,
       "evFP": 0,
@@ -8331,10 +7783,7 @@
       "title": "DRC-01 Fraud / Suppression (tax-only, year-end-boundary)",
       "split": "dev",
       "noticeType": "DRC_01_DEMAND_FRAUD",
-      "scenarioTags": [
-        "tax-only",
-        "year-end-boundary"
-      ],
+      "scenarioTags": ["tax-only", "year-end-boundary"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -8348,16 +7797,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 74",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
-      "groundedCites": [
-        "Section 74",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
+      "allCites": ["Section 74", "Rule 142(1)", "DRC-01"],
+      "groundedCites": ["Section 74", "Rule 142(1)", "DRC-01"],
       "evTP": 3,
       "evTN": 0,
       "evFP": 0,
@@ -8383,10 +7824,7 @@
       "title": "DRC-01 Fraud / Suppression (tax-and-interest, conflicting-relative-periods)",
       "split": "dev",
       "noticeType": "DRC_01_DEMAND_FRAUD",
-      "scenarioTags": [
-        "tax-and-interest",
-        "conflicting-relative-periods"
-      ],
+      "scenarioTags": ["tax-and-interest", "conflicting-relative-periods"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -8400,18 +7838,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 74",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
-      "groundedCites": [
-        "Section 74",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
+      "allCites": ["Section 74", "Section 50", "Rule 142(1)", "DRC-01"],
+      "groundedCites": ["Section 74", "Section 50", "Rule 142(1)", "DRC-01"],
       "evTP": 4,
       "evTN": 0,
       "evFP": 0,
@@ -8437,10 +7865,7 @@
       "title": "DRC-01 Fraud / Suppression (tax-interest-penalty, multipage-dates)",
       "split": "dev",
       "noticeType": "DRC_01_DEMAND_FRAUD",
-      "scenarioTags": [
-        "tax-interest-penalty",
-        "multipage-dates"
-      ],
+      "scenarioTags": ["tax-interest-penalty", "multipage-dates"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -8454,18 +7879,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 74",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
-      "groundedCites": [
-        "Section 74",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
+      "allCites": ["Section 74", "Section 50", "Rule 142(1)", "DRC-01"],
+      "groundedCites": ["Section 74", "Section 50", "Rule 142(1)", "DRC-01"],
       "evTP": 4,
       "evTN": 0,
       "evFP": 0,
@@ -8509,20 +7924,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 74",
-        "Section 50",
-        "DRC-01",
-        "GSTR-1",
-        "DRC-03"
-      ],
-      "groundedCites": [
-        "Section 74",
-        "Section 50",
-        "DRC-01",
-        "GSTR-1",
-        "DRC-03"
-      ],
+      "allCites": ["Section 74", "Section 50", "DRC-01", "GSTR-1", "DRC-03"],
+      "groundedCites": ["Section 74", "Section 50", "DRC-01", "GSTR-1", "DRC-03"],
       "evTP": 5,
       "evTN": 0,
       "evFP": 0,
@@ -8548,10 +7951,7 @@
       "title": "DRC-01 Fraud / Suppression (explicit-zero, repeated-identical-deadline)",
       "split": "dev",
       "noticeType": "DRC_01_DEMAND_FRAUD",
-      "scenarioTags": [
-        "explicit-zero",
-        "repeated-identical-deadline"
-      ],
+      "scenarioTags": ["explicit-zero", "repeated-identical-deadline"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -8565,18 +7965,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 74",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
-      "groundedCites": [
-        "Section 74",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
+      "allCites": ["Section 74", "Section 50", "Rule 142(1)", "DRC-01"],
+      "groundedCites": ["Section 74", "Section 50", "Rule 142(1)", "DRC-01"],
       "evTP": 4,
       "evTN": 0,
       "evFP": 0,
@@ -8602,11 +7992,7 @@
       "title": "DRC-01 Fraud / Suppression (missing-amounts, conflicting-reply-deadlines)",
       "split": "dev",
       "noticeType": "DRC_01_DEMAND_FRAUD",
-      "scenarioTags": [
-        "missing-amounts",
-        "conflicting-reply-deadlines",
-        "extra-sections"
-      ],
+      "scenarioTags": ["missing-amounts", "conflicting-reply-deadlines", "extra-sections"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -8620,20 +8006,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 74",
-        "Section 16(2)(aa)",
-        "Section 122",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
-      "groundedCites": [
-        "Section 74",
-        "Section 16(2)(aa)",
-        "Section 122",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
+      "allCites": ["Section 74", "Section 16(2)(aa)", "Section 122", "Rule 142(1)", "DRC-01"],
+      "groundedCites": ["Section 74", "Section 16(2)(aa)", "Section 122", "Rule 142(1)", "DRC-01"],
       "evTP": 5,
       "evTN": 0,
       "evFP": 0,
@@ -8659,10 +8033,7 @@
       "title": "DRC-01 Fraud / Suppression (missing-total, extended-deadline)",
       "split": "dev",
       "noticeType": "DRC_01_DEMAND_FRAUD",
-      "scenarioTags": [
-        "missing-total",
-        "extended-deadline"
-      ],
+      "scenarioTags": ["missing-total", "extended-deadline"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -8676,18 +8047,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 74",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
-      "groundedCites": [
-        "Section 74",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
+      "allCites": ["Section 74", "Section 50", "Rule 142(1)", "DRC-01"],
+      "groundedCites": ["Section 74", "Section 50", "Rule 142(1)", "DRC-01"],
       "evTP": 4,
       "evTN": 0,
       "evFP": 0,
@@ -8713,11 +8074,7 @@
       "title": "DRC-01 Fraud / Suppression (incorrect-stated-total, hearing-before-reply)",
       "split": "dev",
       "noticeType": "DRC_01_DEMAND_FRAUD",
-      "scenarioTags": [
-        "incorrect-stated-total",
-        "hearing-before-reply",
-        "incorrect-total"
-      ],
+      "scenarioTags": ["incorrect-stated-total", "hearing-before-reply", "incorrect-total"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -8731,18 +8088,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 74",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
-      "groundedCites": [
-        "Section 74",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
+      "allCites": ["Section 74", "Section 50", "Rule 142(1)", "DRC-01"],
+      "groundedCites": ["Section 74", "Section 50", "Rule 142(1)", "DRC-01"],
       "evTP": 4,
       "evTN": 0,
       "evFP": 0,
@@ -8768,10 +8115,7 @@
       "title": "DRC-01 Fraud / Suppression (paise-decimal, payment-before-reply)",
       "split": "dev",
       "noticeType": "DRC_01_DEMAND_FRAUD",
-      "scenarioTags": [
-        "paise-decimal",
-        "payment-before-reply"
-      ],
+      "scenarioTags": ["paise-decimal", "payment-before-reply"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -8785,16 +8129,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 74",
-        "Section 50",
-        "DRC-01"
-      ],
-      "groundedCites": [
-        "Section 74",
-        "Section 50",
-        "DRC-01"
-      ],
+      "allCites": ["Section 74", "Section 50", "DRC-01"],
+      "groundedCites": ["Section 74", "Section 50", "DRC-01"],
       "evTP": 3,
       "evTN": 0,
       "evFP": 0,
@@ -8820,10 +8156,7 @@
       "title": "DRC-01 Fraud / Suppression (below-threshold-499999, receipt-with-service-date)",
       "split": "heldout",
       "noticeType": "DRC_01_DEMAND_FRAUD",
-      "scenarioTags": [
-        "below-threshold-499999",
-        "receipt-with-service-date"
-      ],
+      "scenarioTags": ["below-threshold-499999", "receipt-with-service-date"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -8837,18 +8170,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 74",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
-      "groundedCites": [
-        "Section 74",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
+      "allCites": ["Section 74", "Section 50", "Rule 142(1)", "DRC-01"],
+      "groundedCites": ["Section 74", "Section 50", "Rule 142(1)", "DRC-01"],
       "evTP": 4,
       "evTN": 0,
       "evFP": 0,
@@ -8892,22 +8215,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 74",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01",
-        "GSTR-1",
-        "DRC-03"
-      ],
-      "groundedCites": [
-        "Section 74",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01",
-        "GSTR-1",
-        "DRC-03"
-      ],
+      "allCites": ["Section 74", "Section 50", "Rule 142(1)", "DRC-01", "GSTR-1", "DRC-03"],
+      "groundedCites": ["Section 74", "Section 50", "Rule 142(1)", "DRC-01", "GSTR-1", "DRC-03"],
       "evTP": 6,
       "evTN": 0,
       "evFP": 0,
@@ -8933,10 +8242,7 @@
       "title": "DRC-01 Fraud / Suppression (above-threshold-500001, issue-based-period)",
       "split": "heldout",
       "noticeType": "DRC_01_DEMAND_FRAUD",
-      "scenarioTags": [
-        "above-threshold-500001",
-        "issue-based-period"
-      ],
+      "scenarioTags": ["above-threshold-500001", "issue-based-period"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -8950,18 +8256,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 74",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
-      "groundedCites": [
-        "Section 74",
-        "Section 50",
-        "Rule 142(1)",
-        "DRC-01"
-      ],
+      "allCites": ["Section 74", "Section 50", "Rule 142(1)", "DRC-01"],
+      "groundedCites": ["Section 74", "Section 50", "Rule 142(1)", "DRC-01"],
       "evTP": 4,
       "evTN": 0,
       "evFP": 0,
@@ -8987,10 +8283,7 @@
       "title": "DRC-01A Pre-SCN Intimation (high-value-indian-format, invalid-calendar-date)",
       "split": "dev",
       "noticeType": "DRC_01A",
-      "scenarioTags": [
-        "high-value-indian-format",
-        "invalid-calendar-date"
-      ],
+      "scenarioTags": ["high-value-indian-format", "invalid-calendar-date"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -9004,18 +8297,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 73(5)",
-        "Section 50",
-        "Rule 142(1A)",
-        "DRC-01A"
-      ],
-      "groundedCites": [
-        "Section 73(5)",
-        "Section 50",
-        "Rule 142(1A)",
-        "DRC-01A"
-      ],
+      "allCites": ["Section 73(5)", "Section 50", "Rule 142(1A)", "DRC-01A"],
+      "groundedCites": ["Section 73(5)", "Section 50", "Rule 142(1A)", "DRC-01A"],
       "evTP": 4,
       "evTN": 0,
       "evFP": 0,
@@ -9041,10 +8324,7 @@
       "title": "DRC-01A Pre-SCN Intimation (tax-only, leap-year-derived)",
       "split": "dev",
       "noticeType": "DRC_01A",
-      "scenarioTags": [
-        "tax-only",
-        "leap-year-derived"
-      ],
+      "scenarioTags": ["tax-only", "leap-year-derived"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -9058,16 +8338,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 73(5)",
-        "Rule 142(1A)",
-        "DRC-01A"
-      ],
-      "groundedCites": [
-        "Section 73(5)",
-        "Rule 142(1A)",
-        "DRC-01A"
-      ],
+      "allCites": ["Section 73(5)", "Rule 142(1A)", "DRC-01A"],
+      "groundedCites": ["Section 73(5)", "Rule 142(1A)", "DRC-01A"],
       "evTP": 3,
       "evTN": 0,
       "evFP": 0,
@@ -9093,10 +8365,7 @@
       "title": "DRC-01A Pre-SCN Intimation (tax-and-interest, year-end-boundary)",
       "split": "dev",
       "noticeType": "DRC_01A",
-      "scenarioTags": [
-        "tax-and-interest",
-        "year-end-boundary"
-      ],
+      "scenarioTags": ["tax-and-interest", "year-end-boundary"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -9110,18 +8379,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 73(5)",
-        "Section 50",
-        "Rule 142(1A)",
-        "DRC-01A"
-      ],
-      "groundedCites": [
-        "Section 73(5)",
-        "Section 50",
-        "Rule 142(1A)",
-        "DRC-01A"
-      ],
+      "allCites": ["Section 73(5)", "Section 50", "Rule 142(1A)", "DRC-01A"],
+      "groundedCites": ["Section 73(5)", "Section 50", "Rule 142(1A)", "DRC-01A"],
       "evTP": 4,
       "evTN": 0,
       "evFP": 0,
@@ -9147,10 +8406,7 @@
       "title": "DRC-01A Pre-SCN Intimation (tax-interest-penalty, conflicting-relative-periods)",
       "split": "dev",
       "noticeType": "DRC_01A",
-      "scenarioTags": [
-        "tax-interest-penalty",
-        "conflicting-relative-periods"
-      ],
+      "scenarioTags": ["tax-interest-penalty", "conflicting-relative-periods"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -9164,18 +8420,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 73(5)",
-        "Section 50",
-        "Rule 142(1A)",
-        "DRC-01A"
-      ],
-      "groundedCites": [
-        "Section 73(5)",
-        "Section 50",
-        "Rule 142(1A)",
-        "DRC-01A"
-      ],
+      "allCites": ["Section 73(5)", "Section 50", "Rule 142(1A)", "DRC-01A"],
+      "groundedCites": ["Section 73(5)", "Section 50", "Rule 142(1A)", "DRC-01A"],
       "evTP": 4,
       "evTN": 0,
       "evFP": 0,
@@ -9201,11 +8447,7 @@
       "title": "DRC-01A Pre-SCN Intimation (with-other-charges, multipage-dates)",
       "split": "dev",
       "noticeType": "DRC_01A",
-      "scenarioTags": [
-        "with-other-charges",
-        "multipage-dates",
-        "extra-sections"
-      ],
+      "scenarioTags": ["with-other-charges", "multipage-dates", "extra-sections"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -9260,11 +8502,7 @@
       "title": "DRC-01A Pre-SCN Intimation (explicit-zero, single-explicit-deadline)",
       "split": "dev",
       "noticeType": "DRC_01A",
-      "scenarioTags": [
-        "explicit-zero",
-        "single-explicit-deadline",
-        "unrelated-monetary-values"
-      ],
+      "scenarioTags": ["explicit-zero", "single-explicit-deadline", "unrelated-monetary-values"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -9278,14 +8516,7 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 73(5)",
-        "Section 50",
-        "Rule 142(1A)",
-        "DRC-01A",
-        "GSTR-1",
-        "DRC-03"
-      ],
+      "allCites": ["Section 73(5)", "Section 50", "Rule 142(1A)", "DRC-01A", "GSTR-1", "DRC-03"],
       "groundedCites": [
         "Section 73(5)",
         "Section 50",
@@ -9319,10 +8550,7 @@
       "title": "DRC-01A Pre-SCN Intimation (missing-amounts, repeated-identical-deadline)",
       "split": "dev",
       "noticeType": "DRC_01A",
-      "scenarioTags": [
-        "missing-amounts",
-        "repeated-identical-deadline"
-      ],
+      "scenarioTags": ["missing-amounts", "repeated-identical-deadline"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -9336,16 +8564,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 73(5)",
-        "Rule 142(1A)",
-        "DRC-01A"
-      ],
-      "groundedCites": [
-        "Section 73(5)",
-        "Rule 142(1A)",
-        "DRC-01A"
-      ],
+      "allCites": ["Section 73(5)", "Rule 142(1A)", "DRC-01A"],
+      "groundedCites": ["Section 73(5)", "Rule 142(1A)", "DRC-01A"],
       "evTP": 3,
       "evTN": 0,
       "evFP": 0,
@@ -9371,10 +8591,7 @@
       "title": "DRC-01A Pre-SCN Intimation (missing-total, conflicting-reply-deadlines)",
       "split": "heldout",
       "noticeType": "DRC_01A",
-      "scenarioTags": [
-        "missing-total",
-        "conflicting-reply-deadlines"
-      ],
+      "scenarioTags": ["missing-total", "conflicting-reply-deadlines"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -9388,18 +8605,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 73(5)",
-        "Section 50",
-        "Rule 142(1A)",
-        "DRC-01A"
-      ],
-      "groundedCites": [
-        "Section 73(5)",
-        "Section 50",
-        "Rule 142(1A)",
-        "DRC-01A"
-      ],
+      "allCites": ["Section 73(5)", "Section 50", "Rule 142(1A)", "DRC-01A"],
+      "groundedCites": ["Section 73(5)", "Section 50", "Rule 142(1A)", "DRC-01A"],
       "evTP": 4,
       "evTN": 0,
       "evFP": 0,
@@ -9425,11 +8632,7 @@
       "title": "DRC-01A Pre-SCN Intimation (incorrect-stated-total, extended-deadline)",
       "split": "heldout",
       "noticeType": "DRC_01A",
-      "scenarioTags": [
-        "incorrect-stated-total",
-        "extended-deadline",
-        "incorrect-total"
-      ],
+      "scenarioTags": ["incorrect-stated-total", "extended-deadline", "incorrect-total"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -9443,18 +8646,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 73(5)",
-        "Section 50",
-        "Rule 142(1A)",
-        "DRC-01A"
-      ],
-      "groundedCites": [
-        "Section 73(5)",
-        "Section 50",
-        "Rule 142(1A)",
-        "DRC-01A"
-      ],
+      "allCites": ["Section 73(5)", "Section 50", "Rule 142(1A)", "DRC-01A"],
+      "groundedCites": ["Section 73(5)", "Section 50", "Rule 142(1A)", "DRC-01A"],
       "evTP": 4,
       "evTN": 0,
       "evFP": 0,
@@ -9480,10 +8673,7 @@
       "title": "GSTR-3A Return Defaulter (explicit-zero, hearing-before-reply)",
       "split": "dev",
       "noticeType": "GSTR_3A_NON_FILER",
-      "scenarioTags": [
-        "explicit-zero",
-        "hearing-before-reply"
-      ],
+      "scenarioTags": ["explicit-zero", "hearing-before-reply"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -9497,22 +8687,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 46",
-        "Section 62",
-        "Section 50",
-        "Rule 68",
-        "GSTR-3A",
-        "GSTR-3B"
-      ],
-      "groundedCites": [
-        "Section 46",
-        "Section 62",
-        "Section 50",
-        "Rule 68",
-        "GSTR-3A",
-        "GSTR-3B"
-      ],
+      "allCites": ["Section 46", "Section 62", "Section 50", "Rule 68", "GSTR-3A", "GSTR-3B"],
+      "groundedCites": ["Section 46", "Section 62", "Section 50", "Rule 68", "GSTR-3A", "GSTR-3B"],
       "evTP": 6,
       "evTN": 0,
       "evFP": 0,
@@ -9538,10 +8714,7 @@
       "title": "GSTR-3A Return Defaulter (below-threshold-499999, payment-before-reply)",
       "split": "dev",
       "noticeType": "GSTR_3A_NON_FILER",
-      "scenarioTags": [
-        "below-threshold-499999",
-        "payment-before-reply"
-      ],
+      "scenarioTags": ["below-threshold-499999", "payment-before-reply"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -9555,22 +8728,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 46",
-        "Section 62",
-        "Section 50",
-        "Rule 68",
-        "GSTR-3A",
-        "GSTR-3B"
-      ],
-      "groundedCites": [
-        "Section 46",
-        "Section 62",
-        "Section 50",
-        "Rule 68",
-        "GSTR-3A",
-        "GSTR-3B"
-      ],
+      "allCites": ["Section 46", "Section 62", "Section 50", "Rule 68", "GSTR-3A", "GSTR-3B"],
+      "groundedCites": ["Section 46", "Section 62", "Section 50", "Rule 68", "GSTR-3A", "GSTR-3B"],
       "evTP": 6,
       "evTN": 0,
       "evFP": 0,
@@ -9596,10 +8755,7 @@
       "title": "GSTR-3A Return Defaulter (at-threshold-500000, receipt-with-service-date)",
       "split": "dev",
       "noticeType": "GSTR_3A_NON_FILER",
-      "scenarioTags": [
-        "at-threshold-500000",
-        "receipt-with-service-date"
-      ],
+      "scenarioTags": ["at-threshold-500000", "receipt-with-service-date"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -9613,22 +8769,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 46",
-        "Section 62",
-        "Section 50",
-        "Rule 68",
-        "GSTR-3A",
-        "GSTR-3B"
-      ],
-      "groundedCites": [
-        "Section 46",
-        "Section 62",
-        "Section 50",
-        "Rule 68",
-        "GSTR-3A",
-        "GSTR-3B"
-      ],
+      "allCites": ["Section 46", "Section 62", "Section 50", "Rule 68", "GSTR-3A", "GSTR-3B"],
+      "groundedCites": ["Section 46", "Section 62", "Section 50", "Rule 68", "GSTR-3A", "GSTR-3B"],
       "evTP": 6,
       "evTN": 0,
       "evFP": 0,
@@ -9717,10 +8859,7 @@
       "title": "GSTR-3A Return Defaulter (high-value-indian-format, issue-based-period)",
       "split": "dev",
       "noticeType": "GSTR_3A_NON_FILER",
-      "scenarioTags": [
-        "high-value-indian-format",
-        "issue-based-period"
-      ],
+      "scenarioTags": ["high-value-indian-format", "issue-based-period"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -9734,22 +8873,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 46",
-        "Section 62",
-        "Section 50",
-        "Rule 68",
-        "GSTR-3A",
-        "GSTR-3B"
-      ],
-      "groundedCites": [
-        "Section 46",
-        "Section 62",
-        "Section 50",
-        "Rule 68",
-        "GSTR-3A",
-        "GSTR-3B"
-      ],
+      "allCites": ["Section 46", "Section 62", "Section 50", "Rule 68", "GSTR-3A", "GSTR-3B"],
+      "groundedCites": ["Section 46", "Section 62", "Section 50", "Rule 68", "GSTR-3A", "GSTR-3B"],
       "evTP": 6,
       "evTN": 0,
       "evFP": 0,
@@ -9775,10 +8900,7 @@
       "title": "GSTR-3A Return Defaulter (tax-only, invalid-calendar-date)",
       "split": "dev",
       "noticeType": "GSTR_3A_NON_FILER",
-      "scenarioTags": [
-        "tax-only",
-        "invalid-calendar-date"
-      ],
+      "scenarioTags": ["tax-only", "invalid-calendar-date"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -9792,20 +8914,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 46",
-        "Section 62",
-        "Rule 68",
-        "GSTR-3A",
-        "GSTR-3B"
-      ],
-      "groundedCites": [
-        "Section 46",
-        "Section 62",
-        "Rule 68",
-        "GSTR-3A",
-        "GSTR-3B"
-      ],
+      "allCites": ["Section 46", "Section 62", "Rule 68", "GSTR-3A", "GSTR-3B"],
+      "groundedCites": ["Section 46", "Section 62", "Rule 68", "GSTR-3A", "GSTR-3B"],
       "evTP": 5,
       "evTN": 0,
       "evFP": 0,
@@ -9831,11 +8941,7 @@
       "title": "GSTR-3A Return Defaulter (explicit-zero, leap-year-derived)",
       "split": "dev",
       "noticeType": "GSTR_3A_NON_FILER",
-      "scenarioTags": [
-        "explicit-zero",
-        "leap-year-derived",
-        "extra-sections"
-      ],
+      "scenarioTags": ["explicit-zero", "leap-year-derived", "extra-sections"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -9894,10 +9000,7 @@
       "title": "GSTR-3A Return Defaulter (tax-interest-penalty, year-end-boundary)",
       "split": "dev",
       "noticeType": "GSTR_3A_NON_FILER",
-      "scenarioTags": [
-        "tax-interest-penalty",
-        "year-end-boundary"
-      ],
+      "scenarioTags": ["tax-interest-penalty", "year-end-boundary"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -9911,22 +9014,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 46",
-        "Section 62",
-        "Section 50",
-        "Rule 68",
-        "GSTR-3A",
-        "GSTR-3B"
-      ],
-      "groundedCites": [
-        "Section 46",
-        "Section 62",
-        "Section 50",
-        "Rule 68",
-        "GSTR-3A",
-        "GSTR-3B"
-      ],
+      "allCites": ["Section 46", "Section 62", "Section 50", "Rule 68", "GSTR-3A", "GSTR-3B"],
+      "groundedCites": ["Section 46", "Section 62", "Section 50", "Rule 68", "GSTR-3A", "GSTR-3B"],
       "evTP": 6,
       "evTN": 0,
       "evFP": 0,
@@ -9952,10 +9041,7 @@
       "title": "GSTR-3A Return Defaulter (with-other-charges, conflicting-relative-periods)",
       "split": "dev",
       "noticeType": "GSTR_3A_NON_FILER",
-      "scenarioTags": [
-        "with-other-charges",
-        "conflicting-relative-periods"
-      ],
+      "scenarioTags": ["with-other-charges", "conflicting-relative-periods"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -9969,22 +9055,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 46",
-        "Section 62",
-        "Section 50",
-        "Rule 68",
-        "GSTR-3A",
-        "GSTR-3B"
-      ],
-      "groundedCites": [
-        "Section 46",
-        "Section 62",
-        "Section 50",
-        "Rule 68",
-        "GSTR-3A",
-        "GSTR-3B"
-      ],
+      "allCites": ["Section 46", "Section 62", "Section 50", "Rule 68", "GSTR-3A", "GSTR-3B"],
+      "groundedCites": ["Section 46", "Section 62", "Section 50", "Rule 68", "GSTR-3A", "GSTR-3B"],
       "evTP": 6,
       "evTN": 0,
       "evFP": 0,
@@ -10010,10 +9082,7 @@
       "title": "GSTR-3A Return Defaulter (explicit-zero, multipage-dates)",
       "split": "dev",
       "noticeType": "GSTR_3A_NON_FILER",
-      "scenarioTags": [
-        "explicit-zero",
-        "multipage-dates"
-      ],
+      "scenarioTags": ["explicit-zero", "multipage-dates"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -10027,22 +9096,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 46",
-        "Section 62",
-        "Section 50",
-        "Rule 68",
-        "GSTR-3A",
-        "GSTR-3B"
-      ],
-      "groundedCites": [
-        "Section 46",
-        "Section 62",
-        "Section 50",
-        "Rule 68",
-        "GSTR-3A",
-        "GSTR-3B"
-      ],
+      "allCites": ["Section 46", "Section 62", "Section 50", "Rule 68", "GSTR-3A", "GSTR-3B"],
+      "groundedCites": ["Section 46", "Section 62", "Section 50", "Rule 68", "GSTR-3A", "GSTR-3B"],
       "evTP": 6,
       "evTN": 0,
       "evFP": 0,
@@ -10068,11 +9123,7 @@
       "title": "GSTR-3A Return Defaulter (missing-amounts, single-explicit-deadline)",
       "split": "dev",
       "noticeType": "GSTR_3A_NON_FILER",
-      "scenarioTags": [
-        "missing-amounts",
-        "single-explicit-deadline",
-        "unrelated-monetary-values"
-      ],
+      "scenarioTags": ["missing-amounts", "single-explicit-deadline", "unrelated-monetary-values"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -10086,15 +9137,7 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 46",
-        "Section 62",
-        "Rule 68",
-        "GSTR-3A",
-        "GSTR-3B",
-        "GSTR-1",
-        "DRC-03"
-      ],
+      "allCites": ["Section 46", "Section 62", "Rule 68", "GSTR-3A", "GSTR-3B", "GSTR-1", "DRC-03"],
       "groundedCites": [
         "Section 46",
         "Section 62",
@@ -10129,10 +9172,7 @@
       "title": "GSTR-3A Return Defaulter (missing-total, repeated-identical-deadline)",
       "split": "dev",
       "noticeType": "GSTR_3A_NON_FILER",
-      "scenarioTags": [
-        "missing-total",
-        "repeated-identical-deadline"
-      ],
+      "scenarioTags": ["missing-total", "repeated-identical-deadline"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -10146,22 +9186,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 46",
-        "Section 62",
-        "Section 50",
-        "Rule 68",
-        "GSTR-3A",
-        "GSTR-3B"
-      ],
-      "groundedCites": [
-        "Section 46",
-        "Section 62",
-        "Section 50",
-        "Rule 68",
-        "GSTR-3A",
-        "GSTR-3B"
-      ],
+      "allCites": ["Section 46", "Section 62", "Section 50", "Rule 68", "GSTR-3A", "GSTR-3B"],
+      "groundedCites": ["Section 46", "Section 62", "Section 50", "Rule 68", "GSTR-3A", "GSTR-3B"],
       "evTP": 6,
       "evTN": 0,
       "evFP": 0,
@@ -10187,10 +9213,7 @@
       "title": "GSTR-3A Return Defaulter (explicit-zero, conflicting-reply-deadlines)",
       "split": "heldout",
       "noticeType": "GSTR_3A_NON_FILER",
-      "scenarioTags": [
-        "explicit-zero",
-        "conflicting-reply-deadlines"
-      ],
+      "scenarioTags": ["explicit-zero", "conflicting-reply-deadlines"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -10204,22 +9227,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 46",
-        "Section 62",
-        "Section 50",
-        "Rule 68",
-        "GSTR-3A",
-        "GSTR-3B"
-      ],
-      "groundedCites": [
-        "Section 46",
-        "Section 62",
-        "Section 50",
-        "Rule 68",
-        "GSTR-3A",
-        "GSTR-3B"
-      ],
+      "allCites": ["Section 46", "Section 62", "Section 50", "Rule 68", "GSTR-3A", "GSTR-3B"],
+      "groundedCites": ["Section 46", "Section 62", "Section 50", "Rule 68", "GSTR-3A", "GSTR-3B"],
       "evTP": 6,
       "evTN": 0,
       "evFP": 0,
@@ -10245,10 +9254,7 @@
       "title": "GSTR-3A Return Defaulter (paise-decimal, extended-deadline)",
       "split": "heldout",
       "noticeType": "GSTR_3A_NON_FILER",
-      "scenarioTags": [
-        "paise-decimal",
-        "extended-deadline"
-      ],
+      "scenarioTags": ["paise-decimal", "extended-deadline"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -10262,22 +9268,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 46",
-        "Section 62",
-        "Section 50",
-        "Rule 68",
-        "GSTR-3A",
-        "GSTR-3B"
-      ],
-      "groundedCites": [
-        "Section 46",
-        "Section 62",
-        "Section 50",
-        "Rule 68",
-        "GSTR-3A",
-        "GSTR-3B"
-      ],
+      "allCites": ["Section 46", "Section 62", "Section 50", "Rule 68", "GSTR-3A", "GSTR-3B"],
+      "groundedCites": ["Section 46", "Section 62", "Section 50", "Rule 68", "GSTR-3A", "GSTR-3B"],
       "evTP": 6,
       "evTN": 0,
       "evFP": 0,
@@ -10303,10 +9295,7 @@
       "title": "GSTR-3A Return Defaulter (below-threshold-499999, hearing-before-reply)",
       "split": "heldout",
       "noticeType": "GSTR_3A_NON_FILER",
-      "scenarioTags": [
-        "below-threshold-499999",
-        "hearing-before-reply"
-      ],
+      "scenarioTags": ["below-threshold-499999", "hearing-before-reply"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -10320,22 +9309,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 46",
-        "Section 62",
-        "Section 50",
-        "Rule 68",
-        "GSTR-3A",
-        "GSTR-3B"
-      ],
-      "groundedCites": [
-        "Section 46",
-        "Section 62",
-        "Section 50",
-        "Rule 68",
-        "GSTR-3A",
-        "GSTR-3B"
-      ],
+      "allCites": ["Section 46", "Section 62", "Section 50", "Rule 68", "GSTR-3A", "GSTR-3B"],
+      "groundedCites": ["Section 46", "Section 62", "Section 50", "Rule 68", "GSTR-3A", "GSTR-3B"],
       "evTP": 6,
       "evTN": 0,
       "evFP": 0,
@@ -10361,10 +9336,7 @@
       "title": "REG-17 Cancellation SCN (at-threshold-500000, payment-before-reply)",
       "split": "dev",
       "noticeType": "REG_17_REGISTRATION_CANCEL",
-      "scenarioTags": [
-        "at-threshold-500000",
-        "payment-before-reply"
-      ],
+      "scenarioTags": ["at-threshold-500000", "payment-before-reply"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -10378,18 +9350,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 29",
-        "Section 50",
-        "Rule 22(1)",
-        "REG-17"
-      ],
-      "groundedCites": [
-        "Section 29",
-        "Section 50",
-        "Rule 22(1)",
-        "REG-17"
-      ],
+      "allCites": ["Section 29", "Section 50", "Rule 22(1)", "REG-17"],
+      "groundedCites": ["Section 29", "Section 50", "Rule 22(1)", "REG-17"],
       "evTP": 4,
       "evTN": 0,
       "evFP": 0,
@@ -10415,10 +9377,7 @@
       "title": "REG-17 Cancellation SCN (missing-amounts, receipt-with-service-date)",
       "split": "dev",
       "noticeType": "REG_17_REGISTRATION_CANCEL",
-      "scenarioTags": [
-        "missing-amounts",
-        "receipt-with-service-date"
-      ],
+      "scenarioTags": ["missing-amounts", "receipt-with-service-date"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -10432,16 +9391,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 29",
-        "Rule 22(1)",
-        "REG-17"
-      ],
-      "groundedCites": [
-        "Section 29",
-        "Rule 22(1)",
-        "REG-17"
-      ],
+      "allCites": ["Section 29", "Rule 22(1)", "REG-17"],
+      "groundedCites": ["Section 29", "Rule 22(1)", "REG-17"],
       "evTP": 3,
       "evTN": 0,
       "evFP": 0,
@@ -10531,10 +9482,7 @@
       "title": "REG-17 Cancellation SCN (missing-amounts, issue-based-period)",
       "split": "dev",
       "noticeType": "REG_17_REGISTRATION_CANCEL",
-      "scenarioTags": [
-        "missing-amounts",
-        "issue-based-period"
-      ],
+      "scenarioTags": ["missing-amounts", "issue-based-period"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -10548,16 +9496,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 29",
-        "Rule 22(1)",
-        "REG-17"
-      ],
-      "groundedCites": [
-        "Section 29",
-        "Rule 22(1)",
-        "REG-17"
-      ],
+      "allCites": ["Section 29", "Rule 22(1)", "REG-17"],
+      "groundedCites": ["Section 29", "Rule 22(1)", "REG-17"],
       "evTP": 3,
       "evTN": 0,
       "evFP": 0,
@@ -10583,10 +9523,7 @@
       "title": "REG-17 Cancellation SCN (tax-and-interest, invalid-calendar-date)",
       "split": "dev",
       "noticeType": "REG_17_REGISTRATION_CANCEL",
-      "scenarioTags": [
-        "tax-and-interest",
-        "invalid-calendar-date"
-      ],
+      "scenarioTags": ["tax-and-interest", "invalid-calendar-date"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -10600,18 +9537,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 29",
-        "Section 50",
-        "Rule 22(1)",
-        "REG-17"
-      ],
-      "groundedCites": [
-        "Section 29",
-        "Section 50",
-        "Rule 22(1)",
-        "REG-17"
-      ],
+      "allCites": ["Section 29", "Section 50", "Rule 22(1)", "REG-17"],
+      "groundedCites": ["Section 29", "Section 50", "Rule 22(1)", "REG-17"],
       "evTP": 4,
       "evTN": 0,
       "evFP": 0,
@@ -10637,10 +9564,7 @@
       "title": "REG-17 Cancellation SCN (missing-amounts, leap-year-derived)",
       "split": "dev",
       "noticeType": "REG_17_REGISTRATION_CANCEL",
-      "scenarioTags": [
-        "missing-amounts",
-        "leap-year-derived"
-      ],
+      "scenarioTags": ["missing-amounts", "leap-year-derived"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -10654,16 +9578,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 29",
-        "Rule 22(1)",
-        "REG-17"
-      ],
-      "groundedCites": [
-        "Section 29",
-        "Rule 22(1)",
-        "REG-17"
-      ],
+      "allCites": ["Section 29", "Rule 22(1)", "REG-17"],
+      "groundedCites": ["Section 29", "Rule 22(1)", "REG-17"],
       "evTP": 3,
       "evTN": 0,
       "evFP": 0,
@@ -10689,10 +9605,7 @@
       "title": "REG-17 Cancellation SCN (with-other-charges, year-end-boundary)",
       "split": "dev",
       "noticeType": "REG_17_REGISTRATION_CANCEL",
-      "scenarioTags": [
-        "with-other-charges",
-        "year-end-boundary"
-      ],
+      "scenarioTags": ["with-other-charges", "year-end-boundary"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -10706,18 +9619,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 29",
-        "Section 50",
-        "Rule 22(1)",
-        "REG-17"
-      ],
-      "groundedCites": [
-        "Section 29",
-        "Section 50",
-        "Rule 22(1)",
-        "REG-17"
-      ],
+      "allCites": ["Section 29", "Section 50", "Rule 22(1)", "REG-17"],
+      "groundedCites": ["Section 29", "Section 50", "Rule 22(1)", "REG-17"],
       "evTP": 4,
       "evTN": 0,
       "evFP": 0,
@@ -10743,10 +9646,7 @@
       "title": "REG-17 Cancellation SCN (missing-amounts, conflicting-relative-periods)",
       "split": "dev",
       "noticeType": "REG_17_REGISTRATION_CANCEL",
-      "scenarioTags": [
-        "missing-amounts",
-        "conflicting-relative-periods"
-      ],
+      "scenarioTags": ["missing-amounts", "conflicting-relative-periods"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -10760,16 +9660,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 29",
-        "Rule 22(1)",
-        "REG-17"
-      ],
-      "groundedCites": [
-        "Section 29",
-        "Rule 22(1)",
-        "REG-17"
-      ],
+      "allCites": ["Section 29", "Rule 22(1)", "REG-17"],
+      "groundedCites": ["Section 29", "Rule 22(1)", "REG-17"],
       "evTP": 3,
       "evTN": 0,
       "evFP": 0,
@@ -10795,10 +9687,7 @@
       "title": "REG-17 Cancellation SCN (missing-amounts, multipage-dates)",
       "split": "heldout",
       "noticeType": "REG_17_REGISTRATION_CANCEL",
-      "scenarioTags": [
-        "missing-amounts",
-        "multipage-dates"
-      ],
+      "scenarioTags": ["missing-amounts", "multipage-dates"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -10812,16 +9701,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 29",
-        "Rule 22(1)",
-        "REG-17"
-      ],
-      "groundedCites": [
-        "Section 29",
-        "Rule 22(1)",
-        "REG-17"
-      ],
+      "allCites": ["Section 29", "Rule 22(1)", "REG-17"],
+      "groundedCites": ["Section 29", "Rule 22(1)", "REG-17"],
       "evTP": 3,
       "evTN": 0,
       "evFP": 0,
@@ -10847,11 +9728,7 @@
       "title": "REG-17 Cancellation SCN (missing-amounts, single-explicit-deadline)",
       "split": "heldout",
       "noticeType": "REG_17_REGISTRATION_CANCEL",
-      "scenarioTags": [
-        "missing-amounts",
-        "single-explicit-deadline",
-        "unrelated-monetary-values"
-      ],
+      "scenarioTags": ["missing-amounts", "single-explicit-deadline", "unrelated-monetary-values"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -10865,20 +9742,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 29",
-        "Rule 22(1)",
-        "REG-17",
-        "GSTR-1",
-        "DRC-03"
-      ],
-      "groundedCites": [
-        "Section 29",
-        "Rule 22(1)",
-        "REG-17",
-        "GSTR-1",
-        "DRC-03"
-      ],
+      "allCites": ["Section 29", "Rule 22(1)", "REG-17", "GSTR-1", "DRC-03"],
+      "groundedCites": ["Section 29", "Rule 22(1)", "REG-17", "GSTR-1", "DRC-03"],
       "evTP": 5,
       "evTN": 0,
       "evFP": 0,
@@ -10904,11 +9769,7 @@
       "title": "RFD-08 Refund Rejection SCN (incorrect-stated-total, repeated-identical-deadline)",
       "split": "dev",
       "noticeType": "RFD_08_REFUND_SCN",
-      "scenarioTags": [
-        "incorrect-stated-total",
-        "repeated-identical-deadline",
-        "incorrect-total"
-      ],
+      "scenarioTags": ["incorrect-stated-total", "repeated-identical-deadline", "incorrect-total"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -10922,18 +9783,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 54",
-        "Section 50",
-        "Rule 92(3)",
-        "RFD-08"
-      ],
-      "groundedCites": [
-        "Section 54",
-        "Section 50",
-        "Rule 92(3)",
-        "RFD-08"
-      ],
+      "allCites": ["Section 54", "Section 50", "Rule 92(3)", "RFD-08"],
+      "groundedCites": ["Section 54", "Section 50", "Rule 92(3)", "RFD-08"],
       "evTP": 4,
       "evTN": 0,
       "evFP": 0,
@@ -10959,10 +9810,7 @@
       "title": "RFD-08 Refund Rejection SCN (paise-decimal, conflicting-reply-deadlines)",
       "split": "dev",
       "noticeType": "RFD_08_REFUND_SCN",
-      "scenarioTags": [
-        "paise-decimal",
-        "conflicting-reply-deadlines"
-      ],
+      "scenarioTags": ["paise-decimal", "conflicting-reply-deadlines"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -10976,18 +9824,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 54",
-        "Section 50",
-        "Rule 92(3)",
-        "RFD-08"
-      ],
-      "groundedCites": [
-        "Section 54",
-        "Section 50",
-        "Rule 92(3)",
-        "RFD-08"
-      ],
+      "allCites": ["Section 54", "Section 50", "Rule 92(3)", "RFD-08"],
+      "groundedCites": ["Section 54", "Section 50", "Rule 92(3)", "RFD-08"],
       "evTP": 4,
       "evTN": 0,
       "evFP": 0,
@@ -11013,10 +9851,7 @@
       "title": "RFD-08 Refund Rejection SCN (below-threshold-499999, extended-deadline)",
       "split": "dev",
       "noticeType": "RFD_08_REFUND_SCN",
-      "scenarioTags": [
-        "below-threshold-499999",
-        "extended-deadline"
-      ],
+      "scenarioTags": ["below-threshold-499999", "extended-deadline"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -11030,18 +9865,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 54",
-        "Section 50",
-        "Rule 92(3)",
-        "RFD-08"
-      ],
-      "groundedCites": [
-        "Section 54",
-        "Section 50",
-        "Rule 92(3)",
-        "RFD-08"
-      ],
+      "allCites": ["Section 54", "Section 50", "Rule 92(3)", "RFD-08"],
+      "groundedCites": ["Section 54", "Section 50", "Rule 92(3)", "RFD-08"],
       "evTP": 4,
       "evTN": 0,
       "evFP": 0,
@@ -11067,11 +9892,7 @@
       "title": "RFD-08 Refund Rejection SCN (at-threshold-500000, hearing-before-reply)",
       "split": "dev",
       "noticeType": "RFD_08_REFUND_SCN",
-      "scenarioTags": [
-        "at-threshold-500000",
-        "hearing-before-reply",
-        "extra-sections"
-      ],
+      "scenarioTags": ["at-threshold-500000", "hearing-before-reply", "extra-sections"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -11126,10 +9947,7 @@
       "title": "RFD-08 Refund Rejection SCN (above-threshold-500001, payment-before-reply)",
       "split": "dev",
       "noticeType": "RFD_08_REFUND_SCN",
-      "scenarioTags": [
-        "above-threshold-500001",
-        "payment-before-reply"
-      ],
+      "scenarioTags": ["above-threshold-500001", "payment-before-reply"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -11143,18 +9961,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 54",
-        "Section 50",
-        "Rule 92(3)",
-        "RFD-08"
-      ],
-      "groundedCites": [
-        "Section 54",
-        "Section 50",
-        "Rule 92(3)",
-        "RFD-08"
-      ],
+      "allCites": ["Section 54", "Section 50", "Rule 92(3)", "RFD-08"],
+      "groundedCites": ["Section 54", "Section 50", "Rule 92(3)", "RFD-08"],
       "evTP": 4,
       "evTN": 0,
       "evFP": 0,
@@ -11180,10 +9988,7 @@
       "title": "RFD-08 Refund Rejection SCN (high-value-indian-format, receipt-with-service-date)",
       "split": "dev",
       "noticeType": "RFD_08_REFUND_SCN",
-      "scenarioTags": [
-        "high-value-indian-format",
-        "receipt-with-service-date"
-      ],
+      "scenarioTags": ["high-value-indian-format", "receipt-with-service-date"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -11197,18 +10002,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 54",
-        "Section 50",
-        "Rule 92(3)",
-        "RFD-08"
-      ],
-      "groundedCites": [
-        "Section 54",
-        "Section 50",
-        "Rule 92(3)",
-        "RFD-08"
-      ],
+      "allCites": ["Section 54", "Section 50", "Rule 92(3)", "RFD-08"],
+      "groundedCites": ["Section 54", "Section 50", "Rule 92(3)", "RFD-08"],
       "evTP": 4,
       "evTN": 0,
       "evFP": 0,
@@ -11234,11 +10029,7 @@
       "title": "RFD-08 Refund Rejection SCN (tax-only, receipt-missing-service-date)",
       "split": "dev",
       "noticeType": "RFD_08_REFUND_SCN",
-      "scenarioTags": [
-        "tax-only",
-        "receipt-missing-service-date",
-        "unrelated-monetary-values"
-      ],
+      "scenarioTags": ["tax-only", "receipt-missing-service-date", "unrelated-monetary-values"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -11252,20 +10043,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 54",
-        "Rule 92(3)",
-        "RFD-08",
-        "GSTR-1",
-        "DRC-03"
-      ],
-      "groundedCites": [
-        "Section 54",
-        "Rule 92(3)",
-        "RFD-08",
-        "GSTR-1",
-        "DRC-03"
-      ],
+      "allCites": ["Section 54", "Rule 92(3)", "RFD-08", "GSTR-1", "DRC-03"],
+      "groundedCites": ["Section 54", "Rule 92(3)", "RFD-08", "GSTR-1", "DRC-03"],
       "evTP": 5,
       "evTN": 0,
       "evFP": 0,
@@ -11291,10 +10070,7 @@
       "title": "RFD-08 Refund Rejection SCN (tax-and-interest, issue-based-period)",
       "split": "dev",
       "noticeType": "RFD_08_REFUND_SCN",
-      "scenarioTags": [
-        "tax-and-interest",
-        "issue-based-period"
-      ],
+      "scenarioTags": ["tax-and-interest", "issue-based-period"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -11308,18 +10084,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 54",
-        "Section 50",
-        "Rule 92(3)",
-        "RFD-08"
-      ],
-      "groundedCites": [
-        "Section 54",
-        "Section 50",
-        "Rule 92(3)",
-        "RFD-08"
-      ],
+      "allCites": ["Section 54", "Section 50", "Rule 92(3)", "RFD-08"],
+      "groundedCites": ["Section 54", "Section 50", "Rule 92(3)", "RFD-08"],
       "evTP": 4,
       "evTN": 0,
       "evFP": 0,
@@ -11345,10 +10111,7 @@
       "title": "RFD-08 Refund Rejection SCN (tax-interest-penalty, invalid-calendar-date)",
       "split": "heldout",
       "noticeType": "RFD_08_REFUND_SCN",
-      "scenarioTags": [
-        "tax-interest-penalty",
-        "invalid-calendar-date"
-      ],
+      "scenarioTags": ["tax-interest-penalty", "invalid-calendar-date"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -11362,18 +10125,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 54",
-        "Section 50",
-        "Rule 92(3)",
-        "RFD-08"
-      ],
-      "groundedCites": [
-        "Section 54",
-        "Section 50",
-        "Rule 92(3)",
-        "RFD-08"
-      ],
+      "allCites": ["Section 54", "Section 50", "Rule 92(3)", "RFD-08"],
+      "groundedCites": ["Section 54", "Section 50", "Rule 92(3)", "RFD-08"],
       "evTP": 4,
       "evTN": 0,
       "evFP": 0,
@@ -11399,10 +10152,7 @@
       "title": "RFD-08 Refund Rejection SCN (with-other-charges, leap-year-derived)",
       "split": "heldout",
       "noticeType": "RFD_08_REFUND_SCN",
-      "scenarioTags": [
-        "with-other-charges",
-        "leap-year-derived"
-      ],
+      "scenarioTags": ["with-other-charges", "leap-year-derived"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -11416,18 +10166,8 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
-      "allCites": [
-        "Section 54",
-        "Section 50",
-        "Rule 92(3)",
-        "RFD-08"
-      ],
-      "groundedCites": [
-        "Section 54",
-        "Section 50",
-        "Rule 92(3)",
-        "RFD-08"
-      ],
+      "allCites": ["Section 54", "Section 50", "Rule 92(3)", "RFD-08"],
+      "groundedCites": ["Section 54", "Section 50", "Rule 92(3)", "RFD-08"],
       "evTP": 4,
       "evTN": 0,
       "evFP": 0,
@@ -11453,10 +10193,7 @@
       "title": "Other GST Communication (explicit-zero, year-end-boundary)",
       "split": "dev",
       "noticeType": "OTHER_GST_NOTICE",
-      "scenarioTags": [
-        "explicit-zero",
-        "year-end-boundary"
-      ],
+      "scenarioTags": ["explicit-zero", "year-end-boundary"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -11470,16 +10207,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 70",
-        "Section 50",
-        "Rule 139"
-      ],
-      "groundedCites": [
-        "Section 70",
-        "Section 50",
-        "Rule 139"
-      ],
+      "allCites": ["Section 70", "Section 50", "Rule 139"],
+      "groundedCites": ["Section 70", "Section 50", "Rule 139"],
       "evTP": 3,
       "evTN": 0,
       "evFP": 0,
@@ -11505,10 +10234,7 @@
       "title": "Other GST Communication (missing-amounts, conflicting-relative-periods)",
       "split": "dev",
       "noticeType": "OTHER_GST_NOTICE",
-      "scenarioTags": [
-        "missing-amounts",
-        "conflicting-relative-periods"
-      ],
+      "scenarioTags": ["missing-amounts", "conflicting-relative-periods"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -11522,14 +10248,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 70",
-        "Rule 139"
-      ],
-      "groundedCites": [
-        "Section 70",
-        "Rule 139"
-      ],
+      "allCites": ["Section 70", "Rule 139"],
+      "groundedCites": ["Section 70", "Rule 139"],
       "evTP": 2,
       "evTN": 0,
       "evFP": 0,
@@ -11555,10 +10275,7 @@
       "title": "Other GST Communication (missing-total, multipage-dates)",
       "split": "dev",
       "noticeType": "OTHER_GST_NOTICE",
-      "scenarioTags": [
-        "missing-total",
-        "multipage-dates"
-      ],
+      "scenarioTags": ["missing-total", "multipage-dates"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -11572,14 +10289,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 70",
-        "Section 50"
-      ],
-      "groundedCites": [
-        "Section 70",
-        "Section 50"
-      ],
+      "allCites": ["Section 70", "Section 50"],
+      "groundedCites": ["Section 70", "Section 50"],
       "evTP": 2,
       "evTN": 0,
       "evFP": 0,
@@ -11624,20 +10335,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 70",
-        "Section 50",
-        "Rule 139",
-        "GSTR-1",
-        "DRC-03"
-      ],
-      "groundedCites": [
-        "Section 70",
-        "Section 50",
-        "Rule 139",
-        "GSTR-1",
-        "DRC-03"
-      ],
+      "allCites": ["Section 70", "Section 50", "Rule 139", "GSTR-1", "DRC-03"],
+      "groundedCites": ["Section 70", "Section 50", "Rule 139", "GSTR-1", "DRC-03"],
       "evTP": 5,
       "evTN": 0,
       "evFP": 0,
@@ -11663,11 +10362,7 @@
       "title": "Other GST Communication (paise-decimal, repeated-identical-deadline)",
       "split": "heldout",
       "noticeType": "OTHER_GST_NOTICE",
-      "scenarioTags": [
-        "paise-decimal",
-        "repeated-identical-deadline",
-        "extra-sections"
-      ],
+      "scenarioTags": ["paise-decimal", "repeated-identical-deadline", "extra-sections"],
       "isTypeMatch": true,
       "isTaxMatch": true,
       "isInterestMatch": true,
@@ -11681,20 +10376,8 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
-      "allCites": [
-        "Section 70",
-        "Section 50",
-        "Section 16(2)(aa)",
-        "Section 122",
-        "Rule 139"
-      ],
-      "groundedCites": [
-        "Section 70",
-        "Section 50",
-        "Section 16(2)(aa)",
-        "Section 122",
-        "Rule 139"
-      ],
+      "allCites": ["Section 70", "Section 50", "Section 16(2)(aa)", "Section 122", "Rule 139"],
+      "groundedCites": ["Section 70", "Section 50", "Section 16(2)(aa)", "Section 122", "Rule 139"],
       "evTP": 5,
       "evTN": 0,
       "evFP": 0,

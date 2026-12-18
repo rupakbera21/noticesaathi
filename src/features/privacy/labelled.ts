@@ -103,7 +103,12 @@ function issuedBySpans(text: string): Span[] {
     const sliceEnd = desig ? from + desig.index : from + rawLine.length
     const [start, end] = trimRange(text, from, sliceEnd)
     const val = text.slice(start, end)
-    if (end - start >= 3 && end - start <= 100 && /^[\p{Lu}\p{Lo}]/u.test(val) && !NAME_STOPWORD.test(val)) {
+    if (
+      end - start >= 3 &&
+      end - start <= 100 &&
+      /^[\p{Lu}\p{Lo}]/u.test(val) &&
+      !NAME_STOPWORD.test(val)
+    ) {
       out.push(span(start, end, 'NAME', 'likely'))
     }
   }

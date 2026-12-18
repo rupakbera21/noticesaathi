@@ -70,7 +70,11 @@ function isValidIsoCalendarDate(iso) {
 }
 
 function wordTrigrams(text) {
-  const words = text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/)
+  const words = text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+    .split(/\s+/)
   const grams = new Set()
   for (let i = 0; i <= words.length - 3; i++) {
     grams.add(`${words[i]} ${words[i + 1]} ${words[i + 2]}`)
@@ -128,7 +132,9 @@ try {
     }
 
     if (n.noticeType !== n.goldLabels.noticeType) {
-      console.error(`[ERROR] Notice ${n.id} top-level noticeType does not match goldLabels.noticeType.`)
+      console.error(
+        `[ERROR] Notice ${n.id} top-level noticeType does not match goldLabels.noticeType.`
+      )
       process.exit(1)
     }
 
@@ -139,25 +145,36 @@ try {
     }
     seenTexts.add(normText)
 
-    if (n.goldLabels.replyDeadlineDate != null && !isValidIsoCalendarDate(n.goldLabels.replyDeadlineDate)) {
-      console.error(`[ERROR] Invalid calendar replyDeadlineDate on ${n.id}: ${n.goldLabels.replyDeadlineDate}`)
+    if (
+      n.goldLabels.replyDeadlineDate != null &&
+      !isValidIsoCalendarDate(n.goldLabels.replyDeadlineDate)
+    ) {
+      console.error(
+        `[ERROR] Invalid calendar replyDeadlineDate on ${n.id}: ${n.goldLabels.replyDeadlineDate}`
+      )
       process.exit(1)
     }
 
     if (n.goldLabels.deadlineStatus) {
       if (n.goldLabels.deadlineStatus === 'uncertain' && n.goldLabels.replyDeadlineDate != null) {
-        console.error(`[ERROR] Notice ${n.id} has deadlineStatus=uncertain but non-null replyDeadlineDate.`)
+        console.error(
+          `[ERROR] Notice ${n.id} has deadlineStatus=uncertain but non-null replyDeadlineDate.`
+        )
         process.exit(1)
       }
       if (
         (n.goldLabels.deadlineStatus === 'explicit' || n.goldLabels.deadlineStatus === 'derived') &&
         !n.goldLabels.replyDeadlineDate
       ) {
-        console.error(`[ERROR] Notice ${n.id} has deadlineStatus=${n.goldLabels.deadlineStatus} without replyDeadlineDate.`)
+        console.error(
+          `[ERROR] Notice ${n.id} has deadlineStatus=${n.goldLabels.deadlineStatus} without replyDeadlineDate.`
+        )
         process.exit(1)
       }
       if (n.goldLabels.conflictingDeadlines && n.goldLabels.deadlineStatus !== 'uncertain') {
-        console.error(`[ERROR] Notice ${n.id} has conflictingDeadlines=true but deadlineStatus=${n.goldLabels.deadlineStatus}.`)
+        console.error(
+          `[ERROR] Notice ${n.id} has conflictingDeadlines=true but deadlineStatus=${n.goldLabels.deadlineStatus}.`
+        )
         process.exit(1)
       }
     }
@@ -178,7 +195,9 @@ try {
     const grams = wordTrigrams(n.rawText)
     for (const prev of trigrams) {
       if (jaccard(grams, prev.grams) > 0.96) {
-        console.error(`[ERROR] Near-duplicate notice detected: ${n.id} is too similar to ${prev.id}.`)
+        console.error(
+          `[ERROR] Near-duplicate notice detected: ${n.id} is too similar to ${prev.id}.`
+        )
         process.exit(1)
       }
     }

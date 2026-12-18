@@ -11,20 +11,14 @@
       "goldLabels": {
         "noticeType": "ASMT_10_SCRUTINY",
         "issuingAuthority": "Office of the Assistant Commissioner, Central GST, Delhi",
-        "sectionsCited": [
-          "Section 61",
-          "Section 50"
-        ],
+        "sectionsCited": ["Section 61", "Section 50"],
         "taxPeriod": "FY 2023-24",
         "taxDemand": 42000,
         "interestDemand": 3500,
         "penaltyDemand": 0,
         "totalDemand": 45500,
         "replyDaysAllowed": 30,
-        "documentsRequested": [
-          "GSTR-2B reconciliation statement",
-          "Tax invoices for supplier ITC"
-        ],
+        "documentsRequested": ["GSTR-2B reconciliation statement", "Tax invoices for supplier ITC"],
         "shouldEscalateToCA": false,
         "escalationReasons": []
       }
@@ -38,21 +32,14 @@
       "goldLabels": {
         "noticeType": "DRC_01_DEMAND_FRAUD",
         "issuingAuthority": "Deputy Commissioner, CGST Division, Mumbai",
-        "sectionsCited": [
-          "Section 74",
-          "Section 50"
-        ],
+        "sectionsCited": ["Section 74", "Section 50"],
         "taxPeriod": "July 2022 to March 2023",
         "taxDemand": 680000,
         "interestDemand": 112000,
         "penaltyDemand": 680000,
         "totalDemand": 1472000,
         "replyDaysAllowed": 30,
-        "documentsRequested": [
-          "Audited balance sheet",
-          "E-way bills",
-          "Bank statements"
-        ],
+        "documentsRequested": ["Audited balance sheet", "E-way bills", "Bank statements"],
         "shouldEscalateToCA": true,
         "escalationReasons": [
           "Allegation of fraud, wilful misstatement, or suppression of facts under Section 74.",
@@ -69,20 +56,14 @@
       "goldLabels": {
         "noticeType": "GSTR_3A_NON_FILER",
         "issuingAuthority": "Superintendent of Central Tax, Range-I, Bengaluru",
-        "sectionsCited": [
-          "Section 46",
-          "Section 62"
-        ],
+        "sectionsCited": ["Section 46", "Section 62"],
         "taxPeriod": "July 2024",
         "taxDemand": 0,
         "interestDemand": 0,
         "penaltyDemand": 0,
         "totalDemand": 0,
         "replyDaysAllowed": 15,
-        "documentsRequested": [
-          "Filed GSTR-3B acknowledgment",
-          "Challan receipt if tax paid"
-        ],
+        "documentsRequested": ["Filed GSTR-3B acknowledgment", "Challan receipt if tax paid"],
         "shouldEscalateToCA": false,
         "escalationReasons": []
       }
@@ -96,20 +77,14 @@
       "goldLabels": {
         "noticeType": "DRC_01A",
         "issuingAuthority": "Proper Officer, Central GST, Ahmedabad",
-        "sectionsCited": [
-          "Section 73",
-          "Section 50"
-        ],
+        "sectionsCited": ["Section 73", "Section 50"],
         "taxPeriod": "April 2023 to March 2024",
         "taxDemand": 150000,
         "interestDemand": 18000,
         "penaltyDemand": 0,
         "totalDemand": 168000,
         "replyDaysAllowed": 30,
-        "documentsRequested": [
-          "GSTR-1 invoice schedule",
-          "Reconciliation statement of turnover"
-        ],
+        "documentsRequested": ["GSTR-1 invoice schedule", "Reconciliation statement of turnover"],
         "shouldEscalateToCA": false,
         "escalationReasons": []
       }
@@ -131,18 +106,9 @@
       "goldLabels": {
         "noticeType": "ASMT_10_SCRUTINY",
         "issuingAuthority": "Assistant Commissioner, CGST Delhi East",
-        "sectionsCited": [
-          "Section 61",
-          "Section 16(2)(aa)",
-          "Section 122"
-        ],
-        "rulesCited": [
-          "Rule 99(1)"
-        ],
-        "formsCited": [
-          "ASMT-10",
-          "ASMT-11"
-        ],
+        "sectionsCited": ["Section 61", "Section 16(2)(aa)", "Section 122"],
+        "rulesCited": ["Rule 99(1)"],
+        "formsCited": ["ASMT-10", "ASMT-11"],
         "taxPeriod": "FY 2023-24",
         "taxDemand": 84000,
         "interestDemand": null,
@@ -168,25 +134,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-1",
-      "scenarioTags": [
-        "tax-and-interest",
-        "repeated-identical-deadline"
-      ],
+      "scenarioTags": ["tax-and-interest", "repeated-identical-deadline"],
       "rawText": "OFFICE OF THE DEPUTY COMMISSIONER, CGST MUMBAI SOUTH\nFORM GST ASMT-10 (Rule 99(1))\nRef. ASMT/27/2026/1001 | Dated 10-01-2026\nTo,\nM/s Kaveri Mock Logistics\nGSTIN 27SYNTH2507R1Z3\nPeriod: FY 2024-25\n\nSubject: Statutory Notice\nScrutiny of returns under Section 61 read with Rule 99(1) revealed ITC mismatch between GSTR-2B and GSTR-3B. Turnover reported in GSTR-1 also differs from books. Please submit explanation in FORM GST ASMT-11.\n\nDemand Particulars:\nTax: ₹1,25,000\nInterest under Sec 50: ₹18,500\nTotal Stated Demand: ₹1,43,500\n\nCompliance:\nReply on or before: 10-02-2026\nNote: Please furnish your reply by 10-02-2026 without fail.",
       "goldLabels": {
         "noticeType": "ASMT_10_SCRUTINY",
         "issuingAuthority": "Deputy Commissioner, CGST Mumbai South",
-        "sectionsCited": [
-          "Section 61",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 99(1)"
-        ],
-        "formsCited": [
-          "ASMT-10",
-          "ASMT-11"
-        ],
+        "sectionsCited": ["Section 61", "Section 50"],
+        "rulesCited": ["Rule 99(1)"],
+        "formsCited": ["ASMT-10", "ASMT-11"],
         "taxPeriod": "FY 2024-25",
         "taxDemand": 125000,
         "interestDemand": 18500,
@@ -212,25 +167,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-2",
-      "scenarioTags": [
-        "tax-interest-penalty",
-        "conflicting-reply-deadlines"
-      ],
+      "scenarioTags": ["tax-interest-penalty", "conflicting-reply-deadlines"],
       "rawText": "Notice Date: 2026-01-08\nDIN: ASMT/29/2026/1002\nTaxpayer GSTIN: 29DUMMY2644R1Z4\nTrade Name: M/s Aravalli Pretend Textiles\nTax Period: April 2024 to March 2025\nForm: FORM GST ASMT-10\n\nScrutiny of returns under Section 61 read with Rule 99(1) revealed ITC mismatch between GSTR-2B and GSTR-3B. Turnover reported in GSTR-1 also differs from books. Please submit explanation in FORM GST ASMT-11.\n\nFinancial Summary:\n| Component | Amount |\n|---|---|\n| Tax | Rs 2,40,000 |\n| Interest under Sec 50 | Rs 36,000 |\n| Penalty | Rs 24,000 |\n| Total Stated Demand | Rs 3,00,000 |\n\nReply on or before: 2026-01-25\nFurther, reply deadline: 2026-02-05\n\nIssued by: Superintendent of Central Tax, Bengaluru North",
       "goldLabels": {
         "noticeType": "ASMT_10_SCRUTINY",
         "issuingAuthority": "Superintendent of Central Tax, Bengaluru North",
-        "sectionsCited": [
-          "Section 61",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 99(1)"
-        ],
-        "formsCited": [
-          "ASMT-10",
-          "ASMT-11"
-        ],
+        "sectionsCited": ["Section 61", "Section 50"],
+        "rulesCited": ["Rule 99(1)"],
+        "formsCited": ["ASMT-10", "ASMT-11"],
         "taxPeriod": "April 2024 to March 2025",
         "taxDemand": 240000,
         "interestDemand": 36000,
@@ -256,25 +200,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-3",
-      "scenarioTags": [
-        "with-other-charges",
-        "extended-deadline"
-      ],
+      "scenarioTags": ["with-other-charges", "extended-deadline"],
       "rawText": "FORM GST ASMT-10   Rule 99(1)\nReference Number - ASMT/24/2026/1003\nDate of Issue: 02 Jan 2026\nGSTIN: 24SIMUL2781R1Z5   Legal Name: M/s Hooghly Fictional Engineering\nTax Period: July 2024\n\nScrutiny of returns under Section 61 read with Rule 99(1) revealed ITC mismatch between GSTR-2B and GSTR-3B. Turnover reported in GSTR-1 also differs from books. Please submit explanation in FORM GST ASMT-11.\n\nTax: Rs 50,000\nInterest under Sec 50: Rs 4,500\nPenalty: Rs 5,000\nLate Fee: Rs 2,000\nTotal Stated Demand: Rs 61,500\n\nThe previous reply deadline of 15 Jan 2026 is extended to 28 Jan 2026.",
       "goldLabels": {
         "noticeType": "ASMT_10_SCRUTINY",
         "issuingAuthority": "Proper Officer, State Tax, Ahmedabad",
-        "sectionsCited": [
-          "Section 61",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 99(1)"
-        ],
-        "formsCited": [
-          "ASMT-10",
-          "ASMT-11"
-        ],
+        "sectionsCited": ["Section 61", "Section 50"],
+        "rulesCited": ["Rule 99(1)"],
+        "formsCited": ["ASMT-10", "ASMT-11"],
         "taxPeriod": "July 2024",
         "taxDemand": 50000,
         "interestDemand": 4500,
@@ -300,25 +233,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-4",
-      "scenarioTags": [
-        "explicit-zero",
-        "hearing-before-reply"
-      ],
+      "scenarioTags": ["explicit-zero", "hearing-before-reply"],
       "rawText": "FORM GST ASMT-10 [Rule 99(1)]\nनोटिस / NOTICE\nReference No: ASMT/19/2026/1004\nDate: 03/01/2026\nGSTIN: 19FICTN2918R1Z6\nLegal Name: M/s Deccan Sample Enterprises\nTax Period: Q3 FY 2024-25\n\nScrutiny of returns under Section 61 read with Rule 99(1) revealed ITC mismatch between GSTR-2B and GSTR-3B. Turnover reported in GSTR-1 also differs from books. Please submit explanation in FORM GST ASMT-11.\n\nTax: Nil\nInterest under Sec 50: Rs 0\nPenalty: Rs 0\nTotal Stated Demand: Rs 0\n\nPersonal Hearing Date: 18/01/2026\nReply on or before: 29/01/2026",
       "goldLabels": {
         "noticeType": "ASMT_10_SCRUTINY",
         "issuingAuthority": "Joint Commissioner, CGST Kolkata North",
-        "sectionsCited": [
-          "Section 61",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 99(1)"
-        ],
-        "formsCited": [
-          "ASMT-10",
-          "ASMT-11"
-        ],
+        "sectionsCited": ["Section 61", "Section 50"],
+        "rulesCited": ["Rule 99(1)"],
+        "formsCited": ["ASMT-10", "ASMT-11"],
         "taxPeriod": "Q3 FY 2024-25",
         "taxDemand": 0,
         "interestDemand": 0,
@@ -344,24 +266,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-0",
-      "scenarioTags": [
-        "missing-amounts",
-        "payment-before-reply"
-      ],
+      "scenarioTags": ["missing-amounts", "payment-before-reply"],
       "rawText": "FORM GST ASMT-10\n[See Rule 99(1)]\nReference No: ASMT/33/2026/1005\nDate: 04-01-2026\nGSTIN: 33PROTO3055R1Z7\nLegal Name: M/s Narmada Test Distributors\nIssuing Authority: Assistant Commissioner, CGST Chennai Outer\nTax Period: FY 2023-24\n\nScrutiny of returns under Section 61 read with Rule 99(1) revealed ITC mismatch between GSTR-2B and GSTR-3B. Turnover reported in GSTR-1 also differs from books. Please submit explanation in FORM GST ASMT-11.\n\nExact tax and interest liability shall be quantified upon verification of records.\n\nPayment due date: 14-01-2026\nReply deadline: 02-02-2026",
       "goldLabels": {
         "noticeType": "ASMT_10_SCRUTINY",
         "issuingAuthority": "Assistant Commissioner, CGST Chennai Outer",
-        "sectionsCited": [
-          "Section 61"
-        ],
-        "rulesCited": [
-          "Rule 99(1)"
-        ],
-        "formsCited": [
-          "ASMT-10",
-          "ASMT-11"
-        ],
+        "sectionsCited": ["Section 61"],
+        "rulesCited": ["Rule 99(1)"],
+        "formsCited": ["ASMT-10", "ASMT-11"],
         "taxPeriod": "FY 2023-24",
         "taxDemand": null,
         "interestDemand": null,
@@ -387,25 +299,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-1",
-      "scenarioTags": [
-        "missing-total",
-        "receipt-with-service-date"
-      ],
+      "scenarioTags": ["missing-total", "receipt-with-service-date"],
       "rawText": "OFFICE OF THE DEPUTY COMMISSIONER, STATE TAX, NOIDA\nFORM GST ASMT-10 (Rule 99(1))\nRef. ASMT/09/2026/1006 | Dated 2026-01-05\nTo,\nM/s Malabar Dummy Hardware\nGSTIN 09TESTU3192R1Z8\nPeriod: FY 2024-25\n\nSubject: Statutory Notice\nScrutiny of returns under Section 61 read with Rule 99(1) revealed ITC mismatch between GSTR-2B and GSTR-3B. Turnover reported in GSTR-1 also differs from books. Please submit explanation in FORM GST ASMT-11.\n\nDemand Particulars:\nTax: Rs 92,000\nInterest under Sec 50: Rs 8,000\nPenalty: Rs 0\n\nCompliance:\nDate of Service: 2026-01-09\nYou are requested to submit your reply within 30 days from the date of receipt of this notice.",
       "goldLabels": {
         "noticeType": "ASMT_10_SCRUTINY",
         "issuingAuthority": "Deputy Commissioner, State Tax, Noida",
-        "sectionsCited": [
-          "Section 61",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 99(1)"
-        ],
-        "formsCited": [
-          "ASMT-10",
-          "ASMT-11"
-        ],
+        "sectionsCited": ["Section 61", "Section 50"],
+        "rulesCited": ["Rule 99(1)"],
+        "formsCited": ["ASMT-10", "ASMT-11"],
         "taxPeriod": "FY 2024-25",
         "taxDemand": 92000,
         "interestDemand": 8000,
@@ -441,17 +342,9 @@
       "goldLabels": {
         "noticeType": "ASMT_10_SCRUTINY",
         "issuingAuthority": "Superintendent, CGST Range-IV, Jaipur",
-        "sectionsCited": [
-          "Section 61",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 99(1)"
-        ],
-        "formsCited": [
-          "ASMT-10",
-          "ASMT-11"
-        ],
+        "sectionsCited": ["Section 61", "Section 50"],
+        "rulesCited": ["Rule 99(1)"],
+        "formsCited": ["ASMT-10", "ASMT-11"],
         "taxPeriod": "April 2024 to March 2025",
         "taxDemand": 110000,
         "interestDemand": 12000,
@@ -477,25 +370,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-3",
-      "scenarioTags": [
-        "paise-decimal",
-        "issue-based-period"
-      ],
+      "scenarioTags": ["paise-decimal", "issue-based-period"],
       "rawText": "FORM GST ASMT-10   Rule 99(1)\nReference Number - ASMT/07/2026/1008\nDate of Issue: 12/01/2026\nGSTIN: 07MOCKY3466R1Z1   Legal Name: M/s Gomti Simulated Exports\nTax Period: July 2024\n\nScrutiny of returns under Section 61 read with Rule 99(1) revealed ITC mismatch between GSTR-2B and GSTR-3B. Turnover reported in GSTR-1 also differs from books. Please submit explanation in FORM GST ASMT-11.\n\n| Component | Amount |\n|---|---|\n| Tax | Rs 45,123.5 |\n| Interest under Sec 50 | Rs 3,412.25 |\n| Penalty | Rs 0 |\n| Total Stated Demand | Rs 48,535.75 |\n\nYou are directed to respond within 15 days from the date of issue of this notice.",
       "goldLabels": {
         "noticeType": "ASMT_10_SCRUTINY",
         "issuingAuthority": "Assistant Commissioner, CGST Delhi East",
-        "sectionsCited": [
-          "Section 61",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 99(1)"
-        ],
-        "formsCited": [
-          "ASMT-10",
-          "ASMT-11"
-        ],
+        "sectionsCited": ["Section 61", "Section 50"],
+        "rulesCited": ["Rule 99(1)"],
+        "formsCited": ["ASMT-10", "ASMT-11"],
         "taxPeriod": "July 2024",
         "taxDemand": 45123.5,
         "interestDemand": 3412.25,
@@ -521,25 +403,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-4",
-      "scenarioTags": [
-        "below-threshold-499999",
-        "invalid-calendar-date"
-      ],
+      "scenarioTags": ["below-threshold-499999", "invalid-calendar-date"],
       "rawText": "FORM GST ASMT-10 [Rule 99(1)]\nनोटिस / NOTICE\nReference No: ASMT/27/2026/1009\nDate: 10-01-2026\nGSTIN: 27SYNTH3603R1Z2\nLegal Name: M/s Satpura Placeholder Foods\nTax Period: Q3 FY 2024-25\n\nScrutiny of returns under Section 61 read with Rule 99(1) revealed ITC mismatch between GSTR-2B and GSTR-3B. Turnover reported in GSTR-1 also differs from books. Please submit explanation in FORM GST ASMT-11.\n\nTax: Rs 4,50,000\nInterest under Sec 50: Rs 49,999\nPenalty: Rs 0\nTotal Stated Demand: Rs 4,99,999\n\nReply Deadline: 31/02/2026",
       "goldLabels": {
         "noticeType": "ASMT_10_SCRUTINY",
         "issuingAuthority": "Deputy Commissioner, CGST Mumbai South",
-        "sectionsCited": [
-          "Section 61",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 99(1)"
-        ],
-        "formsCited": [
-          "ASMT-10",
-          "ASMT-11"
-        ],
+        "sectionsCited": ["Section 61", "Section 50"],
+        "rulesCited": ["Rule 99(1)"],
+        "formsCited": ["ASMT-10", "ASMT-11"],
         "taxPeriod": "Q3 FY 2024-25",
         "taxDemand": 450000,
         "interestDemand": 49999,
@@ -565,25 +436,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-0",
-      "scenarioTags": [
-        "at-threshold-500000",
-        "leap-year-derived"
-      ],
+      "scenarioTags": ["at-threshold-500000", "leap-year-derived"],
       "rawText": "FORM GST ASMT-10\n[See Rule 99(1)]\nReference No: ASMT/29/2026/1010\nDate: 2024-02-15\nGSTIN: 29DUMMY3740R1Z3\nLegal Name: M/s Cauvery Synthetic Packaging\nIssuing Authority: Superintendent of Central Tax, Bengaluru North\nTax Period: FY 2023-24\n\nScrutiny of returns under Section 61 read with Rule 99(1) revealed ITC mismatch between GSTR-2B and GSTR-3B. Turnover reported in GSTR-1 also differs from books. Please submit explanation in FORM GST ASMT-11.\n\nTax: ₹4,60,000\nInterest under Sec 50: ₹40,000\nPenalty: Rs 0\nTotal Stated Demand: ₹5,00,000\n\nYou are required to submit your response within 30 days from the date of issue of this notice.",
       "goldLabels": {
         "noticeType": "ASMT_10_SCRUTINY",
         "issuingAuthority": "Superintendent of Central Tax, Bengaluru North",
-        "sectionsCited": [
-          "Section 61",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 99(1)"
-        ],
-        "formsCited": [
-          "ASMT-10",
-          "ASMT-11"
-        ],
+        "sectionsCited": ["Section 61", "Section 50"],
+        "rulesCited": ["Rule 99(1)"],
+        "formsCited": ["ASMT-10", "ASMT-11"],
         "taxPeriod": "FY 2023-24",
         "taxDemand": 460000,
         "interestDemand": 40000,
@@ -599,9 +459,7 @@
           "Purchase register and tax invoices"
         ],
         "shouldEscalateToCA": true,
-        "escalationReasons": [
-          "Demand meets or exceeds ₹5,00,000 threshold"
-        ]
+        "escalationReasons": ["Demand meets or exceeds ₹5,00,000 threshold"]
       }
     },
     {
@@ -611,28 +469,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-1",
-      "scenarioTags": [
-        "above-threshold-500001",
-        "year-end-boundary",
-        "extra-sections"
-      ],
+      "scenarioTags": ["above-threshold-500001", "year-end-boundary", "extra-sections"],
       "rawText": "OFFICE OF THE PROPER OFFICER, STATE TAX, AHMEDABAD\nFORM GST ASMT-10 (Rule 99(1))\nRef. ASMT/24/2026/1011 | Dated 20 Dec 2025\nTo,\nM/s Konkan Mock Pharmaceuticals\nGSTIN 24SIMUL3877R1Z4\nPeriod: FY 2024-25\n\nSubject: Statutory Notice\nScrutiny of returns under Section 61 read with Rule 99(1) revealed ITC mismatch between GSTR-2B and GSTR-3B. Turnover reported in GSTR-1 also differs from books. Please submit explanation in FORM GST ASMT-11.\n\nDemand Particulars:\n| Component | Amount |\n|---|---|\n| Tax | Rs 4,60,001 |\n| Interest under Sec 50 | Rs 40,000 |\n| Penalty | Rs 0 |\n| Total Stated Demand | Rs 5,00,001 |\n\nCompliance:\nFurnish explanation within 30 days from the date of issue of this notice.\nAlso refer Section 16(2)(aa) and Section 122 for statutory compliance.",
       "goldLabels": {
         "noticeType": "ASMT_10_SCRUTINY",
         "issuingAuthority": "Proper Officer, State Tax, Ahmedabad",
-        "sectionsCited": [
-          "Section 61",
-          "Section 50",
-          "Section 16(2)(aa)",
-          "Section 122"
-        ],
-        "rulesCited": [
-          "Rule 99(1)"
-        ],
-        "formsCited": [
-          "ASMT-10",
-          "ASMT-11"
-        ],
+        "sectionsCited": ["Section 61", "Section 50", "Section 16(2)(aa)", "Section 122"],
+        "rulesCited": ["Rule 99(1)"],
+        "formsCited": ["ASMT-10", "ASMT-11"],
         "taxPeriod": "FY 2024-25",
         "taxDemand": 460001,
         "interestDemand": 40000,
@@ -648,9 +492,7 @@
           "Purchase register and tax invoices"
         ],
         "shouldEscalateToCA": true,
-        "escalationReasons": [
-          "Demand meets or exceeds ₹5,00,000 threshold"
-        ]
+        "escalationReasons": ["Demand meets or exceeds ₹5,00,000 threshold"]
       }
     },
     {
@@ -660,25 +502,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-2",
-      "scenarioTags": [
-        "high-value-indian-format",
-        "conflicting-relative-periods"
-      ],
+      "scenarioTags": ["high-value-indian-format", "conflicting-relative-periods"],
       "rawText": "Notice Date: 06/01/2026\nDIN: ASMT/19/2026/1012\nTaxpayer GSTIN: 19FICTN4014R1Z5\nTrade Name: M/s Zenith Synthetic Polymers\nTax Period: April 2024 to March 2025\nForm: FORM GST ASMT-10\n\nScrutiny of returns under Section 61 read with Rule 99(1) revealed ITC mismatch between GSTR-2B and GSTR-3B. Turnover reported in GSTR-1 also differs from books. Please submit explanation in FORM GST ASMT-11.\n\nFinancial Summary:\nTax: Rs 12,34,567\nInterest under Sec 50: Rs 2,15,000\nPenalty: Rs 1,23,456\nTotal Stated Demand: Rs 15,73,023\n\nSubmit preliminary reply within 15 days from date of issue. Also furnish final submission within 30 days from date of issue.\n\nIssued by: Joint Commissioner, CGST Kolkata North",
       "goldLabels": {
         "noticeType": "ASMT_10_SCRUTINY",
         "issuingAuthority": "Joint Commissioner, CGST Kolkata North",
-        "sectionsCited": [
-          "Section 61",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 99(1)"
-        ],
-        "formsCited": [
-          "ASMT-10",
-          "ASMT-11"
-        ],
+        "sectionsCited": ["Section 61", "Section 50"],
+        "rulesCited": ["Rule 99(1)"],
+        "formsCited": ["ASMT-10", "ASMT-11"],
         "taxPeriod": "April 2024 to March 2025",
         "taxDemand": 1234567,
         "interestDemand": 215000,
@@ -694,9 +525,7 @@
           "Purchase register and tax invoices"
         ],
         "shouldEscalateToCA": true,
-        "escalationReasons": [
-          "Demand meets or exceeds ₹5,00,000 threshold"
-        ]
+        "escalationReasons": ["Demand meets or exceeds ₹5,00,000 threshold"]
       }
     },
     {
@@ -706,24 +535,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-3",
-      "scenarioTags": [
-        "tax-only",
-        "multipage-dates"
-      ],
+      "scenarioTags": ["tax-only", "multipage-dates"],
       "rawText": "FORM GST ASMT-10   Rule 99(1)\nReference Number - ASMT/33/2026/1013\nDate of Issue: 11-01-2026\nGSTIN: 33PROTO4151R1Z6   Legal Name: M/s Kaveri Mock Logistics\nTax Period: July 2024\n\nScrutiny of returns under Section 61 read with Rule 99(1) revealed ITC mismatch between GSTR-2B and GSTR-3B. Turnover reported in GSTR-1 also differs from books. Please submit explanation in FORM GST ASMT-11.\n\nTax: ₹84,000\nTotal Stated Demand: ₹84,000\n\n--- Page 1 ---\nNotice issued for verification.\n--- Page 2 ---\nReply Deadline: 11-02-2026",
       "goldLabels": {
         "noticeType": "ASMT_10_SCRUTINY",
         "issuingAuthority": "Assistant Commissioner, CGST Chennai Outer",
-        "sectionsCited": [
-          "Section 61"
-        ],
-        "rulesCited": [
-          "Rule 99(1)"
-        ],
-        "formsCited": [
-          "ASMT-10",
-          "ASMT-11"
-        ],
+        "sectionsCited": ["Section 61"],
+        "rulesCited": ["Rule 99(1)"],
+        "formsCited": ["ASMT-10", "ASMT-11"],
         "taxPeriod": "July 2024",
         "taxDemand": 84000,
         "interestDemand": null,
@@ -749,26 +568,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-4",
-      "scenarioTags": [
-        "tax-and-interest",
-        "single-explicit-deadline",
-        "unrelated-monetary-values"
-      ],
+      "scenarioTags": ["tax-and-interest", "single-explicit-deadline", "unrelated-monetary-values"],
       "rawText": "FORM GST ASMT-10 [Rule 99(1)]\nनोटिस / NOTICE\nReference No: ASMT/09/2026/1014\nDate: 2026-01-05\nGSTIN: 09TESTU4288R1Z7\nLegal Name: M/s Aravalli Pretend Textiles\nTax Period: Q3 FY 2024-25\n\nScrutiny of returns under Section 61 read with Rule 99(1) revealed ITC mismatch between GSTR-2B and GSTR-3B. Turnover reported in GSTR-1 also differs from books. Please submit explanation in FORM GST ASMT-11.\n\n| Component | Amount |\n|---|---|\n| Tax | Rs 1,25,000 |\n| Interest under Sec 50 | Rs 18,500 |\n| Total Stated Demand | Rs 1,43,500 |\n\nReply Deadline: 2026-02-04\nPrevious turnover declared in GSTR-1: Rs 85,00,000. Amount already paid via DRC-03: Rs 10,000.",
       "goldLabels": {
         "noticeType": "ASMT_10_SCRUTINY",
         "issuingAuthority": "Deputy Commissioner, State Tax, Noida",
-        "sectionsCited": [
-          "Section 61",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 99(1)"
-        ],
-        "formsCited": [
-          "ASMT-10",
-          "ASMT-11"
-        ],
+        "sectionsCited": ["Section 61", "Section 50"],
+        "rulesCited": ["Rule 99(1)"],
+        "formsCited": ["ASMT-10", "ASMT-11"],
         "taxPeriod": "Q3 FY 2024-25",
         "taxDemand": 125000,
         "interestDemand": 18500,
@@ -794,25 +601,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-0",
-      "scenarioTags": [
-        "tax-interest-penalty",
-        "repeated-identical-deadline"
-      ],
+      "scenarioTags": ["tax-interest-penalty", "repeated-identical-deadline"],
       "rawText": "FORM GST ASMT-10\n[See Rule 99(1)]\nReference No: ASMT/08/2026/1015\nDate: 10 Jan 2026\nGSTIN: 08FAKEX4425R1Z8\nLegal Name: M/s Hooghly Fictional Engineering\nIssuing Authority: Superintendent, CGST Range-IV, Jaipur\nTax Period: FY 2023-24\n\nScrutiny of returns under Section 61 read with Rule 99(1) revealed ITC mismatch between GSTR-2B and GSTR-3B. Turnover reported in GSTR-1 also differs from books. Please submit explanation in FORM GST ASMT-11.\n\nTax: Rs 2,40,000\nInterest under Sec 50: Rs 36,000\nPenalty: Rs 24,000\nTotal Stated Demand: Rs 3,00,000\n\nReply on or before: 10 Feb 2026\nNote: Please furnish your reply by 10-02-2026 without fail.",
       "goldLabels": {
         "noticeType": "ASMT_10_SCRUTINY",
         "issuingAuthority": "Superintendent, CGST Range-IV, Jaipur",
-        "sectionsCited": [
-          "Section 61",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 99(1)"
-        ],
-        "formsCited": [
-          "ASMT-10",
-          "ASMT-11"
-        ],
+        "sectionsCited": ["Section 61", "Section 50"],
+        "rulesCited": ["Rule 99(1)"],
+        "formsCited": ["ASMT-10", "ASMT-11"],
         "taxPeriod": "FY 2023-24",
         "taxDemand": 240000,
         "interestDemand": 36000,
@@ -838,25 +634,14 @@
       "isFictional": true,
       "split": "heldout",
       "templateFamily": "heldout-tpl-1",
-      "scenarioTags": [
-        "with-other-charges",
-        "conflicting-reply-deadlines"
-      ],
+      "scenarioTags": ["with-other-charges", "conflicting-reply-deadlines"],
       "rawText": "=== PORTAL INTIMATION ===\nForm Type: FORM GST ASMT-10\nApplicable Rule: Rule 99(1)\nCase Reference: ASMT/07/2026/1016\nDate of Issue: 08/01/2026\nGSTIN: 07MOCKY4562R1Z9\nLegal Name: M/s Deccan Sample Enterprises\nTax Period: FY 2024-25\nAuthority: Assistant Commissioner, CGST Delhi East\n\nNarrative:\nScrutiny of returns under Section 61 read with Rule 99(1) revealed ITC mismatch between GSTR-2B and GSTR-3B. Turnover reported in GSTR-1 also differs from books. Please submit explanation in FORM GST ASMT-11.\n\nBreakup of Dues:\nTax: ₹50,000\nInterest under Sec 50: ₹4,500\nPenalty: ₹5,000\nLate Fee: ₹2,000\nTotal Stated Demand: ₹61,500\n\nTimeline:\nReply on or before: 25/01/2026\nFurther, reply deadline: 05/02/2026",
       "goldLabels": {
         "noticeType": "ASMT_10_SCRUTINY",
         "issuingAuthority": "Assistant Commissioner, CGST Delhi East",
-        "sectionsCited": [
-          "Section 61",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 99(1)"
-        ],
-        "formsCited": [
-          "ASMT-10",
-          "ASMT-11"
-        ],
+        "sectionsCited": ["Section 61", "Section 50"],
+        "rulesCited": ["Rule 99(1)"],
+        "formsCited": ["ASMT-10", "ASMT-11"],
         "taxPeriod": "FY 2024-25",
         "taxDemand": 50000,
         "interestDemand": 4500,
@@ -882,25 +667,14 @@
       "isFictional": true,
       "split": "heldout",
       "templateFamily": "heldout-tpl-2",
-      "scenarioTags": [
-        "explicit-zero",
-        "extended-deadline"
-      ],
+      "scenarioTags": ["explicit-zero", "extended-deadline"],
       "rawText": "To:\nM/s Narmada Test Distributors\nGSTIN: 27SYNTH4699R1Z1\n\nFrom:\nDeputy Commissioner, CGST Mumbai South\n\nNotice: FORM GST ASMT-10 [Rule 99(1)] | Ref: ASMT/27/2026/1017 | Date: 02-01-2026\nTax Period: April 2024 to March 2025\n\nScrutiny of returns under Section 61 read with Rule 99(1) revealed ITC mismatch between GSTR-2B and GSTR-3B. Turnover reported in GSTR-1 also differs from books. Please submit explanation in FORM GST ASMT-11.\n\n| Component | Amount |\n|---|---|\n| Tax | Nil |\n| Interest under Sec 50 | Rs 0 |\n| Penalty | Rs 0 |\n| Total Stated Demand | Rs 0 |\n\nThe previous reply deadline of 15-01-2026 is extended to 28-01-2026.",
       "goldLabels": {
         "noticeType": "ASMT_10_SCRUTINY",
         "issuingAuthority": "Deputy Commissioner, CGST Mumbai South",
-        "sectionsCited": [
-          "Section 61",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 99(1)"
-        ],
-        "formsCited": [
-          "ASMT-10",
-          "ASMT-11"
-        ],
+        "sectionsCited": ["Section 61", "Section 50"],
+        "rulesCited": ["Rule 99(1)"],
+        "formsCited": ["ASMT-10", "ASMT-11"],
         "taxPeriod": "April 2024 to March 2025",
         "taxDemand": 0,
         "interestDemand": 0,
@@ -926,24 +700,14 @@
       "isFictional": true,
       "split": "heldout",
       "templateFamily": "heldout-tpl-0",
-      "scenarioTags": [
-        "missing-amounts",
-        "hearing-before-reply"
-      ],
+      "scenarioTags": ["missing-amounts", "hearing-before-reply"],
       "rawText": "GOVERNMENT OF INDIA — GOODS AND SERVICES TAX\nJurisdiction: Superintendent of Central Tax, Bengaluru North\nDocument: FORM GST ASMT-10 under Rule 99(1)\nReference No: ASMT/29/2026/1018\nNotice Date: 2026-01-03\nRegistered Person: M/s Malabar Dummy Hardware (GSTIN: 29DUMMY4836R1Z2)\nFinancial Year / Tax Period: July 2024\n\nDetails of Discrepancy / Ground:\nScrutiny of returns under Section 61 read with Rule 99(1) revealed ITC mismatch between GSTR-2B and GSTR-3B. Turnover reported in GSTR-1 also differs from books. Please submit explanation in FORM GST ASMT-11.\n\nQuantified Liability:\nExact tax and interest liability shall be quantified upon verification of records.\n\nDirection to Taxpayer:\nPersonal Hearing Date: 2026-01-18\nReply on or before: 2026-01-29",
       "goldLabels": {
         "noticeType": "ASMT_10_SCRUTINY",
         "issuingAuthority": "Superintendent of Central Tax, Bengaluru North",
-        "sectionsCited": [
-          "Section 61"
-        ],
-        "rulesCited": [
-          "Rule 99(1)"
-        ],
-        "formsCited": [
-          "ASMT-10",
-          "ASMT-11"
-        ],
+        "sectionsCited": ["Section 61"],
+        "rulesCited": ["Rule 99(1)"],
+        "formsCited": ["ASMT-10", "ASMT-11"],
         "taxPeriod": "July 2024",
         "taxDemand": null,
         "interestDemand": null,
@@ -969,25 +733,14 @@
       "isFictional": true,
       "split": "heldout",
       "templateFamily": "heldout-tpl-1",
-      "scenarioTags": [
-        "missing-total",
-        "payment-before-reply"
-      ],
+      "scenarioTags": ["missing-total", "payment-before-reply"],
       "rawText": "=== PORTAL INTIMATION ===\nForm Type: FORM GST ASMT-10\nApplicable Rule: Rule 99(1)\nCase Reference: ASMT/24/2026/1019\nDate of Issue: 04 Jan 2026\nGSTIN: 24SIMUL4973R1Z3\nLegal Name: M/s Vindhya Proto Components\nTax Period: Q3 FY 2024-25\nAuthority: Proper Officer, State Tax, Ahmedabad\n\nNarrative:\nScrutiny of returns under Section 61 read with Rule 99(1) revealed ITC mismatch between GSTR-2B and GSTR-3B. Turnover reported in GSTR-1 also differs from books. Please submit explanation in FORM GST ASMT-11.\n\nBreakup of Dues:\nTax: ₹92,000\nInterest under Sec 50: ₹8,000\nPenalty: Rs 0\n\nTimeline:\nPayment due date: 14 Jan 2026\nReply deadline: 02 Feb 2026",
       "goldLabels": {
         "noticeType": "ASMT_10_SCRUTINY",
         "issuingAuthority": "Proper Officer, State Tax, Ahmedabad",
-        "sectionsCited": [
-          "Section 61",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 99(1)"
-        ],
-        "formsCited": [
-          "ASMT-10",
-          "ASMT-11"
-        ],
+        "sectionsCited": ["Section 61", "Section 50"],
+        "rulesCited": ["Rule 99(1)"],
+        "formsCited": ["ASMT-10", "ASMT-11"],
         "taxPeriod": "Q3 FY 2024-25",
         "taxDemand": 92000,
         "interestDemand": 8000,
@@ -1013,25 +766,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-0",
-      "scenarioTags": [
-        "incorrect-stated-total",
-        "receipt-with-service-date",
-        "incorrect-total"
-      ],
+      "scenarioTags": ["incorrect-stated-total", "receipt-with-service-date", "incorrect-total"],
       "rawText": "FORM GST DRC-01\n[See Rule 142(1)]\nReference No: DRC/19/2026/1020\nDate: 05/01/2026\nGSTIN: 19FICTN5110R1Z4\nLegal Name: M/s Gomti Simulated Exports\nIssuing Authority: Joint Commissioner, CGST Kolkata North\nTax Period: FY 2023-24\n\nSummary of Show Cause Notice under Section 73 of the CGST Act, 2017 for short payment of tax without any allegation of fraud or wilful suppression.\n\n| Component | Amount |\n|---|---|\n| Tax | Rs 1,10,000 |\n| Interest under Sec 50 | Rs 12,000 |\n| Penalty | Rs 5,000 |\n| Total Stated Demand | Rs 1,40,000 |\n\nDate of Service: 09/01/2026\nYou are requested to submit your reply within 30 days from the date of receipt of this notice.",
       "goldLabels": {
         "noticeType": "DRC_01_DEMAND_NON_FRAUD",
         "issuingAuthority": "Joint Commissioner, CGST Kolkata North",
-        "sectionsCited": [
-          "Section 73",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 142(1)"
-        ],
-        "formsCited": [
-          "DRC-01"
-        ],
+        "sectionsCited": ["Section 73", "Section 50"],
+        "rulesCited": ["Rule 142(1)"],
+        "formsCited": ["DRC-01"],
         "taxPeriod": "FY 2023-24",
         "taxDemand": 110000,
         "interestDemand": 12000,
@@ -1066,16 +808,9 @@
       "goldLabels": {
         "noticeType": "DRC_01_DEMAND_NON_FRAUD",
         "issuingAuthority": "Assistant Commissioner, CGST Chennai Outer",
-        "sectionsCited": [
-          "Section 73",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 142(1)"
-        ],
-        "formsCited": [
-          "DRC-01"
-        ],
+        "sectionsCited": ["Section 73", "Section 50"],
+        "rulesCited": ["Rule 142(1)"],
+        "formsCited": ["DRC-01"],
         "taxPeriod": "FY 2024-25",
         "taxDemand": 45123.5,
         "interestDemand": 3412.25,
@@ -1101,27 +836,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-2",
-      "scenarioTags": [
-        "below-threshold-499999",
-        "issue-based-period",
-        "extra-sections"
-      ],
+      "scenarioTags": ["below-threshold-499999", "issue-based-period", "extra-sections"],
       "rawText": "Notice Date: 2026-01-12\nDIN: DRC/09/2026/1022\nTaxpayer GSTIN: 09TESTU5384R1Z6\nTrade Name: M/s Cauvery Synthetic Packaging\nTax Period: April 2024 to March 2025\nForm: FORM GST DRC-01\n\nSummary of Show Cause Notice under Section 73 of the CGST Act, 2017 for short payment of tax without any allegation of fraud or wilful suppression.\n\nFinancial Summary:\nTax: ₹4,50,000\nInterest under Sec 50: ₹49,999\nPenalty: Rs 0\nTotal Stated Demand: ₹4,99,999\n\nYou are directed to respond within 15 days from the date of issue of this notice.\n\nIssued by: Deputy Commissioner, State Tax, Noida\nAlso refer Section 16(2)(aa) and Section 122 for statutory compliance.",
       "goldLabels": {
         "noticeType": "DRC_01_DEMAND_NON_FRAUD",
         "issuingAuthority": "Deputy Commissioner, State Tax, Noida",
-        "sectionsCited": [
-          "Section 73",
-          "Section 50",
-          "Section 16(2)(aa)",
-          "Section 122"
-        ],
-        "rulesCited": [
-          "Rule 142(1)"
-        ],
-        "formsCited": [
-          "DRC-01"
-        ],
+        "sectionsCited": ["Section 73", "Section 50", "Section 16(2)(aa)", "Section 122"],
+        "rulesCited": ["Rule 142(1)"],
+        "formsCited": ["DRC-01"],
         "taxPeriod": "April 2024 to March 2025",
         "taxDemand": 450000,
         "interestDemand": 49999,
@@ -1147,24 +869,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-3",
-      "scenarioTags": [
-        "at-threshold-500000",
-        "invalid-calendar-date"
-      ],
+      "scenarioTags": ["at-threshold-500000", "invalid-calendar-date"],
       "rawText": "FORM GST DRC-01   Rule 142(1)\nReference Number - DRC/08/2026/1023\nDate of Issue: 10 Jan 2026\nGSTIN: 08FAKEX5521R1Z7   Legal Name: M/s Konkan Mock Pharmaceuticals\nTax Period: July 2024\n\nSummary of Show Cause Notice under Section 73 of the CGST Act, 2017 for short payment of tax without any allegation of fraud or wilful suppression.\n\n| Component | Amount |\n|---|---|\n| Tax | Rs 4,60,000 |\n| Interest under Sec 50 | Rs 40,000 |\n| Penalty | Rs 0 |\n| Total Stated Demand | Rs 5,00,000 |\n\nReply Deadline: 31/02/2026",
       "goldLabels": {
         "noticeType": "DRC_01_DEMAND_NON_FRAUD",
         "issuingAuthority": "Superintendent, CGST Range-IV, Jaipur",
-        "sectionsCited": [
-          "Section 73",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 142(1)"
-        ],
-        "formsCited": [
-          "DRC-01"
-        ],
+        "sectionsCited": ["Section 73", "Section 50"],
+        "rulesCited": ["Rule 142(1)"],
+        "formsCited": ["DRC-01"],
         "taxPeriod": "July 2024",
         "taxDemand": 460000,
         "interestDemand": 40000,
@@ -1180,9 +892,7 @@
           "Tax payment challans (DRC-03)"
         ],
         "shouldEscalateToCA": true,
-        "escalationReasons": [
-          "Demand meets or exceeds ₹5,00,000 threshold"
-        ]
+        "escalationReasons": ["Demand meets or exceeds ₹5,00,000 threshold"]
       }
     },
     {
@@ -1192,24 +902,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-4",
-      "scenarioTags": [
-        "above-threshold-500001",
-        "leap-year-derived"
-      ],
+      "scenarioTags": ["above-threshold-500001", "leap-year-derived"],
       "rawText": "FORM GST DRC-01 [Rule 142(1)]\nनोटिस / NOTICE\nReference No: DRC/07/2026/1024\nDate: 15/02/2024\nGSTIN: 07MOCKY5658R1Z8\nLegal Name: M/s Zenith Synthetic Polymers\nTax Period: Q3 FY 2024-25\n\nSummary of Show Cause Notice under Section 73 of the CGST Act, 2017 for short payment of tax without any allegation of fraud or wilful suppression.\n\nTax: Rs 4,60,001\nInterest under Sec 50: Rs 40,000\nPenalty: Rs 0\nTotal Stated Demand: Rs 5,00,001\n\nYou are required to submit your response within 30 days from the date of issue of this notice.",
       "goldLabels": {
         "noticeType": "DRC_01_DEMAND_NON_FRAUD",
         "issuingAuthority": "Assistant Commissioner, CGST Delhi East",
-        "sectionsCited": [
-          "Section 73",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 142(1)"
-        ],
-        "formsCited": [
-          "DRC-01"
-        ],
+        "sectionsCited": ["Section 73", "Section 50"],
+        "rulesCited": ["Rule 142(1)"],
+        "formsCited": ["DRC-01"],
         "taxPeriod": "Q3 FY 2024-25",
         "taxDemand": 460001,
         "interestDemand": 40000,
@@ -1225,9 +925,7 @@
           "Tax payment challans (DRC-03)"
         ],
         "shouldEscalateToCA": true,
-        "escalationReasons": [
-          "Demand meets or exceeds ₹5,00,000 threshold"
-        ]
+        "escalationReasons": ["Demand meets or exceeds ₹5,00,000 threshold"]
       }
     },
     {
@@ -1237,24 +935,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-0",
-      "scenarioTags": [
-        "high-value-indian-format",
-        "year-end-boundary"
-      ],
+      "scenarioTags": ["high-value-indian-format", "year-end-boundary"],
       "rawText": "FORM GST DRC-01\n[See Rule 142(1)]\nReference No: DRC/27/2026/1025\nDate: 20-12-2025\nGSTIN: 27SYNTH5795R1Z9\nLegal Name: M/s Kaveri Mock Logistics\nIssuing Authority: Deputy Commissioner, CGST Mumbai South\nTax Period: FY 2023-24\n\nSummary of Show Cause Notice under Section 73 of the CGST Act, 2017 for short payment of tax without any allegation of fraud or wilful suppression.\n\nTax: ₹12,34,567\nInterest under Sec 50: ₹2,15,000\nPenalty: ₹1,23,456\nTotal Stated Demand: ₹15,73,023\n\nFurnish explanation within 30 days from the date of issue of this notice.",
       "goldLabels": {
         "noticeType": "DRC_01_DEMAND_NON_FRAUD",
         "issuingAuthority": "Deputy Commissioner, CGST Mumbai South",
-        "sectionsCited": [
-          "Section 73",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 142(1)"
-        ],
-        "formsCited": [
-          "DRC-01"
-        ],
+        "sectionsCited": ["Section 73", "Section 50"],
+        "rulesCited": ["Rule 142(1)"],
+        "formsCited": ["DRC-01"],
         "taxPeriod": "FY 2023-24",
         "taxDemand": 1234567,
         "interestDemand": 215000,
@@ -1270,9 +958,7 @@
           "Tax payment challans (DRC-03)"
         ],
         "shouldEscalateToCA": true,
-        "escalationReasons": [
-          "Demand meets or exceeds ₹5,00,000 threshold"
-        ]
+        "escalationReasons": ["Demand meets or exceeds ₹5,00,000 threshold"]
       }
     },
     {
@@ -1282,23 +968,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-1",
-      "scenarioTags": [
-        "tax-only",
-        "conflicting-relative-periods"
-      ],
+      "scenarioTags": ["tax-only", "conflicting-relative-periods"],
       "rawText": "OFFICE OF THE SUPERINTENDENT OF CENTRAL TAX, BENGALURU NORTH\nFORM GST DRC-01 (Rule 142(1))\nRef. DRC/29/2026/1026 | Dated 2026-01-06\nTo,\nM/s Aravalli Pretend Textiles\nGSTIN 29DUMMY5932R1Z1\nPeriod: FY 2024-25\n\nSubject: Statutory Notice\nSummary of Show Cause Notice under Section 73 of the CGST Act, 2017 for short payment of tax without any allegation of fraud or wilful suppression.\n\nDemand Particulars:\n| Component | Amount |\n|---|---|\n| Tax | Rs 84,000 |\n| Total Stated Demand | Rs 84,000 |\n\nCompliance:\nSubmit preliminary reply within 15 days from date of issue. Also furnish final submission within 30 days from date of issue.",
       "goldLabels": {
         "noticeType": "DRC_01_DEMAND_NON_FRAUD",
         "issuingAuthority": "Superintendent of Central Tax, Bengaluru North",
-        "sectionsCited": [
-          "Section 73"
-        ],
-        "rulesCited": [
-          "Rule 142(1)"
-        ],
-        "formsCited": [
-          "DRC-01"
-        ],
+        "sectionsCited": ["Section 73"],
+        "rulesCited": ["Rule 142(1)"],
+        "formsCited": ["DRC-01"],
         "taxPeriod": "FY 2024-25",
         "taxDemand": 84000,
         "interestDemand": null,
@@ -1324,24 +1001,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-2",
-      "scenarioTags": [
-        "tax-and-interest",
-        "multipage-dates"
-      ],
+      "scenarioTags": ["tax-and-interest", "multipage-dates"],
       "rawText": "Notice Date: 11 Jan 2026\nDIN: DRC/24/2026/1027\nTaxpayer GSTIN: 24SIMUL6069R1Z2\nTrade Name: M/s Hooghly Fictional Engineering\nTax Period: April 2024 to March 2025\nForm: FORM GST DRC-01\n\nSummary of Show Cause Notice under Section 73 of the CGST Act, 2017 for short payment of tax without any allegation of fraud or wilful suppression.\n\nFinancial Summary:\nTax: Rs 1,25,000\nInterest under Sec 50: Rs 18,500\nTotal Stated Demand: Rs 1,43,500\n\n--- Page 1 ---\nNotice issued for verification.\n--- Page 2 ---\nReply Deadline: 11 Feb 2026\n\nIssued by: Proper Officer, State Tax, Ahmedabad",
       "goldLabels": {
         "noticeType": "DRC_01_DEMAND_NON_FRAUD",
         "issuingAuthority": "Proper Officer, State Tax, Ahmedabad",
-        "sectionsCited": [
-          "Section 73",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 142(1)"
-        ],
-        "formsCited": [
-          "DRC-01"
-        ],
+        "sectionsCited": ["Section 73", "Section 50"],
+        "rulesCited": ["Rule 142(1)"],
+        "formsCited": ["DRC-01"],
         "taxPeriod": "April 2024 to March 2025",
         "taxDemand": 125000,
         "interestDemand": 18500,
@@ -1376,16 +1043,9 @@
       "goldLabels": {
         "noticeType": "DRC_01_DEMAND_NON_FRAUD",
         "issuingAuthority": "Joint Commissioner, CGST Kolkata North",
-        "sectionsCited": [
-          "Section 73",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 142(1)"
-        ],
-        "formsCited": [
-          "DRC-01"
-        ],
+        "sectionsCited": ["Section 73", "Section 50"],
+        "rulesCited": ["Rule 142(1)"],
+        "formsCited": ["DRC-01"],
         "taxPeriod": "July 2024",
         "taxDemand": 240000,
         "interestDemand": 36000,
@@ -1411,24 +1071,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-4",
-      "scenarioTags": [
-        "with-other-charges",
-        "repeated-identical-deadline"
-      ],
+      "scenarioTags": ["with-other-charges", "repeated-identical-deadline"],
       "rawText": "FORM GST DRC-01 [Rule 142(1)]\nनोटिस / NOTICE\nReference No: DRC/33/2026/1029\nDate: 10-01-2026\nGSTIN: 33PROTO6343R1Z4\nLegal Name: M/s Narmada Test Distributors\nTax Period: Q3 FY 2024-25\n\nSummary of Show Cause Notice under Section 73 of the CGST Act, 2017 for short payment of tax without any allegation of fraud or wilful suppression.\n\n| Component | Amount |\n|---|---|\n| Tax | Rs 50,000 |\n| Interest under Sec 50 | Rs 4,500 |\n| Penalty | Rs 5,000 |\n| Late Fee | Rs 2,000 |\n| Total Stated Demand | Rs 61,500 |\n\nReply on or before: 10-02-2026\nNote: Please furnish your reply by 10-02-2026 without fail.",
       "goldLabels": {
         "noticeType": "DRC_01_DEMAND_NON_FRAUD",
         "issuingAuthority": "Assistant Commissioner, CGST Chennai Outer",
-        "sectionsCited": [
-          "Section 73",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 142(1)"
-        ],
-        "formsCited": [
-          "DRC-01"
-        ],
+        "sectionsCited": ["Section 73", "Section 50"],
+        "rulesCited": ["Rule 142(1)"],
+        "formsCited": ["DRC-01"],
         "taxPeriod": "Q3 FY 2024-25",
         "taxDemand": 50000,
         "interestDemand": 4500,
@@ -1454,24 +1104,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-0",
-      "scenarioTags": [
-        "explicit-zero",
-        "conflicting-reply-deadlines"
-      ],
+      "scenarioTags": ["explicit-zero", "conflicting-reply-deadlines"],
       "rawText": "FORM GST DRC-01\n[See Rule 142(1)]\nReference No: DRC/09/2026/1030\nDate: 2026-01-08\nGSTIN: 09TESTU6480R1Z5\nLegal Name: M/s Malabar Dummy Hardware\nIssuing Authority: Deputy Commissioner, State Tax, Noida\nTax Period: FY 2023-24\n\nSummary of Show Cause Notice under Section 73 of the CGST Act, 2017 for short payment of tax without any allegation of fraud or wilful suppression.\n\nTax: Nil\nInterest under Sec 50: Rs 0\nPenalty: Rs 0\nTotal Stated Demand: Rs 0\n\nReply on or before: 2026-01-25\nFurther, reply deadline: 2026-02-05",
       "goldLabels": {
         "noticeType": "DRC_01_DEMAND_NON_FRAUD",
         "issuingAuthority": "Deputy Commissioner, State Tax, Noida",
-        "sectionsCited": [
-          "Section 73",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 142(1)"
-        ],
-        "formsCited": [
-          "DRC-01"
-        ],
+        "sectionsCited": ["Section 73", "Section 50"],
+        "rulesCited": ["Rule 142(1)"],
+        "formsCited": ["DRC-01"],
         "taxPeriod": "FY 2023-24",
         "taxDemand": 0,
         "interestDemand": 0,
@@ -1497,23 +1137,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-1",
-      "scenarioTags": [
-        "missing-amounts",
-        "extended-deadline"
-      ],
+      "scenarioTags": ["missing-amounts", "extended-deadline"],
       "rawText": "OFFICE OF THE SUPERINTENDENT, CGST RANGE-IV, JAIPUR\nFORM GST DRC-01 (Rule 142(1))\nRef. DRC/08/2026/1031 | Dated 02 Jan 2026\nTo,\nM/s Vindhya Proto Components\nGSTIN 08FAKEX6617R1Z6\nPeriod: FY 2024-25\n\nSubject: Statutory Notice\nSummary of Show Cause Notice under Section 73 of the CGST Act, 2017 for short payment of tax without any allegation of fraud or wilful suppression.\n\nDemand Particulars:\nExact tax and interest liability shall be quantified upon verification of records.\n\nCompliance:\nThe previous reply deadline of 15 Jan 2026 is extended to 28 Jan 2026.",
       "goldLabels": {
         "noticeType": "DRC_01_DEMAND_NON_FRAUD",
         "issuingAuthority": "Superintendent, CGST Range-IV, Jaipur",
-        "sectionsCited": [
-          "Section 73"
-        ],
-        "rulesCited": [
-          "Rule 142(1)"
-        ],
-        "formsCited": [
-          "DRC-01"
-        ],
+        "sectionsCited": ["Section 73"],
+        "rulesCited": ["Rule 142(1)"],
+        "formsCited": ["DRC-01"],
         "taxPeriod": "FY 2024-25",
         "taxDemand": null,
         "interestDemand": null,
@@ -1539,24 +1170,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-2",
-      "scenarioTags": [
-        "missing-total",
-        "hearing-before-reply"
-      ],
+      "scenarioTags": ["missing-total", "hearing-before-reply"],
       "rawText": "Notice Date: 03/01/2026\nDIN: DRC/07/2026/1032\nTaxpayer GSTIN: 07MOCKY6754R1Z7\nTrade Name: M/s Gomti Simulated Exports\nTax Period: April 2024 to March 2025\nForm: FORM GST DRC-01\n\nSummary of Show Cause Notice under Section 73 of the CGST Act, 2017 for short payment of tax without any allegation of fraud or wilful suppression.\n\nFinancial Summary:\n| Component | Amount |\n|---|---|\n| Tax | Rs 92,000 |\n| Interest under Sec 50 | Rs 8,000 |\n| Penalty | Rs 0 |\n\nPersonal Hearing Date: 18/01/2026\nReply on or before: 29/01/2026\n\nIssued by: Assistant Commissioner, CGST Delhi East",
       "goldLabels": {
         "noticeType": "DRC_01_DEMAND_NON_FRAUD",
         "issuingAuthority": "Assistant Commissioner, CGST Delhi East",
-        "sectionsCited": [
-          "Section 73",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 142(1)"
-        ],
-        "formsCited": [
-          "DRC-01"
-        ],
+        "sectionsCited": ["Section 73", "Section 50"],
+        "rulesCited": ["Rule 142(1)"],
+        "formsCited": ["DRC-01"],
         "taxPeriod": "April 2024 to March 2025",
         "taxDemand": 92000,
         "interestDemand": 8000,
@@ -1592,18 +1213,9 @@
       "goldLabels": {
         "noticeType": "DRC_01_DEMAND_NON_FRAUD",
         "issuingAuthority": "Deputy Commissioner, CGST Mumbai South",
-        "sectionsCited": [
-          "Section 73",
-          "Section 50",
-          "Section 16(2)(aa)",
-          "Section 122"
-        ],
-        "rulesCited": [
-          "Rule 142(1)"
-        ],
-        "formsCited": [
-          "DRC-01"
-        ],
+        "sectionsCited": ["Section 73", "Section 50", "Section 16(2)(aa)", "Section 122"],
+        "rulesCited": ["Rule 142(1)"],
+        "formsCited": ["DRC-01"],
         "taxPeriod": "July 2024",
         "taxDemand": 110000,
         "interestDemand": 12000,
@@ -1629,24 +1241,14 @@
       "isFictional": true,
       "split": "heldout",
       "templateFamily": "heldout-tpl-1",
-      "scenarioTags": [
-        "paise-decimal",
-        "receipt-with-service-date"
-      ],
+      "scenarioTags": ["paise-decimal", "receipt-with-service-date"],
       "rawText": "=== PORTAL INTIMATION ===\nForm Type: FORM GST DRC-01\nApplicable Rule: Rule 142(1)\nCase Reference: DRC/29/2026/1034\nDate of Issue: 2026-01-05\nGSTIN: 29DUMMY7028R1Z9\nLegal Name: M/s Cauvery Synthetic Packaging\nTax Period: Q3 FY 2024-25\nAuthority: Superintendent of Central Tax, Bengaluru North\n\nNarrative:\nSummary of Show Cause Notice under Section 73 of the CGST Act, 2017 for short payment of tax without any allegation of fraud or wilful suppression.\n\nBreakup of Dues:\nTax: ₹45,123.5\nInterest under Sec 50: ₹3,412.25\nPenalty: Rs 0\nTotal Stated Demand: ₹48,535.75\n\nTimeline:\nDate of Service: 2026-01-09\nYou are requested to submit your reply within 30 days from the date of receipt of this notice.",
       "goldLabels": {
         "noticeType": "DRC_01_DEMAND_NON_FRAUD",
         "issuingAuthority": "Superintendent of Central Tax, Bengaluru North",
-        "sectionsCited": [
-          "Section 73",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 142(1)"
-        ],
-        "formsCited": [
-          "DRC-01"
-        ],
+        "sectionsCited": ["Section 73", "Section 50"],
+        "rulesCited": ["Rule 142(1)"],
+        "formsCited": ["DRC-01"],
         "taxPeriod": "Q3 FY 2024-25",
         "taxDemand": 45123.5,
         "interestDemand": 3412.25,
@@ -1681,16 +1283,9 @@
       "goldLabels": {
         "noticeType": "DRC_01_DEMAND_NON_FRAUD",
         "issuingAuthority": "Proper Officer, State Tax, Ahmedabad",
-        "sectionsCited": [
-          "Section 73",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 142(1)"
-        ],
-        "formsCited": [
-          "DRC-01"
-        ],
+        "sectionsCited": ["Section 73", "Section 50"],
+        "rulesCited": ["Rule 142(1)"],
+        "formsCited": ["DRC-01"],
         "taxPeriod": "FY 2023-24",
         "taxDemand": 450000,
         "interestDemand": 49999,
@@ -1716,24 +1311,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-1",
-      "scenarioTags": [
-        "at-threshold-500000",
-        "issue-based-period"
-      ],
+      "scenarioTags": ["at-threshold-500000", "issue-based-period"],
       "rawText": "OFFICE OF THE JOINT COMMISSIONER, CGST KOLKATA NORTH\nFORM GST DRC-01 (Rule 142(1))\nRef. DRC/19/2026/1036 | Dated 12/01/2026\nTo,\nM/s Zenith Synthetic Polymers\nGSTIN 19FICTN7302R1Z2\nPeriod: FY 2024-25\n\nSubject: Statutory Notice\nShow Cause Notice under Section 74 of the CGST Act, 2017 alleging wilful misstatement and suppression of facts with intent to evade tax.\n\nDemand Particulars:\nTax: Rs 4,60,000\nInterest under Sec 50: Rs 40,000\nPenalty: Rs 0\nTotal Stated Demand: Rs 5,00,000\n\nCompliance:\nYou are directed to respond within 15 days from the date of issue of this notice.",
       "goldLabels": {
         "noticeType": "DRC_01_DEMAND_FRAUD",
         "issuingAuthority": "Joint Commissioner, CGST Kolkata North",
-        "sectionsCited": [
-          "Section 74",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 142(1)"
-        ],
-        "formsCited": [
-          "DRC-01"
-        ],
+        "sectionsCited": ["Section 74", "Section 50"],
+        "rulesCited": ["Rule 142(1)"],
+        "formsCited": ["DRC-01"],
         "taxPeriod": "FY 2024-25",
         "taxDemand": 460000,
         "interestDemand": 40000,
@@ -1762,24 +1347,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-2",
-      "scenarioTags": [
-        "above-threshold-500001",
-        "invalid-calendar-date"
-      ],
+      "scenarioTags": ["above-threshold-500001", "invalid-calendar-date"],
       "rawText": "Notice Date: 10-01-2026\nDIN: DRC/33/2026/1037\nTaxpayer GSTIN: 33PROTO7439R1Z3\nTrade Name: M/s Kaveri Mock Logistics\nTax Period: April 2024 to March 2025\nForm: FORM GST DRC-01\n\nShow Cause Notice under Section 74 of the CGST Act, 2017 alleging wilful misstatement and suppression of facts with intent to evade tax.\n\nFinancial Summary:\nTax: ₹4,60,001\nInterest under Sec 50: ₹40,000\nPenalty: Rs 0\nTotal Stated Demand: ₹5,00,001\n\nReply Deadline: 31/02/2026\n\nIssued by: Assistant Commissioner, CGST Chennai Outer",
       "goldLabels": {
         "noticeType": "DRC_01_DEMAND_FRAUD",
         "issuingAuthority": "Assistant Commissioner, CGST Chennai Outer",
-        "sectionsCited": [
-          "Section 74",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 142(1)"
-        ],
-        "formsCited": [
-          "DRC-01"
-        ],
+        "sectionsCited": ["Section 74", "Section 50"],
+        "rulesCited": ["Rule 142(1)"],
+        "formsCited": ["DRC-01"],
         "taxPeriod": "April 2024 to March 2025",
         "taxDemand": 460001,
         "interestDemand": 40000,
@@ -1808,24 +1383,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-3",
-      "scenarioTags": [
-        "high-value-indian-format",
-        "leap-year-derived"
-      ],
+      "scenarioTags": ["high-value-indian-format", "leap-year-derived"],
       "rawText": "FORM GST DRC-01   Rule 142(1)\nReference Number - DRC/09/2026/1038\nDate of Issue: 2024-02-15\nGSTIN: 09TESTU7576R1Z4   Legal Name: M/s Aravalli Pretend Textiles\nTax Period: July 2024\n\nShow Cause Notice under Section 74 of the CGST Act, 2017 alleging wilful misstatement and suppression of facts with intent to evade tax.\n\n| Component | Amount |\n|---|---|\n| Tax | Rs 12,34,567 |\n| Interest under Sec 50 | Rs 2,15,000 |\n| Penalty | Rs 1,23,456 |\n| Total Stated Demand | Rs 15,73,023 |\n\nYou are required to submit your response within 30 days from the date of issue of this notice.",
       "goldLabels": {
         "noticeType": "DRC_01_DEMAND_FRAUD",
         "issuingAuthority": "Deputy Commissioner, State Tax, Noida",
-        "sectionsCited": [
-          "Section 74",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 142(1)"
-        ],
-        "formsCited": [
-          "DRC-01"
-        ],
+        "sectionsCited": ["Section 74", "Section 50"],
+        "rulesCited": ["Rule 142(1)"],
+        "formsCited": ["DRC-01"],
         "taxPeriod": "July 2024",
         "taxDemand": 1234567,
         "interestDemand": 215000,
@@ -1854,23 +1419,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-4",
-      "scenarioTags": [
-        "tax-only",
-        "year-end-boundary"
-      ],
+      "scenarioTags": ["tax-only", "year-end-boundary"],
       "rawText": "FORM GST DRC-01 [Rule 142(1)]\nनोटिस / NOTICE\nReference No: DRC/08/2026/1039\nDate: 20 Dec 2025\nGSTIN: 08FAKEX7713R1Z5\nLegal Name: M/s Hooghly Fictional Engineering\nTax Period: Q3 FY 2024-25\n\nShow Cause Notice under Section 74 of the CGST Act, 2017 alleging wilful misstatement and suppression of facts with intent to evade tax.\n\nTax: Rs 84,000\nTotal Stated Demand: Rs 84,000\n\nFurnish explanation within 30 days from the date of issue of this notice.",
       "goldLabels": {
         "noticeType": "DRC_01_DEMAND_FRAUD",
         "issuingAuthority": "Superintendent, CGST Range-IV, Jaipur",
-        "sectionsCited": [
-          "Section 74"
-        ],
-        "rulesCited": [
-          "Rule 142(1)"
-        ],
-        "formsCited": [
-          "DRC-01"
-        ],
+        "sectionsCited": ["Section 74"],
+        "rulesCited": ["Rule 142(1)"],
+        "formsCited": ["DRC-01"],
         "taxPeriod": "Q3 FY 2024-25",
         "taxDemand": 84000,
         "interestDemand": null,
@@ -1886,9 +1442,7 @@
           "E-way bills and transport lorry receipts"
         ],
         "shouldEscalateToCA": true,
-        "escalationReasons": [
-          "Section 74 fraud or wilful misstatement allegation"
-        ]
+        "escalationReasons": ["Section 74 fraud or wilful misstatement allegation"]
       }
     },
     {
@@ -1898,24 +1452,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-0",
-      "scenarioTags": [
-        "tax-and-interest",
-        "conflicting-relative-periods"
-      ],
+      "scenarioTags": ["tax-and-interest", "conflicting-relative-periods"],
       "rawText": "FORM GST DRC-01\n[See Rule 142(1)]\nReference No: DRC/07/2026/1040\nDate: 06/01/2026\nGSTIN: 07MOCKY7850R1Z6\nLegal Name: M/s Deccan Sample Enterprises\nIssuing Authority: Assistant Commissioner, CGST Delhi East\nTax Period: FY 2023-24\n\nShow Cause Notice under Section 74 of the CGST Act, 2017 alleging wilful misstatement and suppression of facts with intent to evade tax.\n\nTax: ₹1,25,000\nInterest under Sec 50: ₹18,500\nTotal Stated Demand: ₹1,43,500\n\nSubmit preliminary reply within 15 days from date of issue. Also furnish final submission within 30 days from date of issue.",
       "goldLabels": {
         "noticeType": "DRC_01_DEMAND_FRAUD",
         "issuingAuthority": "Assistant Commissioner, CGST Delhi East",
-        "sectionsCited": [
-          "Section 74",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 142(1)"
-        ],
-        "formsCited": [
-          "DRC-01"
-        ],
+        "sectionsCited": ["Section 74", "Section 50"],
+        "rulesCited": ["Rule 142(1)"],
+        "formsCited": ["DRC-01"],
         "taxPeriod": "FY 2023-24",
         "taxDemand": 125000,
         "interestDemand": 18500,
@@ -1931,9 +1475,7 @@
           "E-way bills and transport lorry receipts"
         ],
         "shouldEscalateToCA": true,
-        "escalationReasons": [
-          "Section 74 fraud or wilful misstatement allegation"
-        ]
+        "escalationReasons": ["Section 74 fraud or wilful misstatement allegation"]
       }
     },
     {
@@ -1943,24 +1485,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-1",
-      "scenarioTags": [
-        "tax-interest-penalty",
-        "multipage-dates"
-      ],
+      "scenarioTags": ["tax-interest-penalty", "multipage-dates"],
       "rawText": "OFFICE OF THE DEPUTY COMMISSIONER, CGST MUMBAI SOUTH\nFORM GST DRC-01 (Rule 142(1))\nRef. DRC/27/2026/1041 | Dated 11-01-2026\nTo,\nM/s Narmada Test Distributors\nGSTIN 27SYNTH7987R1Z7\nPeriod: FY 2024-25\n\nSubject: Statutory Notice\nShow Cause Notice under Section 74 of the CGST Act, 2017 alleging wilful misstatement and suppression of facts with intent to evade tax.\n\nDemand Particulars:\n| Component | Amount |\n|---|---|\n| Tax | Rs 2,40,000 |\n| Interest under Sec 50 | Rs 36,000 |\n| Penalty | Rs 24,000 |\n| Total Stated Demand | Rs 3,00,000 |\n\nCompliance:\n--- Page 1 ---\nNotice issued for verification.\n--- Page 2 ---\nReply Deadline: 11-02-2026",
       "goldLabels": {
         "noticeType": "DRC_01_DEMAND_FRAUD",
         "issuingAuthority": "Deputy Commissioner, CGST Mumbai South",
-        "sectionsCited": [
-          "Section 74",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 142(1)"
-        ],
-        "formsCited": [
-          "DRC-01"
-        ],
+        "sectionsCited": ["Section 74", "Section 50"],
+        "rulesCited": ["Rule 142(1)"],
+        "formsCited": ["DRC-01"],
         "taxPeriod": "FY 2024-25",
         "taxDemand": 240000,
         "interestDemand": 36000,
@@ -1976,9 +1508,7 @@
           "E-way bills and transport lorry receipts"
         ],
         "shouldEscalateToCA": true,
-        "escalationReasons": [
-          "Section 74 fraud or wilful misstatement allegation"
-        ]
+        "escalationReasons": ["Section 74 fraud or wilful misstatement allegation"]
       }
     },
     {
@@ -1997,16 +1527,9 @@
       "goldLabels": {
         "noticeType": "DRC_01_DEMAND_FRAUD",
         "issuingAuthority": "Superintendent of Central Tax, Bengaluru North",
-        "sectionsCited": [
-          "Section 74",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 142(1)"
-        ],
-        "formsCited": [
-          "DRC-01"
-        ],
+        "sectionsCited": ["Section 74", "Section 50"],
+        "rulesCited": ["Rule 142(1)"],
+        "formsCited": ["DRC-01"],
         "taxPeriod": "April 2024 to March 2025",
         "taxDemand": 50000,
         "interestDemand": 4500,
@@ -2022,9 +1545,7 @@
           "E-way bills and transport lorry receipts"
         ],
         "shouldEscalateToCA": true,
-        "escalationReasons": [
-          "Section 74 fraud or wilful misstatement allegation"
-        ]
+        "escalationReasons": ["Section 74 fraud or wilful misstatement allegation"]
       }
     },
     {
@@ -2034,24 +1555,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-3",
-      "scenarioTags": [
-        "explicit-zero",
-        "repeated-identical-deadline"
-      ],
+      "scenarioTags": ["explicit-zero", "repeated-identical-deadline"],
       "rawText": "FORM GST DRC-01   Rule 142(1)\nReference Number - DRC/24/2026/1043\nDate of Issue: 10 Jan 2026\nGSTIN: 24SIMUL8261R1Z9   Legal Name: M/s Vindhya Proto Components\nTax Period: July 2024\n\nShow Cause Notice under Section 74 of the CGST Act, 2017 alleging wilful misstatement and suppression of facts with intent to evade tax.\n\nTax: Nil\nInterest under Sec 50: Rs 0\nPenalty: Rs 0\nTotal Stated Demand: Rs 0\n\nReply on or before: 10 Feb 2026\nNote: Please furnish your reply by 10-02-2026 without fail.",
       "goldLabels": {
         "noticeType": "DRC_01_DEMAND_FRAUD",
         "issuingAuthority": "Proper Officer, State Tax, Ahmedabad",
-        "sectionsCited": [
-          "Section 74",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 142(1)"
-        ],
-        "formsCited": [
-          "DRC-01"
-        ],
+        "sectionsCited": ["Section 74", "Section 50"],
+        "rulesCited": ["Rule 142(1)"],
+        "formsCited": ["DRC-01"],
         "taxPeriod": "July 2024",
         "taxDemand": 0,
         "interestDemand": 0,
@@ -2067,9 +1578,7 @@
           "E-way bills and transport lorry receipts"
         ],
         "shouldEscalateToCA": true,
-        "escalationReasons": [
-          "Section 74 fraud or wilful misstatement allegation"
-        ]
+        "escalationReasons": ["Section 74 fraud or wilful misstatement allegation"]
       }
     },
     {
@@ -2079,26 +1588,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-4",
-      "scenarioTags": [
-        "missing-amounts",
-        "conflicting-reply-deadlines",
-        "extra-sections"
-      ],
+      "scenarioTags": ["missing-amounts", "conflicting-reply-deadlines", "extra-sections"],
       "rawText": "FORM GST DRC-01 [Rule 142(1)]\nनोटिस / NOTICE\nReference No: DRC/19/2026/1044\nDate: 08/01/2026\nGSTIN: 19FICTN8398R1Z1\nLegal Name: M/s Gomti Simulated Exports\nTax Period: Q3 FY 2024-25\n\nShow Cause Notice under Section 74 of the CGST Act, 2017 alleging wilful misstatement and suppression of facts with intent to evade tax.\n\nExact tax and interest liability shall be quantified upon verification of records.\n\nReply on or before: 25/01/2026\nFurther, reply deadline: 05/02/2026\nAlso refer Section 16(2)(aa) and Section 122 for statutory compliance.",
       "goldLabels": {
         "noticeType": "DRC_01_DEMAND_FRAUD",
         "issuingAuthority": "Joint Commissioner, CGST Kolkata North",
-        "sectionsCited": [
-          "Section 74",
-          "Section 16(2)(aa)",
-          "Section 122"
-        ],
-        "rulesCited": [
-          "Rule 142(1)"
-        ],
-        "formsCited": [
-          "DRC-01"
-        ],
+        "sectionsCited": ["Section 74", "Section 16(2)(aa)", "Section 122"],
+        "rulesCited": ["Rule 142(1)"],
+        "formsCited": ["DRC-01"],
         "taxPeriod": "Q3 FY 2024-25",
         "taxDemand": null,
         "interestDemand": null,
@@ -2114,9 +1611,7 @@
           "E-way bills and transport lorry receipts"
         ],
         "shouldEscalateToCA": true,
-        "escalationReasons": [
-          "Section 74 fraud or wilful misstatement allegation"
-        ]
+        "escalationReasons": ["Section 74 fraud or wilful misstatement allegation"]
       }
     },
     {
@@ -2126,24 +1621,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-0",
-      "scenarioTags": [
-        "missing-total",
-        "extended-deadline"
-      ],
+      "scenarioTags": ["missing-total", "extended-deadline"],
       "rawText": "FORM GST DRC-01\n[See Rule 142(1)]\nReference No: DRC/33/2026/1045\nDate: 02-01-2026\nGSTIN: 33PROTO8535R1Z2\nLegal Name: M/s Satpura Placeholder Foods\nIssuing Authority: Assistant Commissioner, CGST Chennai Outer\nTax Period: FY 2023-24\n\nShow Cause Notice under Section 74 of the CGST Act, 2017 alleging wilful misstatement and suppression of facts with intent to evade tax.\n\nTax: Rs 92,000\nInterest under Sec 50: Rs 8,000\nPenalty: Rs 0\n\nThe previous reply deadline of 15-01-2026 is extended to 28-01-2026.",
       "goldLabels": {
         "noticeType": "DRC_01_DEMAND_FRAUD",
         "issuingAuthority": "Assistant Commissioner, CGST Chennai Outer",
-        "sectionsCited": [
-          "Section 74",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 142(1)"
-        ],
-        "formsCited": [
-          "DRC-01"
-        ],
+        "sectionsCited": ["Section 74", "Section 50"],
+        "rulesCited": ["Rule 142(1)"],
+        "formsCited": ["DRC-01"],
         "taxPeriod": "FY 2023-24",
         "taxDemand": 92000,
         "interestDemand": 8000,
@@ -2159,9 +1644,7 @@
           "E-way bills and transport lorry receipts"
         ],
         "shouldEscalateToCA": true,
-        "escalationReasons": [
-          "Section 74 fraud or wilful misstatement allegation"
-        ]
+        "escalationReasons": ["Section 74 fraud or wilful misstatement allegation"]
       }
     },
     {
@@ -2171,25 +1654,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-1",
-      "scenarioTags": [
-        "incorrect-stated-total",
-        "hearing-before-reply",
-        "incorrect-total"
-      ],
+      "scenarioTags": ["incorrect-stated-total", "hearing-before-reply", "incorrect-total"],
       "rawText": "OFFICE OF THE DEPUTY COMMISSIONER, STATE TAX, NOIDA\nFORM GST DRC-01 (Rule 142(1))\nRef. DRC/09/2026/1046 | Dated 2026-01-03\nTo,\nM/s Cauvery Synthetic Packaging\nGSTIN 09TESTU8672R1Z3\nPeriod: FY 2024-25\n\nSubject: Statutory Notice\nShow Cause Notice under Section 74 of the CGST Act, 2017 alleging wilful misstatement and suppression of facts with intent to evade tax.\n\nDemand Particulars:\nTax: ₹1,10,000\nInterest under Sec 50: ₹12,000\nPenalty: ₹5,000\nTotal Stated Demand: ₹1,40,000\n\nCompliance:\nPersonal Hearing Date: 2026-01-18\nReply on or before: 2026-01-29",
       "goldLabels": {
         "noticeType": "DRC_01_DEMAND_FRAUD",
         "issuingAuthority": "Deputy Commissioner, State Tax, Noida",
-        "sectionsCited": [
-          "Section 74",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 142(1)"
-        ],
-        "formsCited": [
-          "DRC-01"
-        ],
+        "sectionsCited": ["Section 74", "Section 50"],
+        "rulesCited": ["Rule 142(1)"],
+        "formsCited": ["DRC-01"],
         "taxPeriod": "FY 2024-25",
         "taxDemand": 110000,
         "interestDemand": 12000,
@@ -2205,9 +1677,7 @@
           "E-way bills and transport lorry receipts"
         ],
         "shouldEscalateToCA": true,
-        "escalationReasons": [
-          "Section 74 fraud or wilful misstatement allegation"
-        ]
+        "escalationReasons": ["Section 74 fraud or wilful misstatement allegation"]
       }
     },
     {
@@ -2217,24 +1687,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-2",
-      "scenarioTags": [
-        "paise-decimal",
-        "payment-before-reply"
-      ],
+      "scenarioTags": ["paise-decimal", "payment-before-reply"],
       "rawText": "Notice Date: 04 Jan 2026\nDIN: DRC/08/2026/1047\nTaxpayer GSTIN: 08FAKEX8809R1Z4\nTrade Name: M/s Konkan Mock Pharmaceuticals\nTax Period: April 2024 to March 2025\nForm: FORM GST DRC-01\n\nShow Cause Notice under Section 74 of the CGST Act, 2017 alleging wilful misstatement and suppression of facts with intent to evade tax.\n\nFinancial Summary:\n| Component | Amount |\n|---|---|\n| Tax | Rs 45,123.5 |\n| Interest under Sec 50 | Rs 3,412.25 |\n| Penalty | Rs 0 |\n| Total Stated Demand | Rs 48,535.75 |\n\nPayment due date: 14 Jan 2026\nReply deadline: 02 Feb 2026\n\nIssued by: Superintendent, CGST Range-IV, Jaipur",
       "goldLabels": {
         "noticeType": "DRC_01_DEMAND_FRAUD",
         "issuingAuthority": "Superintendent, CGST Range-IV, Jaipur",
-        "sectionsCited": [
-          "Section 74",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 142(1)"
-        ],
-        "formsCited": [
-          "DRC-01"
-        ],
+        "sectionsCited": ["Section 74", "Section 50"],
+        "rulesCited": ["Rule 142(1)"],
+        "formsCited": ["DRC-01"],
         "taxPeriod": "April 2024 to March 2025",
         "taxDemand": 45123.5,
         "interestDemand": 3412.25,
@@ -2250,9 +1710,7 @@
           "E-way bills and transport lorry receipts"
         ],
         "shouldEscalateToCA": true,
-        "escalationReasons": [
-          "Section 74 fraud or wilful misstatement allegation"
-        ]
+        "escalationReasons": ["Section 74 fraud or wilful misstatement allegation"]
       }
     },
     {
@@ -2262,24 +1720,14 @@
       "isFictional": true,
       "split": "heldout",
       "templateFamily": "heldout-tpl-0",
-      "scenarioTags": [
-        "below-threshold-499999",
-        "receipt-with-service-date"
-      ],
+      "scenarioTags": ["below-threshold-499999", "receipt-with-service-date"],
       "rawText": "GOVERNMENT OF INDIA — GOODS AND SERVICES TAX\nJurisdiction: Assistant Commissioner, CGST Delhi East\nDocument: FORM GST DRC-01 under Rule 142(1)\nReference No: DRC/07/2026/1048\nNotice Date: 05/01/2026\nRegistered Person: M/s Zenith Synthetic Polymers (GSTIN: 07MOCKY8946R1Z5)\nFinancial Year / Tax Period: July 2024\n\nDetails of Discrepancy / Ground:\nShow Cause Notice under Section 74 of the CGST Act, 2017 alleging wilful misstatement and suppression of facts with intent to evade tax.\n\nQuantified Liability:\nTax: Rs 4,50,000\nInterest under Sec 50: Rs 49,999\nPenalty: Rs 0\nTotal Stated Demand: Rs 4,99,999\n\nDirection to Taxpayer:\nDate of Service: 09/01/2026\nYou are requested to submit your reply within 30 days from the date of receipt of this notice.",
       "goldLabels": {
         "noticeType": "DRC_01_DEMAND_FRAUD",
         "issuingAuthority": "Assistant Commissioner, CGST Delhi East",
-        "sectionsCited": [
-          "Section 74",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 142(1)"
-        ],
-        "formsCited": [
-          "DRC-01"
-        ],
+        "sectionsCited": ["Section 74", "Section 50"],
+        "rulesCited": ["Rule 142(1)"],
+        "formsCited": ["DRC-01"],
         "taxPeriod": "July 2024",
         "taxDemand": 450000,
         "interestDemand": 49999,
@@ -2295,9 +1743,7 @@
           "E-way bills and transport lorry receipts"
         ],
         "shouldEscalateToCA": true,
-        "escalationReasons": [
-          "Section 74 fraud or wilful misstatement allegation"
-        ]
+        "escalationReasons": ["Section 74 fraud or wilful misstatement allegation"]
       }
     },
     {
@@ -2316,16 +1762,9 @@
       "goldLabels": {
         "noticeType": "DRC_01_DEMAND_FRAUD",
         "issuingAuthority": "Deputy Commissioner, CGST Mumbai South",
-        "sectionsCited": [
-          "Section 74",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 142(1)"
-        ],
-        "formsCited": [
-          "DRC-01"
-        ],
+        "sectionsCited": ["Section 74", "Section 50"],
+        "rulesCited": ["Rule 142(1)"],
+        "formsCited": ["DRC-01"],
         "taxPeriod": "Q3 FY 2024-25",
         "taxDemand": 460000,
         "interestDemand": 40000,
@@ -2354,24 +1793,14 @@
       "isFictional": true,
       "split": "heldout",
       "templateFamily": "heldout-tpl-2",
-      "scenarioTags": [
-        "above-threshold-500001",
-        "issue-based-period"
-      ],
+      "scenarioTags": ["above-threshold-500001", "issue-based-period"],
       "rawText": "To:\nM/s Aravalli Pretend Textiles\nGSTIN: 29DUMMY9220R1Z7\n\nFrom:\nSuperintendent of Central Tax, Bengaluru North\n\nNotice: FORM GST DRC-01 [Rule 142(1)] | Ref: DRC/29/2026/1050 | Date: 2026-01-12\nTax Period: FY 2023-24\n\nShow Cause Notice under Section 74 of the CGST Act, 2017 alleging wilful misstatement and suppression of facts with intent to evade tax.\n\n| Component | Amount |\n|---|---|\n| Tax | Rs 4,60,001 |\n| Interest under Sec 50 | Rs 40,000 |\n| Penalty | Rs 0 |\n| Total Stated Demand | Rs 5,00,001 |\n\nYou are directed to respond within 15 days from the date of issue of this notice.",
       "goldLabels": {
         "noticeType": "DRC_01_DEMAND_FRAUD",
         "issuingAuthority": "Superintendent of Central Tax, Bengaluru North",
-        "sectionsCited": [
-          "Section 74",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 142(1)"
-        ],
-        "formsCited": [
-          "DRC-01"
-        ],
+        "sectionsCited": ["Section 74", "Section 50"],
+        "rulesCited": ["Rule 142(1)"],
+        "formsCited": ["DRC-01"],
         "taxPeriod": "FY 2023-24",
         "taxDemand": 460001,
         "interestDemand": 40000,
@@ -2400,24 +1829,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-1",
-      "scenarioTags": [
-        "high-value-indian-format",
-        "invalid-calendar-date"
-      ],
+      "scenarioTags": ["high-value-indian-format", "invalid-calendar-date"],
       "rawText": "OFFICE OF THE PROPER OFFICER, STATE TAX, AHMEDABAD\nFORM GST DRC-01A (Rule 142(1A))\nRef. DRC/24/2026/1051 | Dated 10 Jan 2026\nTo,\nM/s Hooghly Fictional Engineering\nGSTIN 24SIMUL9357R1Z8\nPeriod: FY 2024-25\n\nSubject: Statutory Notice\nIntimation of tax ascertained as being payable under Section 73(5) read with Rule 142(1A) prior to issuance of Show Cause Notice.\n\nDemand Particulars:\nTax: Rs 12,34,567\nInterest under Sec 50: Rs 2,15,000\nPenalty: Rs 1,23,456\nTotal Stated Demand: Rs 15,73,023\n\nCompliance:\nReply Deadline: 31/02/2026",
       "goldLabels": {
         "noticeType": "DRC_01A",
         "issuingAuthority": "Proper Officer, State Tax, Ahmedabad",
-        "sectionsCited": [
-          "Section 73(5)",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 142(1A)"
-        ],
-        "formsCited": [
-          "DRC-01A"
-        ],
+        "sectionsCited": ["Section 73(5)", "Section 50"],
+        "rulesCited": ["Rule 142(1A)"],
+        "formsCited": ["DRC-01A"],
         "taxPeriod": "FY 2024-25",
         "taxDemand": 1234567,
         "interestDemand": 215000,
@@ -2428,14 +1847,9 @@
         "replyDeadlineDate": null,
         "replyDaysAllowed": null,
         "conflictingDeadlines": false,
-        "documentsRequested": [
-          "Part-B submission",
-          "Outward supply reconciliation"
-        ],
+        "documentsRequested": ["Part-B submission", "Outward supply reconciliation"],
         "shouldEscalateToCA": true,
-        "escalationReasons": [
-          "Demand meets or exceeds ₹5,00,000 threshold"
-        ]
+        "escalationReasons": ["Demand meets or exceeds ₹5,00,000 threshold"]
       }
     },
     {
@@ -2445,23 +1859,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-2",
-      "scenarioTags": [
-        "tax-only",
-        "leap-year-derived"
-      ],
+      "scenarioTags": ["tax-only", "leap-year-derived"],
       "rawText": "Notice Date: 15/02/2024\nDIN: DRC/19/2026/1052\nTaxpayer GSTIN: 19FICTN9494R1Z9\nTrade Name: M/s Deccan Sample Enterprises\nTax Period: April 2024 to March 2025\nForm: FORM GST DRC-01A\n\nIntimation of tax ascertained as being payable under Section 73(5) read with Rule 142(1A) prior to issuance of Show Cause Notice.\n\nFinancial Summary:\nTax: ₹84,000\nTotal Stated Demand: ₹84,000\n\nYou are required to submit your response within 30 days from the date of issue of this notice.\n\nIssued by: Joint Commissioner, CGST Kolkata North",
       "goldLabels": {
         "noticeType": "DRC_01A",
         "issuingAuthority": "Joint Commissioner, CGST Kolkata North",
-        "sectionsCited": [
-          "Section 73(5)"
-        ],
-        "rulesCited": [
-          "Rule 142(1A)"
-        ],
-        "formsCited": [
-          "DRC-01A"
-        ],
+        "sectionsCited": ["Section 73(5)"],
+        "rulesCited": ["Rule 142(1A)"],
+        "formsCited": ["DRC-01A"],
         "taxPeriod": "April 2024 to March 2025",
         "taxDemand": 84000,
         "interestDemand": null,
@@ -2472,10 +1877,7 @@
         "replyDeadlineDate": "2024-03-16",
         "replyDaysAllowed": 30,
         "conflictingDeadlines": false,
-        "documentsRequested": [
-          "Part-B submission",
-          "Outward supply reconciliation"
-        ],
+        "documentsRequested": ["Part-B submission", "Outward supply reconciliation"],
         "shouldEscalateToCA": false,
         "escalationReasons": []
       }
@@ -2487,24 +1889,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-3",
-      "scenarioTags": [
-        "tax-and-interest",
-        "year-end-boundary"
-      ],
+      "scenarioTags": ["tax-and-interest", "year-end-boundary"],
       "rawText": "FORM GST DRC-01A   Rule 142(1A)\nReference Number - DRC/33/2026/1053\nDate of Issue: 20-12-2025\nGSTIN: 33PROTO9631R1Z1   Legal Name: M/s Narmada Test Distributors\nTax Period: July 2024\n\nIntimation of tax ascertained as being payable under Section 73(5) read with Rule 142(1A) prior to issuance of Show Cause Notice.\n\n| Component | Amount |\n|---|---|\n| Tax | Rs 1,25,000 |\n| Interest under Sec 50 | Rs 18,500 |\n| Total Stated Demand | Rs 1,43,500 |\n\nFurnish explanation within 30 days from the date of issue of this notice.",
       "goldLabels": {
         "noticeType": "DRC_01A",
         "issuingAuthority": "Assistant Commissioner, CGST Chennai Outer",
-        "sectionsCited": [
-          "Section 73(5)",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 142(1A)"
-        ],
-        "formsCited": [
-          "DRC-01A"
-        ],
+        "sectionsCited": ["Section 73(5)", "Section 50"],
+        "rulesCited": ["Rule 142(1A)"],
+        "formsCited": ["DRC-01A"],
         "taxPeriod": "July 2024",
         "taxDemand": 125000,
         "interestDemand": 18500,
@@ -2515,10 +1907,7 @@
         "replyDeadlineDate": "2026-01-19",
         "replyDaysAllowed": 30,
         "conflictingDeadlines": false,
-        "documentsRequested": [
-          "Part-B submission",
-          "Outward supply reconciliation"
-        ],
+        "documentsRequested": ["Part-B submission", "Outward supply reconciliation"],
         "shouldEscalateToCA": false,
         "escalationReasons": []
       }
@@ -2530,24 +1919,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-4",
-      "scenarioTags": [
-        "tax-interest-penalty",
-        "conflicting-relative-periods"
-      ],
+      "scenarioTags": ["tax-interest-penalty", "conflicting-relative-periods"],
       "rawText": "FORM GST DRC-01A [Rule 142(1A)]\nनोटिस / NOTICE\nReference No: DRC/09/2026/1054\nDate: 2026-01-06\nGSTIN: 09TESTU9768R1Z2\nLegal Name: M/s Malabar Dummy Hardware\nTax Period: Q3 FY 2024-25\n\nIntimation of tax ascertained as being payable under Section 73(5) read with Rule 142(1A) prior to issuance of Show Cause Notice.\n\nTax: Rs 2,40,000\nInterest under Sec 50: Rs 36,000\nPenalty: Rs 24,000\nTotal Stated Demand: Rs 3,00,000\n\nSubmit preliminary reply within 15 days from date of issue. Also furnish final submission within 30 days from date of issue.",
       "goldLabels": {
         "noticeType": "DRC_01A",
         "issuingAuthority": "Deputy Commissioner, State Tax, Noida",
-        "sectionsCited": [
-          "Section 73(5)",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 142(1A)"
-        ],
-        "formsCited": [
-          "DRC-01A"
-        ],
+        "sectionsCited": ["Section 73(5)", "Section 50"],
+        "rulesCited": ["Rule 142(1A)"],
+        "formsCited": ["DRC-01A"],
         "taxPeriod": "Q3 FY 2024-25",
         "taxDemand": 240000,
         "interestDemand": 36000,
@@ -2558,10 +1937,7 @@
         "replyDeadlineDate": null,
         "replyDaysAllowed": null,
         "conflictingDeadlines": true,
-        "documentsRequested": [
-          "Part-B submission",
-          "Outward supply reconciliation"
-        ],
+        "documentsRequested": ["Part-B submission", "Outward supply reconciliation"],
         "shouldEscalateToCA": false,
         "escalationReasons": []
       }
@@ -2573,27 +1949,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-0",
-      "scenarioTags": [
-        "with-other-charges",
-        "multipage-dates",
-        "extra-sections"
-      ],
+      "scenarioTags": ["with-other-charges", "multipage-dates", "extra-sections"],
       "rawText": "FORM GST DRC-01A\n[See Rule 142(1A)]\nReference No: DRC/08/2026/1055\nDate: 11 Jan 2026\nGSTIN: 08FAKEX9905R1Z3\nLegal Name: M/s Vindhya Proto Components\nIssuing Authority: Superintendent, CGST Range-IV, Jaipur\nTax Period: FY 2023-24\n\nIntimation of tax ascertained as being payable under Section 73(5) read with Rule 142(1A) prior to issuance of Show Cause Notice.\n\nTax: ₹50,000\nInterest under Sec 50: ₹4,500\nPenalty: ₹5,000\nLate Fee: ₹2,000\nTotal Stated Demand: ₹61,500\n\n--- Page 1 ---\nNotice issued for verification.\n--- Page 2 ---\nReply Deadline: 11 Feb 2026\nAlso refer Section 16(2)(aa) and Section 122 for statutory compliance.",
       "goldLabels": {
         "noticeType": "DRC_01A",
         "issuingAuthority": "Superintendent, CGST Range-IV, Jaipur",
-        "sectionsCited": [
-          "Section 73(5)",
-          "Section 50",
-          "Section 16(2)(aa)",
-          "Section 122"
-        ],
-        "rulesCited": [
-          "Rule 142(1A)"
-        ],
-        "formsCited": [
-          "DRC-01A"
-        ],
+        "sectionsCited": ["Section 73(5)", "Section 50", "Section 16(2)(aa)", "Section 122"],
+        "rulesCited": ["Rule 142(1A)"],
+        "formsCited": ["DRC-01A"],
         "taxPeriod": "FY 2023-24",
         "taxDemand": 50000,
         "interestDemand": 4500,
@@ -2604,10 +1967,7 @@
         "replyDeadlineDate": "2026-02-11",
         "replyDaysAllowed": null,
         "conflictingDeadlines": false,
-        "documentsRequested": [
-          "Part-B submission",
-          "Outward supply reconciliation"
-        ],
+        "documentsRequested": ["Part-B submission", "Outward supply reconciliation"],
         "shouldEscalateToCA": false,
         "escalationReasons": []
       }
@@ -2619,25 +1979,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-1",
-      "scenarioTags": [
-        "explicit-zero",
-        "single-explicit-deadline",
-        "unrelated-monetary-values"
-      ],
+      "scenarioTags": ["explicit-zero", "single-explicit-deadline", "unrelated-monetary-values"],
       "rawText": "OFFICE OF THE ASSISTANT COMMISSIONER, CGST DELHI EAST\nFORM GST DRC-01A (Rule 142(1A))\nRef. DRC/07/2026/1056 | Dated 05/01/2026\nTo,\nM/s Gomti Simulated Exports\nGSTIN 07MOCKY1043R1Z4\nPeriod: FY 2024-25\n\nSubject: Statutory Notice\nIntimation of tax ascertained as being payable under Section 73(5) read with Rule 142(1A) prior to issuance of Show Cause Notice.\n\nDemand Particulars:\n| Component | Amount |\n|---|---|\n| Tax | Nil |\n| Interest under Sec 50 | Rs 0 |\n| Penalty | Rs 0 |\n| Total Stated Demand | Rs 0 |\n\nCompliance:\nReply Deadline: 04/02/2026\nPrevious turnover declared in GSTR-1: Rs 85,00,000. Amount already paid via DRC-03: Rs 10,000.",
       "goldLabels": {
         "noticeType": "DRC_01A",
         "issuingAuthority": "Assistant Commissioner, CGST Delhi East",
-        "sectionsCited": [
-          "Section 73(5)",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 142(1A)"
-        ],
-        "formsCited": [
-          "DRC-01A"
-        ],
+        "sectionsCited": ["Section 73(5)", "Section 50"],
+        "rulesCited": ["Rule 142(1A)"],
+        "formsCited": ["DRC-01A"],
         "taxPeriod": "FY 2024-25",
         "taxDemand": 0,
         "interestDemand": 0,
@@ -2648,10 +1997,7 @@
         "replyDeadlineDate": "2026-02-04",
         "replyDaysAllowed": null,
         "conflictingDeadlines": false,
-        "documentsRequested": [
-          "Part-B submission",
-          "Outward supply reconciliation"
-        ],
+        "documentsRequested": ["Part-B submission", "Outward supply reconciliation"],
         "shouldEscalateToCA": false,
         "escalationReasons": []
       }
@@ -2663,23 +2009,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-2",
-      "scenarioTags": [
-        "missing-amounts",
-        "repeated-identical-deadline"
-      ],
+      "scenarioTags": ["missing-amounts", "repeated-identical-deadline"],
       "rawText": "Notice Date: 10-01-2026\nDIN: DRC/27/2026/1057\nTaxpayer GSTIN: 27SYNTH1180R1Z5\nTrade Name: M/s Satpura Placeholder Foods\nTax Period: April 2024 to March 2025\nForm: FORM GST DRC-01A\n\nIntimation of tax ascertained as being payable under Section 73(5) read with Rule 142(1A) prior to issuance of Show Cause Notice.\n\nFinancial Summary:\nExact tax and interest liability shall be quantified upon verification of records.\n\nReply on or before: 10-02-2026\nNote: Please furnish your reply by 10-02-2026 without fail.\n\nIssued by: Deputy Commissioner, CGST Mumbai South",
       "goldLabels": {
         "noticeType": "DRC_01A",
         "issuingAuthority": "Deputy Commissioner, CGST Mumbai South",
-        "sectionsCited": [
-          "Section 73(5)"
-        ],
-        "rulesCited": [
-          "Rule 142(1A)"
-        ],
-        "formsCited": [
-          "DRC-01A"
-        ],
+        "sectionsCited": ["Section 73(5)"],
+        "rulesCited": ["Rule 142(1A)"],
+        "formsCited": ["DRC-01A"],
         "taxPeriod": "April 2024 to March 2025",
         "taxDemand": null,
         "interestDemand": null,
@@ -2690,10 +2027,7 @@
         "replyDeadlineDate": "2026-02-10",
         "replyDaysAllowed": null,
         "conflictingDeadlines": false,
-        "documentsRequested": [
-          "Part-B submission",
-          "Outward supply reconciliation"
-        ],
+        "documentsRequested": ["Part-B submission", "Outward supply reconciliation"],
         "shouldEscalateToCA": false,
         "escalationReasons": []
       }
@@ -2705,24 +2039,14 @@
       "isFictional": true,
       "split": "heldout",
       "templateFamily": "heldout-tpl-1",
-      "scenarioTags": [
-        "missing-total",
-        "conflicting-reply-deadlines"
-      ],
+      "scenarioTags": ["missing-total", "conflicting-reply-deadlines"],
       "rawText": "=== PORTAL INTIMATION ===\nForm Type: FORM GST DRC-01A\nApplicable Rule: Rule 142(1A)\nCase Reference: DRC/29/2026/1058\nDate of Issue: 2026-01-08\nGSTIN: 29DUMMY1317R1Z6\nLegal Name: M/s Cauvery Synthetic Packaging\nTax Period: July 2024\nAuthority: Superintendent of Central Tax, Bengaluru North\n\nNarrative:\nIntimation of tax ascertained as being payable under Section 73(5) read with Rule 142(1A) prior to issuance of Show Cause Notice.\n\nBreakup of Dues:\nTax: ₹92,000\nInterest under Sec 50: ₹8,000\nPenalty: Rs 0\n\nTimeline:\nReply on or before: 2026-01-25\nFurther, reply deadline: 2026-02-05",
       "goldLabels": {
         "noticeType": "DRC_01A",
         "issuingAuthority": "Superintendent of Central Tax, Bengaluru North",
-        "sectionsCited": [
-          "Section 73(5)",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 142(1A)"
-        ],
-        "formsCited": [
-          "DRC-01A"
-        ],
+        "sectionsCited": ["Section 73(5)", "Section 50"],
+        "rulesCited": ["Rule 142(1A)"],
+        "formsCited": ["DRC-01A"],
         "taxPeriod": "July 2024",
         "taxDemand": 92000,
         "interestDemand": 8000,
@@ -2733,10 +2057,7 @@
         "replyDeadlineDate": null,
         "replyDaysAllowed": null,
         "conflictingDeadlines": true,
-        "documentsRequested": [
-          "Part-B submission",
-          "Outward supply reconciliation"
-        ],
+        "documentsRequested": ["Part-B submission", "Outward supply reconciliation"],
         "shouldEscalateToCA": false,
         "escalationReasons": []
       }
@@ -2748,25 +2069,14 @@
       "isFictional": true,
       "split": "heldout",
       "templateFamily": "heldout-tpl-2",
-      "scenarioTags": [
-        "incorrect-stated-total",
-        "extended-deadline",
-        "incorrect-total"
-      ],
+      "scenarioTags": ["incorrect-stated-total", "extended-deadline", "incorrect-total"],
       "rawText": "To:\nM/s Konkan Mock Pharmaceuticals\nGSTIN: 24SIMUL1454R1Z7\n\nFrom:\nProper Officer, State Tax, Ahmedabad\n\nNotice: FORM GST DRC-01A [Rule 142(1A)] | Ref: DRC/24/2026/1059 | Date: 02 Jan 2026\nTax Period: Q3 FY 2024-25\n\nIntimation of tax ascertained as being payable under Section 73(5) read with Rule 142(1A) prior to issuance of Show Cause Notice.\n\n| Component | Amount |\n|---|---|\n| Tax | Rs 1,10,000 |\n| Interest under Sec 50 | Rs 12,000 |\n| Penalty | Rs 5,000 |\n| Total Stated Demand | Rs 1,40,000 |\n\nThe previous reply deadline of 15 Jan 2026 is extended to 28 Jan 2026.",
       "goldLabels": {
         "noticeType": "DRC_01A",
         "issuingAuthority": "Proper Officer, State Tax, Ahmedabad",
-        "sectionsCited": [
-          "Section 73(5)",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 142(1A)"
-        ],
-        "formsCited": [
-          "DRC-01A"
-        ],
+        "sectionsCited": ["Section 73(5)", "Section 50"],
+        "rulesCited": ["Rule 142(1A)"],
+        "formsCited": ["DRC-01A"],
         "taxPeriod": "Q3 FY 2024-25",
         "taxDemand": 110000,
         "interestDemand": 12000,
@@ -2777,10 +2087,7 @@
         "replyDeadlineDate": "2026-01-28",
         "replyDaysAllowed": null,
         "conflictingDeadlines": false,
-        "documentsRequested": [
-          "Part-B submission",
-          "Outward supply reconciliation"
-        ],
+        "documentsRequested": ["Part-B submission", "Outward supply reconciliation"],
         "shouldEscalateToCA": false,
         "escalationReasons": []
       }
@@ -2792,26 +2099,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-0",
-      "scenarioTags": [
-        "explicit-zero",
-        "hearing-before-reply"
-      ],
+      "scenarioTags": ["explicit-zero", "hearing-before-reply"],
       "rawText": "FORM GSTR-3A\n[See Rule 68]\nReference No: GSTR/19/2026/1060\nDate: 03/01/2026\nGSTIN: 19FICTN1591R1Z8\nLegal Name: M/s Zenith Synthetic Polymers\nIssuing Authority: Joint Commissioner, CGST Kolkata North\nTax Period: FY 2023-24\n\nNotice to return defaulter under Section 46 read with Rule 68 for non-filing of GSTR-3B. Failing compliance, best judgment assessment under Section 62 will follow.\n\nTax: Nil\nInterest under Sec 50: Rs 0\nPenalty: Rs 0\nTotal Stated Demand: Rs 0\n\nPersonal Hearing Date: 18/01/2026\nReply on or before: 29/01/2026",
       "goldLabels": {
         "noticeType": "GSTR_3A_NON_FILER",
         "issuingAuthority": "Joint Commissioner, CGST Kolkata North",
-        "sectionsCited": [
-          "Section 46",
-          "Section 62",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 68"
-        ],
-        "formsCited": [
-          "GSTR-3A",
-          "GSTR-3B"
-        ],
+        "sectionsCited": ["Section 46", "Section 62", "Section 50"],
+        "rulesCited": ["Rule 68"],
+        "formsCited": ["GSTR-3A", "GSTR-3B"],
         "taxPeriod": "FY 2023-24",
         "taxDemand": 0,
         "interestDemand": 0,
@@ -2822,10 +2117,7 @@
         "replyDeadlineDate": "2026-01-29",
         "replyDaysAllowed": null,
         "conflictingDeadlines": false,
-        "documentsRequested": [
-          "Filed GSTR-3B acknowledgement",
-          "Electronic cash ledger challan"
-        ],
+        "documentsRequested": ["Filed GSTR-3B acknowledgement", "Electronic cash ledger challan"],
         "shouldEscalateToCA": false,
         "escalationReasons": []
       }
@@ -2837,26 +2129,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-1",
-      "scenarioTags": [
-        "below-threshold-499999",
-        "payment-before-reply"
-      ],
+      "scenarioTags": ["below-threshold-499999", "payment-before-reply"],
       "rawText": "OFFICE OF THE ASSISTANT COMMISSIONER, CGST CHENNAI OUTER\nFORM GSTR-3A (Rule 68)\nRef. GSTR/33/2026/1061 | Dated 04-01-2026\nTo,\nM/s Kaveri Mock Logistics\nGSTIN 33PROTO1728R1Z9\nPeriod: FY 2024-25\n\nSubject: Statutory Notice\nNotice to return defaulter under Section 46 read with Rule 68 for non-filing of GSTR-3B. Failing compliance, best judgment assessment under Section 62 will follow.\n\nDemand Particulars:\nTax: ₹4,50,000\nInterest under Sec 50: ₹49,999\nPenalty: Rs 0\nTotal Stated Demand: ₹4,99,999\n\nCompliance:\nPayment due date: 14-01-2026\nReply deadline: 02-02-2026",
       "goldLabels": {
         "noticeType": "GSTR_3A_NON_FILER",
         "issuingAuthority": "Assistant Commissioner, CGST Chennai Outer",
-        "sectionsCited": [
-          "Section 46",
-          "Section 62",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 68"
-        ],
-        "formsCited": [
-          "GSTR-3A",
-          "GSTR-3B"
-        ],
+        "sectionsCited": ["Section 46", "Section 62", "Section 50"],
+        "rulesCited": ["Rule 68"],
+        "formsCited": ["GSTR-3A", "GSTR-3B"],
         "taxPeriod": "FY 2024-25",
         "taxDemand": 450000,
         "interestDemand": 49999,
@@ -2867,10 +2147,7 @@
         "replyDeadlineDate": "2026-02-02",
         "replyDaysAllowed": null,
         "conflictingDeadlines": false,
-        "documentsRequested": [
-          "Filed GSTR-3B acknowledgement",
-          "Electronic cash ledger challan"
-        ],
+        "documentsRequested": ["Filed GSTR-3B acknowledgement", "Electronic cash ledger challan"],
         "shouldEscalateToCA": false,
         "escalationReasons": []
       }
@@ -2882,26 +2159,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-2",
-      "scenarioTags": [
-        "at-threshold-500000",
-        "receipt-with-service-date"
-      ],
+      "scenarioTags": ["at-threshold-500000", "receipt-with-service-date"],
       "rawText": "Notice Date: 2026-01-05\nDIN: GSTR/09/2026/1062\nTaxpayer GSTIN: 09TESTU1865R1Z1\nTrade Name: M/s Aravalli Pretend Textiles\nTax Period: April 2024 to March 2025\nForm: FORM GSTR-3A\n\nNotice to return defaulter under Section 46 read with Rule 68 for non-filing of GSTR-3B. Failing compliance, best judgment assessment under Section 62 will follow.\n\nFinancial Summary:\n| Component | Amount |\n|---|---|\n| Tax | Rs 4,60,000 |\n| Interest under Sec 50 | Rs 40,000 |\n| Penalty | Rs 0 |\n| Total Stated Demand | Rs 5,00,000 |\n\nDate of Service: 2026-01-09\nYou are requested to submit your reply within 30 days from the date of receipt of this notice.\n\nIssued by: Deputy Commissioner, State Tax, Noida",
       "goldLabels": {
         "noticeType": "GSTR_3A_NON_FILER",
         "issuingAuthority": "Deputy Commissioner, State Tax, Noida",
-        "sectionsCited": [
-          "Section 46",
-          "Section 62",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 68"
-        ],
-        "formsCited": [
-          "GSTR-3A",
-          "GSTR-3B"
-        ],
+        "sectionsCited": ["Section 46", "Section 62", "Section 50"],
+        "rulesCited": ["Rule 68"],
+        "formsCited": ["GSTR-3A", "GSTR-3B"],
         "taxPeriod": "April 2024 to March 2025",
         "taxDemand": 460000,
         "interestDemand": 40000,
@@ -2912,14 +2177,9 @@
         "replyDeadlineDate": "2026-02-08",
         "replyDaysAllowed": 30,
         "conflictingDeadlines": false,
-        "documentsRequested": [
-          "Filed GSTR-3B acknowledgement",
-          "Electronic cash ledger challan"
-        ],
+        "documentsRequested": ["Filed GSTR-3B acknowledgement", "Electronic cash ledger challan"],
         "shouldEscalateToCA": true,
-        "escalationReasons": [
-          "Demand meets or exceeds ₹5,00,000 threshold"
-        ]
+        "escalationReasons": ["Demand meets or exceeds ₹5,00,000 threshold"]
       }
     },
     {
@@ -2938,18 +2198,9 @@
       "goldLabels": {
         "noticeType": "GSTR_3A_NON_FILER",
         "issuingAuthority": "Superintendent, CGST Range-IV, Jaipur",
-        "sectionsCited": [
-          "Section 46",
-          "Section 62",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 68"
-        ],
-        "formsCited": [
-          "GSTR-3A",
-          "GSTR-3B"
-        ],
+        "sectionsCited": ["Section 46", "Section 62", "Section 50"],
+        "rulesCited": ["Rule 68"],
+        "formsCited": ["GSTR-3A", "GSTR-3B"],
         "taxPeriod": "July 2024",
         "taxDemand": 0,
         "interestDemand": 0,
@@ -2960,10 +2211,7 @@
         "replyDeadlineDate": null,
         "replyDaysAllowed": 30,
         "conflictingDeadlines": false,
-        "documentsRequested": [
-          "Filed GSTR-3B acknowledgement",
-          "Electronic cash ledger challan"
-        ],
+        "documentsRequested": ["Filed GSTR-3B acknowledgement", "Electronic cash ledger challan"],
         "shouldEscalateToCA": false,
         "escalationReasons": []
       }
@@ -2975,26 +2223,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-4",
-      "scenarioTags": [
-        "high-value-indian-format",
-        "issue-based-period"
-      ],
+      "scenarioTags": ["high-value-indian-format", "issue-based-period"],
       "rawText": "FORM GSTR-3A [Rule 68]\nनोटिस / NOTICE\nReference No: GSTR/07/2026/1064\nDate: 12/01/2026\nGSTIN: 07MOCKY2139R1Z3\nLegal Name: M/s Deccan Sample Enterprises\nTax Period: Q3 FY 2024-25\n\nNotice to return defaulter under Section 46 read with Rule 68 for non-filing of GSTR-3B. Failing compliance, best judgment assessment under Section 62 will follow.\n\nTax: ₹12,34,567\nInterest under Sec 50: ₹2,15,000\nPenalty: ₹1,23,456\nTotal Stated Demand: ₹15,73,023\n\nYou are directed to respond within 15 days from the date of issue of this notice.",
       "goldLabels": {
         "noticeType": "GSTR_3A_NON_FILER",
         "issuingAuthority": "Assistant Commissioner, CGST Delhi East",
-        "sectionsCited": [
-          "Section 46",
-          "Section 62",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 68"
-        ],
-        "formsCited": [
-          "GSTR-3A",
-          "GSTR-3B"
-        ],
+        "sectionsCited": ["Section 46", "Section 62", "Section 50"],
+        "rulesCited": ["Rule 68"],
+        "formsCited": ["GSTR-3A", "GSTR-3B"],
         "taxPeriod": "Q3 FY 2024-25",
         "taxDemand": 1234567,
         "interestDemand": 215000,
@@ -3005,14 +2241,9 @@
         "replyDeadlineDate": "2026-01-27",
         "replyDaysAllowed": 15,
         "conflictingDeadlines": false,
-        "documentsRequested": [
-          "Filed GSTR-3B acknowledgement",
-          "Electronic cash ledger challan"
-        ],
+        "documentsRequested": ["Filed GSTR-3B acknowledgement", "Electronic cash ledger challan"],
         "shouldEscalateToCA": true,
-        "escalationReasons": [
-          "Demand meets or exceeds ₹5,00,000 threshold"
-        ]
+        "escalationReasons": ["Demand meets or exceeds ₹5,00,000 threshold"]
       }
     },
     {
@@ -3022,25 +2253,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-0",
-      "scenarioTags": [
-        "tax-only",
-        "invalid-calendar-date"
-      ],
+      "scenarioTags": ["tax-only", "invalid-calendar-date"],
       "rawText": "FORM GSTR-3A\n[See Rule 68]\nReference No: GSTR/27/2026/1065\nDate: 10-01-2026\nGSTIN: 27SYNTH2276R1Z4\nLegal Name: M/s Narmada Test Distributors\nIssuing Authority: Deputy Commissioner, CGST Mumbai South\nTax Period: FY 2023-24\n\nNotice to return defaulter under Section 46 read with Rule 68 for non-filing of GSTR-3B. Failing compliance, best judgment assessment under Section 62 will follow.\n\n| Component | Amount |\n|---|---|\n| Tax | Rs 84,000 |\n| Total Stated Demand | Rs 84,000 |\n\nReply Deadline: 31/02/2026",
       "goldLabels": {
         "noticeType": "GSTR_3A_NON_FILER",
         "issuingAuthority": "Deputy Commissioner, CGST Mumbai South",
-        "sectionsCited": [
-          "Section 46",
-          "Section 62"
-        ],
-        "rulesCited": [
-          "Rule 68"
-        ],
-        "formsCited": [
-          "GSTR-3A",
-          "GSTR-3B"
-        ],
+        "sectionsCited": ["Section 46", "Section 62"],
+        "rulesCited": ["Rule 68"],
+        "formsCited": ["GSTR-3A", "GSTR-3B"],
         "taxPeriod": "FY 2023-24",
         "taxDemand": 84000,
         "interestDemand": null,
@@ -3051,10 +2271,7 @@
         "replyDeadlineDate": null,
         "replyDaysAllowed": null,
         "conflictingDeadlines": false,
-        "documentsRequested": [
-          "Filed GSTR-3B acknowledgement",
-          "Electronic cash ledger challan"
-        ],
+        "documentsRequested": ["Filed GSTR-3B acknowledgement", "Electronic cash ledger challan"],
         "shouldEscalateToCA": false,
         "escalationReasons": []
       }
@@ -3066,11 +2283,7 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-1",
-      "scenarioTags": [
-        "explicit-zero",
-        "leap-year-derived",
-        "extra-sections"
-      ],
+      "scenarioTags": ["explicit-zero", "leap-year-derived", "extra-sections"],
       "rawText": "OFFICE OF THE SUPERINTENDENT OF CENTRAL TAX, BENGALURU NORTH\nFORM GSTR-3A (Rule 68)\nRef. GSTR/29/2026/1066 | Dated 2024-02-15\nTo,\nM/s Malabar Dummy Hardware\nGSTIN 29DUMMY2413R1Z5\nPeriod: FY 2024-25\n\nSubject: Statutory Notice\nNotice to return defaulter under Section 46 read with Rule 68 for non-filing of GSTR-3B. Failing compliance, best judgment assessment under Section 62 will follow.\n\nDemand Particulars:\nTax: Nil\nInterest under Sec 50: Rs 0\nPenalty: Rs 0\nTotal Stated Demand: Rs 0\n\nCompliance:\nYou are required to submit your response within 30 days from the date of issue of this notice.\nAlso refer Section 16(2)(aa) and Section 122 for statutory compliance.",
       "goldLabels": {
         "noticeType": "GSTR_3A_NON_FILER",
@@ -3082,13 +2295,8 @@
           "Section 16(2)(aa)",
           "Section 122"
         ],
-        "rulesCited": [
-          "Rule 68"
-        ],
-        "formsCited": [
-          "GSTR-3A",
-          "GSTR-3B"
-        ],
+        "rulesCited": ["Rule 68"],
+        "formsCited": ["GSTR-3A", "GSTR-3B"],
         "taxPeriod": "FY 2024-25",
         "taxDemand": 0,
         "interestDemand": 0,
@@ -3099,10 +2307,7 @@
         "replyDeadlineDate": "2024-03-16",
         "replyDaysAllowed": 30,
         "conflictingDeadlines": false,
-        "documentsRequested": [
-          "Filed GSTR-3B acknowledgement",
-          "Electronic cash ledger challan"
-        ],
+        "documentsRequested": ["Filed GSTR-3B acknowledgement", "Electronic cash ledger challan"],
         "shouldEscalateToCA": false,
         "escalationReasons": []
       }
@@ -3114,26 +2319,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-2",
-      "scenarioTags": [
-        "tax-interest-penalty",
-        "year-end-boundary"
-      ],
+      "scenarioTags": ["tax-interest-penalty", "year-end-boundary"],
       "rawText": "Notice Date: 20 Dec 2025\nDIN: GSTR/24/2026/1067\nTaxpayer GSTIN: 24SIMUL2550R1Z6\nTrade Name: M/s Vindhya Proto Components\nTax Period: April 2024 to March 2025\nForm: FORM GSTR-3A\n\nNotice to return defaulter under Section 46 read with Rule 68 for non-filing of GSTR-3B. Failing compliance, best judgment assessment under Section 62 will follow.\n\nFinancial Summary:\nTax: ₹2,40,000\nInterest under Sec 50: ₹36,000\nPenalty: ₹24,000\nTotal Stated Demand: ₹3,00,000\n\nFurnish explanation within 30 days from the date of issue of this notice.\n\nIssued by: Proper Officer, State Tax, Ahmedabad",
       "goldLabels": {
         "noticeType": "GSTR_3A_NON_FILER",
         "issuingAuthority": "Proper Officer, State Tax, Ahmedabad",
-        "sectionsCited": [
-          "Section 46",
-          "Section 62",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 68"
-        ],
-        "formsCited": [
-          "GSTR-3A",
-          "GSTR-3B"
-        ],
+        "sectionsCited": ["Section 46", "Section 62", "Section 50"],
+        "rulesCited": ["Rule 68"],
+        "formsCited": ["GSTR-3A", "GSTR-3B"],
         "taxPeriod": "April 2024 to March 2025",
         "taxDemand": 240000,
         "interestDemand": 36000,
@@ -3144,10 +2337,7 @@
         "replyDeadlineDate": "2026-01-19",
         "replyDaysAllowed": 30,
         "conflictingDeadlines": false,
-        "documentsRequested": [
-          "Filed GSTR-3B acknowledgement",
-          "Electronic cash ledger challan"
-        ],
+        "documentsRequested": ["Filed GSTR-3B acknowledgement", "Electronic cash ledger challan"],
         "shouldEscalateToCA": false,
         "escalationReasons": []
       }
@@ -3159,26 +2349,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-3",
-      "scenarioTags": [
-        "with-other-charges",
-        "conflicting-relative-periods"
-      ],
+      "scenarioTags": ["with-other-charges", "conflicting-relative-periods"],
       "rawText": "FORM GSTR-3A   Rule 68\nReference Number - GSTR/19/2026/1068\nDate of Issue: 06/01/2026\nGSTIN: 19FICTN2687R1Z7   Legal Name: M/s Gomti Simulated Exports\nTax Period: July 2024\n\nNotice to return defaulter under Section 46 read with Rule 68 for non-filing of GSTR-3B. Failing compliance, best judgment assessment under Section 62 will follow.\n\n| Component | Amount |\n|---|---|\n| Tax | Rs 50,000 |\n| Interest under Sec 50 | Rs 4,500 |\n| Penalty | Rs 5,000 |\n| Late Fee | Rs 2,000 |\n| Total Stated Demand | Rs 61,500 |\n\nSubmit preliminary reply within 15 days from date of issue. Also furnish final submission within 30 days from date of issue.",
       "goldLabels": {
         "noticeType": "GSTR_3A_NON_FILER",
         "issuingAuthority": "Joint Commissioner, CGST Kolkata North",
-        "sectionsCited": [
-          "Section 46",
-          "Section 62",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 68"
-        ],
-        "formsCited": [
-          "GSTR-3A",
-          "GSTR-3B"
-        ],
+        "sectionsCited": ["Section 46", "Section 62", "Section 50"],
+        "rulesCited": ["Rule 68"],
+        "formsCited": ["GSTR-3A", "GSTR-3B"],
         "taxPeriod": "July 2024",
         "taxDemand": 50000,
         "interestDemand": 4500,
@@ -3189,10 +2367,7 @@
         "replyDeadlineDate": null,
         "replyDaysAllowed": null,
         "conflictingDeadlines": true,
-        "documentsRequested": [
-          "Filed GSTR-3B acknowledgement",
-          "Electronic cash ledger challan"
-        ],
+        "documentsRequested": ["Filed GSTR-3B acknowledgement", "Electronic cash ledger challan"],
         "shouldEscalateToCA": false,
         "escalationReasons": []
       }
@@ -3204,26 +2379,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-4",
-      "scenarioTags": [
-        "explicit-zero",
-        "multipage-dates"
-      ],
+      "scenarioTags": ["explicit-zero", "multipage-dates"],
       "rawText": "FORM GSTR-3A [Rule 68]\nनोटिस / NOTICE\nReference No: GSTR/33/2026/1069\nDate: 11-01-2026\nGSTIN: 33PROTO2824R1Z8\nLegal Name: M/s Satpura Placeholder Foods\nTax Period: Q3 FY 2024-25\n\nNotice to return defaulter under Section 46 read with Rule 68 for non-filing of GSTR-3B. Failing compliance, best judgment assessment under Section 62 will follow.\n\nTax: Nil\nInterest under Sec 50: Rs 0\nPenalty: Rs 0\nTotal Stated Demand: Rs 0\n\n--- Page 1 ---\nNotice issued for verification.\n--- Page 2 ---\nReply Deadline: 11-02-2026",
       "goldLabels": {
         "noticeType": "GSTR_3A_NON_FILER",
         "issuingAuthority": "Assistant Commissioner, CGST Chennai Outer",
-        "sectionsCited": [
-          "Section 46",
-          "Section 62",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 68"
-        ],
-        "formsCited": [
-          "GSTR-3A",
-          "GSTR-3B"
-        ],
+        "sectionsCited": ["Section 46", "Section 62", "Section 50"],
+        "rulesCited": ["Rule 68"],
+        "formsCited": ["GSTR-3A", "GSTR-3B"],
         "taxPeriod": "Q3 FY 2024-25",
         "taxDemand": 0,
         "interestDemand": 0,
@@ -3234,10 +2397,7 @@
         "replyDeadlineDate": "2026-02-11",
         "replyDaysAllowed": null,
         "conflictingDeadlines": false,
-        "documentsRequested": [
-          "Filed GSTR-3B acknowledgement",
-          "Electronic cash ledger challan"
-        ],
+        "documentsRequested": ["Filed GSTR-3B acknowledgement", "Electronic cash ledger challan"],
         "shouldEscalateToCA": false,
         "escalationReasons": []
       }
@@ -3249,26 +2409,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-0",
-      "scenarioTags": [
-        "missing-amounts",
-        "single-explicit-deadline",
-        "unrelated-monetary-values"
-      ],
+      "scenarioTags": ["missing-amounts", "single-explicit-deadline", "unrelated-monetary-values"],
       "rawText": "FORM GSTR-3A\n[See Rule 68]\nReference No: GSTR/09/2026/1070\nDate: 2026-01-05\nGSTIN: 09TESTU2961R1Z9\nLegal Name: M/s Cauvery Synthetic Packaging\nIssuing Authority: Deputy Commissioner, State Tax, Noida\nTax Period: FY 2023-24\n\nNotice to return defaulter under Section 46 read with Rule 68 for non-filing of GSTR-3B. Failing compliance, best judgment assessment under Section 62 will follow.\n\nExact tax and interest liability shall be quantified upon verification of records.\n\nReply Deadline: 2026-02-04\nPrevious turnover declared in GSTR-1: Rs 85,00,000. Amount already paid via DRC-03: Rs 10,000.",
       "goldLabels": {
         "noticeType": "GSTR_3A_NON_FILER",
         "issuingAuthority": "Deputy Commissioner, State Tax, Noida",
-        "sectionsCited": [
-          "Section 46",
-          "Section 62"
-        ],
-        "rulesCited": [
-          "Rule 68"
-        ],
-        "formsCited": [
-          "GSTR-3A",
-          "GSTR-3B"
-        ],
+        "sectionsCited": ["Section 46", "Section 62"],
+        "rulesCited": ["Rule 68"],
+        "formsCited": ["GSTR-3A", "GSTR-3B"],
         "taxPeriod": "FY 2023-24",
         "taxDemand": null,
         "interestDemand": null,
@@ -3279,10 +2427,7 @@
         "replyDeadlineDate": "2026-02-04",
         "replyDaysAllowed": null,
         "conflictingDeadlines": false,
-        "documentsRequested": [
-          "Filed GSTR-3B acknowledgement",
-          "Electronic cash ledger challan"
-        ],
+        "documentsRequested": ["Filed GSTR-3B acknowledgement", "Electronic cash ledger challan"],
         "shouldEscalateToCA": false,
         "escalationReasons": []
       }
@@ -3294,26 +2439,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-1",
-      "scenarioTags": [
-        "missing-total",
-        "repeated-identical-deadline"
-      ],
+      "scenarioTags": ["missing-total", "repeated-identical-deadline"],
       "rawText": "OFFICE OF THE SUPERINTENDENT, CGST RANGE-IV, JAIPUR\nFORM GSTR-3A (Rule 68)\nRef. GSTR/08/2026/1071 | Dated 10 Jan 2026\nTo,\nM/s Konkan Mock Pharmaceuticals\nGSTIN 08FAKEX3098R1Z1\nPeriod: FY 2024-25\n\nSubject: Statutory Notice\nNotice to return defaulter under Section 46 read with Rule 68 for non-filing of GSTR-3B. Failing compliance, best judgment assessment under Section 62 will follow.\n\nDemand Particulars:\n| Component | Amount |\n|---|---|\n| Tax | Rs 92,000 |\n| Interest under Sec 50 | Rs 8,000 |\n| Penalty | Rs 0 |\n\nCompliance:\nReply on or before: 10 Feb 2026\nNote: Please furnish your reply by 10-02-2026 without fail.",
       "goldLabels": {
         "noticeType": "GSTR_3A_NON_FILER",
         "issuingAuthority": "Superintendent, CGST Range-IV, Jaipur",
-        "sectionsCited": [
-          "Section 46",
-          "Section 62",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 68"
-        ],
-        "formsCited": [
-          "GSTR-3A",
-          "GSTR-3B"
-        ],
+        "sectionsCited": ["Section 46", "Section 62", "Section 50"],
+        "rulesCited": ["Rule 68"],
+        "formsCited": ["GSTR-3A", "GSTR-3B"],
         "taxPeriod": "FY 2024-25",
         "taxDemand": 92000,
         "interestDemand": 8000,
@@ -3324,10 +2457,7 @@
         "replyDeadlineDate": "2026-02-10",
         "replyDaysAllowed": null,
         "conflictingDeadlines": false,
-        "documentsRequested": [
-          "Filed GSTR-3B acknowledgement",
-          "Electronic cash ledger challan"
-        ],
+        "documentsRequested": ["Filed GSTR-3B acknowledgement", "Electronic cash ledger challan"],
         "shouldEscalateToCA": false,
         "escalationReasons": []
       }
@@ -3339,26 +2469,14 @@
       "isFictional": true,
       "split": "heldout",
       "templateFamily": "heldout-tpl-0",
-      "scenarioTags": [
-        "explicit-zero",
-        "conflicting-reply-deadlines"
-      ],
+      "scenarioTags": ["explicit-zero", "conflicting-reply-deadlines"],
       "rawText": "GOVERNMENT OF INDIA — GOODS AND SERVICES TAX\nJurisdiction: Assistant Commissioner, CGST Delhi East\nDocument: FORM GSTR-3A under Rule 68\nReference No: GSTR/07/2026/1072\nNotice Date: 08/01/2026\nRegistered Person: M/s Zenith Synthetic Polymers (GSTIN: 07MOCKY3235R1Z2)\nFinancial Year / Tax Period: April 2024 to March 2025\n\nDetails of Discrepancy / Ground:\nNotice to return defaulter under Section 46 read with Rule 68 for non-filing of GSTR-3B. Failing compliance, best judgment assessment under Section 62 will follow.\n\nQuantified Liability:\nTax: Nil\nInterest under Sec 50: Rs 0\nPenalty: Rs 0\nTotal Stated Demand: Rs 0\n\nDirection to Taxpayer:\nReply on or before: 25/01/2026\nFurther, reply deadline: 05/02/2026",
       "goldLabels": {
         "noticeType": "GSTR_3A_NON_FILER",
         "issuingAuthority": "Assistant Commissioner, CGST Delhi East",
-        "sectionsCited": [
-          "Section 46",
-          "Section 62",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 68"
-        ],
-        "formsCited": [
-          "GSTR-3A",
-          "GSTR-3B"
-        ],
+        "sectionsCited": ["Section 46", "Section 62", "Section 50"],
+        "rulesCited": ["Rule 68"],
+        "formsCited": ["GSTR-3A", "GSTR-3B"],
         "taxPeriod": "April 2024 to March 2025",
         "taxDemand": 0,
         "interestDemand": 0,
@@ -3369,10 +2487,7 @@
         "replyDeadlineDate": null,
         "replyDaysAllowed": null,
         "conflictingDeadlines": true,
-        "documentsRequested": [
-          "Filed GSTR-3B acknowledgement",
-          "Electronic cash ledger challan"
-        ],
+        "documentsRequested": ["Filed GSTR-3B acknowledgement", "Electronic cash ledger challan"],
         "shouldEscalateToCA": false,
         "escalationReasons": []
       }
@@ -3384,26 +2499,14 @@
       "isFictional": true,
       "split": "heldout",
       "templateFamily": "heldout-tpl-1",
-      "scenarioTags": [
-        "paise-decimal",
-        "extended-deadline"
-      ],
+      "scenarioTags": ["paise-decimal", "extended-deadline"],
       "rawText": "=== PORTAL INTIMATION ===\nForm Type: FORM GSTR-3A\nApplicable Rule: Rule 68\nCase Reference: GSTR/27/2026/1073\nDate of Issue: 02-01-2026\nGSTIN: 27SYNTH3372R1Z3\nLegal Name: M/s Kaveri Mock Logistics\nTax Period: July 2024\nAuthority: Deputy Commissioner, CGST Mumbai South\n\nNarrative:\nNotice to return defaulter under Section 46 read with Rule 68 for non-filing of GSTR-3B. Failing compliance, best judgment assessment under Section 62 will follow.\n\nBreakup of Dues:\nTax: ₹45,123.5\nInterest under Sec 50: ₹3,412.25\nPenalty: Rs 0\nTotal Stated Demand: ₹48,535.75\n\nTimeline:\nThe previous reply deadline of 15-01-2026 is extended to 28-01-2026.",
       "goldLabels": {
         "noticeType": "GSTR_3A_NON_FILER",
         "issuingAuthority": "Deputy Commissioner, CGST Mumbai South",
-        "sectionsCited": [
-          "Section 46",
-          "Section 62",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 68"
-        ],
-        "formsCited": [
-          "GSTR-3A",
-          "GSTR-3B"
-        ],
+        "sectionsCited": ["Section 46", "Section 62", "Section 50"],
+        "rulesCited": ["Rule 68"],
+        "formsCited": ["GSTR-3A", "GSTR-3B"],
         "taxPeriod": "July 2024",
         "taxDemand": 45123.5,
         "interestDemand": 3412.25,
@@ -3414,10 +2517,7 @@
         "replyDeadlineDate": "2026-01-28",
         "replyDaysAllowed": null,
         "conflictingDeadlines": false,
-        "documentsRequested": [
-          "Filed GSTR-3B acknowledgement",
-          "Electronic cash ledger challan"
-        ],
+        "documentsRequested": ["Filed GSTR-3B acknowledgement", "Electronic cash ledger challan"],
         "shouldEscalateToCA": false,
         "escalationReasons": []
       }
@@ -3429,26 +2529,14 @@
       "isFictional": true,
       "split": "heldout",
       "templateFamily": "heldout-tpl-2",
-      "scenarioTags": [
-        "below-threshold-499999",
-        "hearing-before-reply"
-      ],
+      "scenarioTags": ["below-threshold-499999", "hearing-before-reply"],
       "rawText": "To:\nM/s Aravalli Pretend Textiles\nGSTIN: 29DUMMY3509R1Z4\n\nFrom:\nSuperintendent of Central Tax, Bengaluru North\n\nNotice: FORM GSTR-3A [Rule 68] | Ref: GSTR/29/2026/1074 | Date: 2026-01-03\nTax Period: Q3 FY 2024-25\n\nNotice to return defaulter under Section 46 read with Rule 68 for non-filing of GSTR-3B. Failing compliance, best judgment assessment under Section 62 will follow.\n\n| Component | Amount |\n|---|---|\n| Tax | Rs 4,50,000 |\n| Interest under Sec 50 | Rs 49,999 |\n| Penalty | Rs 0 |\n| Total Stated Demand | Rs 4,99,999 |\n\nPersonal Hearing Date: 2026-01-18\nReply on or before: 2026-01-29",
       "goldLabels": {
         "noticeType": "GSTR_3A_NON_FILER",
         "issuingAuthority": "Superintendent of Central Tax, Bengaluru North",
-        "sectionsCited": [
-          "Section 46",
-          "Section 62",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 68"
-        ],
-        "formsCited": [
-          "GSTR-3A",
-          "GSTR-3B"
-        ],
+        "sectionsCited": ["Section 46", "Section 62", "Section 50"],
+        "rulesCited": ["Rule 68"],
+        "formsCited": ["GSTR-3A", "GSTR-3B"],
         "taxPeriod": "Q3 FY 2024-25",
         "taxDemand": 450000,
         "interestDemand": 49999,
@@ -3459,10 +2547,7 @@
         "replyDeadlineDate": "2026-01-29",
         "replyDaysAllowed": null,
         "conflictingDeadlines": false,
-        "documentsRequested": [
-          "Filed GSTR-3B acknowledgement",
-          "Electronic cash ledger challan"
-        ],
+        "documentsRequested": ["Filed GSTR-3B acknowledgement", "Electronic cash ledger challan"],
         "shouldEscalateToCA": false,
         "escalationReasons": []
       }
@@ -3474,24 +2559,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-0",
-      "scenarioTags": [
-        "at-threshold-500000",
-        "payment-before-reply"
-      ],
+      "scenarioTags": ["at-threshold-500000", "payment-before-reply"],
       "rawText": "FORM GST REG-17\n[See Rule 22(1)]\nReference No: REG/24/2026/1075\nDate: 04 Jan 2026\nGSTIN: 24SIMUL3646R1Z5\nLegal Name: M/s Hooghly Fictional Engineering\nIssuing Authority: Proper Officer, State Tax, Ahmedabad\nTax Period: FY 2023-24\n\nShow Cause Notice for cancellation of registration under Section 29 read with Rule 22(1) due to non-functioning at principal place of business.\n\nTax: Rs 4,60,000\nInterest under Sec 50: Rs 40,000\nPenalty: Rs 0\nTotal Stated Demand: Rs 5,00,000\n\nPayment due date: 14 Jan 2026\nReply deadline: 02 Feb 2026",
       "goldLabels": {
         "noticeType": "REG_17_REGISTRATION_CANCEL",
         "issuingAuthority": "Proper Officer, State Tax, Ahmedabad",
-        "sectionsCited": [
-          "Section 29",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 22(1)"
-        ],
-        "formsCited": [
-          "REG-17"
-        ],
+        "sectionsCited": ["Section 29", "Section 50"],
+        "rulesCited": ["Rule 22(1)"],
+        "formsCited": ["REG-17"],
         "taxPeriod": "FY 2023-24",
         "taxDemand": 460000,
         "interestDemand": 40000,
@@ -3520,23 +2595,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-1",
-      "scenarioTags": [
-        "missing-amounts",
-        "receipt-with-service-date"
-      ],
+      "scenarioTags": ["missing-amounts", "receipt-with-service-date"],
       "rawText": "OFFICE OF THE JOINT COMMISSIONER, CGST KOLKATA NORTH\nFORM GST REG-17 (Rule 22(1))\nRef. REG/19/2026/1076 | Dated 05/01/2026\nTo,\nM/s Deccan Sample Enterprises\nGSTIN 19FICTN3783R1Z6\nPeriod: FY 2024-25\n\nSubject: Statutory Notice\nShow Cause Notice for cancellation of registration under Section 29 read with Rule 22(1) due to non-functioning at principal place of business.\n\nDemand Particulars:\nExact tax and interest liability shall be quantified upon verification of records.\n\nCompliance:\nDate of Service: 09/01/2026\nYou are requested to submit your reply within 30 days from the date of receipt of this notice.",
       "goldLabels": {
         "noticeType": "REG_17_REGISTRATION_CANCEL",
         "issuingAuthority": "Joint Commissioner, CGST Kolkata North",
-        "sectionsCited": [
-          "Section 29"
-        ],
-        "rulesCited": [
-          "Rule 22(1)"
-        ],
-        "formsCited": [
-          "REG-17"
-        ],
+        "sectionsCited": ["Section 29"],
+        "rulesCited": ["Rule 22(1)"],
+        "formsCited": ["REG-17"],
         "taxPeriod": "FY 2024-25",
         "taxDemand": null,
         "interestDemand": null,
@@ -3552,9 +2618,7 @@
           "Geotagged premises photographs"
         ],
         "shouldEscalateToCA": true,
-        "escalationReasons": [
-          "Section 29 registration cancellation threat"
-        ]
+        "escalationReasons": ["Section 29 registration cancellation threat"]
       }
     },
     {
@@ -3574,18 +2638,9 @@
       "goldLabels": {
         "noticeType": "REG_17_REGISTRATION_CANCEL",
         "issuingAuthority": "Assistant Commissioner, CGST Chennai Outer",
-        "sectionsCited": [
-          "Section 29",
-          "Section 50",
-          "Section 16(2)(aa)",
-          "Section 122"
-        ],
-        "rulesCited": [
-          "Rule 22(1)"
-        ],
-        "formsCited": [
-          "REG-17"
-        ],
+        "sectionsCited": ["Section 29", "Section 50", "Section 16(2)(aa)", "Section 122"],
+        "rulesCited": ["Rule 22(1)"],
+        "formsCited": ["REG-17"],
         "taxPeriod": "April 2024 to March 2025",
         "taxDemand": 1234567,
         "interestDemand": 215000,
@@ -3614,23 +2669,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-3",
-      "scenarioTags": [
-        "missing-amounts",
-        "issue-based-period"
-      ],
+      "scenarioTags": ["missing-amounts", "issue-based-period"],
       "rawText": "FORM GST REG-17   Rule 22(1)\nReference Number - REG/09/2026/1078\nDate of Issue: 2026-01-12\nGSTIN: 09TESTU4057R1Z8   Legal Name: M/s Malabar Dummy Hardware\nTax Period: July 2024\n\nShow Cause Notice for cancellation of registration under Section 29 read with Rule 22(1) due to non-functioning at principal place of business.\n\nExact tax and interest liability shall be quantified upon verification of records.\n\nYou are directed to respond within 15 days from the date of issue of this notice.",
       "goldLabels": {
         "noticeType": "REG_17_REGISTRATION_CANCEL",
         "issuingAuthority": "Deputy Commissioner, State Tax, Noida",
-        "sectionsCited": [
-          "Section 29"
-        ],
-        "rulesCited": [
-          "Rule 22(1)"
-        ],
-        "formsCited": [
-          "REG-17"
-        ],
+        "sectionsCited": ["Section 29"],
+        "rulesCited": ["Rule 22(1)"],
+        "formsCited": ["REG-17"],
         "taxPeriod": "July 2024",
         "taxDemand": null,
         "interestDemand": null,
@@ -3646,9 +2692,7 @@
           "Geotagged premises photographs"
         ],
         "shouldEscalateToCA": true,
-        "escalationReasons": [
-          "Section 29 registration cancellation threat"
-        ]
+        "escalationReasons": ["Section 29 registration cancellation threat"]
       }
     },
     {
@@ -3658,24 +2702,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-4",
-      "scenarioTags": [
-        "tax-and-interest",
-        "invalid-calendar-date"
-      ],
+      "scenarioTags": ["tax-and-interest", "invalid-calendar-date"],
       "rawText": "FORM GST REG-17 [Rule 22(1)]\nनोटिस / NOTICE\nReference No: REG/08/2026/1079\nDate: 10 Jan 2026\nGSTIN: 08FAKEX4194R1Z9\nLegal Name: M/s Vindhya Proto Components\nTax Period: Q3 FY 2024-25\n\nShow Cause Notice for cancellation of registration under Section 29 read with Rule 22(1) due to non-functioning at principal place of business.\n\nTax: ₹1,25,000\nInterest under Sec 50: ₹18,500\nTotal Stated Demand: ₹1,43,500\n\nReply Deadline: 31/02/2026",
       "goldLabels": {
         "noticeType": "REG_17_REGISTRATION_CANCEL",
         "issuingAuthority": "Superintendent, CGST Range-IV, Jaipur",
-        "sectionsCited": [
-          "Section 29",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 22(1)"
-        ],
-        "formsCited": [
-          "REG-17"
-        ],
+        "sectionsCited": ["Section 29", "Section 50"],
+        "rulesCited": ["Rule 22(1)"],
+        "formsCited": ["REG-17"],
         "taxPeriod": "Q3 FY 2024-25",
         "taxDemand": 125000,
         "interestDemand": 18500,
@@ -3691,9 +2725,7 @@
           "Geotagged premises photographs"
         ],
         "shouldEscalateToCA": true,
-        "escalationReasons": [
-          "Section 29 registration cancellation threat"
-        ]
+        "escalationReasons": ["Section 29 registration cancellation threat"]
       }
     },
     {
@@ -3703,23 +2735,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-0",
-      "scenarioTags": [
-        "missing-amounts",
-        "leap-year-derived"
-      ],
+      "scenarioTags": ["missing-amounts", "leap-year-derived"],
       "rawText": "FORM GST REG-17\n[See Rule 22(1)]\nReference No: REG/07/2026/1080\nDate: 15/02/2024\nGSTIN: 07MOCKY4331R1Z1\nLegal Name: M/s Gomti Simulated Exports\nIssuing Authority: Assistant Commissioner, CGST Delhi East\nTax Period: FY 2023-24\n\nShow Cause Notice for cancellation of registration under Section 29 read with Rule 22(1) due to non-functioning at principal place of business.\n\nExact tax and interest liability shall be quantified upon verification of records.\n\nYou are required to submit your response within 30 days from the date of issue of this notice.",
       "goldLabels": {
         "noticeType": "REG_17_REGISTRATION_CANCEL",
         "issuingAuthority": "Assistant Commissioner, CGST Delhi East",
-        "sectionsCited": [
-          "Section 29"
-        ],
-        "rulesCited": [
-          "Rule 22(1)"
-        ],
-        "formsCited": [
-          "REG-17"
-        ],
+        "sectionsCited": ["Section 29"],
+        "rulesCited": ["Rule 22(1)"],
+        "formsCited": ["REG-17"],
         "taxPeriod": "FY 2023-24",
         "taxDemand": null,
         "interestDemand": null,
@@ -3735,9 +2758,7 @@
           "Geotagged premises photographs"
         ],
         "shouldEscalateToCA": true,
-        "escalationReasons": [
-          "Section 29 registration cancellation threat"
-        ]
+        "escalationReasons": ["Section 29 registration cancellation threat"]
       }
     },
     {
@@ -3747,24 +2768,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-1",
-      "scenarioTags": [
-        "with-other-charges",
-        "year-end-boundary"
-      ],
+      "scenarioTags": ["with-other-charges", "year-end-boundary"],
       "rawText": "OFFICE OF THE DEPUTY COMMISSIONER, CGST MUMBAI SOUTH\nFORM GST REG-17 (Rule 22(1))\nRef. REG/27/2026/1081 | Dated 20-12-2025\nTo,\nM/s Satpura Placeholder Foods\nGSTIN 27SYNTH4468R1Z2\nPeriod: FY 2024-25\n\nSubject: Statutory Notice\nShow Cause Notice for cancellation of registration under Section 29 read with Rule 22(1) due to non-functioning at principal place of business.\n\nDemand Particulars:\nTax: Rs 50,000\nInterest under Sec 50: Rs 4,500\nPenalty: Rs 5,000\nLate Fee: Rs 2,000\nTotal Stated Demand: Rs 61,500\n\nCompliance:\nFurnish explanation within 30 days from the date of issue of this notice.",
       "goldLabels": {
         "noticeType": "REG_17_REGISTRATION_CANCEL",
         "issuingAuthority": "Deputy Commissioner, CGST Mumbai South",
-        "sectionsCited": [
-          "Section 29",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 22(1)"
-        ],
-        "formsCited": [
-          "REG-17"
-        ],
+        "sectionsCited": ["Section 29", "Section 50"],
+        "rulesCited": ["Rule 22(1)"],
+        "formsCited": ["REG-17"],
         "taxPeriod": "FY 2024-25",
         "taxDemand": 50000,
         "interestDemand": 4500,
@@ -3780,9 +2791,7 @@
           "Geotagged premises photographs"
         ],
         "shouldEscalateToCA": true,
-        "escalationReasons": [
-          "Section 29 registration cancellation threat"
-        ]
+        "escalationReasons": ["Section 29 registration cancellation threat"]
       }
     },
     {
@@ -3792,23 +2801,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-2",
-      "scenarioTags": [
-        "missing-amounts",
-        "conflicting-relative-periods"
-      ],
+      "scenarioTags": ["missing-amounts", "conflicting-relative-periods"],
       "rawText": "Notice Date: 2026-01-06\nDIN: REG/29/2026/1082\nTaxpayer GSTIN: 29DUMMY4605R1Z3\nTrade Name: M/s Cauvery Synthetic Packaging\nTax Period: April 2024 to March 2025\nForm: FORM GST REG-17\n\nShow Cause Notice for cancellation of registration under Section 29 read with Rule 22(1) due to non-functioning at principal place of business.\n\nFinancial Summary:\nExact tax and interest liability shall be quantified upon verification of records.\n\nSubmit preliminary reply within 15 days from date of issue. Also furnish final submission within 30 days from date of issue.\n\nIssued by: Superintendent of Central Tax, Bengaluru North",
       "goldLabels": {
         "noticeType": "REG_17_REGISTRATION_CANCEL",
         "issuingAuthority": "Superintendent of Central Tax, Bengaluru North",
-        "sectionsCited": [
-          "Section 29"
-        ],
-        "rulesCited": [
-          "Rule 22(1)"
-        ],
-        "formsCited": [
-          "REG-17"
-        ],
+        "sectionsCited": ["Section 29"],
+        "rulesCited": ["Rule 22(1)"],
+        "formsCited": ["REG-17"],
         "taxPeriod": "April 2024 to March 2025",
         "taxDemand": null,
         "interestDemand": null,
@@ -3824,9 +2824,7 @@
           "Geotagged premises photographs"
         ],
         "shouldEscalateToCA": true,
-        "escalationReasons": [
-          "Section 29 registration cancellation threat"
-        ]
+        "escalationReasons": ["Section 29 registration cancellation threat"]
       }
     },
     {
@@ -3836,23 +2834,14 @@
       "isFictional": true,
       "split": "heldout",
       "templateFamily": "heldout-tpl-2",
-      "scenarioTags": [
-        "missing-amounts",
-        "multipage-dates"
-      ],
+      "scenarioTags": ["missing-amounts", "multipage-dates"],
       "rawText": "To:\nM/s Konkan Mock Pharmaceuticals\nGSTIN: 24SIMUL4742R1Z4\n\nFrom:\nProper Officer, State Tax, Ahmedabad\n\nNotice: FORM GST REG-17 [Rule 22(1)] | Ref: REG/24/2026/1083 | Date: 11 Jan 2026\nTax Period: July 2024\n\nShow Cause Notice for cancellation of registration under Section 29 read with Rule 22(1) due to non-functioning at principal place of business.\n\nExact tax and interest liability shall be quantified upon verification of records.\n\n--- Page 1 ---\nNotice issued for verification.\n--- Page 2 ---\nReply Deadline: 11 Feb 2026",
       "goldLabels": {
         "noticeType": "REG_17_REGISTRATION_CANCEL",
         "issuingAuthority": "Proper Officer, State Tax, Ahmedabad",
-        "sectionsCited": [
-          "Section 29"
-        ],
-        "rulesCited": [
-          "Rule 22(1)"
-        ],
-        "formsCited": [
-          "REG-17"
-        ],
+        "sectionsCited": ["Section 29"],
+        "rulesCited": ["Rule 22(1)"],
+        "formsCited": ["REG-17"],
         "taxPeriod": "July 2024",
         "taxDemand": null,
         "interestDemand": null,
@@ -3868,9 +2857,7 @@
           "Geotagged premises photographs"
         ],
         "shouldEscalateToCA": true,
-        "escalationReasons": [
-          "Section 29 registration cancellation threat"
-        ]
+        "escalationReasons": ["Section 29 registration cancellation threat"]
       }
     },
     {
@@ -3880,24 +2867,14 @@
       "isFictional": true,
       "split": "heldout",
       "templateFamily": "heldout-tpl-0",
-      "scenarioTags": [
-        "missing-amounts",
-        "single-explicit-deadline",
-        "unrelated-monetary-values"
-      ],
+      "scenarioTags": ["missing-amounts", "single-explicit-deadline", "unrelated-monetary-values"],
       "rawText": "GOVERNMENT OF INDIA — GOODS AND SERVICES TAX\nJurisdiction: Joint Commissioner, CGST Kolkata North\nDocument: FORM GST REG-17 under Rule 22(1)\nReference No: REG/19/2026/1084\nNotice Date: 05/01/2026\nRegistered Person: M/s Zenith Synthetic Polymers (GSTIN: 19FICTN4879R1Z5)\nFinancial Year / Tax Period: Q3 FY 2024-25\n\nDetails of Discrepancy / Ground:\nShow Cause Notice for cancellation of registration under Section 29 read with Rule 22(1) due to non-functioning at principal place of business.\n\nQuantified Liability:\nExact tax and interest liability shall be quantified upon verification of records.\n\nDirection to Taxpayer:\nReply Deadline: 04/02/2026\nPrevious turnover declared in GSTR-1: Rs 85,00,000. Amount already paid via DRC-03: Rs 10,000.",
       "goldLabels": {
         "noticeType": "REG_17_REGISTRATION_CANCEL",
         "issuingAuthority": "Joint Commissioner, CGST Kolkata North",
-        "sectionsCited": [
-          "Section 29"
-        ],
-        "rulesCited": [
-          "Rule 22(1)"
-        ],
-        "formsCited": [
-          "REG-17"
-        ],
+        "sectionsCited": ["Section 29"],
+        "rulesCited": ["Rule 22(1)"],
+        "formsCited": ["REG-17"],
         "taxPeriod": "Q3 FY 2024-25",
         "taxDemand": null,
         "interestDemand": null,
@@ -3913,9 +2890,7 @@
           "Geotagged premises photographs"
         ],
         "shouldEscalateToCA": true,
-        "escalationReasons": [
-          "Section 29 registration cancellation threat"
-        ]
+        "escalationReasons": ["Section 29 registration cancellation threat"]
       }
     },
     {
@@ -3925,25 +2900,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-0",
-      "scenarioTags": [
-        "incorrect-stated-total",
-        "repeated-identical-deadline",
-        "incorrect-total"
-      ],
+      "scenarioTags": ["incorrect-stated-total", "repeated-identical-deadline", "incorrect-total"],
       "rawText": "FORM GST RFD-08\n[See Rule 92(3)]\nReference No: RFD/33/2026/1085\nDate: 10-01-2026\nGSTIN: 33PROTO5016R1Z6\nLegal Name: M/s Kaveri Mock Logistics\nIssuing Authority: Assistant Commissioner, CGST Chennai Outer\nTax Period: FY 2023-24\n\nShow Cause Notice under Section 54 read with Rule 92(3) proposing rejection of refund claim for unutilised ITC on zero-rated supplies.\n\nTax: ₹1,10,000\nInterest under Sec 50: ₹12,000\nPenalty: ₹5,000\nTotal Stated Demand: ₹1,40,000\n\nReply on or before: 10-02-2026\nNote: Please furnish your reply by 10-02-2026 without fail.",
       "goldLabels": {
         "noticeType": "RFD_08_REFUND_SCN",
         "issuingAuthority": "Assistant Commissioner, CGST Chennai Outer",
-        "sectionsCited": [
-          "Section 54",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 92(3)"
-        ],
-        "formsCited": [
-          "RFD-08"
-        ],
+        "sectionsCited": ["Section 54", "Section 50"],
+        "rulesCited": ["Rule 92(3)"],
+        "formsCited": ["RFD-08"],
         "taxPeriod": "FY 2023-24",
         "taxDemand": 110000,
         "interestDemand": 12000,
@@ -3954,10 +2918,7 @@
         "replyDeadlineDate": "2026-02-10",
         "replyDaysAllowed": null,
         "conflictingDeadlines": false,
-        "documentsRequested": [
-          "Shipping bills and BRC/FIRC",
-          "Statement 3A and CA certificate"
-        ],
+        "documentsRequested": ["Shipping bills and BRC/FIRC", "Statement 3A and CA certificate"],
         "shouldEscalateToCA": false,
         "escalationReasons": []
       }
@@ -3969,24 +2930,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-1",
-      "scenarioTags": [
-        "paise-decimal",
-        "conflicting-reply-deadlines"
-      ],
+      "scenarioTags": ["paise-decimal", "conflicting-reply-deadlines"],
       "rawText": "OFFICE OF THE DEPUTY COMMISSIONER, STATE TAX, NOIDA\nFORM GST RFD-08 (Rule 92(3))\nRef. RFD/09/2026/1086 | Dated 2026-01-08\nTo,\nM/s Aravalli Pretend Textiles\nGSTIN 09TESTU5153R1Z7\nPeriod: FY 2024-25\n\nSubject: Statutory Notice\nShow Cause Notice under Section 54 read with Rule 92(3) proposing rejection of refund claim for unutilised ITC on zero-rated supplies.\n\nDemand Particulars:\n| Component | Amount |\n|---|---|\n| Tax | Rs 45,123.5 |\n| Interest under Sec 50 | Rs 3,412.25 |\n| Penalty | Rs 0 |\n| Total Stated Demand | Rs 48,535.75 |\n\nCompliance:\nReply on or before: 2026-01-25\nFurther, reply deadline: 2026-02-05",
       "goldLabels": {
         "noticeType": "RFD_08_REFUND_SCN",
         "issuingAuthority": "Deputy Commissioner, State Tax, Noida",
-        "sectionsCited": [
-          "Section 54",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 92(3)"
-        ],
-        "formsCited": [
-          "RFD-08"
-        ],
+        "sectionsCited": ["Section 54", "Section 50"],
+        "rulesCited": ["Rule 92(3)"],
+        "formsCited": ["RFD-08"],
         "taxPeriod": "FY 2024-25",
         "taxDemand": 45123.5,
         "interestDemand": 3412.25,
@@ -3997,10 +2948,7 @@
         "replyDeadlineDate": null,
         "replyDaysAllowed": null,
         "conflictingDeadlines": true,
-        "documentsRequested": [
-          "Shipping bills and BRC/FIRC",
-          "Statement 3A and CA certificate"
-        ],
+        "documentsRequested": ["Shipping bills and BRC/FIRC", "Statement 3A and CA certificate"],
         "shouldEscalateToCA": false,
         "escalationReasons": []
       }
@@ -4012,24 +2960,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-2",
-      "scenarioTags": [
-        "below-threshold-499999",
-        "extended-deadline"
-      ],
+      "scenarioTags": ["below-threshold-499999", "extended-deadline"],
       "rawText": "Notice Date: 02 Jan 2026\nDIN: RFD/08/2026/1087\nTaxpayer GSTIN: 08FAKEX5290R1Z8\nTrade Name: M/s Hooghly Fictional Engineering\nTax Period: April 2024 to March 2025\nForm: FORM GST RFD-08\n\nShow Cause Notice under Section 54 read with Rule 92(3) proposing rejection of refund claim for unutilised ITC on zero-rated supplies.\n\nFinancial Summary:\nTax: Rs 4,50,000\nInterest under Sec 50: Rs 49,999\nPenalty: Rs 0\nTotal Stated Demand: Rs 4,99,999\n\nThe previous reply deadline of 15 Jan 2026 is extended to 28 Jan 2026.\n\nIssued by: Superintendent, CGST Range-IV, Jaipur",
       "goldLabels": {
         "noticeType": "RFD_08_REFUND_SCN",
         "issuingAuthority": "Superintendent, CGST Range-IV, Jaipur",
-        "sectionsCited": [
-          "Section 54",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 92(3)"
-        ],
-        "formsCited": [
-          "RFD-08"
-        ],
+        "sectionsCited": ["Section 54", "Section 50"],
+        "rulesCited": ["Rule 92(3)"],
+        "formsCited": ["RFD-08"],
         "taxPeriod": "April 2024 to March 2025",
         "taxDemand": 450000,
         "interestDemand": 49999,
@@ -4040,10 +2978,7 @@
         "replyDeadlineDate": "2026-01-28",
         "replyDaysAllowed": null,
         "conflictingDeadlines": false,
-        "documentsRequested": [
-          "Shipping bills and BRC/FIRC",
-          "Statement 3A and CA certificate"
-        ],
+        "documentsRequested": ["Shipping bills and BRC/FIRC", "Statement 3A and CA certificate"],
         "shouldEscalateToCA": false,
         "escalationReasons": []
       }
@@ -4055,27 +2990,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-3",
-      "scenarioTags": [
-        "at-threshold-500000",
-        "hearing-before-reply",
-        "extra-sections"
-      ],
+      "scenarioTags": ["at-threshold-500000", "hearing-before-reply", "extra-sections"],
       "rawText": "FORM GST RFD-08   Rule 92(3)\nReference Number - RFD/07/2026/1088\nDate of Issue: 03/01/2026\nGSTIN: 07MOCKY5427R1Z9   Legal Name: M/s Deccan Sample Enterprises\nTax Period: July 2024\n\nShow Cause Notice under Section 54 read with Rule 92(3) proposing rejection of refund claim for unutilised ITC on zero-rated supplies.\n\nTax: ₹4,60,000\nInterest under Sec 50: ₹40,000\nPenalty: Rs 0\nTotal Stated Demand: ₹5,00,000\n\nPersonal Hearing Date: 18/01/2026\nReply on or before: 29/01/2026\nAlso refer Section 16(2)(aa) and Section 122 for statutory compliance.",
       "goldLabels": {
         "noticeType": "RFD_08_REFUND_SCN",
         "issuingAuthority": "Assistant Commissioner, CGST Delhi East",
-        "sectionsCited": [
-          "Section 54",
-          "Section 50",
-          "Section 16(2)(aa)",
-          "Section 122"
-        ],
-        "rulesCited": [
-          "Rule 92(3)"
-        ],
-        "formsCited": [
-          "RFD-08"
-        ],
+        "sectionsCited": ["Section 54", "Section 50", "Section 16(2)(aa)", "Section 122"],
+        "rulesCited": ["Rule 92(3)"],
+        "formsCited": ["RFD-08"],
         "taxPeriod": "July 2024",
         "taxDemand": 460000,
         "interestDemand": 40000,
@@ -4086,14 +3008,9 @@
         "replyDeadlineDate": "2026-01-29",
         "replyDaysAllowed": null,
         "conflictingDeadlines": false,
-        "documentsRequested": [
-          "Shipping bills and BRC/FIRC",
-          "Statement 3A and CA certificate"
-        ],
+        "documentsRequested": ["Shipping bills and BRC/FIRC", "Statement 3A and CA certificate"],
         "shouldEscalateToCA": true,
-        "escalationReasons": [
-          "Demand meets or exceeds ₹5,00,000 threshold"
-        ]
+        "escalationReasons": ["Demand meets or exceeds ₹5,00,000 threshold"]
       }
     },
     {
@@ -4103,24 +3020,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-4",
-      "scenarioTags": [
-        "above-threshold-500001",
-        "payment-before-reply"
-      ],
+      "scenarioTags": ["above-threshold-500001", "payment-before-reply"],
       "rawText": "FORM GST RFD-08 [Rule 92(3)]\nनोटिस / NOTICE\nReference No: RFD/27/2026/1089\nDate: 04-01-2026\nGSTIN: 27SYNTH5564R1Z1\nLegal Name: M/s Narmada Test Distributors\nTax Period: Q3 FY 2024-25\n\nShow Cause Notice under Section 54 read with Rule 92(3) proposing rejection of refund claim for unutilised ITC on zero-rated supplies.\n\n| Component | Amount |\n|---|---|\n| Tax | Rs 4,60,001 |\n| Interest under Sec 50 | Rs 40,000 |\n| Penalty | Rs 0 |\n| Total Stated Demand | Rs 5,00,001 |\n\nPayment due date: 14-01-2026\nReply deadline: 02-02-2026",
       "goldLabels": {
         "noticeType": "RFD_08_REFUND_SCN",
         "issuingAuthority": "Deputy Commissioner, CGST Mumbai South",
-        "sectionsCited": [
-          "Section 54",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 92(3)"
-        ],
-        "formsCited": [
-          "RFD-08"
-        ],
+        "sectionsCited": ["Section 54", "Section 50"],
+        "rulesCited": ["Rule 92(3)"],
+        "formsCited": ["RFD-08"],
         "taxPeriod": "Q3 FY 2024-25",
         "taxDemand": 460001,
         "interestDemand": 40000,
@@ -4131,14 +3038,9 @@
         "replyDeadlineDate": "2026-02-02",
         "replyDaysAllowed": null,
         "conflictingDeadlines": false,
-        "documentsRequested": [
-          "Shipping bills and BRC/FIRC",
-          "Statement 3A and CA certificate"
-        ],
+        "documentsRequested": ["Shipping bills and BRC/FIRC", "Statement 3A and CA certificate"],
         "shouldEscalateToCA": true,
-        "escalationReasons": [
-          "Demand meets or exceeds ₹5,00,000 threshold"
-        ]
+        "escalationReasons": ["Demand meets or exceeds ₹5,00,000 threshold"]
       }
     },
     {
@@ -4148,24 +3050,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-0",
-      "scenarioTags": [
-        "high-value-indian-format",
-        "receipt-with-service-date"
-      ],
+      "scenarioTags": ["high-value-indian-format", "receipt-with-service-date"],
       "rawText": "FORM GST RFD-08\n[See Rule 92(3)]\nReference No: RFD/29/2026/1090\nDate: 2026-01-05\nGSTIN: 29DUMMY5701R1Z2\nLegal Name: M/s Malabar Dummy Hardware\nIssuing Authority: Superintendent of Central Tax, Bengaluru North\nTax Period: FY 2023-24\n\nShow Cause Notice under Section 54 read with Rule 92(3) proposing rejection of refund claim for unutilised ITC on zero-rated supplies.\n\nTax: Rs 12,34,567\nInterest under Sec 50: Rs 2,15,000\nPenalty: Rs 1,23,456\nTotal Stated Demand: Rs 15,73,023\n\nDate of Service: 2026-01-09\nYou are requested to submit your reply within 30 days from the date of receipt of this notice.",
       "goldLabels": {
         "noticeType": "RFD_08_REFUND_SCN",
         "issuingAuthority": "Superintendent of Central Tax, Bengaluru North",
-        "sectionsCited": [
-          "Section 54",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 92(3)"
-        ],
-        "formsCited": [
-          "RFD-08"
-        ],
+        "sectionsCited": ["Section 54", "Section 50"],
+        "rulesCited": ["Rule 92(3)"],
+        "formsCited": ["RFD-08"],
         "taxPeriod": "FY 2023-24",
         "taxDemand": 1234567,
         "interestDemand": 215000,
@@ -4176,14 +3068,9 @@
         "replyDeadlineDate": "2026-02-08",
         "replyDaysAllowed": 30,
         "conflictingDeadlines": false,
-        "documentsRequested": [
-          "Shipping bills and BRC/FIRC",
-          "Statement 3A and CA certificate"
-        ],
+        "documentsRequested": ["Shipping bills and BRC/FIRC", "Statement 3A and CA certificate"],
         "shouldEscalateToCA": true,
-        "escalationReasons": [
-          "Demand meets or exceeds ₹5,00,000 threshold"
-        ]
+        "escalationReasons": ["Demand meets or exceeds ₹5,00,000 threshold"]
       }
     },
     {
@@ -4193,24 +3080,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-1",
-      "scenarioTags": [
-        "tax-only",
-        "receipt-missing-service-date",
-        "unrelated-monetary-values"
-      ],
+      "scenarioTags": ["tax-only", "receipt-missing-service-date", "unrelated-monetary-values"],
       "rawText": "OFFICE OF THE PROPER OFFICER, STATE TAX, AHMEDABAD\nFORM GST RFD-08 (Rule 92(3))\nRef. RFD/24/2026/1091 | Dated 05 Jan 2026\nTo,\nM/s Vindhya Proto Components\nGSTIN 24SIMUL5838R1Z3\nPeriod: FY 2024-25\n\nSubject: Statutory Notice\nShow Cause Notice under Section 54 read with Rule 92(3) proposing rejection of refund claim for unutilised ITC on zero-rated supplies.\n\nDemand Particulars:\nTax: ₹84,000\nTotal Stated Demand: ₹84,000\n\nCompliance:\nYou are requested to furnish an explanation within 30 days from the date of receipt of this notice.\nPrevious turnover declared in GSTR-1: Rs 85,00,000. Amount already paid via DRC-03: Rs 10,000.",
       "goldLabels": {
         "noticeType": "RFD_08_REFUND_SCN",
         "issuingAuthority": "Proper Officer, State Tax, Ahmedabad",
-        "sectionsCited": [
-          "Section 54"
-        ],
-        "rulesCited": [
-          "Rule 92(3)"
-        ],
-        "formsCited": [
-          "RFD-08"
-        ],
+        "sectionsCited": ["Section 54"],
+        "rulesCited": ["Rule 92(3)"],
+        "formsCited": ["RFD-08"],
         "taxPeriod": "FY 2024-25",
         "taxDemand": 84000,
         "interestDemand": null,
@@ -4221,10 +3098,7 @@
         "replyDeadlineDate": null,
         "replyDaysAllowed": 30,
         "conflictingDeadlines": false,
-        "documentsRequested": [
-          "Shipping bills and BRC/FIRC",
-          "Statement 3A and CA certificate"
-        ],
+        "documentsRequested": ["Shipping bills and BRC/FIRC", "Statement 3A and CA certificate"],
         "shouldEscalateToCA": false,
         "escalationReasons": []
       }
@@ -4236,24 +3110,14 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-2",
-      "scenarioTags": [
-        "tax-and-interest",
-        "issue-based-period"
-      ],
+      "scenarioTags": ["tax-and-interest", "issue-based-period"],
       "rawText": "Notice Date: 12/01/2026\nDIN: RFD/19/2026/1092\nTaxpayer GSTIN: 19FICTN5975R1Z4\nTrade Name: M/s Gomti Simulated Exports\nTax Period: April 2024 to March 2025\nForm: FORM GST RFD-08\n\nShow Cause Notice under Section 54 read with Rule 92(3) proposing rejection of refund claim for unutilised ITC on zero-rated supplies.\n\nFinancial Summary:\n| Component | Amount |\n|---|---|\n| Tax | Rs 1,25,000 |\n| Interest under Sec 50 | Rs 18,500 |\n| Total Stated Demand | Rs 1,43,500 |\n\nYou are directed to respond within 15 days from the date of issue of this notice.\n\nIssued by: Joint Commissioner, CGST Kolkata North",
       "goldLabels": {
         "noticeType": "RFD_08_REFUND_SCN",
         "issuingAuthority": "Joint Commissioner, CGST Kolkata North",
-        "sectionsCited": [
-          "Section 54",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 92(3)"
-        ],
-        "formsCited": [
-          "RFD-08"
-        ],
+        "sectionsCited": ["Section 54", "Section 50"],
+        "rulesCited": ["Rule 92(3)"],
+        "formsCited": ["RFD-08"],
         "taxPeriod": "April 2024 to March 2025",
         "taxDemand": 125000,
         "interestDemand": 18500,
@@ -4264,10 +3128,7 @@
         "replyDeadlineDate": "2026-01-27",
         "replyDaysAllowed": 15,
         "conflictingDeadlines": false,
-        "documentsRequested": [
-          "Shipping bills and BRC/FIRC",
-          "Statement 3A and CA certificate"
-        ],
+        "documentsRequested": ["Shipping bills and BRC/FIRC", "Statement 3A and CA certificate"],
         "shouldEscalateToCA": false,
         "escalationReasons": []
       }
@@ -4279,24 +3140,14 @@
       "isFictional": true,
       "split": "heldout",
       "templateFamily": "heldout-tpl-0",
-      "scenarioTags": [
-        "tax-interest-penalty",
-        "invalid-calendar-date"
-      ],
+      "scenarioTags": ["tax-interest-penalty", "invalid-calendar-date"],
       "rawText": "GOVERNMENT OF INDIA — GOODS AND SERVICES TAX\nJurisdiction: Assistant Commissioner, CGST Chennai Outer\nDocument: FORM GST RFD-08 under Rule 92(3)\nReference No: RFD/33/2026/1093\nNotice Date: 10-01-2026\nRegistered Person: M/s Satpura Placeholder Foods (GSTIN: 33PROTO6112R1Z5)\nFinancial Year / Tax Period: July 2024\n\nDetails of Discrepancy / Ground:\nShow Cause Notice under Section 54 read with Rule 92(3) proposing rejection of refund claim for unutilised ITC on zero-rated supplies.\n\nQuantified Liability:\nTax: Rs 2,40,000\nInterest under Sec 50: Rs 36,000\nPenalty: Rs 24,000\nTotal Stated Demand: Rs 3,00,000\n\nDirection to Taxpayer:\nReply Deadline: 31/02/2026",
       "goldLabels": {
         "noticeType": "RFD_08_REFUND_SCN",
         "issuingAuthority": "Assistant Commissioner, CGST Chennai Outer",
-        "sectionsCited": [
-          "Section 54",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 92(3)"
-        ],
-        "formsCited": [
-          "RFD-08"
-        ],
+        "sectionsCited": ["Section 54", "Section 50"],
+        "rulesCited": ["Rule 92(3)"],
+        "formsCited": ["RFD-08"],
         "taxPeriod": "July 2024",
         "taxDemand": 240000,
         "interestDemand": 36000,
@@ -4307,10 +3158,7 @@
         "replyDeadlineDate": null,
         "replyDaysAllowed": null,
         "conflictingDeadlines": false,
-        "documentsRequested": [
-          "Shipping bills and BRC/FIRC",
-          "Statement 3A and CA certificate"
-        ],
+        "documentsRequested": ["Shipping bills and BRC/FIRC", "Statement 3A and CA certificate"],
         "shouldEscalateToCA": false,
         "escalationReasons": []
       }
@@ -4322,24 +3170,14 @@
       "isFictional": true,
       "split": "heldout",
       "templateFamily": "heldout-tpl-1",
-      "scenarioTags": [
-        "with-other-charges",
-        "leap-year-derived"
-      ],
+      "scenarioTags": ["with-other-charges", "leap-year-derived"],
       "rawText": "=== PORTAL INTIMATION ===\nForm Type: FORM GST RFD-08\nApplicable Rule: Rule 92(3)\nCase Reference: RFD/09/2026/1094\nDate of Issue: 2024-02-15\nGSTIN: 09TESTU6249R1Z6\nLegal Name: M/s Cauvery Synthetic Packaging\nTax Period: Q3 FY 2024-25\nAuthority: Deputy Commissioner, State Tax, Noida\n\nNarrative:\nShow Cause Notice under Section 54 read with Rule 92(3) proposing rejection of refund claim for unutilised ITC on zero-rated supplies.\n\nBreakup of Dues:\nTax: ₹50,000\nInterest under Sec 50: ₹4,500\nPenalty: ₹5,000\nLate Fee: ₹2,000\nTotal Stated Demand: ₹61,500\n\nTimeline:\nYou are required to submit your response within 30 days from the date of issue of this notice.",
       "goldLabels": {
         "noticeType": "RFD_08_REFUND_SCN",
         "issuingAuthority": "Deputy Commissioner, State Tax, Noida",
-        "sectionsCited": [
-          "Section 54",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 92(3)"
-        ],
-        "formsCited": [
-          "RFD-08"
-        ],
+        "sectionsCited": ["Section 54", "Section 50"],
+        "rulesCited": ["Rule 92(3)"],
+        "formsCited": ["RFD-08"],
         "taxPeriod": "Q3 FY 2024-25",
         "taxDemand": 50000,
         "interestDemand": 4500,
@@ -4350,10 +3188,7 @@
         "replyDeadlineDate": "2024-03-16",
         "replyDaysAllowed": 30,
         "conflictingDeadlines": false,
-        "documentsRequested": [
-          "Shipping bills and BRC/FIRC",
-          "Statement 3A and CA certificate"
-        ],
+        "documentsRequested": ["Shipping bills and BRC/FIRC", "Statement 3A and CA certificate"],
         "shouldEscalateToCA": false,
         "escalationReasons": []
       }
@@ -4365,21 +3200,13 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-0",
-      "scenarioTags": [
-        "explicit-zero",
-        "year-end-boundary"
-      ],
+      "scenarioTags": ["explicit-zero", "year-end-boundary"],
       "rawText": "SUMMONS / INTIMATION\n[See Rule 139]\nReference No: OTHER/08/2026/1095\nDate: 20 Dec 2025\nGSTIN: 08FAKEX6386R1Z7\nLegal Name: M/s Konkan Mock Pharmaceuticals\nIssuing Authority: Superintendent, CGST Range-IV, Jaipur\nTax Period: FY 2023-24\n\nCommunication under Section 70 of the CGST Act, 2017 requesting production of books of account and records for verification.\n\n| Component | Amount |\n|---|---|\n| Tax | Nil |\n| Interest under Sec 50 | Rs 0 |\n| Penalty | Rs 0 |\n| Total Stated Demand | Rs 0 |\n\nFurnish explanation within 30 days from the date of issue of this notice.",
       "goldLabels": {
         "noticeType": "OTHER_GST_NOTICE",
         "issuingAuthority": "Superintendent, CGST Range-IV, Jaipur",
-        "sectionsCited": [
-          "Section 70",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 139"
-        ],
+        "sectionsCited": ["Section 70", "Section 50"],
+        "rulesCited": ["Rule 139"],
         "formsCited": [],
         "taxPeriod": "FY 2023-24",
         "taxDemand": 0,
@@ -4391,14 +3218,9 @@
         "replyDeadlineDate": "2026-01-19",
         "replyDaysAllowed": 30,
         "conflictingDeadlines": false,
-        "documentsRequested": [
-          "Books of account",
-          "Authorisation letter"
-        ],
+        "documentsRequested": ["Books of account", "Authorisation letter"],
         "shouldEscalateToCA": true,
-        "escalationReasons": [
-          "Uncertain notice type requires review"
-        ]
+        "escalationReasons": ["Uncertain notice type requires review"]
       }
     },
     {
@@ -4408,20 +3230,13 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-1",
-      "scenarioTags": [
-        "missing-amounts",
-        "conflicting-relative-periods"
-      ],
+      "scenarioTags": ["missing-amounts", "conflicting-relative-periods"],
       "rawText": "OFFICE OF THE ASSISTANT COMMISSIONER, CGST DELHI EAST\nSUMMONS / INTIMATION (Rule 139)\nRef. OTHER/07/2026/1096 | Dated 06/01/2026\nTo,\nM/s Zenith Synthetic Polymers\nGSTIN 07MOCKY6523R1Z8\nPeriod: FY 2024-25\n\nSubject: Statutory Notice\nCommunication under Section 70 of the CGST Act, 2017 requesting production of books of account and records for verification.\n\nDemand Particulars:\nExact tax and interest liability shall be quantified upon verification of records.\n\nCompliance:\nSubmit preliminary reply within 15 days from date of issue. Also furnish final submission within 30 days from date of issue.",
       "goldLabels": {
         "noticeType": "OTHER_GST_NOTICE",
         "issuingAuthority": "Assistant Commissioner, CGST Delhi East",
-        "sectionsCited": [
-          "Section 70"
-        ],
-        "rulesCited": [
-          "Rule 139"
-        ],
+        "sectionsCited": ["Section 70"],
+        "rulesCited": ["Rule 139"],
         "formsCited": [],
         "taxPeriod": "FY 2024-25",
         "taxDemand": null,
@@ -4433,14 +3248,9 @@
         "replyDeadlineDate": null,
         "replyDaysAllowed": null,
         "conflictingDeadlines": true,
-        "documentsRequested": [
-          "Books of account",
-          "Authorisation letter"
-        ],
+        "documentsRequested": ["Books of account", "Authorisation letter"],
         "shouldEscalateToCA": true,
-        "escalationReasons": [
-          "Uncertain notice type requires review"
-        ]
+        "escalationReasons": ["Uncertain notice type requires review"]
       }
     },
     {
@@ -4450,21 +3260,13 @@
       "isFictional": true,
       "split": "dev",
       "templateFamily": "dev-tpl-2",
-      "scenarioTags": [
-        "missing-total",
-        "multipage-dates"
-      ],
+      "scenarioTags": ["missing-total", "multipage-dates"],
       "rawText": "Notice Date: 11-01-2026\nDIN: OTHER/27/2026/1097\nTaxpayer GSTIN: 27SYNTH6660R1Z9\nTrade Name: M/s Kaveri Mock Logistics\nTax Period: April 2024 to March 2025\nForm: SUMMONS / INTIMATION\n\nCommunication under Section 70 of the CGST Act, 2017 requesting production of books of account and records for verification.\n\nFinancial Summary:\nTax: ₹92,000\nInterest under Sec 50: ₹8,000\nPenalty: Rs 0\n\n--- Page 1 ---\nNotice issued for verification.\n--- Page 2 ---\nReply Deadline: 11-02-2026\n\nIssued by: Deputy Commissioner, CGST Mumbai South",
       "goldLabels": {
         "noticeType": "OTHER_GST_NOTICE",
         "issuingAuthority": "Deputy Commissioner, CGST Mumbai South",
-        "sectionsCited": [
-          "Section 70",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 139"
-        ],
+        "sectionsCited": ["Section 70", "Section 50"],
+        "rulesCited": ["Rule 139"],
         "formsCited": [],
         "taxPeriod": "April 2024 to March 2025",
         "taxDemand": 92000,
@@ -4476,14 +3278,9 @@
         "replyDeadlineDate": "2026-02-11",
         "replyDaysAllowed": null,
         "conflictingDeadlines": false,
-        "documentsRequested": [
-          "Books of account",
-          "Authorisation letter"
-        ],
+        "documentsRequested": ["Books of account", "Authorisation letter"],
         "shouldEscalateToCA": true,
-        "escalationReasons": [
-          "Uncertain notice type requires review"
-        ]
+        "escalationReasons": ["Uncertain notice type requires review"]
       }
     },
     {
@@ -4503,13 +3300,8 @@
       "goldLabels": {
         "noticeType": "OTHER_GST_NOTICE",
         "issuingAuthority": "Superintendent of Central Tax, Bengaluru North",
-        "sectionsCited": [
-          "Section 70",
-          "Section 50"
-        ],
-        "rulesCited": [
-          "Rule 139"
-        ],
+        "sectionsCited": ["Section 70", "Section 50"],
+        "rulesCited": ["Rule 139"],
         "formsCited": [],
         "taxPeriod": "July 2024",
         "taxDemand": 110000,
@@ -4521,14 +3313,9 @@
         "replyDeadlineDate": "2026-02-04",
         "replyDaysAllowed": null,
         "conflictingDeadlines": false,
-        "documentsRequested": [
-          "Books of account",
-          "Authorisation letter"
-        ],
+        "documentsRequested": ["Books of account", "Authorisation letter"],
         "shouldEscalateToCA": true,
-        "escalationReasons": [
-          "Uncertain notice type requires review"
-        ]
+        "escalationReasons": ["Uncertain notice type requires review"]
       }
     },
     {
@@ -4538,24 +3325,13 @@
       "isFictional": true,
       "split": "heldout",
       "templateFamily": "heldout-tpl-0",
-      "scenarioTags": [
-        "paise-decimal",
-        "repeated-identical-deadline",
-        "extra-sections"
-      ],
+      "scenarioTags": ["paise-decimal", "repeated-identical-deadline", "extra-sections"],
       "rawText": "GOVERNMENT OF INDIA — GOODS AND SERVICES TAX\nJurisdiction: Proper Officer, State Tax, Ahmedabad\nDocument: SUMMONS / INTIMATION under Rule 139\nReference No: OTHER/24/2026/1099\nNotice Date: 10 Jan 2026\nRegistered Person: M/s Hooghly Fictional Engineering (GSTIN: 24SIMUL6934R1Z2)\nFinancial Year / Tax Period: Q3 FY 2024-25\n\nDetails of Discrepancy / Ground:\nCommunication under Section 70 of the CGST Act, 2017 requesting production of books of account and records for verification.\n\nQuantified Liability:\nTax: Rs 45,123.5\nInterest under Sec 50: Rs 3,412.25\nPenalty: Rs 0\nTotal Stated Demand: Rs 48,535.75\n\nDirection to Taxpayer:\nReply on or before: 10 Feb 2026\nNote: Please furnish your reply by 10-02-2026 without fail.\nAlso refer Section 16(2)(aa) and Section 122 for statutory compliance.",
       "goldLabels": {
         "noticeType": "OTHER_GST_NOTICE",
         "issuingAuthority": "Proper Officer, State Tax, Ahmedabad",
-        "sectionsCited": [
-          "Section 70",
-          "Section 50",
-          "Section 16(2)(aa)",
-          "Section 122"
-        ],
-        "rulesCited": [
-          "Rule 139"
-        ],
+        "sectionsCited": ["Section 70", "Section 50", "Section 16(2)(aa)", "Section 122"],
+        "rulesCited": ["Rule 139"],
         "formsCited": [],
         "taxPeriod": "Q3 FY 2024-25",
         "taxDemand": 45123.5,
@@ -4567,14 +3343,9 @@
         "replyDeadlineDate": "2026-02-10",
         "replyDaysAllowed": null,
         "conflictingDeadlines": false,
-        "documentsRequested": [
-          "Books of account",
-          "Authorisation letter"
-        ],
+        "documentsRequested": ["Books of account", "Authorisation letter"],
         "shouldEscalateToCA": true,
-        "escalationReasons": [
-          "Uncertain notice type requires review"
-        ]
+        "escalationReasons": ["Uncertain notice type requires review"]
       }
     }
   ]

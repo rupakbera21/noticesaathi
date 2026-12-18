@@ -148,10 +148,7 @@ describe('contextual and formatted identifier regressions', () => {
 
   it('detects STD landline and international phone numbers without masking amounts', () => {
     const text = 'Call (022) 4000 0000 or +44 20 7000 0000. Tax: Rs 4,000.'
-    expect(found(text)).toEqual([
-      'PHONE=(022) 4000 0000',
-      'PHONE=+44 20 7000 0000',
-    ])
+    expect(found(text)).toEqual(['PHONE=(022) 4000 0000', 'PHONE=+44 20 7000 0000'])
   })
 
   it('detects pipe-delimited table names/addresses and landmark multi-line addresses', () => {
@@ -174,7 +171,8 @@ describe('contextual and formatted identifier regressions', () => {
   })
 
   it('stays fast on 25,000-character inputs and malformed repeated sequences', () => {
-    const chunk = 'FORM GST ASMT-10 Legal Name: M/s Sample Traders GSTIN: 07TESTU1234H1Z1 Tax: Rs 10,000.\n'
+    const chunk =
+      'FORM GST ASMT-10 Legal Name: M/s Sample Traders GSTIN: 07TESTU1234H1Z1 Tax: Rs 10,000.\n'
     const big = chunk.repeat(Math.ceil(25000 / chunk.length)).slice(0, 25000)
     const malformed = 'Legal Name ' + 'A'.repeat(5000) + ' ' + '1234 '.repeat(2000)
     const t0 = performance.now()

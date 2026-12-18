@@ -70,7 +70,9 @@ const DEPARTMENT_ALLEGATION =
 function analyzeFraudContext(text: string): { hasFraud: boolean; deniedFraud: boolean } {
   let hasFraud = false
   let deniedFraud = false
-  for (const rawClause of text.split(/[.;!\r\n]+|,\s*(?=(?:the\s+(?:department|officer|taxpayer|noticee)|however|but|yet|whereas|while)\b)/i)) {
+  for (const rawClause of text.split(
+    /[.;!\r\n]+|,\s*(?=(?:the\s+(?:department|officer|taxpayer|noticee)|however|but|yet|whereas|while)\b)/i
+  )) {
     const clause = rawClause.trim()
     if (!clause) continue
     const lower = clause.toLowerCase()
@@ -87,7 +89,11 @@ function analyzeFraudContext(text: string): { hasFraud: boolean; deniedFraud: bo
   return { hasFraud, deniedFraud }
 }
 
-function extractCitationList(text: string, listRegex: RegExp, prefix: 'Section' | 'Rule'): string[] {
+function extractCitationList(
+  text: string,
+  listRegex: RegExp,
+  prefix: 'Section' | 'Rule'
+): string[] {
   const out: string[] = []
   for (const m of text.matchAll(new RegExp(listRegex))) {
     const body = m[1] ?? ''

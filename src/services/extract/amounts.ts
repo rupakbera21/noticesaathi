@@ -154,7 +154,10 @@ function collectAmounts(
     if (columnar.headerLines.has(lineNumberAt(text, match.index!))) continue
     const parsed = valueAfterLabel(text, match.index! + match[0].length, key)
     if (parsed?.amount) {
-      found.push({ value: parsed.amount.value, phrase: text.slice(match.index!, parsed.amount.end) })
+      found.push({
+        value: parsed.amount.value,
+        phrase: text.slice(match.index!, parsed.amount.end),
+      })
     } else if (parsed?.explicit && unreadable === undefined) {
       unreadable = text.slice(match.index!, match.index! + 256).split(/\r?\n/, 1)[0]
     }

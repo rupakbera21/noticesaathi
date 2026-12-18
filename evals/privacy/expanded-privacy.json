@@ -4,491 +4,361 @@
     {
       "id": "ep-dev-01",
       "split": "dev",
-      "tags": [
-        "mixed-identifiers"
-      ],
+      "tags": ["mixed-identifiers"],
       "markedText": "FORM GST ASMT-10\nReference No: [[REFERENCE:REF/DL/2026/1001]]\nDate: 15/01/2026\nLegal Name: M/s [[NAME:Kiran Sample Enterprises]]\nGSTIN: [[GSTIN:07TESTU1001R1Z5]]\nPAN: [[PAN:TESTU1001R]]\nAddress: [[ADDRESS:12 Sample Lane]],\n[[ADDRESS:Kolkata 700001]]\nPhone: [[PHONE:+91 98765 43210]]\nEmail: [[EMAIL:accounts@sample.example]]\nBank Account No: [[BANK:123456789012]]\nTax: Rs 50,000"
     },
     {
       "id": "ep-dev-02",
       "split": "dev",
-      "tags": [
-        "mixed-identifiers"
-      ],
+      "tags": ["mixed-identifiers"],
       "markedText": "FORM GST ASMT-10\nReference No: [[REFERENCE:CASE/MH/2026/2002]]\nDate: 15/01/2026\nLegal Name: M/s [[NAME:Lotus Mock Traders]]\nGSTIN: [[GSTIN:27FAKEX2002A1Z9]]\nPAN: [[PAN:FAKEX2002A]]\nAddress: [[ADDRESS:Flat 8 Mock Heights]]\n[[ADDRESS:Near Central Park]]\n[[ADDRESS:Pune 411001]]\nPhone: [[PHONE:9876543211]]\nEmail: [[EMAIL:tax (at) mock.example]]\nBank Account No: [[BANK:TEST0001234]]\nTax: Rs 50,000"
     },
     {
       "id": "ep-dev-03",
       "split": "dev",
-      "tags": [
-        "mixed-identifiers"
-      ],
+      "tags": ["mixed-identifiers"],
       "markedText": "FORM GST ASMT-10\nReference No: [[REFERENCE:AA070826000111Z]]\nDate: 15/01/2026\nLegal Name: M/s [[NAME:Neha Placeholder]]\nGSTIN: [[GSTIN:29MOCKY3003B1Z2]]\nPAN: [[PAN:MOCKY3003B]]\nAddress: [[ADDRESS:Plot 45, Industrial Area]],\n[[ADDRESS:Ahmedabad 380015]]\nPhone: [[PHONE:09876543212]]\nEmail: [[EMAIL:info [at] test [dot] example]]\nBank Account No: [[BANK:998877665544]]\nTax: Rs 50,000"
     },
     {
       "id": "ep-dev-04",
       "split": "dev",
-      "tags": [
-        "mixed-identifiers"
-      ],
+      "tags": ["mixed-identifiers"],
       "markedText": "FORM GST ASMT-10\nReference No: [[REFERENCE:20260115ABCD0000XY12]]\nDate: 15/01/2026\nLegal Name: M/s [[NAME:Suresh Dummy]]\nGSTIN: [[GSTIN:24SYNTH4004C1Z7]]\nPAN: [[PAN:SYNTH4004C]]\nAddress: [[ADDRESS:77 Dummy Street, Bengaluru]]\nPhone: [[PHONE:(022) 4123 4567]]\nEmail: [[EMAIL:compliance@dummy.example]]\nBank Account No: [[BANK:MOCK0004321]]\nTax: Rs 50,000"
     },
     {
       "id": "ep-dev-05",
       "split": "dev",
-      "tags": [
-        "mixed-identifiers"
-      ],
+      "tags": ["mixed-identifiers"],
       "markedText": "FORM GST ASMT-10\nReference No: [[REFERENCE:REF/DL/2026/1001]]\nDate: 15/01/2026\nLegal Name: M/s [[NAME:R. K. Fictional]]\nGSTIN: [[GSTIN:19DUMMY5005D1Z3]]\nPAN: [[PAN:DUMMY5005D]]\nAddress: [[ADDRESS:Suite 301 Test Plaza]]\n[[ADDRESS:Behind Old Market]]\n[[ADDRESS:Jaipur 302001]]\nPhone: [[PHONE:+44 20 7123 4567]]\nEmail: [[EMAIL:accounts@sample.example]]\nBank Account No: [[BANK:123456789012]]\nTax: Rs 50,000"
     },
     {
       "id": "ep-dev-06",
       "split": "dev",
-      "tags": [
-        "mixed-identifiers"
-      ],
+      "tags": ["mixed-identifiers"],
       "markedText": "FORM GST ASMT-10\nReference No: [[REFERENCE:CASE/MH/2026/2002]]\nDate: 15/01/2026\nLegal Name: M/s [[NAME:Meera Test Works]]\nGSTIN: [[GSTIN:33SIMUL6006E1Z8]]\nPAN: [[PAN:SIMUL-6006-E]]\nAddress: [[ADDRESS:12 Sample Lane]],\n[[ADDRESS:Kolkata 700001]]\nPhone: [[PHONE:91 98765 43213]]\nEmail: [[EMAIL:tax (at) mock.example]]\nBank Account No: [[BANK:TEST0001234]]\nTax: Rs 50,000"
     },
     {
       "id": "ep-dev-07",
       "split": "dev",
-      "tags": [
-        "mixed-identifiers"
-      ],
+      "tags": ["mixed-identifiers"],
       "markedText": "FORM GST ASMT-10\nReference No: [[REFERENCE:AA070826000111Z]]\nDate: 15/01/2026\nLegal Name: M/s [[NAME:Ananya Pretend Logistics]]\nGSTIN: [[GSTIN:07TESTU1001R1Z5]]\nPAN: [[PAN:TESTU1001R]]\nAddress: [[ADDRESS:Flat 8 Mock Heights]]\n[[ADDRESS:Near Central Park]]\n[[ADDRESS:Pune 411001]]\nPhone: [[PHONE:+91 98765 43210]]\nEmail: [[EMAIL:info [at] test [dot] example]]\nBank Account No: [[BANK:998877665544]]\nTax: Rs 50,000"
     },
     {
       "id": "ep-dev-08",
       "split": "dev",
-      "tags": [
-        "mixed-identifiers"
-      ],
+      "tags": ["mixed-identifiers"],
       "markedText": "FORM GST ASMT-10\nReference No: [[REFERENCE:20260115ABCD0000XY12]]\nDate: 15/01/2026\nLegal Name: M/s [[NAME:Vikram Synthetic Foods]]\nGSTIN: [[GSTIN:27FAKEX2002A1Z9]]\nPAN: [[PAN:FAKEX2002A]]\nAddress: [[ADDRESS:Plot 45, Industrial Area]],\n[[ADDRESS:Ahmedabad 380015]]\nPhone: [[PHONE:9876543211]]\nEmail: [[EMAIL:compliance@dummy.example]]\nBank Account No: [[BANK:MOCK0004321]]\nTax: Rs 50,000"
     },
     {
       "id": "ep-dev-09",
       "split": "dev",
-      "tags": [
-        "mixed-identifiers"
-      ],
+      "tags": ["mixed-identifiers"],
       "markedText": "FORM GST ASMT-10\nReference No: [[REFERENCE:REF/DL/2026/1001]]\nDate: 15/01/2026\nLegal Name: M/s [[NAME:Arjun Proto Mart]]\nGSTIN: [[GSTIN:29MOCKY3003B1Z2]]\nPAN: [[PAN:MOCKY3003B]]\nAddress: [[ADDRESS:77 Dummy Street, Bengaluru]]\nPhone: [[PHONE:09876543212]]\nEmail: [[EMAIL:accounts@sample.example]]\nBank Account No: [[BANK:123456789012]]\nTax: Rs 50,000"
     },
     {
       "id": "ep-dev-10",
       "split": "dev",
-      "tags": [
-        "mixed-identifiers"
-      ],
+      "tags": ["mixed-identifiers"],
       "markedText": "FORM GST ASMT-10\nReference No: [[REFERENCE:CASE/MH/2026/2002]]\nDate: 15/01/2026\nLegal Name: M/s [[NAME:Kavita Simul Textiles]]\nGSTIN: [[GSTIN:24SYNTH4004C1Z7]]\nPAN: [[PAN:SYNTH4004C]]\nAddress: [[ADDRESS:Suite 301 Test Plaza]]\n[[ADDRESS:Behind Old Market]]\n[[ADDRESS:Jaipur 302001]]\nPhone: [[PHONE:(022) 4123 4567]]\nEmail: [[EMAIL:tax (at) mock.example]]\nBank Account No: [[BANK:TEST0001234]]\nTax: Rs 50,000"
     },
     {
       "id": "ep-dev-11",
       "split": "dev",
-      "tags": [
-        "mixed-identifiers"
-      ],
+      "tags": ["mixed-identifiers"],
       "markedText": "FORM GST ASMT-10\nReference No: [[REFERENCE:AA070826000111Z]]\nDate: 15/01/2026\nLegal Name: M/s [[NAME:Deepak Mock Hardware]]\nGSTIN: [[GSTIN:19DUMMY5005D1Z3]]\nPAN: [[PAN:DUMMY5005D]]\nAddress: [[ADDRESS:12 Sample Lane]],\n[[ADDRESS:Kolkata 700001]]\nPhone: [[PHONE:+44 20 7123 4567]]\nEmail: [[EMAIL:info [at] test [dot] example]]\nBank Account No: [[BANK:998877665544]]\nTax: Rs 50,000"
     },
     {
       "id": "ep-dev-12",
       "split": "dev",
-      "tags": [
-        "mixed-identifiers"
-      ],
+      "tags": ["mixed-identifiers"],
       "markedText": "FORM GST ASMT-10\nReference No: [[REFERENCE:20260115ABCD0000XY12]]\nDate: 15/01/2026\nLegal Name: M/s [[NAME:Priya Sample Exports]]\nGSTIN: [[GSTIN:33SIMUL6006E1Z8]]\nPAN: [[PAN:SIMUL-6006-E]]\nAddress: [[ADDRESS:Flat 8 Mock Heights]]\n[[ADDRESS:Near Central Park]]\n[[ADDRESS:Pune 411001]]\nPhone: [[PHONE:91 98765 43213]]\nEmail: [[EMAIL:compliance@dummy.example]]\nBank Account No: [[BANK:MOCK0004321]]\nTax: Rs 50,000"
     },
     {
       "id": "ep-dev-13",
       "split": "dev",
-      "tags": [
-        "mixed-identifiers"
-      ],
+      "tags": ["mixed-identifiers"],
       "markedText": "FORM GST ASMT-10\nReference No: [[REFERENCE:REF/DL/2026/1001]]\nDate: 15/01/2026\nLegal Name: M/s [[NAME:Kiran Sample Enterprises]]\nGSTIN: [[GSTIN:07TESTU1001R1Z5]]\nPAN: [[PAN:TESTU1001R]]\nAddress: [[ADDRESS:Plot 45, Industrial Area]],\n[[ADDRESS:Ahmedabad 380015]]\nPhone: [[PHONE:+91 98765 43210]]\nEmail: [[EMAIL:accounts@sample.example]]\nBank Account No: [[BANK:123456789012]]\nTax: Rs 50,000"
     },
     {
       "id": "ep-dev-14",
       "split": "dev",
-      "tags": [
-        "mixed-identifiers"
-      ],
+      "tags": ["mixed-identifiers"],
       "markedText": "FORM GST ASMT-10\nReference No: [[REFERENCE:CASE/MH/2026/2002]]\nDate: 15/01/2026\nLegal Name: M/s [[NAME:Lotus Mock Traders]]\nGSTIN: [[GSTIN:27FAKEX2002A1Z9]]\nPAN: [[PAN:FAKEX2002A]]\nAddress: [[ADDRESS:77 Dummy Street, Bengaluru]]\nPhone: [[PHONE:9876543211]]\nEmail: [[EMAIL:tax (at) mock.example]]\nBank Account No: [[BANK:TEST0001234]]\nTax: Rs 50,000"
     },
     {
       "id": "ep-dev-15",
       "split": "dev",
-      "tags": [
-        "mixed-identifiers"
-      ],
+      "tags": ["mixed-identifiers"],
       "markedText": "FORM GST ASMT-10\nReference No: [[REFERENCE:AA070826000111Z]]\nDate: 15/01/2026\nLegal Name: M/s [[NAME:Neha Placeholder]]\nGSTIN: [[GSTIN:29MOCKY3003B1Z2]]\nPAN: [[PAN:MOCKY3003B]]\nAddress: [[ADDRESS:Suite 301 Test Plaza]]\n[[ADDRESS:Behind Old Market]]\n[[ADDRESS:Jaipur 302001]]\nPhone: [[PHONE:09876543212]]\nEmail: [[EMAIL:info [at] test [dot] example]]\nBank Account No: [[BANK:998877665544]]\nTax: Rs 50,000"
     },
     {
       "id": "ep-dev-16",
       "split": "dev",
-      "tags": [
-        "mixed-identifiers"
-      ],
+      "tags": ["mixed-identifiers"],
       "markedText": "FORM GST ASMT-10\nReference No: [[REFERENCE:20260115ABCD0000XY12]]\nDate: 15/01/2026\nLegal Name: M/s [[NAME:Suresh Dummy]]\nGSTIN: [[GSTIN:24SYNTH4004C1Z7]]\nPAN: [[PAN:SYNTH4004C]]\nAddress: [[ADDRESS:12 Sample Lane]],\n[[ADDRESS:Kolkata 700001]]\nPhone: [[PHONE:(022) 4123 4567]]\nEmail: [[EMAIL:compliance@dummy.example]]\nBank Account No: [[BANK:MOCK0004321]]\nTax: Rs 50,000"
     },
     {
       "id": "ep-dev-17",
       "split": "dev",
-      "tags": [
-        "mixed-identifiers"
-      ],
+      "tags": ["mixed-identifiers"],
       "markedText": "FORM GST ASMT-10\nReference No: [[REFERENCE:REF/DL/2026/1001]]\nDate: 15/01/2026\nLegal Name: M/s [[NAME:R. K. Fictional]]\nGSTIN: [[GSTIN:19DUMMY5005D1Z3]]\nPAN: [[PAN:DUMMY5005D]]\nAddress: [[ADDRESS:Flat 8 Mock Heights]]\n[[ADDRESS:Near Central Park]]\n[[ADDRESS:Pune 411001]]\nPhone: [[PHONE:+44 20 7123 4567]]\nEmail: [[EMAIL:accounts@sample.example]]\nBank Account No: [[BANK:123456789012]]\nTax: Rs 50,000"
     },
     {
       "id": "ep-dev-18",
       "split": "dev",
-      "tags": [
-        "mixed-identifiers"
-      ],
+      "tags": ["mixed-identifiers"],
       "markedText": "FORM GST ASMT-10\nReference No: [[REFERENCE:CASE/MH/2026/2002]]\nDate: 15/01/2026\nLegal Name: M/s [[NAME:Meera Test Works]]\nGSTIN: [[GSTIN:33SIMUL6006E1Z8]]\nPAN: [[PAN:SIMUL-6006-E]]\nAddress: [[ADDRESS:Plot 45, Industrial Area]],\n[[ADDRESS:Ahmedabad 380015]]\nPhone: [[PHONE:91 98765 43213]]\nEmail: [[EMAIL:tax (at) mock.example]]\nBank Account No: [[BANK:TEST0001234]]\nTax: Rs 50,000"
     },
     {
       "id": "ep-dev-19",
       "split": "dev",
-      "tags": [
-        "mixed-identifiers"
-      ],
+      "tags": ["mixed-identifiers"],
       "markedText": "FORM GST ASMT-10\nReference No: [[REFERENCE:AA070826000111Z]]\nDate: 15/01/2026\nLegal Name: M/s [[NAME:Ananya Pretend Logistics]]\nGSTIN: [[GSTIN:07TESTU1001R1Z5]]\nPAN: [[PAN:TESTU1001R]]\nAddress: [[ADDRESS:77 Dummy Street, Bengaluru]]\nPhone: [[PHONE:+91 98765 43210]]\nEmail: [[EMAIL:info [at] test [dot] example]]\nBank Account No: [[BANK:998877665544]]\nTax: Rs 50,000"
     },
     {
       "id": "ep-dev-20",
       "split": "dev",
-      "tags": [
-        "mixed-identifiers"
-      ],
+      "tags": ["mixed-identifiers"],
       "markedText": "FORM GST ASMT-10\nReference No: [[REFERENCE:20260115ABCD0000XY12]]\nDate: 15/01/2026\nLegal Name: M/s [[NAME:Vikram Synthetic Foods]]\nGSTIN: [[GSTIN:27FAKEX2002A1Z9]]\nPAN: [[PAN:FAKEX2002A]]\nAddress: [[ADDRESS:Suite 301 Test Plaza]]\n[[ADDRESS:Behind Old Market]]\n[[ADDRESS:Jaipur 302001]]\nPhone: [[PHONE:9876543211]]\nEmail: [[EMAIL:compliance@dummy.example]]\nBank Account No: [[BANK:MOCK0004321]]\nTax: Rs 50,000"
     },
     {
       "id": "ep-dev-neg-1",
       "split": "dev",
-      "tags": [
-        "negative-no-pii"
-      ],
+      "tags": ["negative-no-pii"],
       "markedText": "FORM GST DRC-01A\nNotice under Section 73(5) read with Rule 142(1A).\nTax Period: April 2024 to March 2025.\nTax: Rs 10000\nInterest: Rs 1000\nInvoice No 9876543210 for Rs 9876543210.\nReply within 30 days of receipt."
     },
     {
       "id": "ep-dev-neg-2",
       "split": "dev",
-      "tags": [
-        "negative-no-pii"
-      ],
+      "tags": ["negative-no-pii"],
       "markedText": "FORM GST DRC-01A\nNotice under Section 73(5) read with Rule 142(1A).\nTax Period: April 2024 to March 2025.\nTax: Rs 20000\nInterest: Rs 2000\nInvoice No 9876543210 for Rs 9876543210.\nReply within 30 days of receipt."
     },
     {
       "id": "ep-dev-neg-3",
       "split": "dev",
-      "tags": [
-        "negative-no-pii"
-      ],
+      "tags": ["negative-no-pii"],
       "markedText": "FORM GST DRC-01A\nNotice under Section 73(5) read with Rule 142(1A).\nTax Period: April 2024 to March 2025.\nTax: Rs 30000\nInterest: Rs 3000\nInvoice No 9876543210 for Rs 9876543210.\nReply within 30 days of receipt."
     },
     {
       "id": "ep-dev-neg-4",
       "split": "dev",
-      "tags": [
-        "negative-no-pii"
-      ],
+      "tags": ["negative-no-pii"],
       "markedText": "FORM GST DRC-01A\nNotice under Section 73(5) read with Rule 142(1A).\nTax Period: April 2024 to March 2025.\nTax: Rs 40000\nInterest: Rs 4000\nInvoice No 9876543210 for Rs 9876543210.\nReply within 30 days of receipt."
     },
     {
       "id": "ep-dev-neg-5",
       "split": "dev",
-      "tags": [
-        "negative-no-pii"
-      ],
+      "tags": ["negative-no-pii"],
       "markedText": "FORM GST DRC-01A\nNotice under Section 73(5) read with Rule 142(1A).\nTax Period: April 2024 to March 2025.\nTax: Rs 50000\nInterest: Rs 5000\nInvoice No 9876543210 for Rs 9876543210.\nReply within 30 days of receipt."
     },
     {
       "id": "ep-dev-tbl-1",
       "split": "dev",
-      "tags": [
-        "table-format"
-      ],
+      "tags": ["table-format"],
       "markedText": "Particulars | Details\nTrade Name | [[NAME:Suresh Dummy]]\nGSTIN | [[GSTIN:29MOCKY3003B1Z2]]\nRegistered Address | [[ADDRESS:14 Grid Road, Surat]]\nMobile No | [[PHONE:9876543211]]\nTax Demand | Rs 75,000"
     },
     {
       "id": "ep-dev-tbl-2",
       "split": "dev",
-      "tags": [
-        "table-format"
-      ],
+      "tags": ["table-format"],
       "markedText": "Particulars | Details\nTrade Name | [[NAME:R. K. Fictional]]\nGSTIN | [[GSTIN:24SYNTH4004C1Z7]]\nRegistered Address | [[ADDRESS:14 Grid Road, Surat]]\nMobile No | [[PHONE:09876543212]]\nTax Demand | Rs 75,000"
     },
     {
       "id": "ep-dev-tbl-3",
       "split": "dev",
-      "tags": [
-        "table-format"
-      ],
+      "tags": ["table-format"],
       "markedText": "Particulars | Details\nTrade Name | [[NAME:Meera Test Works]]\nGSTIN | [[GSTIN:19DUMMY5005D1Z3]]\nRegistered Address | [[ADDRESS:14 Grid Road, Surat]]\nMobile No | [[PHONE:(022) 4123 4567]]\nTax Demand | Rs 75,000"
     },
     {
       "id": "ep-dev-tbl-4",
       "split": "dev",
-      "tags": [
-        "table-format"
-      ],
+      "tags": ["table-format"],
       "markedText": "Particulars | Details\nTrade Name | [[NAME:Ananya Pretend Logistics]]\nGSTIN | [[GSTIN:33SIMUL6006E1Z8]]\nRegistered Address | [[ADDRESS:14 Grid Road, Surat]]\nMobile No | [[PHONE:+44 20 7123 4567]]\nTax Demand | Rs 75,000"
     },
     {
       "id": "ep-dev-tbl-5",
       "split": "dev",
-      "tags": [
-        "table-format"
-      ],
+      "tags": ["table-format"],
       "markedText": "Particulars | Details\nTrade Name | [[NAME:Vikram Synthetic Foods]]\nGSTIN | [[GSTIN:07TESTU1001R1Z5]]\nRegistered Address | [[ADDRESS:14 Grid Road, Surat]]\nMobile No | [[PHONE:91 98765 43213]]\nTax Demand | Rs 75,000"
     },
     {
       "id": "ep-dev-ctx-1",
       "split": "dev",
-      "tags": [
-        "contextual-names"
-      ],
+      "tags": ["contextual-names"],
       "markedText": "To,\n[[NAME:Arvind Placeholder]]\n[[ADDRESS:22 River View]]\n[[ADDRESS:Pune 411004]]\n\nNotice served on Ms [[NAME:Leela Nobody]].\nIssued by [[NAME:K. P. Tester]], Superintendent.\nTax: Rs 25,000\n\nYours faithfully,\n[[NAME:Rohan Sample]]"
     },
     {
       "id": "ep-dev-ctx-2",
       "split": "dev",
-      "tags": [
-        "contextual-names"
-      ],
+      "tags": ["contextual-names"],
       "markedText": "To,\n[[NAME:Arvind Placeholder]]\n[[ADDRESS:22 River View]]\n[[ADDRESS:Pune 411004]]\n\nNotice served on Ms [[NAME:Leela Nobody]].\nIssued by [[NAME:K. P. Tester]], Superintendent.\nTax: Rs 25,000\n\nYours faithfully,\n[[NAME:Rohan Sample]]"
     },
     {
       "id": "ep-dev-ctx-3",
       "split": "dev",
-      "tags": [
-        "contextual-names"
-      ],
+      "tags": ["contextual-names"],
       "markedText": "To,\n[[NAME:Arvind Placeholder]]\n[[ADDRESS:22 River View]]\n[[ADDRESS:Pune 411004]]\n\nNotice served on Ms [[NAME:Leela Nobody]].\nIssued by [[NAME:K. P. Tester]], Superintendent.\nTax: Rs 25,000\n\nYours faithfully,\n[[NAME:Rohan Sample]]"
     },
     {
       "id": "ep-dev-ctx-4",
       "split": "dev",
-      "tags": [
-        "contextual-names"
-      ],
+      "tags": ["contextual-names"],
       "markedText": "To,\n[[NAME:Arvind Placeholder]]\n[[ADDRESS:22 River View]]\n[[ADDRESS:Pune 411004]]\n\nNotice served on Ms [[NAME:Leela Nobody]].\nIssued by [[NAME:K. P. Tester]], Superintendent.\nTax: Rs 25,000\n\nYours faithfully,\n[[NAME:Rohan Sample]]"
     },
     {
       "id": "ep-dev-ctx-5",
       "split": "dev",
-      "tags": [
-        "contextual-names"
-      ],
+      "tags": ["contextual-names"],
       "markedText": "To,\n[[NAME:Arvind Placeholder]]\n[[ADDRESS:22 River View]]\n[[ADDRESS:Pune 411004]]\n\nNotice served on Ms [[NAME:Leela Nobody]].\nIssued by [[NAME:K. P. Tester]], Superintendent.\nTax: Rs 25,000\n\nYours faithfully,\n[[NAME:Rohan Sample]]"
     },
     {
       "id": "ep-dev-ind-1",
       "split": "dev",
-      "tags": [
-        "multilingual"
-      ],
+      "tags": ["multilingual"],
       "markedText": "करदाता का नाम: [[NAME:रवि सैंपल स्टोर]]\nपता: [[ADDRESS:12 बाजार रोड, जयपुर]]\nफोन: [[PHONE:९८७६५४३२१०]]\nकर: ₹15,000"
     },
     {
       "id": "ep-dev-ind-2",
       "split": "dev",
-      "tags": [
-        "multilingual"
-      ],
+      "tags": ["multilingual"],
       "markedText": "করদাতার নাম: [[NAME:অমিত মক ট্রেডার্স]]\nঠিকানা: [[ADDRESS:45 কলেজ স্ট্রিট, কলকাতা]]\nফোন নম্বর: [[PHONE:৯৮৭৬৫৪৩২১১]]\nকর: ₹18,000"
     },
     {
       "id": "ep-dev-ind-3",
       "split": "dev",
-      "tags": [
-        "multilingual"
-      ],
+      "tags": ["multilingual"],
       "markedText": "करदाता का नाम: [[NAME:रवि सैंपल स्टोर]]\nपता: [[ADDRESS:12 बाजार रोड, जयपुर]]\nफोन: [[PHONE:९८७६५४३२१०]]\nकर: ₹15,000"
     },
     {
       "id": "ep-dev-ind-4",
       "split": "dev",
-      "tags": [
-        "multilingual"
-      ],
+      "tags": ["multilingual"],
       "markedText": "করদাতার নাম: [[NAME:অমিত মক ট্রেডার্স]]\nঠিকানা: [[ADDRESS:45 কলেজ স্ট্রিট, কলকাতা]]\nফোন নম্বর: [[PHONE:৯৮৭৬৫৪৩২১১]]\nকর: ₹18,000"
     },
     {
       "id": "ep-dev-ind-5",
       "split": "dev",
-      "tags": [
-        "multilingual"
-      ],
+      "tags": ["multilingual"],
       "markedText": "करदाता का नाम: [[NAME:रवि सैंपल स्टोर]]\nपता: [[ADDRESS:12 बाजार रोड, जयपुर]]\nफोन: [[PHONE:९८७६५४३२१०]]\nकर: ₹15,000"
     },
     {
       "id": "ep-dev-ocr-1",
       "split": "dev",
-      "tags": [
-        "ocr-noise",
-        "repeated",
-        "premasked"
-      ],
+      "tags": ["ocr-noise", "repeated", "premasked"],
       "markedText": "Note [GSTIN_1] already hidden.\nGSTIN: [[GSTIN:07 TESTU 1100H 1Z1]]\nPAN: [[PAN:TESTU-1100-H]]\nLegal Name [[NAME:Horizon Mock Works]]\nRepeat: [[NAME:Horizon Mock Works]] and [[GSTIN:07 TESTU 1100H 1Z1]]\nEmail: [[EMAIL:ocr (at) broken.example]]\nTax: Rs 40,000"
     },
     {
       "id": "ep-dev-ocr-2",
       "split": "dev",
-      "tags": [
-        "ocr-noise",
-        "repeated",
-        "premasked"
-      ],
+      "tags": ["ocr-noise", "repeated", "premasked"],
       "markedText": "Note [GSTIN_1] already hidden.\nGSTIN: [[GSTIN:07 TESTU 1101H 1Z1]]\nPAN: [[PAN:TESTU-1101-H]]\nLegal Name [[NAME:Horizon Mock Works]]\nRepeat: [[NAME:Horizon Mock Works]] and [[GSTIN:07 TESTU 1101H 1Z1]]\nEmail: [[EMAIL:ocr (at) broken.example]]\nTax: Rs 40,000"
     },
     {
       "id": "ep-dev-ocr-3",
       "split": "dev",
-      "tags": [
-        "ocr-noise",
-        "repeated",
-        "premasked"
-      ],
+      "tags": ["ocr-noise", "repeated", "premasked"],
       "markedText": "Note [GSTIN_1] already hidden.\nGSTIN: [[GSTIN:07 TESTU 1102H 1Z1]]\nPAN: [[PAN:TESTU-1102-H]]\nLegal Name [[NAME:Horizon Mock Works]]\nRepeat: [[NAME:Horizon Mock Works]] and [[GSTIN:07 TESTU 1102H 1Z1]]\nEmail: [[EMAIL:ocr (at) broken.example]]\nTax: Rs 40,000"
     },
     {
       "id": "ep-dev-ocr-4",
       "split": "dev",
-      "tags": [
-        "ocr-noise",
-        "repeated",
-        "premasked"
-      ],
+      "tags": ["ocr-noise", "repeated", "premasked"],
       "markedText": "Note [GSTIN_1] already hidden.\nGSTIN: [[GSTIN:07 TESTU 1103H 1Z1]]\nPAN: [[PAN:TESTU-1103-H]]\nLegal Name [[NAME:Horizon Mock Works]]\nRepeat: [[NAME:Horizon Mock Works]] and [[GSTIN:07 TESTU 1103H 1Z1]]\nEmail: [[EMAIL:ocr (at) broken.example]]\nTax: Rs 40,000"
     },
     {
       "id": "ep-dev-ocr-5",
       "split": "dev",
-      "tags": [
-        "ocr-noise",
-        "repeated",
-        "premasked"
-      ],
+      "tags": ["ocr-noise", "repeated", "premasked"],
       "markedText": "Note [GSTIN_1] already hidden.\nGSTIN: [[GSTIN:07 TESTU 1104H 1Z1]]\nPAN: [[PAN:TESTU-1104-H]]\nLegal Name [[NAME:Horizon Mock Works]]\nRepeat: [[NAME:Horizon Mock Works]] and [[GSTIN:07 TESTU 1104H 1Z1]]\nEmail: [[EMAIL:ocr (at) broken.example]]\nTax: Rs 40,000"
     },
     {
       "id": "ep-held-01",
       "split": "heldout",
-      "tags": [
-        "negative-no-pii"
-      ],
+      "tags": ["negative-no-pii"],
       "markedText": "FORM GSTR-3A\nNotice under Section 46 and Rule 68.\nReturn for July 2024 not filed.\nChallan 8765432109 for Rs 12,000.\nReply within 15 days."
     },
     {
       "id": "ep-held-02",
       "split": "heldout",
-      "tags": [
-        "heldout-prose"
-      ],
+      "tags": ["heldout-prose"],
       "markedText": "Show Cause Notice to Shri [[NAME:Ananya Pretend Logistics]] (PAN [[PAN:DUMMY5005D]], Phone [[PHONE:(022) 4123 4567]], Email [[EMAIL:info [at] test [dot] example]]).\nIssued by [[NAME:S. K. Dummy]], Assistant Commissioner.\nTax: Rs 1,20,000"
     },
     {
       "id": "ep-held-03",
       "split": "heldout",
-      "tags": [
-        "heldout-table"
-      ],
+      "tags": ["heldout-table"],
       "markedText": "Field | Value\nLegal Name | [[NAME:Vikram Synthetic Foods]]\nGSTIN | [[GSTIN:07TESTU1001R1Z5]]\nAddress | [[ADDRESS:88 Sample Marg, Noida 201301]]\nAccount No | [[BANK:MOCK0004321]]\nTotal Stated Demand | Rs 60,000"
     },
     {
       "id": "ep-held-04",
       "split": "heldout",
-      "tags": [
-        "heldout-block"
-      ],
+      "tags": ["heldout-block"],
       "markedText": "=== PORTAL EXTRACT ===\nDIN: [[REFERENCE:REF/DL/2026/1001]]\nTo,\n[[NAME:Arjun Proto Mart]]\n[[ADDRESS:Flat 302 Test Residency]]\n[[ADDRESS:Behind City Mall]]\n[[ADDRESS:Chennai 600001]]\nGSTIN: [[GSTIN:27FAKEX2002A1Z9]]\nIFSC Code: [[BANK:123456789012]]\nTax: Rs 95,000"
     },
     {
       "id": "ep-held-05",
       "split": "heldout",
-      "tags": [
-        "heldout-prose"
-      ],
+      "tags": ["heldout-prose"],
       "markedText": "Show Cause Notice to Shri [[NAME:Kavita Simul Textiles]] (PAN [[PAN:FAKEX2002A]], Phone [[PHONE:+91 98765 43210]], Email [[EMAIL:tax (at) mock.example]]).\nIssued by [[NAME:S. K. Dummy]], Assistant Commissioner.\nTax: Rs 1,20,000"
     },
     {
       "id": "ep-held-06",
       "split": "heldout",
-      "tags": [
-        "heldout-table"
-      ],
+      "tags": ["heldout-table"],
       "markedText": "Field | Value\nLegal Name | [[NAME:Deepak Mock Hardware]]\nGSTIN | [[GSTIN:24SYNTH4004C1Z7]]\nAddress | [[ADDRESS:88 Sample Marg, Noida 201301]]\nAccount No | [[BANK:998877665544]]\nTotal Stated Demand | Rs 60,000"
     },
     {
       "id": "ep-held-07",
       "split": "heldout",
-      "tags": [
-        "heldout-block"
-      ],
+      "tags": ["heldout-block"],
       "markedText": "=== PORTAL EXTRACT ===\nDIN: [[REFERENCE:20260115ABCD0000XY12]]\nTo,\n[[NAME:Priya Sample Exports]]\n[[ADDRESS:Flat 302 Test Residency]]\n[[ADDRESS:Behind City Mall]]\n[[ADDRESS:Chennai 600001]]\nGSTIN: [[GSTIN:19DUMMY5005D1Z3]]\nIFSC Code: [[BANK:MOCK0004321]]\nTax: Rs 95,000"
     },
     {
       "id": "ep-held-08",
       "split": "heldout",
-      "tags": [
-        "heldout-prose"
-      ],
+      "tags": ["heldout-prose"],
       "markedText": "Show Cause Notice to Shri [[NAME:Kiran Sample Enterprises]] (PAN [[PAN:DUMMY5005D]], Phone [[PHONE:(022) 4123 4567]], Email [[EMAIL:accounts@sample.example]]).\nIssued by [[NAME:S. K. Dummy]], Assistant Commissioner.\nTax: Rs 1,20,000"
     },
     {
       "id": "ep-held-09",
       "split": "heldout",
-      "tags": [
-        "heldout-table"
-      ],
+      "tags": ["heldout-table"],
       "markedText": "Field | Value\nLegal Name | [[NAME:Lotus Mock Traders]]\nGSTIN | [[GSTIN:07TESTU1001R1Z5]]\nAddress | [[ADDRESS:88 Sample Marg, Noida 201301]]\nAccount No | [[BANK:TEST0001234]]\nTotal Stated Demand | Rs 60,000"
     },
     {
       "id": "ep-held-10",
       "split": "heldout",
-      "tags": [
-        "heldout-block"
-      ],
+      "tags": ["heldout-block"],
       "markedText": "=== PORTAL EXTRACT ===\nDIN: [[REFERENCE:AA070826000111Z]]\nTo,\n[[NAME:Neha Placeholder]]\n[[ADDRESS:Flat 302 Test Residency]]\n[[ADDRESS:Behind City Mall]]\n[[ADDRESS:Chennai 600001]]\nGSTIN: [[GSTIN:27FAKEX2002A1Z9]]\nIFSC Code: [[BANK:998877665544]]\nTax: Rs 95,000"
     },
     {
       "id": "ep-held-11",
       "split": "heldout",
-      "tags": [
-        "heldout-prose"
-      ],
+      "tags": ["heldout-prose"],
       "markedText": "Show Cause Notice to Shri [[NAME:Suresh Dummy]] (PAN [[PAN:FAKEX2002A]], Phone [[PHONE:+91 98765 43210]], Email [[EMAIL:compliance@dummy.example]]).\nIssued by [[NAME:S. K. Dummy]], Assistant Commissioner.\nTax: Rs 1,20,000"
     },
     {
       "id": "ep-held-12",
       "split": "heldout",
-      "tags": [
-        "heldout-table"
-      ],
+      "tags": ["heldout-table"],
       "markedText": "Field | Value\nLegal Name | [[NAME:R. K. Fictional]]\nGSTIN | [[GSTIN:24SYNTH4004C1Z7]]\nAddress | [[ADDRESS:88 Sample Marg, Noida 201301]]\nAccount No | [[BANK:123456789012]]\nTotal Stated Demand | Rs 60,000"
     },
     {
       "id": "ep-held-13",
       "split": "heldout",
-      "tags": [
-        "heldout-block"
-      ],
+      "tags": ["heldout-block"],
       "markedText": "=== PORTAL EXTRACT ===\nDIN: [[REFERENCE:CASE/MH/2026/2002]]\nTo,\n[[NAME:Meera Test Works]]\n[[ADDRESS:Flat 302 Test Residency]]\n[[ADDRESS:Behind City Mall]]\n[[ADDRESS:Chennai 600001]]\nGSTIN: [[GSTIN:19DUMMY5005D1Z3]]\nIFSC Code: [[BANK:TEST0001234]]\nTax: Rs 95,000"
     },
     {
       "id": "ep-held-14",
       "split": "heldout",
-      "tags": [
-        "heldout-prose"
-      ],
+      "tags": ["heldout-prose"],
       "markedText": "Show Cause Notice to Shri [[NAME:Ananya Pretend Logistics]] (PAN [[PAN:DUMMY5005D]], Phone [[PHONE:(022) 4123 4567]], Email [[EMAIL:info [at] test [dot] example]]).\nIssued by [[NAME:S. K. Dummy]], Assistant Commissioner.\nTax: Rs 1,20,000"
     },
     {
       "id": "ep-held-15",
       "split": "heldout",
-      "tags": [
-        "heldout-table"
-      ],
+      "tags": ["heldout-table"],
       "markedText": "Field | Value\nLegal Name | [[NAME:Vikram Synthetic Foods]]\nGSTIN | [[GSTIN:07TESTU1001R1Z5]]\nAddress | [[ADDRESS:88 Sample Marg, Noida 201301]]\nAccount No | [[BANK:MOCK0004321]]\nTotal Stated Demand | Rs 60,000"
     }
   ]
