@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.0.0",
+  "instructions": "Frozen independent grounding positive/negative evidence cases. Do NOT tune on this set. Score once after candidate selection.",
+  "cases": [
+    {
+      "id": "gchal-pos-sec54",
+      "description": "Supported CGST Act Section 54",
+      "sectionsCited": ["Section 54"],
+      "rulesCited": [],
+      "formsCited": [],
+      "expectedGrounded": ["Section 54"],
+      "expectedUnverified": []
+    },
+    {
+      "id": "gchal-pos-sec70-sec122",
+      "description": "Supported CGST Act Section 70 and Section 122",
+      "sectionsCited": ["Section 70", "Section 122"],
+      "rulesCited": [],
+      "formsCited": [],
+      "expectedGrounded": ["Section 70", "Section 122"],
+      "expectedUnverified": []
+    },
+    {
+      "id": "gchal-pos-subsec-rules",
+      "description": "Supported exact subsections and sub-rules",
+      "sectionsCited": ["Section 16(2)(aa)", "Section 73(5)"],
+      "rulesCited": ["Rule 22(1)", "Rule 92(3)", "Rule 99(1)", "Rule 142(1)", "Rule 142(1A)", "Rule 139"],
+      "formsCited": [],
+      "expectedGrounded": [
+        "Section 16(2)(aa)",
+        "Section 73(5)",
+        "Rule 22(1)",
+        "Rule 92(3)",
+        "Rule 99(1)",
+        "Rule 142(1)",
+        "Rule 142(1A)",
+        "Rule 139"
+      ],
+      "expectedUnverified": []
+    },
+    {
+      "id": "gchal-neg-unsupported-children",
+      "description": "Unsupported children of known parents must stay unverified",
+      "sectionsCited": ["Section 61(2)", "Section 73(9)"],
+      "rulesCited": ["Rule 99(2)", "Rule 142(5)"],
+      "formsCited": [],
+      "expectedGrounded": [],
+      "expectedUnverified": ["Section 61(2)", "Section 73(9)", "Rule 99(2)", "Rule 142(5)"]
+    },
+    {
+      "id": "gchal-neg-cross-kind",
+      "description": "Rule 61 vs Section 61 and Section 99 vs Rule 99 must not conflate",
+      "sectionsCited": ["Section 99"],
+      "rulesCited": ["Rule 61"],
+      "formsCited": [],
+      "expectedGrounded": [],
+      "expectedUnverified": ["Section 99", "Rule 61"]
+    },
+    {
+      "id": "gchal-neg-punctuation-collision",
+      "description": "Section 735 must not collide with Section 73(5), and Section 16(2)(a) must not collide with Section 16(2)(aa)",
+      "sectionsCited": ["Section 735", "Section 16(2)(a)"],
+      "rulesCited": [],
+      "formsCited": [],
+      "expectedGrounded": [],
+      "expectedUnverified": ["Section 735", "Section 16(2)(a)"]
+    },
+    {
+      "id": "gchal-neg-fabricated",
+      "description": "Nonexistent statutory provisions",
+      "sectionsCited": ["Section 999"],
+      "rulesCited": ["Rule 888"],
+      "formsCited": [],
+      "expectedGrounded": [],
+      "expectedUnverified": ["Section 999", "Rule 888"]
+    },
+    {
+      "id": "gchal-empty",
+      "description": "No citations",
+      "sectionsCited": [],
+      "rulesCited": [],
+      "formsCited": [],
+      "expectedGrounded": [],
+      "expectedUnverified": []
+    }
+  ]
+}

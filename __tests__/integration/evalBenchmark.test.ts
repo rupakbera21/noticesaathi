@@ -81,6 +81,55 @@ function toIsoDate(formatted: string | null): string | null {
   }
 }
 
+// Independent source-reviewed eligibility set (derived from verified CGST Act 2017 & Rules 2017 citations)
+const INDEPENDENT_SUPPORTED_PROVISIONS = new Set([
+  'Section 29',
+  'Section 46',
+  'Section 47',
+  'Section 50',
+  'Section 54',
+  'Section 61',
+  'Section 62',
+  'Section 70',
+  'Section 73',
+  'Section 73(5)',
+  'Section 74',
+  'Section 122',
+  'Section 16(2)(aa)',
+  'Rule 22(1)',
+  'Rule 68',
+  'Rule 92(3)',
+  'Rule 99',
+  'Rule 99(1)',
+  'Rule 139',
+  'Rule 142(1)',
+  'Rule 142(1A)',
+])
+const INDEPENDENT_SUPPORTED_FORMS = new Set([
+  'ASMT-10',
+  'ASMT-11',
+  'DRC-01',
+  'DRC-01A',
+  'DRC-03',
+  'DRC-07',
+  'GSTR-3A',
+  'GSTR-3B',
+  'GSTR-1',
+  'GSTR-9',
+  'REG-17',
+  'RFD-08',
+])
+
+function isIndependentlySupported(cite: string): boolean {
+  return INDEPENDENT_SUPPORTED_PROVISIONS.has(cite) || INDEPENDENT_SUPPORTED_FORMS.has(cite)
+}
+
+function classifyCitationKind(cite: string): 'section' | 'subsection' | 'rule' | 'form' {
+  if (cite.startsWith('Section ')) return cite.includes('(') ? 'subsection' : 'section'
+  if (cite.startsWith('Rule ')) return 'rule'
+  return 'form'
+}
+
 // Legacy 4 notices keep their JSON objects untouched; map their known deadline expectations here.
 const LEGACY_DEADLINE_GOLD: Record<string, { status: 'explicit' | 'derived' | 'uncertain'; date: string | null; conflict: boolean }> = {
   'syn-asmt10-001': { status: 'uncertain', date: null, conflict: false },
@@ -169,6 +218,21 @@ async function evaluateItem(item: SyntheticEvalItem, orchestrator: AiOrchestrato
 
   const foundInGold = item.goldLabels.sectionsCited.filter(s => n.sectionsCited.includes(s)).length
   const totalOutcome = classifyMonetary(n.totalStatedDemand, item.goldLabels.totalDemand)
+  const groundedSet = new Set(orch.grounding.groundedCitations)
+  const allCites = [...n.sectionsCited, ...n.rulesCited, ...n.formsCited]
+  let evTP = 0
+  let evTN = 0
+  let evFP = 0
+  let evFN = 0
+  for (const c of allCites) {
+    const pred = groundedSet.has(c)
+    const exp = isIndependentlySupported(c)
+    if (pred && exp) evTP++
+    else if (!pred && !exp) evTN++
+    else if (pred && !exp) evFP++
+    else evFN++
+  }
+
   return {
     id: item.id,
     title: item.title,
@@ -188,6 +252,12 @@ async function evaluateItem(item: SyntheticEvalItem, orchestrator: AiOrchestrato
     predictedEscalate: escalation.shouldEscalate,
     goldEscalate: item.goldLabels.shouldEscalateToCA,
     groundingScore: orch.grounding.groundingScore,
+    allCites,
+    groundedCites: orch.grounding.groundedCitations,
+    evTP,
+    evTN,
+    evFP,
+    evFN,
     foundInGold,
     goldSectionsCount: item.goldLabels.sectionsCited.length,
     extractedSectionsCount: n.sectionsCited.length,
@@ -243,6 +313,23 @@ function summarizeGroup(rows: EvalRow[]) {
   const statedTotalCount =
     totalBreakdown.exactMatch + totalBreakdown.wrongNumeric + totalBreakdown.missedStated
 
+  const evTP = rows.reduce((s, r) => s + r.evTP, 0)
+  const evTN = rows.reduce((s, r) => s + r.evTN, 0)
+  const evFP = rows.reduce((s, r) => s + r.evFP, 0)
+  const evFN = rows.reduce((s, r) => s + r.evFN, 0)
+  const distinctAll = new Set(rows.flatMap(r => r.allCites))
+  const distinctGrounded = new Set(rows.flatMap(r => r.groundedCites))
+  const kindCounts = { section: 0, subsection: 0, rule: 0, form: 0 }
+  const kindGrounded = { section: 0, subsection: 0, rule: 0, form: 0 }
+  for (const r of rows) {
+    const gSet = new Set(r.groundedCites)
+    for (const c of r.allCites) {
+      const k = classifyCitationKind(c)
+      kindCounts[k]++
+      if (gSet.has(c)) kindGrounded[k]++
+    }
+  }
+
   return {
     count: n,
     noticeTypeAccuracy: ratio(typeCorrect, n),
@@ -260,6 +347,22 @@ function summarizeGroup(rows: EvalRow[]) {
     citationPrecision: ratio(citeTP, citePred),
     citationRecall: ratio(citeTP, citeGold),
     averageGroundingScorePct: avgGrounding,
+    evidenceDecisions: {
+      correctlySupported: evTP,
+      correctlyUnverified: evTN,
+      falseConfirmations: evFP,
+      missedSupported: evFN,
+      precision: ratio(evTP, evTP + evFP),
+      recall: ratio(evTP, evTP + evFN),
+      noCitationNotices: rows.filter(r => r.allCites.length === 0).length,
+      distinctIdentifiers: { total: distinctAll.size, grounded: distinctGrounded.size },
+      byKind: {
+        section: ratio(kindGrounded.section, kindCounts.section),
+        subsection: ratio(kindGrounded.subsection, kindCounts.subsection),
+        rule: ratio(kindGrounded.rule, kindCounts.rule),
+        form: ratio(kindGrounded.form, kindCounts.form),
+      },
+    },
     deadlineStatusAccuracy: ratio(dlStatusCorrect, n),
     explicitDeadlineAccuracy: ratio(explicitCorrect, explicitRows.length),
     derivedDeadlineAccuracy: ratio(derivedCorrect, derivedRows.length),
@@ -354,6 +457,8 @@ describe('Automated Benchmark Evaluation Suite', () => {
     expect(overall.falseConfidentDeadlines).toBe(0)
     expect(heldout.deadlineStatusAccuracy.pct).toBeGreaterThanOrEqual(95)
     expect(heldout.falseConfidentDeadlines).toBe(0)
+    expect(overall.evidenceDecisions.falseConfirmations).toBe(0)
+    expect(overall.evidenceDecisions.missedSupported).toBe(0)
   })
 
   describe('Integration Boundary & Uncertainty Scenarios', () => {
@@ -476,6 +581,52 @@ describe('Automated Benchmark Evaluation Suite', () => {
       const summary = summarizeGroup(rows)
       console.log('FROZEN CHALLENGE SET SUMMARY:', JSON.stringify(summary))
       expect(summary.count).toBe(10)
+    })
+
+    it('scores the frozen independent grounding positive/negative challenge set once', async () => {
+      const { GroundingValidator } = await import('@/services/ai/groundingValidator')
+      const gPath = path.join(process.cwd(), 'evals', 'dataset', 'grounding-challenge.json')
+      const gData = JSON.parse(fs.readFileSync(gPath, 'utf8'))
+      const v = new GroundingValidator(chunks)
+      let tp = 0
+      let tn = 0
+      let fp = 0
+      let fn = 0
+      for (const c of gData.cases) {
+        const res = v.validateNoticeGrounding({
+          noticeType: 'OTHER_GST_NOTICE',
+          noticeTypeDescription: 'Test',
+          issuingAuthority: null,
+          taxpayerGstin: null,
+          taxpayerTradeName: null,
+          noticeReferenceNumber: null,
+          noticeDate: null,
+          taxPeriod: null,
+          sectionsCited: c.sectionsCited,
+          rulesCited: c.rulesCited,
+          formsCited: c.formsCited,
+          taxDemand: null,
+          interestDemand: null,
+          penaltyDemand: null,
+          otherDemand: null,
+          totalStatedDemand: null,
+          replyDeadlineDate: null,
+          replyDaysAllowed: null,
+          documentsRequested: [],
+          statedGrounds: [],
+          allegationsOfFraudOrWilfulSuppression: false,
+          extractionConfidence: null,
+        })
+        expect(res.groundedCitations).toEqual(c.expectedGrounded)
+        expect(res.unverifiedCitations).toEqual(c.expectedUnverified)
+        tp += res.groundedCitations.length
+        tn += res.unverifiedCitations.length
+        fp += res.groundedCitations.filter((x: string) => !c.expectedGrounded.includes(x)).length
+        fn += res.unverifiedCitations.filter((x: string) => !c.expectedUnverified.includes(x)).length
+      }
+      expect(fp).toBe(0)
+      expect(fn).toBe(0)
+      console.log(`GROUNDING CHALLENGE: TP=${tp}, TN=${tn}, FP=${fp}, FN=${fn}`)
     })
   })
 })

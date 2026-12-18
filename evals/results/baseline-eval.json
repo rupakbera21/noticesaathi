@@ -6,7 +6,7 @@
     "totalDemandAccuracyPct": 99,
     "escalationDecisionAccuracyPct": 100,
     "citationRecallPct": 99.6,
-    "averageGroundingScorePct": 70.5
+    "averageGroundingScorePct": 100
   },
   "legacyComparable": {
     "count": 4,
@@ -86,7 +86,50 @@
       "total": 223,
       "pct": 99.6
     },
-    "averageGroundingScorePct": 70.5,
+    "averageGroundingScorePct": 100,
+    "evidenceDecisions": {
+      "correctlySupported": 506,
+      "correctlyUnverified": 0,
+      "falseConfirmations": 0,
+      "missedSupported": 0,
+      "precision": {
+        "matched": 506,
+        "total": 506,
+        "pct": 100
+      },
+      "recall": {
+        "matched": 506,
+        "total": 506,
+        "pct": 100
+      },
+      "noCitationNotices": 0,
+      "distinctIdentifiers": {
+        "total": 29,
+        "grounded": 29
+      },
+      "byKind": {
+        "section": {
+          "matched": 203,
+          "total": 203,
+          "pct": 100
+        },
+        "subsection": {
+          "matched": 20,
+          "total": 20,
+          "pct": 100
+        },
+        "rule": {
+          "matched": 98,
+          "total": 98,
+          "pct": 100
+        },
+        "form": {
+          "matched": 185,
+          "total": 185,
+          "pct": 100
+        }
+      }
+    },
     "deadlineStatusAccuracy": {
       "matched": 104,
       "total": 104,
@@ -184,7 +227,50 @@
         "total": 8,
         "pct": 87.5
       },
-      "averageGroundingScorePct": 81.3,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 21,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 21,
+          "total": 21,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 21,
+          "total": 21,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 17,
+          "grounded": 17
+        },
+        "byKind": {
+          "section": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 1,
+            "total": 1,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 5,
+            "total": 5,
+            "pct": 100
+          },
+          "form": {
+            "matched": 8,
+            "total": 8,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 4,
         "total": 4,
@@ -281,7 +367,50 @@
         "total": 171,
         "pct": 100
       },
-      "averageGroundingScorePct": 70.3,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 385,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 385,
+          "total": 385,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 385,
+          "total": 385,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 28,
+          "grounded": 28
+        },
+        "byKind": {
+          "section": {
+            "matched": 156,
+            "total": 156,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 15,
+            "total": 15,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 73,
+            "total": 73,
+            "pct": 100
+          },
+          "form": {
+            "matched": 141,
+            "total": 141,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 80,
         "total": 80,
@@ -378,7 +507,50 @@
         "total": 44,
         "pct": 100
       },
-      "averageGroundingScorePct": 69.2,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 100,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 100,
+          "total": 100,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 100,
+          "total": 100,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 28,
+          "grounded": 28
+        },
+        "byKind": {
+          "section": {
+            "matched": 40,
+            "total": 40,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 4,
+            "total": 4,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 20,
+            "total": 20,
+            "pct": 100
+          },
+          "form": {
+            "matched": 36,
+            "total": 36,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 20,
         "total": 20,
@@ -477,7 +649,50 @@
         "total": 42,
         "pct": 100
       },
-      "averageGroundingScorePct": 78.9,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 129,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 129,
+          "total": 129,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 129,
+          "total": 129,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 10,
+          "grounded": 10
+        },
+        "byKind": {
+          "section": {
+            "matched": 40,
+            "total": 40,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 2,
+            "total": 2,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 22,
+            "total": 22,
+            "pct": 100
+          },
+          "form": {
+            "matched": 65,
+            "total": 65,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 21,
         "total": 21,
@@ -574,7 +789,50 @@
         "total": 32,
         "pct": 100
       },
-      "averageGroundingScorePct": 75.3,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 65,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 65,
+          "total": 65,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 65,
+          "total": 65,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 8,
+          "grounded": 8
+        },
+        "byKind": {
+          "section": {
+            "matched": 31,
+            "total": 31,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 1,
+            "total": 1,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 13,
+            "total": 13,
+            "pct": 100
+          },
+          "form": {
+            "matched": 20,
+            "total": 20,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 16,
         "total": 16,
@@ -671,7 +929,50 @@
         "total": 47,
         "pct": 100
       },
-      "averageGroundingScorePct": 96.8,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 99,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 99,
+          "total": 99,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 99,
+          "total": 99,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 10,
+          "grounded": 10
+        },
+        "byKind": {
+          "section": {
+            "matched": 46,
+            "total": 46,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 1,
+            "total": 1,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 16,
+            "total": 16,
+            "pct": 100
+          },
+          "form": {
+            "matched": 36,
+            "total": 36,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 16,
         "total": 16,
@@ -768,7 +1069,50 @@
         "total": 20,
         "pct": 95
       },
-      "averageGroundingScorePct": 46.6,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 44,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 44,
+          "total": 44,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 44,
+          "total": 44,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 9,
+          "grounded": 9
+        },
+        "byKind": {
+          "section": {
+            "matched": 9,
+            "total": 9,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 11,
+            "total": 11,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 10,
+            "total": 10,
+            "pct": 100
+          },
+          "form": {
+            "matched": 14,
+            "total": 14,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 10,
         "total": 10,
@@ -865,7 +1209,50 @@
         "total": 34,
         "pct": 100
       },
-      "averageGroundingScorePct": 73.1,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 69,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 69,
+          "total": 69,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 69,
+          "total": 69,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 8,
+          "grounded": 8
+        },
+        "byKind": {
+          "section": {
+            "matched": 32,
+            "total": 32,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 2,
+            "total": 2,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 13,
+            "total": 13,
+            "pct": 100
+          },
+          "form": {
+            "matched": 22,
+            "total": 22,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 16,
         "total": 16,
@@ -962,7 +1349,50 @@
         "total": 16,
         "pct": 100
       },
-      "averageGroundingScorePct": 67,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 40,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 40,
+          "total": 40,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 40,
+          "total": 40,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 8,
+          "grounded": 8
+        },
+        "byKind": {
+          "section": {
+            "matched": 15,
+            "total": 15,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 1,
+            "total": 1,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 10,
+            "total": 10,
+            "pct": 100
+          },
+          "form": {
+            "matched": 14,
+            "total": 14,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 10,
         "total": 10,
@@ -1059,7 +1489,50 @@
         "total": 21,
         "pct": 100
       },
-      "averageGroundingScorePct": 47.3,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 43,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 43,
+          "total": 43,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 43,
+          "total": 43,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 8,
+          "grounded": 8
+        },
+        "byKind": {
+          "section": {
+            "matched": 20,
+            "total": 20,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 1,
+            "total": 1,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 10,
+            "total": 10,
+            "pct": 100
+          },
+          "form": {
+            "matched": 12,
+            "total": 12,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 10,
         "total": 10,
@@ -1156,7 +1629,50 @@
         "total": 11,
         "pct": 100
       },
-      "averageGroundingScorePct": 28.6,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 17,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 17,
+          "total": 17,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 17,
+          "total": 17,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 7,
+          "grounded": 7
+        },
+        "byKind": {
+          "section": {
+            "matched": 10,
+            "total": 10,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 1,
+            "total": 1,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 4,
+            "total": 4,
+            "pct": 100
+          },
+          "form": {
+            "matched": 2,
+            "total": 2,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 5,
         "total": 5,
@@ -1255,7 +1771,50 @@
         "total": 10,
         "pct": 100
       },
-      "averageGroundingScorePct": 62.4,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 32,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 32,
+          "total": 32,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 32,
+          "total": 32,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 22,
+          "grounded": 22
+        },
+        "byKind": {
+          "section": {
+            "matched": 8,
+            "total": 8,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 2,
+            "total": 2,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          },
+          "form": {
+            "matched": 15,
+            "total": 15,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 7,
         "total": 7,
@@ -1352,7 +1911,50 @@
         "total": 16,
         "pct": 100
       },
-      "averageGroundingScorePct": 63,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 49,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 49,
+          "total": 49,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 49,
+          "total": 49,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 25,
+          "grounded": 25
+        },
+        "byKind": {
+          "section": {
+            "matched": 14,
+            "total": 14,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 2,
+            "total": 2,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          },
+          "form": {
+            "matched": 26,
+            "total": 26,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 8,
         "total": 8,
@@ -1449,7 +2051,50 @@
         "total": 32,
         "pct": 100
       },
-      "averageGroundingScorePct": 63.6,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 95,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 95,
+          "total": 95,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 95,
+          "total": 95,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 28,
+          "grounded": 28
+        },
+        "byKind": {
+          "section": {
+            "matched": 29,
+            "total": 29,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 3,
+            "total": 3,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 14,
+            "total": 14,
+            "pct": 100
+          },
+          "form": {
+            "matched": 49,
+            "total": 49,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 15,
         "total": 15,
@@ -1546,7 +2191,50 @@
         "total": 39,
         "pct": 100
       },
-      "averageGroundingScorePct": 47.4,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 65,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 65,
+          "total": 65,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 65,
+          "total": 65,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 28,
+          "grounded": 28
+        },
+        "byKind": {
+          "section": {
+            "matched": 28,
+            "total": 28,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 11,
+            "total": 11,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 9,
+            "total": 9,
+            "pct": 100
+          },
+          "form": {
+            "matched": 17,
+            "total": 17,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 10,
         "total": 10,
@@ -1643,7 +2331,50 @@
         "total": 14,
         "pct": 100
       },
-      "averageGroundingScorePct": 72,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 32,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 32,
+          "total": 32,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 32,
+          "total": 32,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 20,
+          "grounded": 20
+        },
+        "byKind": {
+          "section": {
+            "matched": 13,
+            "total": 13,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 1,
+            "total": 1,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 6,
+            "total": 6,
+            "pct": 100
+          },
+          "form": {
+            "matched": 12,
+            "total": 12,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 7,
         "total": 7,
@@ -1740,7 +2471,50 @@
         "total": 18,
         "pct": 100
       },
-      "averageGroundingScorePct": 64.9,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 38,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 38,
+          "total": 38,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 38,
+          "total": 38,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 24,
+          "grounded": 24
+        },
+        "byKind": {
+          "section": {
+            "matched": 16,
+            "total": 16,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 2,
+            "total": 2,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 8,
+            "total": 8,
+            "pct": 100
+          },
+          "form": {
+            "matched": 12,
+            "total": 12,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 8,
         "total": 8,
@@ -1837,7 +2611,50 @@
         "total": 15,
         "pct": 100
       },
-      "averageGroundingScorePct": 72.6,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 36,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 36,
+          "total": 36,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 36,
+          "total": 36,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 21,
+          "grounded": 21
+        },
+        "byKind": {
+          "section": {
+            "matched": 14,
+            "total": 14,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 1,
+            "total": 1,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          },
+          "form": {
+            "matched": 14,
+            "total": 14,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 7,
         "total": 7,
@@ -1934,7 +2751,50 @@
         "total": 16,
         "pct": 100
       },
-      "averageGroundingScorePct": 68.7,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 35,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 35,
+          "total": 35,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 35,
+          "total": 35,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 22,
+          "grounded": 22
+        },
+        "byKind": {
+          "section": {
+            "matched": 14,
+            "total": 14,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 2,
+            "total": 2,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          },
+          "form": {
+            "matched": 12,
+            "total": 12,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 7,
         "total": 7,
@@ -2031,7 +2891,50 @@
         "total": 19,
         "pct": 100
       },
-      "averageGroundingScorePct": 72.4,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 41,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 41,
+          "total": 41,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 41,
+          "total": 41,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 26,
+          "grounded": 26
+        },
+        "byKind": {
+          "section": {
+            "matched": 17,
+            "total": 17,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 2,
+            "total": 2,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          },
+          "form": {
+            "matched": 15,
+            "total": 15,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 8,
         "total": 8,
@@ -2128,7 +3031,50 @@
         "total": 14,
         "pct": 100
       },
-      "averageGroundingScorePct": 72.6,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 33,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 33,
+          "total": 33,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 33,
+          "total": 33,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 20,
+          "grounded": 20
+        },
+        "byKind": {
+          "section": {
+            "matched": 13,
+            "total": 13,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 1,
+            "total": 1,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          },
+          "form": {
+            "matched": 12,
+            "total": 12,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 7,
         "total": 7,
@@ -2225,7 +3171,50 @@
         "total": 29,
         "pct": 100
       },
-      "averageGroundingScorePct": 78.4,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 63,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 63,
+          "total": 63,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 63,
+          "total": 63,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 22,
+          "grounded": 22
+        },
+        "byKind": {
+          "section": {
+            "matched": 27,
+            "total": 27,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 2,
+            "total": 2,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 11,
+            "total": 11,
+            "pct": 100
+          },
+          "form": {
+            "matched": 23,
+            "total": 23,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 11,
         "total": 11,
@@ -2322,7 +3311,50 @@
         "total": 17,
         "pct": 100
       },
-      "averageGroundingScorePct": 81.6,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 36,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 36,
+          "total": 36,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 36,
+          "total": 36,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 19,
+          "grounded": 19
+        },
+        "byKind": {
+          "section": {
+            "matched": 16,
+            "total": 16,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 1,
+            "total": 1,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 6,
+            "total": 6,
+            "pct": 100
+          },
+          "form": {
+            "matched": 13,
+            "total": 13,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 7,
         "total": 7,
@@ -2419,7 +3451,50 @@
         "total": 16,
         "pct": 100
       },
-      "averageGroundingScorePct": 60.1,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 50,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 50,
+          "total": 50,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 50,
+          "total": 50,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 24,
+          "grounded": 24
+        },
+        "byKind": {
+          "section": {
+            "matched": 14,
+            "total": 14,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 2,
+            "total": 2,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 13,
+            "total": 13,
+            "pct": 100
+          },
+          "form": {
+            "matched": 21,
+            "total": 21,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 13,
         "total": 13,
@@ -2516,7 +3591,50 @@
         "total": 16,
         "pct": 100
       },
-      "averageGroundingScorePct": 76.9,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 34,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 34,
+          "total": 34,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 34,
+          "total": 34,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 22,
+          "grounded": 22
+        },
+        "byKind": {
+          "section": {
+            "matched": 15,
+            "total": 15,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 1,
+            "total": 1,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 6,
+            "total": 6,
+            "pct": 100
+          },
+          "form": {
+            "matched": 12,
+            "total": 12,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 7,
         "total": 7,
@@ -2613,7 +3731,50 @@
         "total": 15,
         "pct": 100
       },
-      "averageGroundingScorePct": 77.3,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 31,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 31,
+          "total": 31,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 31,
+          "total": 31,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 18,
+          "grounded": 18
+        },
+        "byKind": {
+          "section": {
+            "matched": 14,
+            "total": 14,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 1,
+            "total": 1,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 5,
+            "total": 5,
+            "pct": 100
+          },
+          "form": {
+            "matched": 11,
+            "total": 11,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 7,
         "total": 7,
@@ -2710,7 +3871,50 @@
         "total": 14,
         "pct": 100
       },
-      "averageGroundingScorePct": 75,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 31,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 31,
+          "total": 31,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 31,
+          "total": 31,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 20,
+          "grounded": 20
+        },
+        "byKind": {
+          "section": {
+            "matched": 14,
+            "total": 14,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 0,
+            "total": 0,
+            "pct": null
+          },
+          "rule": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          },
+          "form": {
+            "matched": 10,
+            "total": 10,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 7,
         "total": 7,
@@ -2807,7 +4011,50 @@
         "total": 16,
         "pct": 100
       },
-      "averageGroundingScorePct": 58.7,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 34,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 34,
+          "total": 34,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 34,
+          "total": 34,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 21,
+          "grounded": 21
+        },
+        "byKind": {
+          "section": {
+            "matched": 14,
+            "total": 14,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 2,
+            "total": 2,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          },
+          "form": {
+            "matched": 11,
+            "total": 11,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 7,
         "total": 7,
@@ -2904,7 +4151,50 @@
         "total": 16,
         "pct": 100
       },
-      "averageGroundingScorePct": 64.3,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 46,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 46,
+          "total": 46,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 46,
+          "total": 46,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 23,
+          "grounded": 23
+        },
+        "byKind": {
+          "section": {
+            "matched": 15,
+            "total": 15,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 1,
+            "total": 1,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          },
+          "form": {
+            "matched": 23,
+            "total": 23,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 7,
         "total": 7,
@@ -3001,7 +4291,50 @@
         "total": 16,
         "pct": 100
       },
-      "averageGroundingScorePct": 58.7,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 34,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 34,
+          "total": 34,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 34,
+          "total": 34,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 21,
+          "grounded": 21
+        },
+        "byKind": {
+          "section": {
+            "matched": 14,
+            "total": 14,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 2,
+            "total": 2,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          },
+          "form": {
+            "matched": 11,
+            "total": 11,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 7,
         "total": 7,
@@ -3098,7 +4431,50 @@
         "total": 17,
         "pct": 100
       },
-      "averageGroundingScorePct": 70.7,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 34,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 34,
+          "total": 34,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 34,
+          "total": 34,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 22,
+          "grounded": 22
+        },
+        "byKind": {
+          "section": {
+            "matched": 16,
+            "total": 16,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 1,
+            "total": 1,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 6,
+            "total": 6,
+            "pct": 100
+          },
+          "form": {
+            "matched": 11,
+            "total": 11,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 7,
         "total": 7,
@@ -3195,7 +4571,50 @@
         "total": 16,
         "pct": 100
       },
-      "averageGroundingScorePct": 72.9,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 32,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 32,
+          "total": 32,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 32,
+          "total": 32,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 22,
+          "grounded": 22
+        },
+        "byKind": {
+          "section": {
+            "matched": 15,
+            "total": 15,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 1,
+            "total": 1,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 6,
+            "total": 6,
+            "pct": 100
+          },
+          "form": {
+            "matched": 10,
+            "total": 10,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 7,
         "total": 7,
@@ -3292,7 +4711,50 @@
         "total": 18,
         "pct": 100
       },
-      "averageGroundingScorePct": 76.4,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 37,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 37,
+          "total": 37,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 37,
+          "total": 37,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 20,
+          "grounded": 20
+        },
+        "byKind": {
+          "section": {
+            "matched": 17,
+            "total": 17,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 1,
+            "total": 1,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 6,
+            "total": 6,
+            "pct": 100
+          },
+          "form": {
+            "matched": 13,
+            "total": 13,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 7,
         "total": 7,
@@ -3389,7 +4851,50 @@
         "total": 14,
         "pct": 100
       },
-      "averageGroundingScorePct": 76.1,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 30,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 30,
+          "total": 30,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 30,
+          "total": 30,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 23,
+          "grounded": 23
+        },
+        "byKind": {
+          "section": {
+            "matched": 13,
+            "total": 13,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 1,
+            "total": 1,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 6,
+            "total": 6,
+            "pct": 100
+          },
+          "form": {
+            "matched": 10,
+            "total": 10,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 7,
         "total": 7,
@@ -3486,7 +4991,50 @@
         "total": 17,
         "pct": 100
       },
-      "averageGroundingScorePct": 72.6,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 36,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 36,
+          "total": 36,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 36,
+          "total": 36,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 23,
+          "grounded": 23
+        },
+        "byKind": {
+          "section": {
+            "matched": 16,
+            "total": 16,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 1,
+            "total": 1,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          },
+          "form": {
+            "matched": 12,
+            "total": 12,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 7,
         "total": 7,
@@ -3583,7 +5131,50 @@
         "total": 15,
         "pct": 100
       },
-      "averageGroundingScorePct": 65.4,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 32,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 32,
+          "total": 32,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 32,
+          "total": 32,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 25,
+          "grounded": 25
+        },
+        "byKind": {
+          "section": {
+            "matched": 13,
+            "total": 13,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 2,
+            "total": 2,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          },
+          "form": {
+            "matched": 10,
+            "total": 10,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 7,
         "total": 7,
@@ -3680,7 +5271,50 @@
         "total": 12,
         "pct": 100
       },
-      "averageGroundingScorePct": 72.6,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 23,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 23,
+          "total": 23,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 23,
+          "total": 23,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 15,
+          "grounded": 15
+        },
+        "byKind": {
+          "section": {
+            "matched": 11,
+            "total": 11,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 1,
+            "total": 1,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 4,
+            "total": 4,
+            "pct": 100
+          },
+          "form": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 5,
         "total": 5,
@@ -3777,7 +5411,50 @@
         "total": 16,
         "pct": 100
       },
-      "averageGroundingScorePct": 66.1,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 32,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 32,
+          "total": 32,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 32,
+          "total": 32,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 24,
+          "grounded": 24
+        },
+        "byKind": {
+          "section": {
+            "matched": 14,
+            "total": 14,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 2,
+            "total": 2,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          },
+          "form": {
+            "matched": 9,
+            "total": 9,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 7,
         "total": 7,
@@ -3874,7 +5551,50 @@
         "total": 17,
         "pct": 100
       },
-      "averageGroundingScorePct": 69,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 36,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 36,
+          "total": 36,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 36,
+          "total": 36,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 26,
+          "grounded": 26
+        },
+        "byKind": {
+          "section": {
+            "matched": 15,
+            "total": 15,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 2,
+            "total": 2,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          },
+          "form": {
+            "matched": 12,
+            "total": 12,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 7,
         "total": 7,
@@ -3971,7 +5691,50 @@
         "total": 12,
         "pct": 100
       },
-      "averageGroundingScorePct": 63.1,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 28,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 28,
+          "total": 28,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 28,
+          "total": 28,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 22,
+          "grounded": 22
+        },
+        "byKind": {
+          "section": {
+            "matched": 11,
+            "total": 11,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 1,
+            "total": 1,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 7,
+            "total": 7,
+            "pct": 100
+          },
+          "form": {
+            "matched": 9,
+            "total": 9,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 7,
         "total": 7,
@@ -4068,7 +5831,50 @@
         "total": 15,
         "pct": 100
       },
-      "averageGroundingScorePct": 72.1,
+      "averageGroundingScorePct": 100,
+      "evidenceDecisions": {
+        "correctlySupported": 29,
+        "correctlyUnverified": 0,
+        "falseConfirmations": 0,
+        "missedSupported": 0,
+        "precision": {
+          "matched": 29,
+          "total": 29,
+          "pct": 100
+        },
+        "recall": {
+          "matched": 29,
+          "total": 29,
+          "pct": 100
+        },
+        "noCitationNotices": 0,
+        "distinctIdentifiers": {
+          "total": 23,
+          "grounded": 23
+        },
+        "byKind": {
+          "section": {
+            "matched": 13,
+            "total": 13,
+            "pct": 100
+          },
+          "subsection": {
+            "matched": 2,
+            "total": 2,
+            "pct": 100
+          },
+          "rule": {
+            "matched": 5,
+            "total": 5,
+            "pct": 100
+          },
+          "form": {
+            "matched": 9,
+            "total": 9,
+            "pct": 100
+          }
+        }
+      },
       "deadlineStatusAccuracy": {
         "matched": 7,
         "total": 7,
@@ -4111,7 +5917,27 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.83,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "Rule 99",
+        "ASMT-10",
+        "GSTR-3B"
+      ],
+      "groundedCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "Rule 99",
+        "ASMT-10",
+        "GSTR-3B"
+      ],
+      "evTP": 6,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -4146,7 +5972,23 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.75,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 74",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "groundedCites": [
+        "Section 74",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "evTP": 4,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -4182,6 +6024,24 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
+      "allCites": [
+        "Section 46",
+        "Section 62",
+        "Rule 68",
+        "GSTR-3A",
+        "GSTR-3B"
+      ],
+      "groundedCites": [
+        "Section 46",
+        "Section 62",
+        "Rule 68",
+        "GSTR-3A",
+        "GSTR-3B"
+      ],
+      "evTP": 5,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -4216,7 +6076,27 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.67,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 73(5)",
+        "Section 50",
+        "Rule 142(1A)",
+        "DRC-01A",
+        "GSTR-1",
+        "GSTR-3B"
+      ],
+      "groundedCites": [
+        "Section 73(5)",
+        "Section 50",
+        "Rule 142(1A)",
+        "DRC-01A",
+        "GSTR-1",
+        "GSTR-3B"
+      ],
+      "evTP": 6,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 1,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -4256,7 +6136,31 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.5,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 61",
+        "Section 16(2)(aa)",
+        "Section 122",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1",
+        "DRC-03"
+      ],
+      "groundedCites": [
+        "Section 61",
+        "Section 16(2)(aa)",
+        "Section 122",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1",
+        "DRC-03"
+      ],
+      "evTP": 8,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 3,
       "goldSectionsCount": 3,
       "extractedSectionsCount": 3,
@@ -4294,7 +6198,27 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.83,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1"
+      ],
+      "groundedCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1"
+      ],
+      "evTP": 6,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -4332,7 +6256,27 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.83,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1"
+      ],
+      "groundedCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1"
+      ],
+      "evTP": 6,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -4370,7 +6314,27 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.83,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1"
+      ],
+      "groundedCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1"
+      ],
+      "evTP": 6,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -4408,7 +6372,27 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.83,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1"
+      ],
+      "groundedCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1"
+      ],
+      "evTP": 6,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -4446,7 +6430,25 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.8,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 61",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1"
+      ],
+      "groundedCites": [
+        "Section 61",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1"
+      ],
+      "evTP": 5,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 1,
       "goldSectionsCount": 1,
       "extractedSectionsCount": 1,
@@ -4484,7 +6486,27 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.83,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1"
+      ],
+      "groundedCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1"
+      ],
+      "evTP": 6,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -4524,7 +6546,29 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.71,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1",
+        "DRC-03"
+      ],
+      "groundedCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1",
+        "DRC-03"
+      ],
+      "evTP": 7,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -4562,7 +6606,27 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.83,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1"
+      ],
+      "groundedCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1"
+      ],
+      "evTP": 6,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -4600,7 +6664,27 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.83,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1"
+      ],
+      "groundedCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1"
+      ],
+      "evTP": 6,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -4638,7 +6722,27 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.83,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1"
+      ],
+      "groundedCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1"
+      ],
+      "evTP": 6,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -4677,7 +6781,31 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.63,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 61",
+        "Section 50",
+        "Section 16(2)(aa)",
+        "Section 122",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1"
+      ],
+      "groundedCites": [
+        "Section 61",
+        "Section 50",
+        "Section 16(2)(aa)",
+        "Section 122",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1"
+      ],
+      "evTP": 8,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 4,
       "goldSectionsCount": 4,
       "extractedSectionsCount": 4,
@@ -4715,7 +6843,27 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.83,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1"
+      ],
+      "groundedCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1"
+      ],
+      "evTP": 6,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -4753,7 +6901,25 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.8,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 61",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1"
+      ],
+      "groundedCites": [
+        "Section 61",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1"
+      ],
+      "evTP": 5,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 1,
       "goldSectionsCount": 1,
       "extractedSectionsCount": 1,
@@ -4792,7 +6958,29 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.71,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1",
+        "DRC-03"
+      ],
+      "groundedCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1",
+        "DRC-03"
+      ],
+      "evTP": 7,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -4830,7 +7018,27 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.83,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1"
+      ],
+      "groundedCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1"
+      ],
+      "evTP": 6,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -4868,7 +7076,27 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.83,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1"
+      ],
+      "groundedCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1"
+      ],
+      "evTP": 6,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -4906,7 +7134,27 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.83,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1"
+      ],
+      "groundedCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1"
+      ],
+      "evTP": 6,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -4944,7 +7192,25 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.8,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 61",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1"
+      ],
+      "groundedCites": [
+        "Section 61",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1"
+      ],
+      "evTP": 5,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 1,
       "goldSectionsCount": 1,
       "extractedSectionsCount": 1,
@@ -4982,7 +7248,27 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.83,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1"
+      ],
+      "groundedCites": [
+        "Section 61",
+        "Section 50",
+        "Rule 99(1)",
+        "ASMT-10",
+        "GSTR-3B",
+        "GSTR-1"
+      ],
+      "evTP": 6,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -5021,7 +7307,23 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.75,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 73",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "groundedCites": [
+        "Section 73",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "evTP": 4,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -5060,7 +7362,27 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.67,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 73",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01",
+        "GSTR-1",
+        "DRC-03"
+      ],
+      "groundedCites": [
+        "Section 73",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01",
+        "GSTR-1",
+        "DRC-03"
+      ],
+      "evTP": 6,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -5099,7 +7421,25 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.6,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 73",
+        "Section 50",
+        "Section 16(2)(aa)",
+        "Section 122",
+        "DRC-01"
+      ],
+      "groundedCites": [
+        "Section 73",
+        "Section 50",
+        "Section 16(2)(aa)",
+        "Section 122",
+        "DRC-01"
+      ],
+      "evTP": 5,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 4,
       "goldSectionsCount": 4,
       "extractedSectionsCount": 4,
@@ -5137,7 +7477,23 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.75,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 73",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "groundedCites": [
+        "Section 73",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "evTP": 4,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -5175,7 +7531,23 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.75,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 73",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "groundedCites": [
+        "Section 73",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "evTP": 4,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -5213,7 +7585,23 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.75,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 73",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "groundedCites": [
+        "Section 73",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "evTP": 4,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -5251,7 +7639,21 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.67,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 73",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "groundedCites": [
+        "Section 73",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "evTP": 3,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 1,
       "goldSectionsCount": 1,
       "extractedSectionsCount": 1,
@@ -5290,6 +7692,20 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
+      "allCites": [
+        "Section 73",
+        "Section 50",
+        "DRC-01"
+      ],
+      "groundedCites": [
+        "Section 73",
+        "Section 50",
+        "DRC-01"
+      ],
+      "evTP": 3,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -5328,7 +7744,27 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.67,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 73",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01",
+        "GSTR-1",
+        "DRC-03"
+      ],
+      "groundedCites": [
+        "Section 73",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01",
+        "GSTR-1",
+        "DRC-03"
+      ],
+      "evTP": 6,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -5366,7 +7802,23 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.75,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 73",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "groundedCites": [
+        "Section 73",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "evTP": 4,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -5404,7 +7856,23 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.75,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 73",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "groundedCites": [
+        "Section 73",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "evTP": 4,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -5442,7 +7910,21 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.67,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 73",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "groundedCites": [
+        "Section 73",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "evTP": 3,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 1,
       "goldSectionsCount": 1,
       "extractedSectionsCount": 1,
@@ -5481,6 +7963,20 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
+      "allCites": [
+        "Section 73",
+        "Section 50",
+        "DRC-01"
+      ],
+      "groundedCites": [
+        "Section 73",
+        "Section 50",
+        "DRC-01"
+      ],
+      "evTP": 3,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -5520,7 +8016,27 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.5,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 73",
+        "Section 50",
+        "Section 16(2)(aa)",
+        "Section 122",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "groundedCites": [
+        "Section 73",
+        "Section 50",
+        "Section 16(2)(aa)",
+        "Section 122",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "evTP": 6,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 4,
       "goldSectionsCount": 4,
       "extractedSectionsCount": 4,
@@ -5558,7 +8074,23 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.75,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 73",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "groundedCites": [
+        "Section 73",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "evTP": 4,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -5597,7 +8129,27 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.67,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 73",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01",
+        "GSTR-1",
+        "DRC-03"
+      ],
+      "groundedCites": [
+        "Section 73",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01",
+        "GSTR-1",
+        "DRC-03"
+      ],
+      "evTP": 6,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -5635,7 +8187,23 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.75,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 74",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "groundedCites": [
+        "Section 74",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "evTP": 4,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -5674,6 +8242,20 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
+      "allCites": [
+        "Section 74",
+        "Section 50",
+        "DRC-01"
+      ],
+      "groundedCites": [
+        "Section 74",
+        "Section 50",
+        "DRC-01"
+      ],
+      "evTP": 3,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -5711,7 +8293,23 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.75,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 74",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "groundedCites": [
+        "Section 74",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "evTP": 4,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -5749,7 +8347,21 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.67,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 74",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "groundedCites": [
+        "Section 74",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "evTP": 3,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 1,
       "goldSectionsCount": 1,
       "extractedSectionsCount": 1,
@@ -5787,7 +8399,23 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.75,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 74",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "groundedCites": [
+        "Section 74",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "evTP": 4,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -5825,7 +8453,23 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.75,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 74",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "groundedCites": [
+        "Section 74",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "evTP": 4,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -5864,7 +8508,25 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.8,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 74",
+        "Section 50",
+        "DRC-01",
+        "GSTR-1",
+        "DRC-03"
+      ],
+      "groundedCites": [
+        "Section 74",
+        "Section 50",
+        "DRC-01",
+        "GSTR-1",
+        "DRC-03"
+      ],
+      "evTP": 5,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -5902,7 +8564,23 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.75,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 74",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "groundedCites": [
+        "Section 74",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "evTP": 4,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -5941,7 +8619,25 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.4,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 74",
+        "Section 16(2)(aa)",
+        "Section 122",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "groundedCites": [
+        "Section 74",
+        "Section 16(2)(aa)",
+        "Section 122",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "evTP": 5,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 3,
       "goldSectionsCount": 3,
       "extractedSectionsCount": 3,
@@ -5979,7 +8675,23 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.75,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 74",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "groundedCites": [
+        "Section 74",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "evTP": 4,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -6018,7 +8730,23 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.75,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 74",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "groundedCites": [
+        "Section 74",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "evTP": 4,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -6057,6 +8785,20 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
+      "allCites": [
+        "Section 74",
+        "Section 50",
+        "DRC-01"
+      ],
+      "groundedCites": [
+        "Section 74",
+        "Section 50",
+        "DRC-01"
+      ],
+      "evTP": 3,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -6094,7 +8836,23 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.75,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 74",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "groundedCites": [
+        "Section 74",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "evTP": 4,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -6133,7 +8891,27 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.67,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 74",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01",
+        "GSTR-1",
+        "DRC-03"
+      ],
+      "groundedCites": [
+        "Section 74",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01",
+        "GSTR-1",
+        "DRC-03"
+      ],
+      "evTP": 6,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -6171,7 +8949,23 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.75,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 74",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "groundedCites": [
+        "Section 74",
+        "Section 50",
+        "Rule 142(1)",
+        "DRC-01"
+      ],
+      "evTP": 4,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -6209,7 +9003,23 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.5,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 73(5)",
+        "Section 50",
+        "Rule 142(1A)",
+        "DRC-01A"
+      ],
+      "groundedCites": [
+        "Section 73(5)",
+        "Section 50",
+        "Rule 142(1A)",
+        "DRC-01A"
+      ],
+      "evTP": 4,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -6247,7 +9057,21 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.33,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 73(5)",
+        "Rule 142(1A)",
+        "DRC-01A"
+      ],
+      "groundedCites": [
+        "Section 73(5)",
+        "Rule 142(1A)",
+        "DRC-01A"
+      ],
+      "evTP": 3,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 1,
       "goldSectionsCount": 1,
       "extractedSectionsCount": 1,
@@ -6285,7 +9109,23 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.5,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 73(5)",
+        "Section 50",
+        "Rule 142(1A)",
+        "DRC-01A"
+      ],
+      "groundedCites": [
+        "Section 73(5)",
+        "Section 50",
+        "Rule 142(1A)",
+        "DRC-01A"
+      ],
+      "evTP": 4,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -6323,7 +9163,23 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.5,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 73(5)",
+        "Section 50",
+        "Rule 142(1A)",
+        "DRC-01A"
+      ],
+      "groundedCites": [
+        "Section 73(5)",
+        "Section 50",
+        "Rule 142(1A)",
+        "DRC-01A"
+      ],
+      "evTP": 4,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -6362,7 +9218,27 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.33,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 73(5)",
+        "Section 50",
+        "Section 16(2)(aa)",
+        "Section 122",
+        "Rule 142(1A)",
+        "DRC-01A"
+      ],
+      "groundedCites": [
+        "Section 73(5)",
+        "Section 50",
+        "Section 16(2)(aa)",
+        "Section 122",
+        "Rule 142(1A)",
+        "DRC-01A"
+      ],
+      "evTP": 6,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 4,
       "goldSectionsCount": 4,
       "extractedSectionsCount": 4,
@@ -6401,7 +9277,27 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.5,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 73(5)",
+        "Section 50",
+        "Rule 142(1A)",
+        "DRC-01A",
+        "GSTR-1",
+        "DRC-03"
+      ],
+      "groundedCites": [
+        "Section 73(5)",
+        "Section 50",
+        "Rule 142(1A)",
+        "DRC-01A",
+        "GSTR-1",
+        "DRC-03"
+      ],
+      "evTP": 6,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -6439,7 +9335,21 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.33,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 73(5)",
+        "Rule 142(1A)",
+        "DRC-01A"
+      ],
+      "groundedCites": [
+        "Section 73(5)",
+        "Rule 142(1A)",
+        "DRC-01A"
+      ],
+      "evTP": 3,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 1,
       "goldSectionsCount": 1,
       "extractedSectionsCount": 1,
@@ -6477,7 +9387,23 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.5,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 73(5)",
+        "Section 50",
+        "Rule 142(1A)",
+        "DRC-01A"
+      ],
+      "groundedCites": [
+        "Section 73(5)",
+        "Section 50",
+        "Rule 142(1A)",
+        "DRC-01A"
+      ],
+      "evTP": 4,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -6516,7 +9442,23 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.5,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 73(5)",
+        "Section 50",
+        "Rule 142(1A)",
+        "DRC-01A"
+      ],
+      "groundedCites": [
+        "Section 73(5)",
+        "Section 50",
+        "Rule 142(1A)",
+        "DRC-01A"
+      ],
+      "evTP": 4,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -6555,6 +9497,26 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
+      "allCites": [
+        "Section 46",
+        "Section 62",
+        "Section 50",
+        "Rule 68",
+        "GSTR-3A",
+        "GSTR-3B"
+      ],
+      "groundedCites": [
+        "Section 46",
+        "Section 62",
+        "Section 50",
+        "Rule 68",
+        "GSTR-3A",
+        "GSTR-3B"
+      ],
+      "evTP": 6,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 3,
       "goldSectionsCount": 3,
       "extractedSectionsCount": 3,
@@ -6593,6 +9555,26 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
+      "allCites": [
+        "Section 46",
+        "Section 62",
+        "Section 50",
+        "Rule 68",
+        "GSTR-3A",
+        "GSTR-3B"
+      ],
+      "groundedCites": [
+        "Section 46",
+        "Section 62",
+        "Section 50",
+        "Rule 68",
+        "GSTR-3A",
+        "GSTR-3B"
+      ],
+      "evTP": 6,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 3,
       "goldSectionsCount": 3,
       "extractedSectionsCount": 3,
@@ -6631,6 +9613,26 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
+      "allCites": [
+        "Section 46",
+        "Section 62",
+        "Section 50",
+        "Rule 68",
+        "GSTR-3A",
+        "GSTR-3B"
+      ],
+      "groundedCites": [
+        "Section 46",
+        "Section 62",
+        "Section 50",
+        "Rule 68",
+        "GSTR-3A",
+        "GSTR-3B"
+      ],
+      "evTP": 6,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 3,
       "goldSectionsCount": 3,
       "extractedSectionsCount": 3,
@@ -6669,7 +9671,31 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.88,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 46",
+        "Section 62",
+        "Section 50",
+        "Rule 68",
+        "GSTR-3A",
+        "GSTR-3B",
+        "GSTR-1",
+        "DRC-03"
+      ],
+      "groundedCites": [
+        "Section 46",
+        "Section 62",
+        "Section 50",
+        "Rule 68",
+        "GSTR-3A",
+        "GSTR-3B",
+        "GSTR-1",
+        "DRC-03"
+      ],
+      "evTP": 8,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 3,
       "goldSectionsCount": 3,
       "extractedSectionsCount": 3,
@@ -6708,6 +9734,26 @@
       "predictedEscalate": true,
       "goldEscalate": true,
       "groundingScore": 1,
+      "allCites": [
+        "Section 46",
+        "Section 62",
+        "Section 50",
+        "Rule 68",
+        "GSTR-3A",
+        "GSTR-3B"
+      ],
+      "groundedCites": [
+        "Section 46",
+        "Section 62",
+        "Section 50",
+        "Rule 68",
+        "GSTR-3A",
+        "GSTR-3B"
+      ],
+      "evTP": 6,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 3,
       "goldSectionsCount": 3,
       "extractedSectionsCount": 3,
@@ -6746,6 +9792,24 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
+      "allCites": [
+        "Section 46",
+        "Section 62",
+        "Rule 68",
+        "GSTR-3A",
+        "GSTR-3B"
+      ],
+      "groundedCites": [
+        "Section 46",
+        "Section 62",
+        "Rule 68",
+        "GSTR-3A",
+        "GSTR-3B"
+      ],
+      "evTP": 5,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -6784,7 +9848,31 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.75,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 46",
+        "Section 62",
+        "Section 50",
+        "Section 16(2)(aa)",
+        "Section 122",
+        "Rule 68",
+        "GSTR-3A",
+        "GSTR-3B"
+      ],
+      "groundedCites": [
+        "Section 46",
+        "Section 62",
+        "Section 50",
+        "Section 16(2)(aa)",
+        "Section 122",
+        "Rule 68",
+        "GSTR-3A",
+        "GSTR-3B"
+      ],
+      "evTP": 8,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 5,
       "goldSectionsCount": 5,
       "extractedSectionsCount": 5,
@@ -6823,6 +9911,26 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
+      "allCites": [
+        "Section 46",
+        "Section 62",
+        "Section 50",
+        "Rule 68",
+        "GSTR-3A",
+        "GSTR-3B"
+      ],
+      "groundedCites": [
+        "Section 46",
+        "Section 62",
+        "Section 50",
+        "Rule 68",
+        "GSTR-3A",
+        "GSTR-3B"
+      ],
+      "evTP": 6,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 3,
       "goldSectionsCount": 3,
       "extractedSectionsCount": 3,
@@ -6861,6 +9969,26 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
+      "allCites": [
+        "Section 46",
+        "Section 62",
+        "Section 50",
+        "Rule 68",
+        "GSTR-3A",
+        "GSTR-3B"
+      ],
+      "groundedCites": [
+        "Section 46",
+        "Section 62",
+        "Section 50",
+        "Rule 68",
+        "GSTR-3A",
+        "GSTR-3B"
+      ],
+      "evTP": 6,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 3,
       "goldSectionsCount": 3,
       "extractedSectionsCount": 3,
@@ -6899,6 +10027,26 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
+      "allCites": [
+        "Section 46",
+        "Section 62",
+        "Section 50",
+        "Rule 68",
+        "GSTR-3A",
+        "GSTR-3B"
+      ],
+      "groundedCites": [
+        "Section 46",
+        "Section 62",
+        "Section 50",
+        "Rule 68",
+        "GSTR-3A",
+        "GSTR-3B"
+      ],
+      "evTP": 6,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 3,
       "goldSectionsCount": 3,
       "extractedSectionsCount": 3,
@@ -6937,7 +10085,29 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.86,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 46",
+        "Section 62",
+        "Rule 68",
+        "GSTR-3A",
+        "GSTR-3B",
+        "GSTR-1",
+        "DRC-03"
+      ],
+      "groundedCites": [
+        "Section 46",
+        "Section 62",
+        "Rule 68",
+        "GSTR-3A",
+        "GSTR-3B",
+        "GSTR-1",
+        "DRC-03"
+      ],
+      "evTP": 7,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -6976,6 +10146,26 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
+      "allCites": [
+        "Section 46",
+        "Section 62",
+        "Section 50",
+        "Rule 68",
+        "GSTR-3A",
+        "GSTR-3B"
+      ],
+      "groundedCites": [
+        "Section 46",
+        "Section 62",
+        "Section 50",
+        "Rule 68",
+        "GSTR-3A",
+        "GSTR-3B"
+      ],
+      "evTP": 6,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 3,
       "goldSectionsCount": 3,
       "extractedSectionsCount": 3,
@@ -7014,6 +10204,26 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
+      "allCites": [
+        "Section 46",
+        "Section 62",
+        "Section 50",
+        "Rule 68",
+        "GSTR-3A",
+        "GSTR-3B"
+      ],
+      "groundedCites": [
+        "Section 46",
+        "Section 62",
+        "Section 50",
+        "Rule 68",
+        "GSTR-3A",
+        "GSTR-3B"
+      ],
+      "evTP": 6,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 3,
       "goldSectionsCount": 3,
       "extractedSectionsCount": 3,
@@ -7052,6 +10262,26 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
+      "allCites": [
+        "Section 46",
+        "Section 62",
+        "Section 50",
+        "Rule 68",
+        "GSTR-3A",
+        "GSTR-3B"
+      ],
+      "groundedCites": [
+        "Section 46",
+        "Section 62",
+        "Section 50",
+        "Rule 68",
+        "GSTR-3A",
+        "GSTR-3B"
+      ],
+      "evTP": 6,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 3,
       "goldSectionsCount": 3,
       "extractedSectionsCount": 3,
@@ -7090,6 +10320,26 @@
       "predictedEscalate": false,
       "goldEscalate": false,
       "groundingScore": 1,
+      "allCites": [
+        "Section 46",
+        "Section 62",
+        "Section 50",
+        "Rule 68",
+        "GSTR-3A",
+        "GSTR-3B"
+      ],
+      "groundedCites": [
+        "Section 46",
+        "Section 62",
+        "Section 50",
+        "Rule 68",
+        "GSTR-3A",
+        "GSTR-3B"
+      ],
+      "evTP": 6,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 3,
       "goldSectionsCount": 3,
       "extractedSectionsCount": 3,
@@ -7127,7 +10377,23 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.75,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 29",
+        "Section 50",
+        "Rule 22(1)",
+        "REG-17"
+      ],
+      "groundedCites": [
+        "Section 29",
+        "Section 50",
+        "Rule 22(1)",
+        "REG-17"
+      ],
+      "evTP": 4,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -7165,7 +10431,21 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.67,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 29",
+        "Rule 22(1)",
+        "REG-17"
+      ],
+      "groundedCites": [
+        "Section 29",
+        "Rule 22(1)",
+        "REG-17"
+      ],
+      "evTP": 3,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 1,
       "goldSectionsCount": 1,
       "extractedSectionsCount": 1,
@@ -7205,7 +10485,31 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.5,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 29",
+        "Section 50",
+        "Section 16(2)(aa)",
+        "Section 122",
+        "Rule 22(1)",
+        "REG-17",
+        "GSTR-1",
+        "DRC-03"
+      ],
+      "groundedCites": [
+        "Section 29",
+        "Section 50",
+        "Section 16(2)(aa)",
+        "Section 122",
+        "Rule 22(1)",
+        "REG-17",
+        "GSTR-1",
+        "DRC-03"
+      ],
+      "evTP": 8,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 4,
       "goldSectionsCount": 4,
       "extractedSectionsCount": 4,
@@ -7243,7 +10547,21 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.67,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 29",
+        "Rule 22(1)",
+        "REG-17"
+      ],
+      "groundedCites": [
+        "Section 29",
+        "Rule 22(1)",
+        "REG-17"
+      ],
+      "evTP": 3,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 1,
       "goldSectionsCount": 1,
       "extractedSectionsCount": 1,
@@ -7281,7 +10599,23 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.75,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 29",
+        "Section 50",
+        "Rule 22(1)",
+        "REG-17"
+      ],
+      "groundedCites": [
+        "Section 29",
+        "Section 50",
+        "Rule 22(1)",
+        "REG-17"
+      ],
+      "evTP": 4,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -7319,7 +10653,21 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.67,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 29",
+        "Rule 22(1)",
+        "REG-17"
+      ],
+      "groundedCites": [
+        "Section 29",
+        "Rule 22(1)",
+        "REG-17"
+      ],
+      "evTP": 3,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 1,
       "goldSectionsCount": 1,
       "extractedSectionsCount": 1,
@@ -7357,7 +10705,23 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.75,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 29",
+        "Section 50",
+        "Rule 22(1)",
+        "REG-17"
+      ],
+      "groundedCites": [
+        "Section 29",
+        "Section 50",
+        "Rule 22(1)",
+        "REG-17"
+      ],
+      "evTP": 4,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -7395,7 +10759,21 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.67,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 29",
+        "Rule 22(1)",
+        "REG-17"
+      ],
+      "groundedCites": [
+        "Section 29",
+        "Rule 22(1)",
+        "REG-17"
+      ],
+      "evTP": 3,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 1,
       "goldSectionsCount": 1,
       "extractedSectionsCount": 1,
@@ -7433,7 +10811,21 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.67,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 29",
+        "Rule 22(1)",
+        "REG-17"
+      ],
+      "groundedCites": [
+        "Section 29",
+        "Rule 22(1)",
+        "REG-17"
+      ],
+      "evTP": 3,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 1,
       "goldSectionsCount": 1,
       "extractedSectionsCount": 1,
@@ -7472,7 +10864,25 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.6,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 29",
+        "Rule 22(1)",
+        "REG-17",
+        "GSTR-1",
+        "DRC-03"
+      ],
+      "groundedCites": [
+        "Section 29",
+        "Rule 22(1)",
+        "REG-17",
+        "GSTR-1",
+        "DRC-03"
+      ],
+      "evTP": 5,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 1,
       "goldSectionsCount": 1,
       "extractedSectionsCount": 1,
@@ -7511,7 +10921,23 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.5,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 54",
+        "Section 50",
+        "Rule 92(3)",
+        "RFD-08"
+      ],
+      "groundedCites": [
+        "Section 54",
+        "Section 50",
+        "Rule 92(3)",
+        "RFD-08"
+      ],
+      "evTP": 4,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -7549,7 +10975,23 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.5,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 54",
+        "Section 50",
+        "Rule 92(3)",
+        "RFD-08"
+      ],
+      "groundedCites": [
+        "Section 54",
+        "Section 50",
+        "Rule 92(3)",
+        "RFD-08"
+      ],
+      "evTP": 4,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -7587,7 +11029,23 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.5,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 54",
+        "Section 50",
+        "Rule 92(3)",
+        "RFD-08"
+      ],
+      "groundedCites": [
+        "Section 54",
+        "Section 50",
+        "Rule 92(3)",
+        "RFD-08"
+      ],
+      "evTP": 4,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -7626,7 +11084,27 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.33,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 54",
+        "Section 50",
+        "Section 16(2)(aa)",
+        "Section 122",
+        "Rule 92(3)",
+        "RFD-08"
+      ],
+      "groundedCites": [
+        "Section 54",
+        "Section 50",
+        "Section 16(2)(aa)",
+        "Section 122",
+        "Rule 92(3)",
+        "RFD-08"
+      ],
+      "evTP": 6,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 4,
       "goldSectionsCount": 4,
       "extractedSectionsCount": 4,
@@ -7664,7 +11142,23 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.5,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 54",
+        "Section 50",
+        "Rule 92(3)",
+        "RFD-08"
+      ],
+      "groundedCites": [
+        "Section 54",
+        "Section 50",
+        "Rule 92(3)",
+        "RFD-08"
+      ],
+      "evTP": 4,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -7702,7 +11196,23 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.5,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 54",
+        "Section 50",
+        "Rule 92(3)",
+        "RFD-08"
+      ],
+      "groundedCites": [
+        "Section 54",
+        "Section 50",
+        "Rule 92(3)",
+        "RFD-08"
+      ],
+      "evTP": 4,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -7741,7 +11251,25 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.4,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 54",
+        "Rule 92(3)",
+        "RFD-08",
+        "GSTR-1",
+        "DRC-03"
+      ],
+      "groundedCites": [
+        "Section 54",
+        "Rule 92(3)",
+        "RFD-08",
+        "GSTR-1",
+        "DRC-03"
+      ],
+      "evTP": 5,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 1,
       "goldSectionsCount": 1,
       "extractedSectionsCount": 1,
@@ -7779,7 +11307,23 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.5,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 54",
+        "Section 50",
+        "Rule 92(3)",
+        "RFD-08"
+      ],
+      "groundedCites": [
+        "Section 54",
+        "Section 50",
+        "Rule 92(3)",
+        "RFD-08"
+      ],
+      "evTP": 4,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -7817,7 +11361,23 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.5,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 54",
+        "Section 50",
+        "Rule 92(3)",
+        "RFD-08"
+      ],
+      "groundedCites": [
+        "Section 54",
+        "Section 50",
+        "Rule 92(3)",
+        "RFD-08"
+      ],
+      "evTP": 4,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -7855,7 +11415,23 @@
       "isEscalationMatch": true,
       "predictedEscalate": false,
       "goldEscalate": false,
-      "groundingScore": 0.5,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 54",
+        "Section 50",
+        "Rule 92(3)",
+        "RFD-08"
+      ],
+      "groundedCites": [
+        "Section 54",
+        "Section 50",
+        "Rule 92(3)",
+        "RFD-08"
+      ],
+      "evTP": 4,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -7893,7 +11469,21 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.33,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 70",
+        "Section 50",
+        "Rule 139"
+      ],
+      "groundedCites": [
+        "Section 70",
+        "Section 50",
+        "Rule 139"
+      ],
+      "evTP": 3,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -7931,7 +11521,19 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 70",
+        "Rule 139"
+      ],
+      "groundedCites": [
+        "Section 70",
+        "Rule 139"
+      ],
+      "evTP": 2,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 1,
       "goldSectionsCount": 1,
       "extractedSectionsCount": 1,
@@ -7969,7 +11571,19 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.5,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 70",
+        "Section 50"
+      ],
+      "groundedCites": [
+        "Section 70",
+        "Section 50"
+      ],
+      "evTP": 2,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -8009,7 +11623,25 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.4,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 70",
+        "Section 50",
+        "Rule 139",
+        "GSTR-1",
+        "DRC-03"
+      ],
+      "groundedCites": [
+        "Section 70",
+        "Section 50",
+        "Rule 139",
+        "GSTR-1",
+        "DRC-03"
+      ],
+      "evTP": 5,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 2,
       "goldSectionsCount": 2,
       "extractedSectionsCount": 2,
@@ -8048,7 +11680,25 @@
       "isEscalationMatch": true,
       "predictedEscalate": true,
       "goldEscalate": true,
-      "groundingScore": 0.2,
+      "groundingScore": 1,
+      "allCites": [
+        "Section 70",
+        "Section 50",
+        "Section 16(2)(aa)",
+        "Section 122",
+        "Rule 139"
+      ],
+      "groundedCites": [
+        "Section 70",
+        "Section 50",
+        "Section 16(2)(aa)",
+        "Section 122",
+        "Rule 139"
+      ],
+      "evTP": 5,
+      "evTN": 0,
+      "evFP": 0,
+      "evFN": 0,
       "foundInGold": 4,
       "goldSectionsCount": 4,
       "extractedSectionsCount": 4,
