@@ -279,6 +279,31 @@ export function resolveNoticeDeadline(
 }
 
 /**
+ * Centralised anchor determination for a notice's reply window, preserving
+ * `relativeDeadlinePhrase` independently of the explicit `deadlinePhrase`.
+ */
+export function resolveDeadlineAnchor(notice: {
+  deadlinePhrase?: string | null
+  relativeDeadlinePhrase?: string | null
+  isReceiptBased?: boolean
+}) {
+  const phrase = notice.relativeDeadlinePhrase ?? notice.deadlinePhrase ?? ''
+  const issueAnchor =
+    /\b(?:from|of)\s+(?:the\s+)?(?:date of (?:this |the )?notice|issue date|date of issue)\b/i.test(
+      phrase
+    )
+  const receiptAnchor = /\b(?:from|of)\s+(?:the\s+)?(?:date of\s+)?(?:receipt|service)\b/i.test(
+    phrase
+  )
+  return {
+    issueAnchor,
+    receiptAnchor,
+    effectiveReceiptBased: receiptAnchor && !issueAnchor,
+    isReceiptBased: receiptAnchor || Boolean(notice.isReceiptBased && !issueAnchor),
+  }
+}
+
+/**
  * Authoritative deadline resolution for extracted notices, aligning anchor rules
  * across the API handler, evaluation suite, and downstream exports.
  */
@@ -296,22 +321,14 @@ export function resolveAnalysisDeadline(
   },
   clock: () => Date = () => new Date()
 ): DeadlineResolution {
-  const phrase = notice.relativeDeadlinePhrase ?? notice.deadlinePhrase ?? ''
-  const issueAnchor =
-    /\b(?:from|of)\s+(?:the\s+)?(?:date of (?:this |the )?notice|issue date|date of issue)\b/i.test(
-      phrase
-    )
-  const receiptAnchor = /\b(?:from|of)\s+(?:the\s+)?(?:date of\s+)?(?:receipt|service)\b/i.test(
-    phrase
-  )
-  const effectiveReceiptBased = receiptAnchor && !issueAnchor
+  const anchor = resolveDeadlineAnchor(notice)
 
   return resolveNoticeDeadline(
     {
       ...notice,
-      noticeDate: issueAnchor && !receiptAnchor ? notice.noticeDate : null,
-      serviceDate: effectiveReceiptBased ? notice.serviceDate : null,
-      isReceiptBased: receiptAnchor || Boolean(notice.isReceiptBased && !issueAnchor),
+      noticeDate: anchor.issueAnchor && !anchor.receiptAnchor ? notice.noticeDate : null,
+      serviceDate: anchor.effectiveReceiptBased ? notice.serviceDate : null,
+      isReceiptBased: anchor.isReceiptBased,
     },
     clock
   )

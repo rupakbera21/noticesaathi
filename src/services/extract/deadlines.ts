@@ -10,7 +10,16 @@ const RESPONSE_ACTION =
 const NON_REPLY_ACTION = /\b(?:pay|payment|deposit|remit|hearing|appeal)\b/i
 const NON_REPLY_EXT_SUBJECT =
   /\b(?:payment|pay|tax|deposit|hearing|personal\s+hearing|appeal|return|filing|challan)\b/i
-const WINDOW_END = /[;!?\r\n]|\.(?=\s|$)/
+const WINDOW_END = /[;!?,]|\.(?=\s|$)|(?<=[.!?;,])\s*\r?\n|\r?\n(?=\s*(?:\r?\n|(?:FORM\b|Notice\s+Date\b|Date\s+of\b|Reply\b|Tax\b|Interest\b|Penalty\b|Total\b|Subject\b|Dear\b|To\b)))/i
+
+/** Extracts the clause immediately surrounding [start, end), tolerating soft line wraps while splitting on sentence/comma boundaries. */
+function surroundingClause(text: string, start: number, end: number): string {
+  const beforeSlice = text.slice(Math.max(0, start - 160), start)
+  const beforeClause = beforeSlice.split(WINDOW_END).at(-1) ?? ''
+  const afterSlice = text.slice(end, Math.min(text.length, end + 120))
+  const afterClause = afterSlice.split(WINDOW_END)[0] ?? ''
+  return `${beforeClause}${text.slice(start, end)}${afterClause}`
+}
 
 function toIsoKey(raw: string): string | null {
   try {
@@ -89,15 +98,29 @@ function collectDirectMatches(text: string) {
 
 function collectReplyExtensions(text: string) {
   const extensionPattern = new RegExp(
-    `(?:previous|earlier|original)?\\s*(?:reply\\s+)?(?:deadline|due\\s+date)(?:\\s+of\\s+${DATE_LIT})?\\s+(?:is|was|has\\s+been)\\s+(?:hereby\\s+)?(?:extended|revised|corrected|postponed|rescheduled)\\s+(?:to|till|until)\\s+(${DATE_LIT})(?!\\d)`,
+    `(?:previous|earlier|original)?\\s*(?:reply\\s+)?(?:deadline|due\\s+date)(?:\\s+of\\s+(${DATE_LIT}))?\\s+(?:is|was|has\\s+been)\\s+(?:hereby\\s+)?(?:extended|revised|corrected|postponed|rescheduled)\\s+(?:to|till|until)\\s+(${DATE_LIT})(?!\\d)`,
     'gi'
   )
-  const out: Array<{ raw: string; phrase: string; iso: string | null; isExtension: boolean }> = []
+  const out: Array<{
+    raw: string
+    phrase: string
+    iso: string | null
+    isExtension: boolean
+    supersededIso: string | null
+  }> = []
   for (const m of text.matchAll(extensionPattern)) {
-    const before = text.slice(Math.max(0, m.index! - 40), m.index!)
-    const clause = (before + m[0]).split(WINDOW_END).at(-1) ?? ''
+    const start = m.index!
+    const end = start + m[0].length
+    const clause = surroundingClause(text, start, end)
     if (NON_REPLY_EXT_SUBJECT.test(clause) && !/\breply\b/i.test(clause)) continue
-    out.push({ raw: m[1]!, phrase: m[0].trim(), iso: toIsoKey(m[1]!), isExtension: true })
+    const supersededIso = m[1] ? toIsoKey(m[1]) : null
+    out.push({
+      raw: m[2]!,
+      phrase: m[0].trim(),
+      iso: toIsoKey(m[2]!),
+      isExtension: true,
+      supersededIso,
+    })
   }
   return out
 }
@@ -125,7 +148,18 @@ function summarizeExplicitCandidates(
 
 function extractExplicitReplyCandidates(text: string) {
   const extensions = collectReplyExtensions(text)
-  const active = extensions.length > 0 ? extensions : collectDirectMatches(text)
+  if (extensions.length === 0) {
+    return summarizeExplicitCandidates(collectDirectMatches(text))
+  }
+  const supersededIsos = new Set(
+    extensions.map(e => e.supersededIso).filter((iso): iso is string => Boolean(iso))
+  )
+  const direct = collectDirectMatches(text).filter(d => !d.iso || !supersededIsos.has(d.iso))
+  // If an extension has no explicit "of <date>" clause (e.g. "The reply deadline is hereby revised to 24/01/2026"),
+  // it supersedes an earlier single direct deadline in the same notice.
+  const hasBlanketRevision = extensions.some(e => e.supersededIso === null)
+  const active =
+    hasBlanketRevision && direct.length <= 1 ? extensions : [...extensions, ...direct]
   return summarizeExplicitCandidates(active)
 }
 
