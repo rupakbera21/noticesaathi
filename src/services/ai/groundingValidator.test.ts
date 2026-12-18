@@ -134,3 +134,35 @@ it('grounds Section 46, Section 62, Rule 68, and GSTR-3A against production KB c
   expect(result.unverifiedCitations).toEqual([])
   expect(result.groundedCitations).toEqual(['Section 46', 'Section 62', 'Rule 68', 'GSTR-3A'])
 })
+
+it('does not conflate Rule 61 with Section 61 or treat parent Section 73 as proof of Section 73(5)', async () => {
+  const chunks = (await import('../../../data/kb/chunks.json')).default as KbChunk[]
+  const v = new GroundingValidator(chunks)
+  const res = v.validateNoticeGrounding({
+    noticeType: 'DRC_01A',
+    noticeTypeDescription: 'Pre-SCN Intimation',
+    issuingAuthority: null,
+    taxpayerGstin: null,
+    taxpayerTradeName: null,
+    noticeReferenceNumber: null,
+    noticeDate: null,
+    taxPeriod: null,
+    sectionsCited: ['Section 73(5)'],
+    rulesCited: ['Rule 61'],
+    formsCited: [],
+    taxDemand: null,
+    interestDemand: null,
+    penaltyDemand: null,
+    otherDemand: null,
+    totalStatedDemand: null,
+    replyDeadlineDate: null,
+    replyDaysAllowed: null,
+    documentsRequested: [],
+    statedGrounds: [],
+    allegationsOfFraudOrWilfulSuppression: false,
+    extractionConfidence: null,
+  })
+  expect(res.isFullyGrounded).toBe(false)
+  expect(res.groundedCitations).toEqual([])
+  expect(res.unverifiedCitations).toEqual(['Section 73(5)', 'Rule 61'])
+})
