@@ -101,3 +101,112 @@ describe('placeholders', () => {
     expect(buildMask(text, NO_CHOICES).maskedText).toBe('😀 PAN: [PAN_1]\r\n\r\nদেয় কর ✓')
   })
 })
+
+describe('contextual and formatted identifier regressions', () => {
+  it('detects recipient To blocks with name and multi-line address without commas', () => {
+    const text = [
+      'To,',
+      'Crescent Mock Industries',
+      '42 Sample Avenue',
+      'Ahmedabad 380001',
+      'GSTIN 24TESTU1234A1Z5',
+      'Subject: scrutiny under Section 61.',
+    ].join('\n')
+    expect(found(text)).toEqual([
+      'NAME=Crescent Mock Industries',
+      'ADDRESS=42 Sample Avenue',
+      'ADDRESS=Ahmedabad 380001',
+      'GSTIN=24TESTU1234A1Z5',
+    ])
+  })
+
+  it('detects names after honorifics, Issued by, Yours faithfully, and labels without colons', () => {
+    const text = [
+      'Served on Shri Vikram Sample, proprietor, and Ms Anita Dummy.',
+      'Legal Name Horizon Mock Works',
+      'Issued by K. P. Tester, Superintendent.',
+      'Yours faithfully,',
+      'Rohan Placeholder',
+    ].join('\n')
+    expect(found(text)).toEqual([
+      'NAME=Vikram Sample',
+      'NAME=Anita Dummy',
+      'NAME=Horizon Mock Works',
+      'NAME=K. P. Tester',
+      'NAME=Rohan Placeholder',
+    ])
+  })
+
+  it('detects spaced GSTIN, hyphenated PAN, and obfuscated email', () => {
+    const text = 'GSTIN: 07 TESTU 1234H 1Z1\nPAN: TESTU-1234-H\nEmail: user (at) mail.example'
+    expect(found(text)).toEqual([
+      'GSTIN=07 TESTU 1234H 1Z1',
+      'PAN=TESTU-1234-H',
+      'EMAIL=user (at) mail.example',
+    ])
+  })
+
+  it('detects STD landline and international phone numbers without masking amounts', () => {
+    const text = 'Call (022) 4000 0000 or +44 20 7000 0000. Tax: Rs 4,000.'
+    expect(found(text)).toEqual(['PHONE=(022) 4000 0000', 'PHONE=+44 20 7000 0000'])
+  })
+
+  it('detects pipe-delimited table names/addresses and landmark multi-line addresses', () => {
+    const text = [
+      'Particulars | Details',
+      'Trade Name | Amber Test Mart',
+      'Address | 9 Grid Street, Pune',
+      'Registered Address: Flat 4 Sample Towers',
+      'Behind Central Park',
+      'Jaipur 302001',
+      'Tax: Rs 11,000',
+    ].join('\n')
+    expect(found(text)).toEqual([
+      'NAME=Amber Test Mart',
+      'ADDRESS=9 Grid Street, Pune',
+      'ADDRESS=Flat 4 Sample Towers',
+      'ADDRESS=Behind Central Park',
+      'ADDRESS=Jaipur 302001',
+    ])
+  })
+
+  it('stays fast on 25,000-character inputs and malformed repeated sequences', () => {
+    const chunk =
+      'FORM GST ASMT-10 Legal Name: M/s Sample Traders GSTIN: 07TESTU1234H1Z1 Tax: Rs 10,000.\n'
+    const big = chunk.repeat(Math.ceil(25000 / chunk.length)).slice(0, 25000)
+    const malformed = 'Legal Name ' + 'A'.repeat(5000) + ' ' + '1234 '.repeat(2000)
+    const t0 = performance.now()
+    buildMask(big)
+    buildMask(malformed)
+    const elapsed = performance.now() - t0
+    expect(elapsed).toBeLessThan(500)
+  })
+
+  it('preserves fraud allegation and tax amount after To, recipient name', () => {
+    const text = [
+      'FORM GST DRC-01',
+      'To,',
+      'Neel Traders',
+      'The department alleges fraud and wilful suppression of facts.',
+      'Tax: Rs 1,000',
+    ].join('\n')
+    const masked = buildMask(text).maskedText
+    expect(masked).not.toContain('Neel Traders')
+    expect(masked).toContain('The department alleges fraud and wilful suppression of facts.')
+    expect(masked).toContain('Tax: Rs 1,000')
+  })
+
+  it('preserves conflicting reply instructions after To, recipient name', () => {
+    const text = [
+      'FORM GST ASMT-10',
+      'To,',
+      'Neel Traders',
+      'You are directed to submit your reply by 15/01/2026.',
+      'Reply deadline: 28/01/2026',
+    ].join('\n')
+    const masked = buildMask(text).maskedText
+    expect(masked).not.toContain('Neel Traders')
+    expect(masked).toContain('You are directed to submit your reply by 15/01/2026.')
+    expect(masked).toContain('Reply deadline: 28/01/2026')
+  })
+})

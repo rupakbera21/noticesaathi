@@ -61,9 +61,15 @@ export const ExtractedNoticeSchema = z.object({
     .object({
       status: z.enum(['explicit', 'derived', 'uncertain']),
       date: z.string().max(40).nullable(),
+      reason: z
+        .enum(['conflicting_deadlines', 'missing_service_date', 'missing_dates', 'invalid_date'])
+        .optional(),
     })
     .optional(),
+  hasConflictingDeadlines: z.boolean().optional(),
+  hasInvalidDeadlineDate: z.boolean().optional(),
   deadlinePhrase: z.string().max(512).nullable().optional(),
+  relativeDeadlinePhrase: z.string().max(512).nullable().optional(),
   rawNoticeSnippet: z.string().max(20000).optional(),
 })
 

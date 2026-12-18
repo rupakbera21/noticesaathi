@@ -5,7 +5,7 @@ import { AiOrchestrator, type OrchestrationResult } from '@/services/ai/orchestr
 import { RetrievalEngine } from '@/services/retrieval/retrievalEngine'
 import { evaluateEscalation } from '@/domain/escalation'
 import { checkTotalsConsistency } from '@/domain/totals'
-import { resolveNoticeDeadline } from '@/domain/dates'
+import { resolveAnalysisDeadline, resolveDeadlineAnchor } from '@/domain/dates'
 import { createSourceCheckToken } from '@/features/official-sources/analysisToken'
 import { KbChunk } from '@/schemas/kb'
 import chunksData from '../../../../data/kb/chunks.json'
@@ -78,24 +78,15 @@ function sourceCheckDetails(notice: OrchestrationResult['notice'], client: strin
 
 async function analysisResponse(orchResult: OrchestrationResult, language: string, client: string) {
   const n = orchResult.notice
-  const phrase = n.deadlinePhrase ?? ''
-  const issueAnchor =
-    /\b(?:from|of)\s+(?:the\s+)?(?:date of (?:this |the )?notice|issue date|date of issue)\b/i.test(
-      phrase
-    )
-  const receiptAnchor = /\b(?:from|of)\s+(?:the\s+)?(?:date of\s+)?(?:receipt|service)\b/i.test(
-    phrase
-  )
-  // Keep the explanation and draft aligned with the window actually being resolved.
-  n.isReceiptBased = receiptAnchor && !issueAnchor
-  const deadline = resolveNoticeDeadline({
-    ...n,
-    noticeDate: issueAnchor && !receiptAnchor ? n.noticeDate : null,
-    serviceDate: receiptAnchor && !issueAnchor ? n.serviceDate : null,
-    isReceiptBased: receiptAnchor,
-  })
+  // Keep the explanation and draft aligned with the relative window anchor actually being resolved.
+  n.isReceiptBased = resolveDeadlineAnchor(n).isReceiptBased
+  const deadline = resolveAnalysisDeadline(n)
 
-  orchResult.notice.resolvedDeadline = { status: deadline.status, date: deadline.formattedDate }
+  orchResult.notice.resolvedDeadline = {
+    status: deadline.status,
+    date: deadline.formattedDate,
+    reason: deadline.reason,
+  }
   const escalation = evaluateEscalation(orchResult.notice)
   const totals = checkTotalsConsistency({
     taxDemand: orchResult.notice.taxDemand,

@@ -46,6 +46,8 @@ jobs:
           node-version: '22'
           cache: 'npm'
       - run: npm ci
+      - run: npm run kb:check
+      - run: npm run validate:dataset
       - run: npm run test:source-refresh
       - run: npm run test:coverage
       - uses: actions/upload-artifact@v4

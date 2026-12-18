@@ -17,6 +17,49 @@ interface ReceiptSummaryProps {
   }
 }
 
+function DeadlineBadge({ deadline }: { deadline: ReceiptSummaryProps['deadline'] }) {
+  const isUrgent =
+    typeof deadline.remainingDays === 'number' && deadline.remainingDays <= 5 && !deadline.isExpired
+  const isUncertain =
+    deadline.status === 'uncertain' || !deadline.formattedDate || deadline.remainingDays === null
+
+  if (isUncertain) {
+    return (
+      <div
+        className="max-w-full rounded-2xl px-3.5 py-1.5 text-xs font-semibold tracking-wide whitespace-normal break-words bg-slate-100 text-slate-700 border border-slate-300 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-600"
+        data-testid="deadline-badge-uncertain"
+      >
+        {deadline.message || 'Check the deadline on your notice'}
+      </div>
+    )
+  }
+
+  const tone = deadline.isExpired
+    ? 'bg-rose-50 text-rose-700 border border-rose-200 dark:bg-red-950/40 dark:text-red-200 dark:border-red-500'
+    : isUrgent
+      ? 'bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-950/40 dark:text-amber-200 dark:border-amber-500'
+      : 'bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-600'
+
+  const prefix =
+    deadline.status === 'derived'
+      ? 'Calculated: '
+      : deadline.status === 'explicit'
+        ? 'Stated: '
+        : ''
+
+  return (
+    <div
+      className={`rounded-full px-3.5 py-1 text-xs font-bold tracking-wide uppercase ${tone}`}
+      data-testid="deadline-badge"
+    >
+      {prefix}
+      {deadline.isExpired
+        ? `Response Expired (${deadline.formattedDate})`
+        : `${deadline.remainingDays} Days Left (${deadline.formattedDate})`}
+    </div>
+  )
+}
+
 function ReceiptHeader({
   notice,
   deadline,
@@ -24,11 +67,6 @@ function ReceiptHeader({
   notice: ExtractedNotice
   deadline: ReceiptSummaryProps['deadline']
 }) {
-  const isUrgent =
-    typeof deadline.remainingDays === 'number' && deadline.remainingDays <= 5 && !deadline.isExpired
-  const isUncertain =
-    deadline.status === 'uncertain' || !deadline.formattedDate || deadline.remainingDays === null
-
   return (
     <div className="mb-6 border-b border-dashed border-[var(--border-subtle)] pb-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -45,34 +83,7 @@ function ReceiptHeader({
             {notice.noticeTypeDescription}
           </h2>
         </div>
-        {isUncertain ? (
-          <div
-            className="rounded-full px-3.5 py-1 text-xs font-semibold tracking-wide bg-slate-100 text-slate-700 border border-slate-300 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-600"
-            data-testid="deadline-badge-uncertain"
-          >
-            Check the deadline on your notice
-          </div>
-        ) : (
-          <div
-            className={`rounded-full px-3.5 py-1 text-xs font-bold tracking-wide uppercase ${
-              deadline.isExpired
-                ? 'bg-rose-50 text-rose-700 border border-rose-200 dark:bg-red-950/40 dark:text-red-200 dark:border-red-500'
-                : isUrgent
-                  ? 'bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-950/40 dark:text-amber-200 dark:border-amber-500'
-                  : 'bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-600'
-            }`}
-            data-testid="deadline-badge"
-          >
-            {deadline.status === 'derived'
-              ? 'Calculated: '
-              : deadline.status === 'explicit'
-                ? 'Stated: '
-                : ''}
-            {deadline.isExpired
-              ? `Response Expired (${deadline.formattedDate})`
-              : `${deadline.remainingDays} Days Left (${deadline.formattedDate})`}
-          </div>
-        )}
+        <DeadlineBadge deadline={deadline} />
       </div>
     </div>
   )

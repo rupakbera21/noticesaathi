@@ -7,9 +7,10 @@ import fs from 'fs'
 import path from 'path'
 import { buildMask, NO_CHOICES } from '@/features/privacy/mask'
 import { MaskSpan } from '@/features/privacy/types'
-import { resolveNoticeDeadline } from '@/domain/dates'
+import { resolveAnalysisDeadline } from '@/domain/dates'
 import { extractWithRules } from '@/services/extract/ruleBasedExtract'
 import dataset from '../../evals/privacy/synthetic-privacy.json'
+import expanded from '../../evals/privacy/expanded-privacy.json'
 import benchmark from '../../evals/dataset/synthetic-notices.json'
 
 interface Label {
@@ -17,6 +18,12 @@ interface Label {
   value: string
   start: number
   end: number
+}
+
+interface PrivacyNoticeItem {
+  id: string
+  split?: string
+  markedText: string
 }
 
 function parse(marked: string) {
@@ -52,37 +59,48 @@ const within = (span: MaskSpan, labels: Label[]) =>
 
 const pct = (a: number, b: number) => (b === 0 ? null : Math.round((a / b) * 1000) / 10)
 
-function evaluate() {
-  const byCategory: Record<string, { labelled: number; detected: number }> = {}
+function evaluateSet(items: readonly PrivacyNoticeItem[]) {
+  const byCategory: Record<string, { labelled: number; detected: number; incorrect: number }> = {}
   const missed: Array<{ notice: string; category: string; value: string }> = []
   const incorrect: Array<{ notice: string; category: string; value: string }> = []
   let suggestions = 0
   let remainingAfterManual = 0
-  for (const item of dataset.notices) {
+  let remainingInOutboundText = 0
+
+  for (const item of items) {
     const { text, labels } = parse(item.markedText)
     const auto = buildMask(text)
     suggestions += auto.spans.length
     for (const span of auto.spans.filter(s => !within(s, labels))) {
       incorrect.push({ notice: item.id, category: span.category, value: span.value })
+      const row = (byCategory[span.category] ??= { labelled: 0, detected: 0, incorrect: 0 })
+      row.incorrect++
     }
     const phrases: string[] = []
     for (const label of labels) {
-      const row = (byCategory[label.category] ??= { labelled: 0, detected: 0 })
+      const row = (byCategory[label.category] ??= { labelled: 0, detected: 0, incorrect: 0 })
       row.labelled++
-      if (covered(text, label, auto.spans)) row.detected++
-      else {
+      if (covered(text, label, auto.spans)) {
+        row.detected++
+        // Verify actual outbound maskedText does not leak the raw identifier
+        if (label.value.length >= 5 && auto.maskedText.includes(label.value)) {
+          remainingInOutboundText++
+        }
+      } else {
         missed.push({ notice: item.id, category: label.category, value: label.value })
         phrases.push(label.value)
+        remainingInOutboundText++
       }
     }
     const corrected = buildMask(text, { ...NO_CHOICES, phrases })
     remainingAfterManual += labels.filter(l => !covered(text, l, corrected.spans)).length
   }
+
   const rows = Object.values(byCategory)
   const labelled = rows.reduce((n, r) => n + r.labelled, 0)
   const detected = rows.reduce((n, r) => n + r.detected, 0)
   return {
-    notices: dataset.notices.length,
+    notices: items.length,
     labelledIdentifiers: labelled,
     automatic: {
       suggestions,
@@ -90,7 +108,7 @@ function evaluate() {
       precisionPct: pct(suggestions - incorrect.length, suggestions),
       detected,
       recallPct: pct(detected, labelled),
-      labelledRemainingInOutbound: missed.length,
+      labelledRemainingInOutbound: remainingInOutboundText,
       byCategory,
       missed,
       incorrectSuggestions: incorrect,
@@ -105,12 +123,15 @@ function evaluate() {
 /** The facts the app computes locally, which masking must not change. */
 function facts(text: string) {
   const r = extractWithRules(text)
-  const deadline = resolveNoticeDeadline({
-    noticeDate: r.detectedDates[0] || null,
+  const deadline = resolveAnalysisDeadline({
+    noticeDate: r.issueDate,
     serviceDate: r.detectedServiceDate,
     replyDeadlineDate: r.detectedExplicitDeadline,
     replyDaysAllowed: r.replyDaysAllowed,
+    deadlinePhrase: r.deadlinePhrase,
     isReceiptBased: r.isReceiptBased,
+    hasConflictingDeadlines: r.hasConflictingDeadlines,
+    hasInvalidDeadlineDate: r.hasInvalidDeadlineDate,
   })
   return {
     detectedNoticeType: r.detectedNoticeType,
@@ -134,6 +155,7 @@ function extractionImpact() {
   const items = [
     ...benchmark.notices.map(n => ({ id: n.id, text: n.rawText })),
     ...dataset.notices.map(n => ({ id: n.id, text: parse(n.markedText).text })),
+    ...expanded.notices.map(n => ({ id: n.id, text: parse(n.markedText).text })),
   ]
   const changed = items.flatMap(({ id, text }) => {
     const before: Record<string, unknown> = facts(text)
@@ -145,6 +167,7 @@ function extractionImpact() {
   return {
     benchmarkNotices: benchmark.notices.length,
     privacyNotices: dataset.notices.length,
+    expandedPrivacyNotices: expanded.notices.length,
     changed,
   }
 }
@@ -152,16 +175,48 @@ function extractionImpact() {
 const REPORT = path.join(process.cwd(), 'evals', 'results', 'privacy-eval.json')
 
 describe('synthetic privacy evaluation', () => {
-  const report = { automaticAndManual: evaluate(), extractionImpact: extractionImpact() }
+  const originalEval = evaluateSet(dataset.notices)
+  const expandedAll = evaluateSet(expanded.notices)
+  const expandedDev = evaluateSet(expanded.notices.filter(n => n.split === 'dev'))
+  const expandedHeldout = evaluateSet(expanded.notices.filter(n => n.split === 'heldout'))
+  const impact = extractionImpact()
 
-  it('matches the committed report', () => {
+  const report = {
+    automaticAndManual: originalEval,
+    expanded: {
+      overall: expandedAll,
+      dev: expandedDev,
+      heldout: expandedHeldout,
+    },
+    extractionImpact: impact,
+  }
+
+  it('matches the committed report and achieves 76/76 on original benchmark', () => {
     if (process.env['PRIVACY_EVAL_WRITE'] === '1') {
       fs.writeFileSync(REPORT, `${JSON.stringify(report, null, 2)}\n`)
     }
+    expect(originalEval.automatic.detected).toBe(76)
+    expect(originalEval.automatic.precisionPct).toBe(100)
+    expect(originalEval.automatic.recallPct).toBe(100)
+    expect(originalEval.afterManualCorrection.labelledRemainingInOutbound).toBe(0)
     expect(JSON.parse(fs.readFileSync(REPORT, 'utf8'))).toEqual(JSON.parse(JSON.stringify(report)))
   })
 
+  it('achieves >= 98% recall and >= 99% precision on expanded privacy benchmark (dev & heldout)', () => {
+    const normalized = expanded.notices.map(n =>
+      parse(n.markedText).text.replace(/\s+/g, ' ').trim()
+    )
+    expect(new Set(normalized).size).toBe(expanded.notices.length)
+    expect(expandedAll.notices).toBeGreaterThanOrEqual(50)
+    expect(expandedAll.labelledIdentifiers).toBeGreaterThanOrEqual(200)
+    expect(expandedAll.automatic.recallPct).toBeGreaterThanOrEqual(98)
+    expect(expandedAll.automatic.precisionPct).toBeGreaterThanOrEqual(99)
+    expect(expandedHeldout.automatic.recallPct).toBeGreaterThanOrEqual(98)
+    expect(expandedHeldout.automatic.precisionPct).toBeGreaterThanOrEqual(99)
+    expect(expandedAll.afterManualCorrection.labelledRemainingInOutbound).toBe(0)
+  })
+
   it('preserves extracted business facts across benchmark and privacy notices', () => {
-    expect(report.extractionImpact.changed).toEqual([])
+    expect(impact.changed).toEqual([])
   })
 })

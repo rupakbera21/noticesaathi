@@ -79,4 +79,40 @@ Reply on or before 15/12/2024.
     await expect(explicitBadge).toContainText('15 Dec 2024')
     await expect(page.getByTestId('deadline-badge-uncertain')).toHaveCount(0)
   })
+
+  test('notice with conflicting reply deadlines renders uncertain badge and wraps cleanly at 320px', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 844 })
+    await page.goto('/')
+
+    const conflictNoticeText = `
+FORM GST ASMT-10
+Reference No: ASMT10/DL/2026/0999
+Date: 05/01/2026
+GSTIN: 07TESTU9999R1Z9
+Tax Demand: Rs 42,000
+Total Stated Demand: Rs 42,000
+
+Reply on or before: 15/01/2026.
+Further, reply deadline: 28/01/2026.
+    `.trim()
+
+    await page.getByTestId('notice-input-textarea').fill(conflictNoticeText)
+    await page.getByTestId('analyze-notice-btn').click()
+    await page.getByTestId('privacy-confirm').click()
+
+    const uncertainBadge = page.getByTestId('deadline-badge-uncertain')
+    await expect(uncertainBadge).toBeVisible({ timeout: 15000 })
+    await expect(uncertainBadge).toContainText(
+      'Multiple reply deadlines found. Please verify the applicable date on your notice or consult your CA.'
+    )
+    await expect(page.getByTestId('deadline-badge')).toHaveCount(0)
+    await expect(page.locator('text=Days Left')).toHaveCount(0)
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+    )
+    expect(overflow).toBe(false)
+  })
 })

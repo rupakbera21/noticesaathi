@@ -194,3 +194,226 @@ test('explains a rejected overlapping selection and preserves it for correction'
   ).toHaveCount(0)
   expect(await page.evaluate(() => window.getSelection()?.rangeCount)).toBe(0)
 })
+
+test('keeps canary identifiers out of console logs, source-verify payloads, and reset state', async ({
+  page,
+}) => {
+  const canaries = [gstin, name, reference, 'canary.user@example.test', '42 Canary Lane, Pune']
+  const consoleMessages: string[] = []
+  const postRequests: { url: string; body: string }[] = []
+
+  page.on('console', msg => consoleMessages.push(msg.text()))
+  page.on('pageerror', err => consoleMessages.push(err.message))
+  page.on('request', req => {
+    if (req.method() === 'POST') postRequests.push({ url: req.url(), body: req.postData() ?? '' })
+  })
+
+  await page.route('**/api/sources/verify', route =>
+    route.fulfill({
+      status: 200,
+      json: {
+        status: 'saved-reference',
+        sources: [],
+        checkedAt: '2026-01-15T00:00:00.000Z',
+      },
+    })
+  )
+
+  const richSource = `${source}\nAddress: 42 Canary Lane, Pune\nEmail: canary.user@example.test`
+  await page.goto('/')
+  await page.getByTestId('notice-input-textarea').fill(richSource)
+  await page.getByTestId('analyze-notice-btn').click()
+  await expect(page.getByTestId('privacy-preview')).toBeVisible()
+  expect(postRequests).toEqual([])
+
+  await page.getByTestId('privacy-confirm').click()
+  await expect(page.getByTestId('taxpayer-gstin')).toHaveText(gstin)
+
+  // Verify no POST payload (including /api/analyze and /api/sources/verify) or console log leaks canary PII
+  for (const req of postRequests) {
+    for (const c of canaries) expect(req.body).not.toContain(c)
+  }
+  for (const msg of consoleMessages) {
+    for (const c of canaries) expect(msg).not.toContain(c)
+  }
+
+  // Reset via edit-notice-btn and verify second notice has clean state
+  await page.getByTestId('edit-notice-btn').click()
+  await page
+    .getByTestId('notice-input-textarea')
+    .fill('FORM GSTR-3A\nSection 46 and Rule 68\nReply within 15 days.')
+  await page.getByTestId('analyze-notice-btn').click()
+  await expect(page.getByTestId('privacy-preview')).toBeVisible()
+  await page.getByTestId('privacy-confirm').click()
+  await expect(page.getByTestId('taxpayer-gstin')).toHaveText('Not Cited')
+})
+
+test('recipient To block masking preserves fraud allegation and conflicting deadlines end-to-end', async ({
+  page,
+}) => {
+  const noticeText = [
+    'FORM GST DRC-01',
+    'To,',
+    'Neel Traders',
+    'The department alleges fraud and wilful suppression of facts.',
+    'Tax: Rs 1,000',
+    'You are directed to submit your reply by 15/01/2026.',
+    'Reply deadline: 28/01/2026',
+  ].join('\n')
+
+  await page.goto('/')
+  await page.getByTestId('notice-input-textarea').fill(noticeText)
+  await page.getByTestId('analyze-notice-btn').click()
+  const preview = await page.getByTestId('privacy-preview').textContent()
+  expect(preview).not.toContain('Neel Traders')
+  expect(preview).toContain('The department alleges fraud and wilful suppression of facts.')
+  expect(preview).toContain('You are directed to submit your reply by 15/01/2026.')
+
+  const sent = page.waitForRequest('**/api/analyze')
+  await page.getByTestId('privacy-confirm').click()
+  const payload = (await sent).postDataJSON()
+  expect(payload.noticeText).not.toContain('Neel Traders')
+  expect(payload.noticeText).toContain(
+    'The department alleges fraud and wilful suppression of facts.'
+  )
+
+  await expect(page.getByTestId('deadline-badge-uncertain')).toContainText(
+    'Multiple reply deadlines found. Please verify the applicable date on your notice or consult your CA.'
+  )
+  await expect(page.getByTestId('escalation-card')).toContainText('CRITICAL')
+})
+
+for (const vp of [
+  { name: 'desktop', width: 1440, height: 900 },
+  { name: 'mobile', width: 390, height: 844 },
+]) {
+  test(`PR #24 regressions E2E (${vp.name}): multiline address, market prose, mixed line, payment extension & reset`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: vp.width, height: vp.height })
+    const postBodies: { url: string; body: string }[] = []
+    page.on('request', r => {
+      if (r.method() === 'POST') postBodies.push({ url: r.url(), body: r.postData() ?? '' })
+    })
+
+    const notice1 = [
+      'FORM GST DRC-01',
+      'To,',
+      'Neel Traders',
+      'Sunrise Apartments',
+      'Salt Lake',
+      'Kolkata 700091',
+      'Fraud is alleged in the supply of goods to the local market.',
+      'Tax: Rs 5,000',
+      'Reply deadline: 15/01/2026, payment due date is extended to 28/01/2026.',
+    ].join('\n')
+
+    await page.goto('/')
+    await page.getByTestId('notice-input-textarea').fill(notice1)
+    await page.getByTestId('analyze-notice-btn').click()
+
+    await expect(page.getByTestId('privacy-preview')).toBeVisible()
+    expect(postBodies).toEqual([])
+    const preview1 = await page.getByTestId('privacy-preview').textContent()
+    for (const pii of ['Neel Traders', 'Sunrise Apartments', 'Salt Lake', 'Kolkata 700091']) {
+      expect(preview1).not.toContain(pii)
+    }
+    expect(preview1).toContain('Fraud is alleged in the supply of goods to the local market.')
+    expect(preview1).toContain('15/01/2026')
+
+    const req1 = page.waitForRequest('**/api/analyze')
+    await page.getByTestId('privacy-confirm').click()
+    const payload1 = (await req1).postDataJSON()
+    expect(payload1.noticeText).toBe(preview1)
+    await expect(page.getByTestId('escalation-card')).toContainText('CRITICAL')
+    await expect(page.getByTestId('deadline-badge')).toContainText('15 Jan 2026')
+
+    // Reset and test mixed address/reply line with conflicting deadlines
+    await page.getByTestId('edit-notice-btn').click()
+    const notice2 = [
+      'FORM GST DRC-01',
+      'To,',
+      'Neel Traders',
+      'Flat 2, Park Road. Submit your reply by 15/01/2026.',
+      'Reply deadline: 28/01/2026',
+    ].join('\n')
+    await page.getByTestId('notice-input-textarea').fill(notice2)
+    await page.getByTestId('analyze-notice-btn').click()
+    await expect(page.getByTestId('privacy-preview')).toBeVisible()
+    const preview2 = await page.getByTestId('privacy-preview').textContent()
+    expect(preview2).not.toContain('Neel Traders')
+    expect(preview2).not.toContain('Flat 2, Park Road')
+    expect(preview2).toContain('Submit your reply by 15/01/2026.')
+
+    const req2 = page.waitForRequest('**/api/analyze')
+    await page.getByTestId('privacy-confirm').click()
+    expect((await req2).postDataJSON().noticeText).toBe(preview2)
+    await expect(page.getByTestId('deadline-badge-uncertain')).toContainText(
+      'Multiple reply deadlines found.'
+    )
+  })
+
+  test(`PR #24 comprehensive E2E (${vp.name}): combined notice, genuine reply extension, malformed total + conflict`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: vp.width, height: vp.height })
+    const postBodies: { url: string; body: string }[] = []
+    page.on('request', r => {
+      if (r.method() === 'POST') postBodies.push({ url: r.url(), body: r.postData() ?? '' })
+    })
+
+    // 1. Combined notice
+    const combined = [
+      'FORM GST DRC-01',
+      'To,',
+      'Seaside Test Traders',
+      '17 North Road',
+      'The Heights',
+      'Kolkata 700091',
+      'Fraud was not alleged.',
+      'Section 61, 50% of the amount was paid.',
+      'Tax: Rs 1,000, Interest: Rs 200, Penalty: Rs 50, Total: Rs 1,250.',
+      'Reply deadline: 12/03/2026',
+      'Payment due date is extended to 24/03/2026.',
+    ].join('\n')
+
+    await page.goto('/')
+    await page.getByTestId('notice-input-textarea').fill(combined)
+    await page.getByTestId('analyze-notice-btn').click()
+    await expect(page.getByTestId('privacy-preview')).toBeVisible()
+    expect(postBodies).toEqual([])
+    const preview1 = await page.getByTestId('privacy-preview').textContent()
+    for (const pii of ['Seaside Test Traders', '17 North Road', 'The Heights', 'Kolkata 700091']) {
+      expect(preview1).not.toContain(pii)
+    }
+    expect(preview1).toContain('Fraud was not alleged.')
+
+    const req1 = page.waitForRequest('**/api/analyze')
+    await page.getByTestId('privacy-confirm').click()
+    expect((await req1).postDataJSON().noticeText).toBe(preview1)
+    await expect(page.getByTestId('deadline-badge')).toContainText('12 Mar 2026')
+    await expect(page.getByTestId('escalation-card')).toHaveCount(0)
+
+    // 2. Genuine reply extension
+    await page.getByTestId('edit-notice-btn').click()
+    const extText =
+      'FORM GST ASMT-10\nReply deadline: 15/01/2026. The reply deadline is extended to 28/01/2026.'
+    await page.getByTestId('notice-input-textarea').fill(extText)
+    await page.getByTestId('analyze-notice-btn').click()
+    await expect(page.getByTestId('privacy-preview')).toBeVisible()
+    await page.getByTestId('privacy-confirm').click()
+    await expect(page.getByTestId('deadline-badge')).toContainText('28 Jan 2026')
+
+    // 3. Malformed total with conflicting reply date
+    await page.getByTestId('edit-notice-btn').click()
+    const malformedConflict =
+      'FORM GST DRC-01\nTotal stated demand | 8 O,000\nReply deadline: 15/01/2026.\nReply by 28/01/2026.'
+    await page.getByTestId('notice-input-textarea').fill(malformedConflict)
+    await page.getByTestId('analyze-notice-btn').click()
+    await expect(page.getByTestId('privacy-preview')).toBeVisible()
+    await page.getByTestId('privacy-confirm').click()
+    await expect(page.getByTestId('deadline-badge-uncertain')).toContainText(
+      'Multiple reply deadlines found.'
+    )
+  })
+}

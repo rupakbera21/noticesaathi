@@ -107,3 +107,101 @@ it('uses a manually masked GSTIN only after its label', () => {
     detectedExplicitDeadline: '15/12/2026',
   })
 })
+
+describe('classification and fraud context', () => {
+  it('handles negated fraud phrases including "without any allegation of fraud or wilful suppression"', () => {
+    const cases = [
+      'FORM GST DRC-01\nShow Cause Notice under Section 73 without any allegation of fraud or wilful suppression.',
+      'FORM GST DRC-01\nSection 73 notice. No fraud is alleged and there is no wilful misstatement.',
+      'FORM GST DRC-01\nProceedings not involving fraud or suppression of facts.',
+    ]
+    for (const text of cases) {
+      const r = extractWithRules(text)
+      expect(r.detectedNoticeType).toBe('DRC_01_DEMAND_NON_FRAUD')
+      expect(r.hasFraudAllegations).toBe(false)
+      expect(r.deniedFraud).toBe(true)
+    }
+  })
+
+  it('preserves positive department fraud allegation even when taxpayer denial appears in same notice', () => {
+    const a = extractWithRules(
+      'FORM GST DRC-01\nAlthough the taxpayer contended that there was no fraud, the department alleges wilful misstatement with intent to evade tax.'
+    )
+    expect(a.detectedNoticeType).toBe('DRC_01_DEMAND_FRAUD')
+    expect(a.hasFraudAllegations).toBe(true)
+
+    const b = extractWithRules(
+      'FORM GST DRC-01\nThe department alleges suppression of facts. The taxpayer denied fraud.'
+    )
+    expect(b.detectedNoticeType).toBe('DRC_01_DEMAND_FRAUD')
+    expect(b.hasFraudAllegations).toBe(true)
+  })
+
+  it('prioritises document own form over quoted prior notices and does not let boilerplate "demand" override OTHER_GST_NOTICE', () => {
+    const drc01a = extractWithRules(
+      'FORM GST DRC-01A\nWith reference to earlier scrutiny in ASMT-10, tax is ascertained under Section 73(5).'
+    )
+    expect(drc01a.detectedNoticeType).toBe('DRC_01A')
+
+    const drc01 = extractWithRules(
+      'FORM GST DRC-01\nFollowing earlier ASMT-10 scrutiny, notice is issued under Section 73.'
+    )
+    expect(drc01.detectedNoticeType).toBe('DRC_01_DEMAND_NON_FRAUD')
+
+    const summons = extractWithRules(
+      'SUMMONS TO APPEAR\nUnder Section 70 of the CGST Act, 2017.\nDemand Particulars: No demand is quantified.'
+    )
+    expect(summons.detectedNoticeType).toBe('OTHER_GST_NOTICE')
+  })
+
+  it('extracts plural section and rule lists without turning years or amounts into citations', () => {
+    const r = extractWithRules(
+      'Notice under Sections 46 and 62 of CGST Act, 2017 read with Rules 68 and 99(1). Tax: Rs 42,000.'
+    )
+    expect(r.detectedSections).toEqual(['Section 46', 'Section 62'])
+    expect(r.detectedRules).toEqual(['Rule 68', 'Rule 99(1)'])
+  })
+
+  it('handles officer found no fraud, taxpayer claimed by fraud, and other than fraud accurately', () => {
+    const officerNoFraud = extractWithRules('FORM GST DRC-01\nThe proper officer found no fraud.')
+    expect(officerNoFraud.hasFraudAllegations).toBe(false)
+    expect(officerNoFraud.detectedNoticeType).toBe('DRC_01_DEMAND_NON_FRAUD')
+
+    const deptNoFraud = extractWithRules('FORM GST DRC-01\nThe department found no fraud.')
+    expect(deptNoFraud.hasFraudAllegations).toBe(false)
+    expect(deptNoFraud.detectedNoticeType).toBe('DRC_01_DEMAND_NON_FRAUD')
+
+    const claimedItcFraud = extractWithRules(
+      'FORM GST DRC-01\nThe taxpayer claimed an input tax credit by fraud.'
+    )
+    expect(claimedItcFraud.hasFraudAllegations).toBe(true)
+    expect(claimedItcFraud.detectedNoticeType).toBe('DRC_01_DEMAND_FRAUD')
+
+    const otherThanFraud = extractWithRules(
+      'FORM GST DRC-01\nTax short paid for reasons other than fraud.'
+    )
+    expect(otherThanFraud.hasFraudAllegations).toBe(false)
+    expect(otherThanFraud.detectedNoticeType).toBe('DRC_01_DEMAND_NON_FRAUD')
+
+    const taxpayerDeniedOnly = extractWithRules('FORM GST DRC-01\nThe taxpayer denied fraud.')
+    expect(taxpayerDeniedOnly.hasFraudAllegations).toBe(false)
+  })
+
+  it('preserves spaced child citations, unsupported section/rule numbers, and ASMT-11 without losing ASMT-10', () => {
+    const spaced = extractWithRules('Section 61 (2) and Rule 99 (2) and Section 16 (2) (aa).')
+    expect(spaced.detectedSections).toEqual(['Section 61(2)', 'Section 16(2)(aa)'])
+    expect(spaced.detectedRules).toEqual(['Rule 99(2)'])
+
+    const unsupported = extractWithRules(
+      'Section 73(5) of CGST Act. Under Section 735 and Rule 888 and Section 999.'
+    )
+    expect(unsupported.detectedSections).toEqual(['Section 73(5)', 'Section 735', 'Section 999'])
+    expect(unsupported.detectedRules).toEqual(['Rule 888'])
+
+    const asmt = extractWithRules(
+      'FORM GST ASMT-10\nReply in FORM GST ASMT-11 within 30 days of receipt.'
+    )
+    expect(asmt.detectedNoticeType).toBe('ASMT_10_SCRUTINY')
+    expect(asmt.detectedForms).toEqual(['ASMT-10', 'ASMT-11'])
+  })
+})

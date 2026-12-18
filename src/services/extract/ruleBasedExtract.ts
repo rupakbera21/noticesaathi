@@ -1,4 +1,5 @@
 import { detectAmounts } from './amounts'
+import { detectDates } from './deadlines'
 import { ExtractedNotice, NoticeType } from '../../schemas/notice'
 
 export interface DiscrepancyFlag {
@@ -18,6 +19,7 @@ export interface RuleBasedExtractionResult {
   details: ReturnType<typeof labelledDetails>
   issueDate: string | null
   deadlinePhrase: string | null
+  relativeDeadlinePhrase: string | null
   deniedFraud: boolean
   sources: Record<string, { status: 'stated' | 'absent' | 'uncertain'; phrase: string }>
   detectedOtherAmount: number | null
@@ -31,45 +33,87 @@ export interface RuleBasedExtractionResult {
   detectedPenaltyAmount: number | null
   detectedTotalAmount: number | null
   hasFraudAllegations: boolean
+  hasConflictingDeadlines: boolean
+  hasInvalidDeadlineDate: boolean
 }
 
 // Regex patterns for GST notices
 const GSTIN_REGEX =
   /\bGSTIN[\s:-]*(\[HIDDEN_\d+\])|(\[GSTIN_\d+\]|\b\d{2}[A-Z]{5}\d{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}\b)/i
-const SECTION_REGEX = /\b(?:Section|Sec\.?)\s*(\d{1,3}[A-Za-z]?(?:\([0-9a-zA-Z]+\))*)/gi
-const RULE_REGEX = /\bRule\s*(\d{1,3}[A-Za-z]?(?:\([0-9a-zA-Z]+\))*)/gi
+const CITE_BAD_SUFFIX =
+  '(?![0-9A-Za-z]|,\\d{2,3}\\b|/\\d|\\.\\d|[ \\t]*%|[ \\t]*(?:rupees|rs\\.?|inr|lakhs?|crores?|percent)\\b)'
+const CITE_FIRST_ITEM = `\\d{1,4}[A-Za-z]?(?:\\s*\\(\\s*[0-9a-zA-Z]+\\s*\\))*${CITE_BAD_SUFFIX}`
+const CITE_CONT_ITEM = `(?!19\\d{2}\\b|20\\d{2}\\b)${CITE_FIRST_ITEM}`
+const makeCiteListRegex = (head: string) =>
+  new RegExp(`\\b${head}\\s*(${CITE_FIRST_ITEM}(?:\\s*(?:,|and|&)\\s*${CITE_CONT_ITEM})*)`, 'gi')
+const SECTION_LIST_REGEX = makeCiteListRegex('(?:Sections?|Secs?\\.?)')
+const RULE_LIST_REGEX = makeCiteListRegex('Rules?')
+const CITE_TOKEN_REGEX = new RegExp(CITE_FIRST_ITEM, 'g')
 const FORM_REGEX =
-  /\b(?:FORM\s+)?(ASMT[- ]?10|DRC[- ]?01[A-Za-z]?|GSTR[- ]?3A|REG[- ]?17|RFD[- ]?08|GSTR[- ]?3B|GSTR[- ]?1|GSTR[- ]?9)\b/gi
+  /\b(?:FORM\s+)?(ASMT[- ]?10|ASMT[- ]?11|DRC[- ]?01[A-Za-z]?|GSTR[- ]?3A|REG[- ]?17|RFD[- ]?08|GSTR[- ]?3B|GSTR[- ]?1|GSTR[- ]?9|DRC[- ]?03)\b/gi
 const DIN_REGEX =
   /\b(?:DIN|Document Identification Number)[\s:-]*(\[(?:REFERENCE|HIDDEN)_\d+\]|[0-9A-Z]{10,25})(?![0-9A-Z])/i
-const REPLY_WINDOW_REGEX =
-  /\b(?:within(?:\s+(?:a|the)\s+period\s+of)?|period\s+of)\s+(\d{1,2}|thirty|fifteen)\s+days\b/gi
-const RESPONSE_ACTION =
-  /\b(?:reply|respond|show\s+cause|(?:furnish|submit|file|provide)\s+(?:(?:an?|the|your|said|such|written|formal)\s+)*(?:explanation|response|reply|submission|return))\b/i
-const WINDOW_END = /[;!?\r\n]|\.(?=\s|$)/
 
 const FRAUD_KEYWORDS = [
   'fraud',
   'wilful misstatement',
   'wilful mis-statement',
+  'wilful suppression',
   'suppression of facts',
   'intent to evade',
 ]
 
-function detectCitations(text: string): { sections: string[]; rules: string[]; forms: string[] } {
-  const sections: string[] = []
-  let sMatch: RegExpExecArray | null
-  const sRegex = new RegExp(SECTION_REGEX)
-  while ((sMatch = sRegex.exec(text)) !== null) {
-    if (sMatch[1]) sections.push(`Section ${sMatch[1]}`)
-  }
+const FRAUD_NEGATION =
+  /\b(?:no|without(?:\s+any)?|not\s+involving|other\s+than|devoid\s+of|absence\s+of)\s+(?:any\s+)?(?:(?:allegation(?:s)?|evidence|proof|indication|finding)\s+(?:of\s+)?|element\s+of\s+)?(?:fraud|wilful|suppression)\b|\b(?:no\s+fraud\s+(?:is|was|has\s+been)\s+(?:alleged|found)|(?:fraud|wilful\s+misstatement|wilful\s+suppression|suppression\s+of\s+facts)\s+(?:is|was|are|were|has\s+been|have\s+been)\s+not\s+(?:alleged|found|established|proved|proven)|neither\s+fraud\s+nor)\b|\b(?:(?:has|have|had|did|does|do|is|are|was|were)\s+)?not\s+(?:alleged?|found|established|proved|proven|involving|involved)\s+(?:any\s+)?(?:allegation(?:s)?\s+of\s+)?(?:fraud|wilful|suppression)\b/i
 
-  const rules: string[] = []
-  let rMatch: RegExpExecArray | null
-  const rRegex = new RegExp(RULE_REGEX)
-  while ((rMatch = rRegex.exec(text)) !== null) {
-    if (rMatch[1]) rules.push(`Rule ${rMatch[1]}`)
+const TAXPAYER_DENIAL =
+  /\b(?:taxpayer|noticee|appellant|assessee|you)\s+(?:den(?:y|ies|ied)|disput(?:e|es|ed)|refut(?:e|es|ed)|rebut(?:s|ted)?|contended\s+(?:that\s+)?(?:there\s+was\s+)?no|claimed\s+(?:that\s+)?(?:there\s+was\s+)?no|submitted\s+(?:that\s+)?no|argued\s+(?:that\s+)?no)\b/i
+
+const DEPARTMENT_ALLEGATION =
+  /\b(?:department|officer|proper\s+officer|revenue)\s+(?:alleges?|has\s+alleged|contends?|establishes?|found)\b/i
+
+function analyzeFraudContext(text: string): { hasFraud: boolean; deniedFraud: boolean } {
+  let hasFraud = false
+  let deniedFraud = false
+  for (const rawClause of text.split(
+    /[.;!\r\n]+|(?:,\s*|\s+)(?=(?:the\s+(?:department|officer|taxpayer|noticee)|however|but|yet|whereas|while|although)\b)/i
+  )) {
+    const clause = rawClause.trim()
+    if (!clause) continue
+    const lower = clause.toLowerCase()
+    const mentionsFraud = FRAUD_KEYWORDS.some(kw => lower.includes(kw))
+    if (!mentionsFraud) continue
+    if (FRAUD_NEGATION.test(clause)) {
+      deniedFraud = true
+    } else if (DEPARTMENT_ALLEGATION.test(clause) || !TAXPAYER_DENIAL.test(clause)) {
+      hasFraud = true
+    } else {
+      deniedFraud = true
+    }
   }
+  return { hasFraud, deniedFraud }
+}
+
+function extractCitationList(
+  text: string,
+  listRegex: RegExp,
+  prefix: 'Section' | 'Rule'
+): string[] {
+  const out: string[] = []
+  for (const m of text.matchAll(new RegExp(listRegex))) {
+    const body = m[1] ?? ''
+    for (const token of body.matchAll(CITE_TOKEN_REGEX)) {
+      const cleaned = token[0].replace(/\s+/g, '')
+      const num = Number.parseInt(cleaned, 10)
+      if (num >= 1) out.push(`${prefix} ${cleaned}`)
+    }
+  }
+  return Array.from(new Set(out))
+}
+
+function detectCitations(text: string): { sections: string[]; rules: string[]; forms: string[] } {
+  const sections = extractCitationList(text, SECTION_LIST_REGEX, 'Section')
+  const rules = extractCitationList(text, RULE_LIST_REGEX, 'Rule')
 
   const forms: string[] = []
   let fMatch: RegExpExecArray | null
@@ -83,11 +127,7 @@ function detectCitations(text: string): { sections: string[]; rules: string[]; f
     }
   }
 
-  return {
-    sections: Array.from(new Set(sections)),
-    rules: Array.from(new Set(rules)),
-    forms: Array.from(new Set(forms)),
-  }
+  return { sections, rules, forms }
 }
 
 interface NoticePatternMatcher {
@@ -129,62 +169,63 @@ function matchesPattern(
   return false
 }
 
+const HEADER_FORM_REGEX =
+  /\b(?:FORM\s+(?:GST\s+)?|Form\s+Type\s*:\s*(?:FORM\s+(?:GST\s+)?)?|Document\s*:\s*(?:FORM\s+(?:GST\s+)?)?|Notice\s*:\s*(?:FORM\s+(?:GST\s+)?)?)(ASMT[- ]?10|DRC[- ]?01A|DRC[- ]?01|GSTR[- ]?3A|REG[- ]?17|RFD[- ]?08)\b/i
+
+const FORM_TO_TYPE: Record<string, NoticeType> = {
+  'ASMT-10': 'ASMT_10_SCRUTINY',
+  'DRC-01A': 'DRC_01A',
+  'GSTR-3A': 'GSTR_3A_NON_FILER',
+  'REG-17': 'REG_17_REGISTRATION_CANCEL',
+  'RFD-08': 'RFD_08_REFUND_SCN',
+}
+
+function detectHeaderForm(text: string): string | null {
+  const head = text.slice(0, 600)
+  const m = head.match(HEADER_FORM_REGEX)
+  if (!m?.[1]) return null
+  return m[1].toUpperCase().replace(/^([A-Z]+)[ -]?(\d+[A-Z]?)$/, '$1-$2')
+}
+
+function classifyFromHeader(headerForm: string | null, hasFraud: boolean): NoticeType | null {
+  if (headerForm === 'DRC-01') {
+    return hasFraud ? 'DRC_01_DEMAND_FRAUD' : 'DRC_01_DEMAND_NON_FRAUD'
+  }
+  return headerForm ? (FORM_TO_TYPE[headerForm] ?? null) : null
+}
+
 function detectNoticeType(
+  text: string,
   lower: string,
   forms: string[],
   sections: string[]
-): { noticeType: NoticeType; hasFraud: boolean } {
-  const assertions = lower.replace(
-    /\b(?:no|without|not involving)\s+(?:allegation of\s+)?fraud\b/g,
-    ''
-  )
-  const hasFraud = FRAUD_KEYWORDS.some(kw => assertions.includes(kw))
-  if (forms.includes('DRC-01A')) return { noticeType: 'DRC_01A', hasFraud }
+): { noticeType: NoticeType; hasFraud: boolean; deniedFraud: boolean } {
+  const { hasFraud, deniedFraud } = analyzeFraudContext(text)
+  const fromHeader = classifyFromHeader(detectHeaderForm(text), hasFraud)
+  if (fromHeader) return { noticeType: fromHeader, hasFraud, deniedFraud }
+  if (forms.includes('DRC-01A')) return { noticeType: 'DRC_01A', hasFraud, deniedFraud }
 
   for (const pattern of NOTICE_PATTERNS) {
     if (matchesPattern(pattern, lower, forms, sections)) {
-      return { noticeType: pattern.type, hasFraud }
+      return { noticeType: pattern.type, hasFraud, deniedFraud }
     }
   }
 
-  if (
+  const hasDrcSection = sections.some(s => /^Section (?:73|74)(?:$|\()/i.test(s))
+  const isSummons = sections.some(s => /^Section 70(?:$|\()/i.test(s))
+  const isDrc01 =
     forms.includes('DRC-01') ||
     lower.includes('drc-01') ||
-    lower.includes('show cause notice') ||
-    lower.includes('demand')
-  ) {
-    return { noticeType: hasFraud ? 'DRC_01_DEMAND_FRAUD' : 'DRC_01_DEMAND_NON_FRAUD', hasFraud }
-  }
-
-  return { noticeType: 'OTHER_GST_NOTICE', hasFraud }
+    hasDrcSection ||
+    (!isSummons && lower.includes('show cause notice'))
+  const noticeType = isDrc01
+    ? hasFraud
+      ? 'DRC_01_DEMAND_FRAUD'
+      : 'DRC_01_DEMAND_NON_FRAUD'
+    : 'OTHER_GST_NOTICE'
+  return { noticeType, hasFraud, deniedFraud }
 }
 
-function selectReplyWindow(text: string) {
-  const matches = Array.from(text.matchAll(REPLY_WINDOW_REGEX))
-  const windows = matches.map((match, index) => {
-    const start = match.index!
-    const end = start + match[0].length
-    const previous = matches[index - 1]
-    const contextStart = previous ? previous.index! + previous[0].length : 0
-    const clause = text.slice(contextStart, start).split(WINDOW_END).at(-1) ?? ''
-    const nextStart = matches[index + 1]?.index ?? text.length
-    // Keep the day count and its anchor in the same clause.
-    const suffix = text.slice(end, Math.min(end + 120, nextStart)).split(WINDOW_END)[0]!
-    const anchor = suffix.match(
-      /^\s+(?:of|from)\s+(?:the\s+)?(?:date\s+of\s+(?:(?:this|the)\s+)?notice|issue date|date of issue|(?:date\s+of\s+)?(?:receipt|service))\b/i
-    )
-    const count = match[1]!.toLowerCase()
-    return {
-      days: count === 'thirty' ? 30 : count === 'fifteen' ? 15 : Number(count),
-      phrase: (match[0] + (anchor?.[0] ?? '')).trim(),
-      response: RESPONSE_ACTION.test(clause),
-    }
-  })
-  const responses = windows.filter(window => window.response)
-  if (responses.length === 1) return responses[0]
-  if (responses.length === 0 && windows.length === 1) return windows[0]
-  return undefined
-}
 function detectIdentifiers(text: string) {
   const gstinMatch = text.match(GSTIN_REGEX)
   const dinMatch = text.match(DIN_REGEX)
@@ -193,36 +234,6 @@ function detectIdentifiers(text: string) {
     detectedDinOrRef: dinMatch?.[1] ?? null,
     ...detectDates(text),
   }
-}
-
-function detectDates(text: string) {
-  const detectedDates = Array.from(
-    text.matchAll(/\b(?:\d{4}[/-]\d{1,2}[/-]\d{1,2}|\d{1,2}[/-]\d{1,2}[/-]\d{4})\b/g)
-  ).map(m => m[0])
-  const serviceDateMatch = text.match(
-    /(?:served on|date of service|service date)[\s:]+((?:\d{4}[/-]\d{1,2}[/-]\d{1,2}|\d{1,2}[/-]\d{1,2}[/-]\d{4}))(?!\d)/i
-  )
-  const explicitDeadlineMatch = text.match(
-    /(?:reply (?:on or )?before|reply deadline|reply due date|furnish reply by)[\s:]+((?:\d{4}[/-]\d{1,2}[/-]\d{1,2}|\d{1,2}[/-]\d{1,2}[/-]\d{4}))(?!\d)/i
-  )
-  const window = selectReplyWindow(text)
-  const deadlinePhrase = explicitDeadlineMatch?.[0] ?? window?.phrase ?? null
-  return {
-    replyDaysAllowed: window?.days ?? null,
-    deadlinePhrase,
-    issueDate: extractIssueDate(text),
-    detectedDates,
-    detectedServiceDate: serviceDateMatch?.[1] ?? null,
-    detectedExplicitDeadline: explicitDeadlineMatch?.[1] ?? null,
-    isReceiptBased: /\b(?:receipt|service)\b/i.test(deadlinePhrase ?? ''),
-  }
-}
-function extractIssueDate(text: string) {
-  return (
-    text.match(
-      /(?:^|\n)\s*(?:notice date|date of issue|date)\s*:\s*(\d{1,4}[/-]\d{1,2}[/-]\d{1,4})/i
-    )?.[1] ?? null
-  )
 }
 
 /**
@@ -234,7 +245,7 @@ export function extractWithRules(rawNoticeText: string): RuleBasedExtractionResu
   const lower = text.toLowerCase()
 
   const citations = detectCitations(text)
-  const typeResult = detectNoticeType(lower, citations.forms, citations.sections)
+  const typeResult = detectNoticeType(text, lower, citations.forms, citations.sections)
   const amounts = detectAmounts(text)
   const identifiers = detectIdentifiers(text)
 
@@ -242,7 +253,7 @@ export function extractWithRules(rawNoticeText: string): RuleBasedExtractionResu
     details: labelledDetails(text),
     ...identifiers,
     ...amounts,
-    deniedFraud: /\b(?:no|without) fraud\b/i.test(text),
+    deniedFraud: typeResult.deniedFraud,
     detectedNoticeType: typeResult.noticeType,
     detectedSections: citations.sections,
     detectedRules: citations.rules,
