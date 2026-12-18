@@ -282,3 +282,74 @@ test('recipient To block masking preserves fraud allegation and conflicting dead
   )
   await expect(page.getByTestId('escalation-card')).toContainText('CRITICAL')
 })
+
+for (const vp of [
+  { name: 'desktop', width: 1440, height: 900 },
+  { name: 'mobile', width: 390, height: 844 },
+]) {
+  test(`PR #24 regressions E2E (${vp.name}): multiline address, market prose, mixed line, payment extension & reset`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: vp.width, height: vp.height })
+    const postBodies: { url: string; body: string }[] = []
+    page.on('request', r => {
+      if (r.method() === 'POST') postBodies.push({ url: r.url(), body: r.postData() ?? '' })
+    })
+
+    const notice1 = [
+      'FORM GST DRC-01',
+      'To,',
+      'Neel Traders',
+      'Sunrise Apartments',
+      'Salt Lake',
+      'Kolkata 700091',
+      'Fraud is alleged in the supply of goods to the local market.',
+      'Tax: Rs 5,000',
+      'Reply deadline: 15/01/2026, payment due date is extended to 28/01/2026.',
+    ].join('\n')
+
+    await page.goto('/')
+    await page.getByTestId('notice-input-textarea').fill(notice1)
+    await page.getByTestId('analyze-notice-btn').click()
+
+    await expect(page.getByTestId('privacy-preview')).toBeVisible()
+    expect(postBodies).toEqual([])
+    const preview1 = await page.getByTestId('privacy-preview').textContent()
+    for (const pii of ['Neel Traders', 'Sunrise Apartments', 'Salt Lake', 'Kolkata 700091']) {
+      expect(preview1).not.toContain(pii)
+    }
+    expect(preview1).toContain('Fraud is alleged in the supply of goods to the local market.')
+    expect(preview1).toContain('15/01/2026')
+
+    const req1 = page.waitForRequest('**/api/analyze')
+    await page.getByTestId('privacy-confirm').click()
+    const payload1 = (await req1).postDataJSON()
+    expect(payload1.noticeText).toBe(preview1)
+    await expect(page.getByTestId('escalation-card')).toContainText('CRITICAL')
+    await expect(page.getByTestId('deadline-badge-explicit')).toContainText('15 Jan 2026')
+
+    // Reset and test mixed address/reply line with conflicting deadlines
+    await page.getByTestId('edit-notice-btn').click()
+    const notice2 = [
+      'FORM GST DRC-01',
+      'To,',
+      'Neel Traders',
+      'Flat 2, Park Road. Submit your reply by 15/01/2026.',
+      'Reply deadline: 28/01/2026',
+    ].join('\n')
+    await page.getByTestId('notice-input-textarea').fill(notice2)
+    await page.getByTestId('analyze-notice-btn').click()
+    await expect(page.getByTestId('privacy-preview')).toBeVisible()
+    const preview2 = await page.getByTestId('privacy-preview').textContent()
+    expect(preview2).not.toContain('Neel Traders')
+    expect(preview2).not.toContain('Flat 2, Park Road')
+    expect(preview2).toContain('Submit your reply by 15/01/2026.')
+
+    const req2 = page.waitForRequest('**/api/analyze')
+    await page.getByTestId('privacy-confirm').click()
+    expect((await req2).postDataJSON().noticeText).toBe(preview2)
+    await expect(page.getByTestId('deadline-badge-uncertain')).toContainText(
+      'Multiple reply deadlines found.'
+    )
+  })
+}
