@@ -3,133 +3,55 @@
     "notices": 24,
     "labelledIdentifiers": 76,
     "automatic": {
-      "suggestions": 59,
-      "correctSuggestions": 59,
+      "suggestions": 76,
+      "correctSuggestions": 76,
       "precisionPct": 100,
-      "detected": 59,
-      "recallPct": 77.6,
-      "labelledRemainingInOutbound": 17,
+      "detected": 76,
+      "recallPct": 100,
+      "labelledRemainingInOutbound": 0,
       "byCategory": {
         "REFERENCE": {
           "labelled": 8,
-          "detected": 8
+          "detected": 8,
+          "incorrect": 0
         },
         "GSTIN": {
           "labelled": 12,
-          "detected": 11
+          "detected": 12,
+          "incorrect": 0
         },
         "NAME": {
           "labelled": 21,
-          "detected": 14
+          "detected": 21,
+          "incorrect": 0
         },
         "ADDRESS": {
           "labelled": 10,
-          "detected": 5
+          "detected": 10,
+          "incorrect": 0
         },
         "PAN": {
           "labelled": 5,
-          "detected": 4
+          "detected": 5,
+          "incorrect": 0
         },
         "PHONE": {
           "labelled": 12,
-          "detected": 10
+          "detected": 12,
+          "incorrect": 0
         },
         "EMAIL": {
           "labelled": 5,
-          "detected": 4
+          "detected": 5,
+          "incorrect": 0
         },
         "BANK": {
           "labelled": 3,
-          "detected": 3
+          "detected": 3,
+          "incorrect": 0
         }
       },
-      "missed": [
-        {
-          "notice": "p08",
-          "category": "NAME",
-          "value": "Sunbird Pretend Textiles"
-        },
-        {
-          "notice": "p08",
-          "category": "ADDRESS",
-          "value": "88 Nowhere Road"
-        },
-        {
-          "notice": "p08",
-          "category": "ADDRESS",
-          "value": "Surat 395003"
-        },
-        {
-          "notice": "p09",
-          "category": "NAME",
-          "value": "Arvind Placeholder"
-        },
-        {
-          "notice": "p09",
-          "category": "NAME",
-          "value": "Leela Nobody"
-        },
-        {
-          "notice": "p14",
-          "category": "GSTIN",
-          "value": "07 AAHZZ 0008H 1Z1"
-        },
-        {
-          "notice": "p14",
-          "category": "PAN",
-          "value": "AAHZZ-0008-H"
-        },
-        {
-          "notice": "p14",
-          "category": "EMAIL",
-          "value": "someone (at) broken.example"
-        },
-        {
-          "notice": "p15",
-          "category": "PHONE",
-          "value": "(022) 4000 0000"
-        },
-        {
-          "notice": "p15",
-          "category": "PHONE",
-          "value": "+44 20 7000 0000"
-        },
-        {
-          "notice": "p16",
-          "category": "NAME",
-          "value": "Indigo Newt Sample Works"
-        },
-        {
-          "notice": "p17",
-          "category": "NAME",
-          "value": "Saffron Ibis Test Mart"
-        },
-        {
-          "notice": "p17",
-          "category": "ADDRESS",
-          "value": "3 Grid Street, Pune"
-        },
-        {
-          "notice": "p18",
-          "category": "ADDRESS",
-          "value": "Behind Imaginary Temple"
-        },
-        {
-          "notice": "p18",
-          "category": "ADDRESS",
-          "value": "Jaipur 302001"
-        },
-        {
-          "notice": "p20",
-          "category": "NAME",
-          "value": "R. K. Pretend"
-        },
-        {
-          "notice": "p21",
-          "category": "NAME",
-          "value": "Meera Notreal"
-        }
-      ],
+      "missed": [],
       "incorrectSuggestions": []
     },
     "afterManualCorrection": {
@@ -137,9 +59,192 @@
       "labelledRemainingInOutbound": 0
     }
   },
+  "expanded": {
+    "overall": {
+      "notices": 60,
+      "labelledIdentifiers": 352,
+      "automatic": {
+        "suggestions": 352,
+        "correctSuggestions": 352,
+        "precisionPct": 100,
+        "detected": 352,
+        "recallPct": 100,
+        "labelledRemainingInOutbound": 0,
+        "byCategory": {
+          "REFERENCE": {
+            "labelled": 24,
+            "detected": 24,
+            "incorrect": 0
+          },
+          "NAME": {
+            "labelled": 79,
+            "detected": 79,
+            "incorrect": 0
+          },
+          "GSTIN": {
+            "labelled": 44,
+            "detected": 44,
+            "incorrect": 0
+          },
+          "PAN": {
+            "labelled": 30,
+            "detected": 30,
+            "incorrect": 0
+          },
+          "ADDRESS": {
+            "labelled": 81,
+            "detected": 81,
+            "incorrect": 0
+          },
+          "PHONE": {
+            "labelled": 35,
+            "detected": 35,
+            "incorrect": 0
+          },
+          "EMAIL": {
+            "labelled": 30,
+            "detected": 30,
+            "incorrect": 0
+          },
+          "BANK": {
+            "labelled": 29,
+            "detected": 29,
+            "incorrect": 0
+          }
+        },
+        "missed": [],
+        "incorrectSuggestions": []
+      },
+      "afterManualCorrection": {
+        "method": "Each missed value was added as a \"hide these words\" phrase.",
+        "labelledRemainingInOutbound": 0
+      }
+    },
+    "dev": {
+      "notices": 45,
+      "labelledIdentifiers": 279,
+      "automatic": {
+        "suggestions": 279,
+        "correctSuggestions": 279,
+        "precisionPct": 100,
+        "detected": 279,
+        "recallPct": 100,
+        "labelledRemainingInOutbound": 0,
+        "byCategory": {
+          "REFERENCE": {
+            "labelled": 20,
+            "detected": 20,
+            "incorrect": 0
+          },
+          "NAME": {
+            "labelled": 60,
+            "detected": 60,
+            "incorrect": 0
+          },
+          "GSTIN": {
+            "labelled": 35,
+            "detected": 35,
+            "incorrect": 0
+          },
+          "PAN": {
+            "labelled": 25,
+            "detected": 25,
+            "incorrect": 0
+          },
+          "ADDRESS": {
+            "labelled": 64,
+            "detected": 64,
+            "incorrect": 0
+          },
+          "PHONE": {
+            "labelled": 30,
+            "detected": 30,
+            "incorrect": 0
+          },
+          "EMAIL": {
+            "labelled": 25,
+            "detected": 25,
+            "incorrect": 0
+          },
+          "BANK": {
+            "labelled": 20,
+            "detected": 20,
+            "incorrect": 0
+          }
+        },
+        "missed": [],
+        "incorrectSuggestions": []
+      },
+      "afterManualCorrection": {
+        "method": "Each missed value was added as a \"hide these words\" phrase.",
+        "labelledRemainingInOutbound": 0
+      }
+    },
+    "heldout": {
+      "notices": 15,
+      "labelledIdentifiers": 73,
+      "automatic": {
+        "suggestions": 73,
+        "correctSuggestions": 73,
+        "precisionPct": 100,
+        "detected": 73,
+        "recallPct": 100,
+        "labelledRemainingInOutbound": 0,
+        "byCategory": {
+          "NAME": {
+            "labelled": 19,
+            "detected": 19,
+            "incorrect": 0
+          },
+          "PAN": {
+            "labelled": 5,
+            "detected": 5,
+            "incorrect": 0
+          },
+          "PHONE": {
+            "labelled": 5,
+            "detected": 5,
+            "incorrect": 0
+          },
+          "EMAIL": {
+            "labelled": 5,
+            "detected": 5,
+            "incorrect": 0
+          },
+          "GSTIN": {
+            "labelled": 9,
+            "detected": 9,
+            "incorrect": 0
+          },
+          "ADDRESS": {
+            "labelled": 17,
+            "detected": 17,
+            "incorrect": 0
+          },
+          "BANK": {
+            "labelled": 9,
+            "detected": 9,
+            "incorrect": 0
+          },
+          "REFERENCE": {
+            "labelled": 4,
+            "detected": 4,
+            "incorrect": 0
+          }
+        },
+        "missed": [],
+        "incorrectSuggestions": []
+      },
+      "afterManualCorrection": {
+        "method": "Each missed value was added as a \"hide these words\" phrase.",
+        "labelledRemainingInOutbound": 0
+      }
+    }
+  },
   "extractionImpact": {
-    "benchmarkNotices": 4,
+    "benchmarkNotices": 104,
     "privacyNotices": 24,
+    "expandedPrivacyNotices": 60,
     "changed": []
   }
 }
