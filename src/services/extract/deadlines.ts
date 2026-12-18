@@ -83,7 +83,7 @@ function selectReplyWindow(text: string): {
 
 function collectDirectMatches(text: string) {
   const directPattern = new RegExp(
-    `(?:reply\\s+(?:(?:on\\s+or\\s+)?before|by)|reply\\s+deadline|reply\\s+due\\s+date|furnish\\s+(?:your\\s+)?(?:explanation|reply|response|submission)\\s+(?:on\\s+or\\s+)?by|submit\\s+(?:your\\s+)?(?:reply|response|explanation)\\s+(?:on\\s+or\\s+)?(?:by|before)|response\\s+due\\s+(?:on\\s+or\\s+)?by|last\\s+date\\s+(?:for|to)\\s+(?:reply|submission|response)|show\\s+cause\\s+(?:on\\s+or\\s+)?by)[\\s:,-]+(${DATE_LIT})(?!\\d)`,
+    `(?:reply\\s+(?:(?:on\\s+or\\s+)?before|by)|reply\\s+deadline|reply\\s+due\\s+date|furnish\\s+(?:your\\s+)?(?:explanation|reply|response|submission)\\s+(?:on\\s+or\\s+)?by|submit\\s+(?:your\\s+)?(?:reply|response|explanation)\\s+(?:on\\s+or\\s+)?(?:by|before)|response\\s+due\\s+(?:on\\s+or\\s+)?(?:by|before)|last\\s+date\\s+(?:for|to)\\s+(?:reply|submission|response)|show\\s+cause\\s+(?:on\\s+or\\s+)?by)[\\s:,-]+(${DATE_LIT})(?!\\d)`,
     'gi'
   )
   const out: Array<{ raw: string; phrase: string; iso: string | null; isExtension: boolean }> = []
