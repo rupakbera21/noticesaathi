@@ -7,7 +7,7 @@ import fs from 'fs'
 import path from 'path'
 import { buildMask, NO_CHOICES } from '@/features/privacy/mask'
 import { MaskSpan } from '@/features/privacy/types'
-import { resolveNoticeDeadline } from '@/domain/dates'
+import { resolveAnalysisDeadline } from '@/domain/dates'
 import { extractWithRules } from '@/services/extract/ruleBasedExtract'
 import dataset from '../../evals/privacy/synthetic-privacy.json'
 import expanded from '../../evals/privacy/expanded-privacy.json'
@@ -123,12 +123,15 @@ function evaluateSet(items: readonly PrivacyNoticeItem[]) {
 /** The facts the app computes locally, which masking must not change. */
 function facts(text: string) {
   const r = extractWithRules(text)
-  const deadline = resolveNoticeDeadline({
+  const deadline = resolveAnalysisDeadline({
     noticeDate: r.issueDate,
     serviceDate: r.detectedServiceDate,
     replyDeadlineDate: r.detectedExplicitDeadline,
     replyDaysAllowed: r.replyDaysAllowed,
+    deadlinePhrase: r.deadlinePhrase,
     isReceiptBased: r.isReceiptBased,
+    hasConflictingDeadlines: r.hasConflictingDeadlines,
+    hasInvalidDeadlineDate: r.hasInvalidDeadlineDate,
   })
   return {
     detectedNoticeType: r.detectedNoticeType,

@@ -2,7 +2,7 @@ import fs from 'fs'
 import path from 'path'
 import { AiOrchestrator } from '@/services/ai/orchestrator'
 import { evaluateEscalation } from '@/domain/escalation'
-import { resolveNoticeDeadline, formatDateIST, parseDateIST } from '@/domain/dates'
+import { resolveAnalysisDeadline, resolveNoticeDeadline, formatDateIST, parseDateIST } from '@/domain/dates'
 import { checkTotalsConsistency } from '@/domain/totals'
 import { KbChunk } from '@/schemas/kb'
 
@@ -82,21 +82,12 @@ void evaluateSingleNotice
 async function evaluateItem(item: SyntheticEvalItem, orchestrator: AiOrchestrator) {
   const orch = await orchestrator.extractNoticeFacts(item.rawText)
   const n = orch.notice
-  const phrase = n.deadlinePhrase ?? ''
-  const issueAnchor =
-    /\b(?:from|of)\s+(?:the\s+)?(?:date of (?:this |the )?notice|issue date|date of issue)\b/i.test(
-      phrase
-    )
-  const receiptAnchor = /\b(?:from|of)\s+(?:the\s+)?(?:date of\s+)?(?:receipt|service)\b/i.test(
-    phrase
-  )
-  const deadline = resolveNoticeDeadline({
-    ...n,
-    noticeDate: issueAnchor && !receiptAnchor ? n.noticeDate : null,
-    serviceDate: receiptAnchor && !issueAnchor ? n.serviceDate : null,
-    isReceiptBased: receiptAnchor,
-  })
-  n.resolvedDeadline = { status: deadline.status, date: deadline.formattedDate }
+  const deadline = resolveAnalysisDeadline(n)
+  n.resolvedDeadline = {
+    status: deadline.status,
+    date: deadline.formattedDate,
+    reason: deadline.reason,
+  }
 
   const escalation = evaluateEscalation(n)
 
@@ -327,6 +318,13 @@ describe('Automated Benchmark Evaluation Suite', () => {
     expect(overall.totalStatedDemandAccuracy.pct).toBeGreaterThanOrEqual(70)
     expect(overall.escalationAccuracy.pct).toBeGreaterThanOrEqual(80)
     expect(overall.citationRecall.pct).toBeGreaterThanOrEqual(80)
+
+    // Deadline & conflict-safety protections (Phase 5 + Phase 7)
+    expect(overall.deadlineStatusAccuracy.pct).toBeGreaterThanOrEqual(95)
+    expect(overall.conflictingDeadlineDetection.pct).toBe(100)
+    expect(overall.falseConfidentDeadlines).toBe(0)
+    expect(heldout.deadlineStatusAccuracy.pct).toBeGreaterThanOrEqual(95)
+    expect(heldout.falseConfidentDeadlines).toBe(0)
   })
 
   describe('Integration Boundary & Uncertainty Scenarios', () => {
