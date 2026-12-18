@@ -13,7 +13,7 @@ npm run eval
 npm run eval:privacy
 ```
 
-The [evaluation suite](../__tests__/integration/evalBenchmark.test.ts) writes `evals/results/latest-eval.json` locally. Read `overall`, `splits`, `byNoticeType` and `detailedResults`. The legacy comparison treats some missing amounts as zero. Use the strict measures in `overall` for the table below. The console reports separate challenge results. The [privacy evaluation](PRIVACY-MASKING.md#synthetic-evaluation) tests a different question.
+The [evaluation suite](../__tests__/integration/evalBenchmark.test.ts) generates `latest-eval.json` in the [results directory](../evals/results) when you run `npm run eval`. Read `overall`, `splits`, `byNoticeType` and `detailedResults`. The legacy comparison treats some missing amounts as zero. Use the strict measures in `overall` for the table below. The console reports separate challenge results. The [privacy evaluation](PRIVACY-MASKING.md#synthetic-evaluation) tests a different question.
 
 ## What the benchmark measures
 
