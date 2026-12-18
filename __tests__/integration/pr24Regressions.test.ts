@@ -7,7 +7,7 @@ import { AiOrchestrator } from '@/services/ai/orchestrator'
 import { evaluateEscalation } from '@/domain/escalation'
 import { resolveAnalysisDeadline } from '@/domain/dates'
 import { extractWithRules } from '@/services/extract/ruleBasedExtract'
-import { createInitialPersonalDetails, buildExportSummary } from '@/domain/exportSummary'
+import { createInitialPersonalDetails, buildExportSummaryData } from '@/domain/exportSummary'
 import { ReplyDrafter } from '@/services/ai/replyDrafter'
 import { POST as analyzePost } from '@/app/api/analyze/route'
 
@@ -594,25 +594,26 @@ describe('Route POST /api/analyze integration for receipt anchor & conflicts', (
     expect(json.explanations.hi).toContain('02 Feb 2026')
     expect(json.explanations.bn).toContain('02 Feb 2026')
 
-    const draft = await new ReplyDrafter().generateDraft(json.notice, fixedClock)
-    expect(draft.text).toContain('02 Feb 2026')
+    const draft = await new ReplyDrafter().generateReply(json.notice, '')
+    expect(draft.fullReplyText).toContain('02 Feb 2026')
 
-    const exportSummary = buildExportSummary(
-      {
+    const exportSummary = buildExportSummaryData({
+      analysis: {
         notice: json.notice,
-        explanation: json.explanation,
-        explanations: json.explanations,
-        discrepancies: json.discrepancies,
-        grounding: json.grounding,
-        ruleSources: json.ruleSources,
+        totals: json.totals,
+        deadline: resolveAnalysisDeadline(json.notice, fixedClock),
         escalation: json.escalation,
+        explanation: json.explanation,
+        citations: [],
       },
-      createInitialPersonalDetails(json.notice),
-      draft.text,
-      fixedClock
-    )
-    expect(exportSummary.deadlineSnapshot.formattedDate).toBe('02 Feb 2026')
-    expect(exportSummary.deadlineSnapshot.status).toBe('explicit')
+      personalDetails: createInitialPersonalDetails(json.notice),
+      checklist: [],
+      questionsForCa: [],
+      draftReplyText: draft.fullReplyText,
+    })
+    expect(exportSummary.deadline.formattedDate).toBe('02 Feb 2026')
+    expect(exportSummary.deadline.status).toBe('explicit')
+    expect(exportSummary.deadline.isReceiptBased).toBe(true)
   })
 })
 
