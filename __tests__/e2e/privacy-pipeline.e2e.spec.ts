@@ -352,4 +352,68 @@ for (const vp of [
       'Multiple reply deadlines found.'
     )
   })
+
+  test(`PR #24 comprehensive E2E (${vp.name}): combined notice, genuine reply extension, malformed total + conflict`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: vp.width, height: vp.height })
+    const postBodies: { url: string; body: string }[] = []
+    page.on('request', r => {
+      if (r.method() === 'POST') postBodies.push({ url: r.url(), body: r.postData() ?? '' })
+    })
+
+    // 1. Combined notice
+    const combined = [
+      'FORM GST DRC-01',
+      'To,',
+      'Seaside Test Traders',
+      '17 North Road',
+      'The Heights',
+      'Kolkata 700091',
+      'Fraud was not alleged.',
+      'Section 61, 50% of the amount was paid.',
+      'Tax: Rs 1,000, Interest: Rs 200, Penalty: Rs 50, Total: Rs 1,250.',
+      'Reply deadline: 12/03/2026',
+      'Payment due date is extended to 24/03/2026.',
+    ].join('\n')
+
+    await page.goto('/')
+    await page.getByTestId('notice-input-textarea').fill(combined)
+    await page.getByTestId('analyze-notice-btn').click()
+    await expect(page.getByTestId('privacy-preview')).toBeVisible()
+    expect(postBodies).toEqual([])
+    const preview1 = await page.getByTestId('privacy-preview').textContent()
+    for (const pii of ['Seaside Test Traders', '17 North Road', 'The Heights', 'Kolkata 700091']) {
+      expect(preview1).not.toContain(pii)
+    }
+    expect(preview1).toContain('Fraud was not alleged.')
+
+    const req1 = page.waitForRequest('**/api/analyze')
+    await page.getByTestId('privacy-confirm').click()
+    expect((await req1).postDataJSON().noticeText).toBe(preview1)
+    await expect(page.getByTestId('deadline-badge')).toContainText('12 Mar 2026')
+    await expect(page.getByTestId('escalation-card')).toContainText('LOW')
+
+    // 2. Genuine reply extension
+    await page.getByTestId('edit-notice-btn').click()
+    const extText =
+      'FORM GST ASMT-10\nReply deadline: 15/01/2026. The reply deadline is extended to 28/01/2026.'
+    await page.getByTestId('notice-input-textarea').fill(extText)
+    await page.getByTestId('analyze-notice-btn').click()
+    await expect(page.getByTestId('privacy-preview')).toBeVisible()
+    await page.getByTestId('privacy-confirm').click()
+    await expect(page.getByTestId('deadline-badge')).toContainText('28 Jan 2026')
+
+    // 3. Malformed total with conflicting reply date
+    await page.getByTestId('edit-notice-btn').click()
+    const malformedConflict =
+      'FORM GST DRC-01\nTotal stated demand | 8 O,000\nReply deadline: 15/01/2026.\nReply by 28/01/2026.'
+    await page.getByTestId('notice-input-textarea').fill(malformedConflict)
+    await page.getByTestId('analyze-notice-btn').click()
+    await expect(page.getByTestId('privacy-preview')).toBeVisible()
+    await page.getByTestId('privacy-confirm').click()
+    await expect(page.getByTestId('deadline-badge-uncertain')).toContainText(
+      'Multiple reply deadlines found.'
+    )
+  })
 }
