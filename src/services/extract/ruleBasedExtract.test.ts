@@ -161,4 +161,47 @@ describe('classification and fraud context', () => {
     expect(r.detectedSections).toEqual(['Section 46', 'Section 62'])
     expect(r.detectedRules).toEqual(['Rule 68', 'Rule 99(1)'])
   })
+
+  it('handles officer found no fraud, taxpayer claimed by fraud, and other than fraud accurately', () => {
+    const officerNoFraud = extractWithRules('FORM GST DRC-01\nThe proper officer found no fraud.')
+    expect(officerNoFraud.hasFraudAllegations).toBe(false)
+    expect(officerNoFraud.detectedNoticeType).toBe('DRC_01_DEMAND_NON_FRAUD')
+
+    const deptNoFraud = extractWithRules('FORM GST DRC-01\nThe department found no fraud.')
+    expect(deptNoFraud.hasFraudAllegations).toBe(false)
+    expect(deptNoFraud.detectedNoticeType).toBe('DRC_01_DEMAND_NON_FRAUD')
+
+    const claimedItcFraud = extractWithRules(
+      'FORM GST DRC-01\nThe taxpayer claimed an input tax credit by fraud.'
+    )
+    expect(claimedItcFraud.hasFraudAllegations).toBe(true)
+    expect(claimedItcFraud.detectedNoticeType).toBe('DRC_01_DEMAND_FRAUD')
+
+    const otherThanFraud = extractWithRules(
+      'FORM GST DRC-01\nTax short paid for reasons other than fraud.'
+    )
+    expect(otherThanFraud.hasFraudAllegations).toBe(false)
+    expect(otherThanFraud.detectedNoticeType).toBe('DRC_01_DEMAND_NON_FRAUD')
+
+    const taxpayerDeniedOnly = extractWithRules('FORM GST DRC-01\nThe taxpayer denied fraud.')
+    expect(taxpayerDeniedOnly.hasFraudAllegations).toBe(false)
+  })
+
+  it('preserves spaced child citations, unsupported section/rule numbers, and ASMT-11 without losing ASMT-10', () => {
+    const spaced = extractWithRules('Section 61 (2) and Rule 99 (2) and Section 16 (2) (aa).')
+    expect(spaced.detectedSections).toEqual(['Section 61(2)', 'Section 16(2)(aa)'])
+    expect(spaced.detectedRules).toEqual(['Rule 99(2)'])
+
+    const unsupported = extractWithRules(
+      'Section 73(5) of CGST Act. Under Section 735 and Rule 888 and Section 999.'
+    )
+    expect(unsupported.detectedSections).toEqual(['Section 73(5)', 'Section 735', 'Section 999'])
+    expect(unsupported.detectedRules).toEqual(['Rule 888'])
+
+    const asmt = extractWithRules(
+      'FORM GST ASMT-10\nReply in FORM GST ASMT-11 within 30 days of receipt.'
+    )
+    expect(asmt.detectedNoticeType).toBe('ASMT_10_SCRUTINY')
+    expect(asmt.detectedForms).toEqual(['ASMT-10', 'ASMT-11'])
+  })
 })

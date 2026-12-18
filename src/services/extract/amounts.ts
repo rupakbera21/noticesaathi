@@ -46,9 +46,12 @@ function readAmount(text: string, index: number) {
   if (!match) return null
   const end = index + match[0].length
   const nextChar = text[end] ?? ''
-  const followedByDigits =
-    /\d/.test(nextChar) || (/[.,]/.test(nextChar) && /\d/.test(text[end + 1] ?? ''))
-  if (followedByDigits || /^[ \t]*(?:%|per\s+cent\b|percent\b)/i.test(text.slice(end))) return null
+  const followedByBadToken =
+    /[A-Za-z0-9]/.test(nextChar) ||
+    (/[.,]/.test(nextChar) && /[A-Za-z0-9]/.test(text[end + 1] ?? ''))
+  if (followedByBadToken || /^[ \t]*(?:%|per\s+cent\b|percent\b)/i.test(text.slice(end))) {
+    return null
+  }
   const value = /^(?:nil|zero)$/i.test(match[0]) ? 0 : Number.parseFloat(match[0].replace(/,/g, ''))
   return Number.isFinite(value) && value <= Number.MAX_SAFE_INTEGER / 100 ? { value, end } : null
 }
@@ -68,8 +71,8 @@ function valueAfterLabel(text: string, start: number, key: AmountKey) {
   if (index === null) return null
   const sep = text[index]
   const isPipe = sep === '|'
-  const explicit = sep === ':' || sep === '='
-  if (explicit || isPipe) index = skipHoriz(text, index + 1)
+  const explicit = sep === ':' || sep === '=' || isPipe
+  if (explicit) index = skipHoriz(text, index + 1)
   if (isPipe && (text[index] === '\n' || text[index] === '\r' || text[index] === '|')) {
     return null
   }
@@ -77,9 +80,11 @@ function valueAfterLabel(text: string, start: number, key: AmountKey) {
   return { amount: readAmount(text, amountStart), explicit: explicit || hasCurrency }
 }
 
-function splitPipeRow(line: string): string[] {
+function splitPipeRow(line: string, stripLeft = true, stripRight = true): string[] {
   const trimmed = line.trim()
-  const inner = trimmed.replace(/^\|/, '').replace(/\|$/, '')
+  let inner = trimmed
+  if (stripLeft && inner.startsWith('|')) inner = inner.slice(1)
+  if (stripRight && inner.endsWith('|')) inner = inner.slice(0, -1)
   return inner.split('|').map(c => c.trim())
 }
 
@@ -99,7 +104,8 @@ function parseCellAmount(cell: string) {
   if (cell[index] === '₹') index = skipHoriz(cell, index + 1)
   const currencyEnd = consumeWord(cell, index, /^(?:rs(?:\.|\b)|inr\b)/i)
   if (currencyEnd !== index) index = skipHoriz(cell, currencyEnd)
-  return readAmount(cell, index)
+  const amount = readAmount(cell, index)
+  return amount && amount.end === cell.length ? amount : null
 }
 
 function collectColumnarTables(text: string) {
@@ -116,7 +122,9 @@ function collectColumnarTables(text: string) {
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i]!
     if (!line.includes('|')) continue
-    const cells = splitPipeRow(line)
+    const stripLeft = line.trimStart().startsWith('|')
+    const stripRight = line.trimEnd().endsWith('|')
+    const cells = splitPipeRow(line, stripLeft, stripRight)
     const mapped = cells.map(matchHeaderKey)
     if (mapped.filter(Boolean).length < 2) continue
 
@@ -124,13 +132,15 @@ function collectColumnarTables(text: string) {
     let rowIdx = i + 1
     if (rowIdx < lines.length && /^[\s|:-]+$/.test(lines[rowIdx]!)) rowIdx++
     while (rowIdx < lines.length && lines[rowIdx]!.includes('|')) {
-      const rowCells = splitPipeRow(lines[rowIdx]!)
-      mapped.forEach((key, col) => {
-        if (!key) return
-        const cell = rowCells[col] ?? ''
-        const parsed = cell ? parseCellAmount(cell) : null
-        if (parsed) byKey[key].push({ value: parsed.value, phrase: `${cells[col]}: ${cell}` })
-      })
+      const rowCells = splitPipeRow(lines[rowIdx]!, stripLeft, stripRight)
+      if (rowCells.length === mapped.length) {
+        mapped.forEach((key, col) => {
+          if (!key) return
+          const cell = rowCells[col] ?? ''
+          const parsed = cell ? parseCellAmount(cell) : null
+          if (parsed) byKey[key].push({ value: parsed.value, phrase: `${cells[col]}: ${cell}` })
+        })
+      }
       rowIdx++
     }
   }

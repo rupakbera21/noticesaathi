@@ -113,4 +113,24 @@ describe('table layouts, currency variants, and conflict handling', () => {
     expect(reordered.detectedPenaltyAmount).toBe(base.detectedPenaltyAmount)
     expect(reordered.detectedTotalAmount).toBe(base.detectedTotalAmount)
   })
+
+  it('preserves leading blank cell alignment in outer-pipe-less tables and rejects OCR letter-O numbers', () => {
+    const leadingBlank = [
+      'FORM GST DRC-01',
+      'Tax | Interest | Penalty | Total',
+      '    | 10,000   | 5,000   | 6,00,000',
+    ].join('\n')
+    const resBlank = detectAmounts(leadingBlank)
+    expect(resBlank.detectedTaxAmount).toBeNull()
+    expect(resBlank.sources.taxDemand?.status).toBe('absent')
+    expect(resBlank.detectedInterestAmount).toBe(10000)
+    expect(resBlank.detectedPenaltyAmount).toBe(5000)
+    expect(resBlank.detectedTotalAmount).toBe(600000)
+
+    const ocrO = detectAmounts('Total stated demand | 8O,000\nPenalty: Rs 6O0')
+    expect(ocrO.detectedTotalAmount).toBeNull()
+    expect(ocrO.sources.totalStatedDemand?.status).toBe('uncertain')
+    expect(ocrO.detectedPenaltyAmount).toBeNull()
+    expect(ocrO.sources.penaltyDemand?.status).toBe('uncertain')
+  })
 })
