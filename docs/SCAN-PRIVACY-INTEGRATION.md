@@ -1,4 +1,6 @@
-# Scan and privacy integration report
+# Scan and privacy integration report (historical)
+
+This records the original integration and its test counts. For the current release, see [privacy results](PRIVACY-MASKING.md#synthetic-evaluation) and [notice evaluation](FACTS.md).
 
 The integration is based on main at 833dd0c5027d902951bec7a91fc5e44464b0288e. It adapts the on-device document review from [PR #7](https://github.com/rupakbera21/noticesaathi/pull/7) and the guided masking work from [PR #22](https://github.com/rupakbera21/noticesaathi/pull/22), preserving their contributors' work. Neither original branch is rewritten or merged by this change.
 
@@ -18,13 +20,13 @@ The integration is based on main at 833dd0c5027d902951bec7a91fc5e44464b0288e. It
 
 Files and placeholder mappings are never attached to these requests. Unreviewed source text is not attached alongside the approved text. Explicitly shown details and information missed by the detector can still be sent.
 
-## Current main behavior preserved
+## Behavior preserved at integration
 
 The API route implementations, admission/quota controls, nullable amounts, deadline and total consistency logic, signed source-check tokens, official-source checks, multilingual explanations and speech-provider selection are retained. The normal upload UI no longer calls the legacy PDF API; that API remains available to direct clients with its existing guards. OCR needs no new keys or environment variables.
 
 The document CSP retains its restrictions and audio blob support. Only the specific OCR/PDF worker responses receive the WebAssembly allowance. Generated model assets are built from pinned dependencies and excluded from git. The old unused upload component and obsolete scan-only bypass were removed. Privacy disclosures and CI browser-evidence collection were updated.
 
-## Validation
+## Validation at integration
 
 - Full verification: secret scan, lint, typecheck, documentation references, knowledge-base and dataset checks, synthetic benchmark, source-refresh tests, test coverage and production build.
 - Jest: 348 tests across 50 suites; coverage thresholds passed. Global line coverage was about 87%.
@@ -35,7 +37,7 @@ The document CSP retains its restrictions and audio blob support. Only the speci
 
 Local verification uses Node 24 and Chromium 158. No live AI, speech or Olostep provider calls, real notices, production deployment or merge are included. Browser tests use synthetic inputs; the audio boundary test uses a synthetic provider failure. Real OCR runs locally in the browser.
 
-## Review and rollout
+## Original review and rollout notes
 
 Review this integration against current main before merging. Do not merge the two older PRs afterward without comparing them to the integration, since they overlap and can restore obsolete code. No original PR is closed automatically. GitHub CI and deployment authorization must be checked on the published PR; local success does not establish deployment permission.
 

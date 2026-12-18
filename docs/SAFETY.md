@@ -1,15 +1,27 @@
-# docs/SAFETY.md — Safety and Guardrails Design
+# Reviewing a NoticeSaathi result
 
-## Core Safety Principles
+Keep the original notice beside the result. The app helps you prepare questions and a draft. You or your adviser must verify the facts, decide what applies and handle filing.
 
-1. **Not Legal Advice**: NoticeSaathi prepares, explains, and organizes; it does not represent taxpayers, file documents, or offer formal legal opinions.
-2. **Sources First**: Every legal or tax assertion must cite a retrieved official chunk from the CGST Act, CGST Rules, or official CBIC circulars. The identifier validator checks exact names against the bundled catalog; it cannot establish that a passage supports a legal claim. Review applicability separately.
-3. **Numbers from Code**: The receipt uses source-matched demands. Code checks complete totals with a ₹1 tolerance and labels calculated deadlines. Independent statutory interest and late-fee estimates are unavailable pending verified inputs and effective rules.
-4. **Mandatory CA Escalation**: Clear, deterministic triggers mandate escalation to a qualified Chartered Accountant (CA) or tax professional:
-   - Allegations of fraud, wilful misstatement, or suppression of facts (e.g., Section 74 notices)
-   - Search, inspection, or seizure proceedings (Section 67)
-   - Proposed cancellation or suspension of GST registration
-   - High-value demands exceeding configurable risk thresholds
-   - Inconsistencies or low confidence in notice extraction
-5. **Data Privacy & Processing**: Files are read on-device. Corrected text goes through guided masking before the exact approved text is sent to our server. Google Gemini or Groq processing requires provider opt-in. Hidden details are restored only in the browser; narration and later draft requests use masked representations. Detection can miss details, so manual review is necessary. The legacy PDF endpoint remains available to direct clients. No persistent taxpayer profiles or notice archives are stored on application databases. Provider retention and upstream logging are unverified; client history resides in the active browser session.
-6. **Prompt Injection Guardrails**: Provider extraction is compared against server-side source matches. Identifier matching does not verify legal claims.
+## Check the amounts
+
+Use the receipt's source text to check each figure. [Amount extraction](../src/services/extract/amounts.ts) distinguishes an explicit zero, an absent amount and an uncertain reading. Conflicting figures or unreadable values need review. The [consistency check](../src/domain/totals.ts) compares tax, interest, penalty and other charges with the stated total only when the breakdown is complete. It allows ₹1 for rounding. Agreement is an arithmetic check. It cannot establish legal liability. The receipt has no independent estimate of statutory interest or late fees.
+
+## Check the reply date
+
+The [extractor](../src/services/extract/deadlines.ts) compares reply instructions and the [date resolver](../src/domain/dates.ts) distinguishes stated, calculated and uncertain results.
+
+| Synthetic notice wording                                                    | What to expect                                                                                     |
+| --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| “Reply deadline 15/01/2026” repeated in another format                      | Equivalent dates count once.                                                                       |
+| “Reply deadline 15/01/2026. Payment due date is extended to 28/01/2026.”    | The reply date remains 15 January.                                                                 |
+| A clear revision of the reply deadline to 28 January                        | The revision can supersede the prior reply date.                                                   |
+| Two different active reply dates with no clear revision                     | An uncertain result without a confident countdown.                                                 |
+| “Reply within 15 days of receipt” with no service date or explicit deadline | Check when the notice was received. The issue date cannot substitute for the missing service date. |
+
+An issue-based period uses the notice date. Receipt-based calculation needs a service date. If an explicit date and a separately calculable reply window disagree, verify the conflict. A public source excerpt cannot resolve which date applies. See the [deadline examples](../__tests__/unit/deadlineResolution.test.ts).
+
+## When to involve a CA
+
+The [escalation rules](../src/domain/escalation.ts) flag fraud allegations, inspection or search references, registration cancellation, uncertain amount evidence and unclassified notices. They also flag a case when the larger of the stated total and tax demand reaches **₹5,00,000**, including equality. This threshold is an application triage setting. A warning does not establish wrongdoing, and a low-risk result does not certify a notice or draft.
+
+Check every date, figure, attachment and statement before sharing a draft. Resolve any placeholder text. The server template treats allegations as allegations and leaves gaps for facts you must supply. [Privacy review](PRIVACY-MASKING.md) and [source evidence](OLOSTEP-SOURCE-CHECK.md) address separate risks.
